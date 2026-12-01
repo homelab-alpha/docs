@@ -1,25 +1,34 @@
-<!-- https://github.com/rvanhorn/hugo-dynamic-tabs -->
-<nav>
-	<div class="nav nav-tabs" id="nav-tab" role="tablist">
+{{- /*
+  tabs shortcode: a tab list with one panel per inner tab shortcode. The tab
+  buttons use the Bootstrap Tab plugin (assets/docs/js/bootstrap.js).
 
-		{{ $tabTotal := .Get "tabTotal" }}
-		{{ $tabRightAlign := .Get "tabRightAlign" }}
-		{{ $tabName := .Scratch.Get "tabName" }}
-		{{ $tabID := .Scratch.Get "tabID" }}
+  Usage:
+    {{< tabs >}}
+    {{< tab tabName="Linux" >}}...{{< /tab >}}
+    {{< tab tabName="macOS" >}}...{{< /tab >}}
+    {{< /tabs >}}
 
-		{{ range $i, $sequence := (seq $tabTotal) }}
+  Parameters:
+    tabRightAlign  optional: numbers of the tabs (from 1) to push to the right,
+                   separated by commas, for example "3".
+    tabTotal       optional and ignored: the tabs are counted. Kept so older
+                   pages still build.
 
-		<a class="nav-link {{ if eq $i 0 }} active{{ end }}{{ if in $tabRightAlign (add 1 $i) }} ms-auto {{ end }}"
-		   id="{{ (index $tabID $i) }}Tab" data-bs-toggle="tab" data-bs-target="#{{ (index $tabID $i) }}"
-		   type="button" role="tab" aria-controls="{{ (index $tabID $i) }}" aria-selected="true">{{ (replaceRE "(\\s)" " " (index $tabName $i)) }}</a>
-
-		{{ end }}
-
-	</div>
-</nav>
-
-<div class="tab-content" id="nav-tab-content">
-
-	{{ .Inner }}
-
+  The ids come from the position of the shortcode in its file, so they are
+  stable and unique on the page. The tab shortcodes store their name and id in
+  .Store; they render before this template.
+*/ -}}
+{{- $tabs := .Store.Get "tabs" | default slice -}}
+{{- if not $tabs }}{{ errorf "tabs: no tab shortcodes inside (%s)" .Position }}{{ end -}}
+{{- $right := split (replace (.Get "tabRightAlign" | default "" | string) " " "") "," -}}
+<div class="tabs">
+  <div class="nav nav-tabs" role="tablist">
+    {{- range $i, $tab := $tabs }}
+    {{- $active := eq $i 0 }}
+    <button class="nav-link{{ if $active }} active{{ end }}{{ if in $right (string (add $i 1)) }} ms-auto{{ end }}" id="{{ $tab.id }}-tab" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#{{ $tab.id }}" aria-controls="{{ $tab.id }}" aria-selected="{{ $active }}"{{ if not $active }} tabindex="-1"{{ end }}>{{ $tab.name }}</button>
+    {{- end }}
+  </div>
+  <div class="tab-content">
+    {{ .Inner }}
+  </div>
 </div>

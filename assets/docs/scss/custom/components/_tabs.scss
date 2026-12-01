@@ -1,41 +1,47 @@
 //
-// _tabs.scss
+// _tabs.scss: the tabs shortcode (layouts/_shortcodes/tabs.html and tab.html),
+// a segmented control above the panels. Colors are tokens from
+// structure/_tokens.scss, for light and dark.
 //
 
-:root {
-  --nav-tabs-border-width: none;
-  --nav-tabs-link-active-bg: none;
-  --nav-tabs-link-active-color: var(--text-default);
-  --nav-tabs-border-color: var(--gray-400);
-}
-
-[data-dark-mode] {
-  --nav-tabs-border-color: var(--gray-800);
-}
-
-.nav-tabs {
-  --bs-nav-tabs-border-width: var(--nav-tabs-border-width);
-  --bs-nav-tabs-link-active-bg: var(--nav-tabs-link-active-bg);
-  --bs-nav-tabs-link-active-color: var(--nav-tabs-link-active-color);
-
-  border-bottom: 1px solid var(--nav-tabs-border-color);
-  margin-bottom: 0.8rem;
+.docs-content .main-content .nav-tabs {
+  display: inline-flex;
+  gap: 2px;
+  margin-bottom: 12px;
+  padding: 2px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--color-neutral-muted);
 
   .nav-link {
-    color: var(--text-muted) !important;
-    margin-bottom: -1px;
+    min-height: 32px;
+    margin: 0;
+    padding: 4px 14px;
+    border: 0;
+    border-radius: 7px;
+    color: var(--color-fg-muted);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-decoration: none;
 
     &:hover {
-      text-decoration: none !important;
+      color: var(--color-fg-default);
     }
-  }
 
-  .nav-link.active {
-    border-bottom: 2px solid var(--content-link-color);
-    color: var(--content-link-color) !important;
+    &.active {
+      background: var(--color-segmented-selected);
+      color: var(--color-fg-default);
+      box-shadow: 0 0 0 1px var(--color-border-default);
+    }
   }
 }
 
-.tab-content {
-  margin-bottom: 0.8rem;
+// A tab with tabRightAlign moves to the right edge: the control then spans the
+// full width.
+.docs-content .main-content .nav-tabs:has(.ms-auto) {
+  display: flex;
+}
+
+.docs-content .main-content .tab-content {
+  margin-bottom: 1rem;
 }

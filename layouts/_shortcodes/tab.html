@@ -1,11 +1,11 @@
-<!-- https://github.com/rvanhorn/hugo-dynamic-tabs -->
-{{ $tabName := .Get "tabName" }}
-{{ $tabID := delimit (shuffle (slice "a" "b" "c" "d" "e" "f")) "" }}
-{{ .Parent.Scratch.Add "tabName" (slice $tabName) }}
-{{ .Parent.Scratch.Add "tabID" (slice $tabID) }}
-
-<div class="tab-pane fade{{ if eq .Ordinal 0 }} show active{{ end }}" id="{{ $tabID }}" role="tabpanel" aria-labelledby="nav-1">
-
-	{{ $.Inner }}
-
+{{- /*
+  tab shortcode: one panel of the tabs shortcode (see tabs.html).
+  Parameter: tabName, the label of the tab (default "Tab <number>").
+*/ -}}
+{{- if not (and .Parent (eq .Parent.Name "tabs")) }}{{ errorf "tab: use it inside the tabs shortcode (%s)" .Position }}{{ end -}}
+{{- $id := printf "tab-%s-%d" (substr (md5 (printf "%v" .Parent.Position)) 0 8) .Ordinal -}}
+{{- $name := .Get "tabName" | default (printf "Tab %d" (add .Ordinal 1)) -}}
+{{- .Parent.Store.Add "tabs" (slice (dict "id" $id "name" $name)) -}}
+<div class="tab-pane fade{{ if eq .Ordinal 0 }} show active{{ end }}" id="{{ $id }}" role="tabpanel" aria-labelledby="{{ $id }}-tab" tabindex="0">
+  {{ .Inner }}
 </div>
