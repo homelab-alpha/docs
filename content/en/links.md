@@ -10,4 +10,4 @@ sitemap:
   priority: 0.5
 ---
 
-<!-- The links come from links.yml next to this file; the page uses layouts/_default/links.html. -->
+<!-- The links come from links.yml next to this file; the page uses layouts/links.html. -->

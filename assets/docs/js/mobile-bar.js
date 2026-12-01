@@ -1,4 +1,4 @@
-// Mobile bar (layouts/partials/docs/mobile-bar.html): "On this page" opens the
+// Mobile bar (layouts/_partials/docs/mobile-bar.html): "On this page" opens the
 // table of contents in a sheet. The sheet is a modal <dialog>, so it keeps the
 // focus inside and closes with Escape. A link or the close button closes it.
 // Also: the sidebar menu closes with Escape on narrow screens, and the menu

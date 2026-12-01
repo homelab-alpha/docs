@@ -1,7 +1,7 @@
 {{- /*
-  Search popover (the popover itself is in layouts/partials/docs/top-header.html).
+  Search popover (the popover itself is in layouts/_partials/docs/top-header.html).
   JavaScript in a Go text template: resources.ExecuteAsTemplate in
-  layouts/partials/docs/footer/flexsearch.html renders it once into a script file,
+  layouts/_partials/docs/footer/flexsearch.html renders it once into a script file,
   so the Content Security Policy needs no inline script. Strings from Hugo go
   through jsonify, which makes them JavaScript string literals.
 */ -}}

@@ -1,6 +1,6 @@
 // Toolbar menus next to the theme menu (darkmode-switch.js):
-// - the reading menu (layouts/partials/reading-menu.html);
-// - the language menu (layouts/partials/language-menu.html), when the site has
+// - the reading menu (layouts/_partials/reading-menu.html);
+// - the language menu (layouts/_partials/language-menu.html), when the site has
 //   more than one language.
 // Each opens a panel under its button; Escape, a click outside, or moving the
 // focus out of the menu closes it.
@@ -15,7 +15,7 @@
 //   (prefers-reduced-motion). data-read-motion="reduce" when motion is reduced.
 //
 // The code options are in the reading menu too, and the options button of each
-// code block (layouts/partials/docs/code-block.html) opens a copy of that
+// code block (layouts/_partials/docs/code-block.html) opens a copy of that
 // section next to the block. They are saved and applied the same way:
 // - "code-size": "s" or "l" (data-code-size); absent is "m";
 // - "code-linenos", "code-font" (JetBrains Mono), "code-dark": on by default,

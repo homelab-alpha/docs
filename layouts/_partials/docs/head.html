@@ -7,8 +7,8 @@
             {{- .Site.Title }}
         {{- else }}
             {{- if .Params.heading }}
-                {{ .Params.heading }}
-            {{ else }}
+                {{- .Params.heading }}
+            {{- else }}
                 {{- if eq .Title .Site.Title }}
                     {{- .Title }}
                 {{- else }}

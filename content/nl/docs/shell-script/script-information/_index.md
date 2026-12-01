@@ -1,8 +1,8 @@
 ---
 title: "Scriptinformatie"
 description:
-  "Uitgebreid overzicht en gebruiksinstructies voor het shellscript, met
-  installatie, configuratie en tips voor het oplossen van problemen."
+  "Scriptpagina's voor de shellscripts van Homelab-Alpha: wat elk script doet,
+  hoe je het start en de volledige broncode."
 
 url: "shell-script/script-info"
 icon: "foundation"

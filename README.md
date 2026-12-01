@@ -161,7 +161,7 @@ The site is in English at `/` and in Dutch at `/nl/`
 - Interface texts: `i18n/en.toml` and `i18n/nl.toml`, with the same keys.
 - Data files: `landing.yml` and `links.yml` in `content/en/` and `content/nl/`.
   `config/_default/hugo.toml` mounts them into `data/`, and
-  `layouts/partials/data.html` picks the one of the page language.
+  `layouts/_partials/data.html` picks the one of the page language.
 - Menus: `config/_default/menus/menus.<language>.toml`.
 - Pages: a Dutch page goes in `content/nl/`, at the same path as the English
   page in `content/en/`, so the language menu links the two.
@@ -333,7 +333,7 @@ and structured job summaries.
 
 The version of the site is the `version` in `package.json`. The site footer
 shows it, linked to its release on GitHub, and every page has it in a `Version`
-meta tag (`layouts/partials/site-version.html`). For a release (release type
+meta tag (`layouts/_partials/site-version.html`). For a release (release type
 `release`), the Release Manager first makes one commit on
 `chore/changelog-<tag>` that updates `CHANGELOG.md` and the version in
 `package.json` and `package-lock.json`, and tags that commit, so the tag and the

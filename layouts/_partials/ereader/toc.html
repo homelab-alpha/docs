@@ -6,7 +6,7 @@
   Headings below h3 are left out, as in [tableOfContents] in markup.toml.
   Context: the page being rendered.
 */ -}}
-{{- define "partials/inline/ereader-toc-list.html" -}}
+{{- define "_partials/inline/ereader-toc-list.html" -}}
   {{- range . -}}
     {{- if gt .Level 3 -}}
     {{- else if .Title -}}

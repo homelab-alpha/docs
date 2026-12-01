@@ -7,7 +7,7 @@ icon CSS.
 
 `material/<name>.svg` holds the Material Symbols Outlined icons that the site
 uses (Apache License 2.0, by Google). The partial
-`layouts/partials/svg-icon.html` puts one in the page:
+`layouts/_partials/svg-icon.html` puts one in the page:
 
 ```go-html-template
 {{ partial "svg-icon.html" (dict "name" "link" "class" "align-middle") }}
@@ -37,4 +37,4 @@ CSS mask in `assets/docs/scss/_variables.scss` (`--chevron-right`).
    the other files.
 
 The icons in `../images/social/` (GitHub, GitLab, Bitbucket) are separate SVG
-files for the "Edit on" link of a page (`layouts/partials/docs/gitinfo.html`).
+files for the "Edit on" link of a page (`layouts/_partials/docs/gitinfo.html`).

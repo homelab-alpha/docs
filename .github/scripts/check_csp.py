@@ -7,7 +7,7 @@ For every HTML page in the folder (default: public), check that:
 - no element has an inline event handler (onclick and the like);
 - no link or form points to a javascript: URL.
 
-The policy is made in layouts/partials/docs/csp.html. Exit code 1 when a page
+The policy is made in layouts/_partials/docs/csp.html. Exit code 1 when a page
 breaks a rule, so the Build & Deploy workflow fails before a broken page is
 deployed. Standard library only.
 

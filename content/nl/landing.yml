@@ -1,12 +1,12 @@
 ---
 # Dutch version of content/en/landing.yml (see partials/data.html); keep the same
-# structure. Landing page at / (layouts/index.html). It is shown only when
+# structure. Landing page at / (layouts/home.html). It is shown only when
 # params.landingpage.enabled is true; otherwise / redirects to /docs/.
 #
 # Each section has:
 #   enable:   show the section (true or false)
 #   weight:   order on the page, low to high
-#   template: partial in layouts/partials/landing/ (hero, card_grid,
+#   template: partial in layouts/_partials/landing/ (hero, card_grid,
 #             feature_grid, or cta)
 # Icons are Material Symbols names from assets/icons/material/.
 
