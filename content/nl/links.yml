@@ -1,4 +1,4 @@
-# Dutch version of data/links.yaml (see partials/data.html); keep the same
+# Dutch version of content/en/links.yml (see partials/data.html); keep the same
 # structure and ids. Links on the page /links/ (layouts/_default/links.html).
 # Each section has an id (the same in every language, used by the
 # project-cards shortcode), a title, and links. A link has a title, a description, a URL,

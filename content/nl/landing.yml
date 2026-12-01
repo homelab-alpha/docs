@@ -1,5 +1,5 @@
 ---
-# Dutch version of data/landing.yaml (see partials/data.html); keep the same
+# Dutch version of content/en/landing.yml (see partials/data.html); keep the same
 # structure. Landing page at / (layouts/index.html). It is shown only when
 # params.landingpage.enabled is true; otherwise / redirects to /docs/.
 #
@@ -144,7 +144,7 @@ projects:
   title: "Projecten op GitHub"
   subtitle: "De repository's achter de documentatie."
 
-  # Take the items from a section of data/links.yaml (the /links/ page).
+  # Take the items from a section of content/en/links.yml (the /links/ page).
   linksSection: "projects"
   external: true
 

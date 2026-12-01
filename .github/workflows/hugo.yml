@@ -12,7 +12,6 @@ on:
       - assets/**
       - config/**
       - content/**
-      - data/**
       - i18n/**
       - layouts/**
       - static/**

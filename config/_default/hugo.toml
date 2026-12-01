@@ -11,7 +11,34 @@ title                  = "Homelab-Alpha | Your gateway to Homelab-Alpha's open s
 [build]
   noJSConfigInAssets = true
 
+# The data files in content/<language>/ are resources of the home page. They are
+# read through the mounts in [module]; do not publish them as files.
+[[cascade]]
+  [cascade.build]
+    publishResources = false
+  [cascade.target]
+    kind = "home"
+
 [module]
+  # The data files of a language sit next to its pages in content/<language>/.
+  # Mount them into data/, where the templates read them
+  # (layouts/partials/data.html).
+  [[module.mounts]]
+    source = "content/en/landing.yml"
+    target = "data/landing.yml"
+
+  [[module.mounts]]
+    source = "content/en/links.yml"
+    target = "data/links.yml"
+
+  [[module.mounts]]
+    source = "content/nl/landing.yml"
+    target = "data/landing_nl.yml"
+
+  [[module.mounts]]
+    source = "content/nl/links.yml"
+    target = "data/links_nl.yml"
+
   [module.hugoVersion]
     extended = true
     min      = "0.140.0"

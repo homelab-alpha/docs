@@ -61,15 +61,15 @@ the other linters. For one file, `npx prettier --write <file>` uses the same
 - The site is built with Hugo. The versions of Hugo and Dart Sass are set in
   `.github/workflows/hugo.yml` (`HUGO_VERSION` and `DART_SASS_VERSION`). Run the
   site locally with `hugo server`.
-- Pages are in `content/docs/<section>/`, layouts in `layouts/`, configuration
-  in `config/_default/`, and translations in `i18n/`. A pull request builds the
-  site; a push to `main` also deploys it to GitHub Pages.
+- Pages are in `content/<language>/docs/<section>/`, layouts in `layouts/`,
+  configuration in `config/_default/`, and translations in `i18n/`. A pull
+  request builds the site; a push to `main` also deploys it to GitHub Pages.
 - Languages: English at `/`, Dutch at `/nl/` (`config/_default/languages.toml`).
-  When an English page changes, update the Dutch page in `content-nl/` as well.
+  When an English page changes, update the Dutch page in `content/nl/` as well.
   Every interface text is an i18n key in both `i18n/en.toml` and `i18n/nl.toml`;
-  never hard-code text in a layout. Dutch data files are `data/<name>_nl.yaml`
-  (`layouts/partials/data.html`) and Dutch pages go in `content-nl/`. See
-  "Languages" in `README.md`.
+  never hard-code text in a layout. The data files `landing.yml` and `links.yml`
+  are in `content/<language>/` (mounted in `config/_default/hugo.toml`), and
+  Dutch pages go in `content/nl/`. See "Languages" in `README.md`.
 - The site version is the `version` in `package.json`
   (`layouts/partials/site-version.html`: footer and `Version` meta tag). The
   Release Manager updates it with every release; do not write it anywhere else.
@@ -108,7 +108,7 @@ the other linters. For one file, `npx prettier --write <file>` uses the same
   `.ereader` in the name). Keep it plain: no scripts, web fonts, or CSS
   variables.
 - The code style guide is in `.github/docs/`, not in the site content under
-  `content/docs/`.
+  `content/<language>/docs/`.
 - Icons are inline SVG, not a font: `assets/icons/material/<name>.svg`, put in a
   page with the partial `svg-icon.html`. A missing icon stops the build. See
   `assets/icons/README.md` to add one.

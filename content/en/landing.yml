@@ -140,7 +140,7 @@ projects:
   title: "Projects on GitHub"
   subtitle: "The repositories behind the documentation."
 
-  # Take the items from a section of data/links.yaml (the /links/ page).
+  # Take the items from a section of content/en/links.yml (the /links/ page).
   linksSection: "projects"
   external: true
 
