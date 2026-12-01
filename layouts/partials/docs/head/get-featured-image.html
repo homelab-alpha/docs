@@ -1,70 +1,75 @@
+{{- /* The social preview of a page. A page resource named feature, cover, or
+thumbnail wins. Otherwise: a dark card with the page title below the brand mark
+of the topic. A topic with its own repository uses that repository's mark
+(.github/branding/mark_dark.svg there), saved as opengraph/card_(topic).png;
+every other page uses the mark of this repository (card_base.png). */ -}}
 {{ $images := $.Resources.ByType "image" }}
 {{ $featured := $images.GetMatch "*feature*" }}
 {{ if not $featured }}{{ $featured = $images.GetMatch "{*cover*,*thumbnail*}" }}{{ end }}
 {{ if not $featured }}
-    {{ $featured = resources.Get "/opengraph/card-base-2.png" }}
-    {{ $font := resources.Get "/opengraph/poppins-bold.ttf" }}
-    {{ $descPadding := 0 }}
-
-    {{ $title := $.LinkTitle }}
-    {{ $sizeTitle := 80 }}
-    {{ $sizeDesc := 50 }}
-
-    {{ if gt (len $title) 23 }}
-        {{ $sizeTitle = 60 }}
-    {{ end }}
-
-    {{ $textTitle := $title }}
-    {{ $textTitleOptions := dict
-        "color" "#2e2e2e"
-        "size" $sizeTitle
-        "lineSpacing" 10
-        "x" 65 "y" 180
-        "font" $font
-    }}
-
-    {{ $filters := slice (images.Text $textTitle $textTitleOptions) }}
-
-    {{ $logo := resources.Get "images/logos/logo.png" }}
-    {{ with $logo }}
-        {{ $logo = $logo.Resize "x60" }}
-        {{ $logoFilter := (images.Overlay $logo 65 110) }}
-        {{ $filters = $filters | append $logoFilter }}
-    {{ end }}
-
-    {{ if gt ($title | strings.RuneCount) 23 }}
-    {{ $descPadding = -30 }}
-        {{ if gt ($title | strings.RuneCount) 40 }}
-            {{ $descPadding = 40 }}
+    {{ $featured = resources.Get "/opengraph/card_base.png" }}
+    {{ with $.File }}
+        {{- /* The path is docs/(topic)/... */ -}}
+        {{ $parts := split .Path "/" }}
+        {{ if gt (len $parts) 2 }}
+            {{ $name := printf "/opengraph/card_%s.png" (replace (index $parts 1) "-" "_") }}
+            {{ with resources.Get $name }}{{ $featured = . }}{{ end }}
         {{ end }}
-        {{ $sizeDesc = 45 }}
+    {{ end }}
+    {{ $font := resources.Get "/opengraph/poppins-bold.ttf" }}
+
+    {{ $title := $.Title }}
+    {{ $size := 64 }}
+    {{ $width := 28 }}
+    {{ if gt (strings.RuneCount $title) 40 }}
+        {{ $size = 52 }}
+        {{ $width = 34 }}
     {{ end }}
 
-    {{ $description := $.Description }}
-    {{ with $description }}
-        {{ $textDesc := $description }}
-        {{ $textDescOptions := dict
-            "color" "#8e8e8e"
-            "size" $sizeDesc
-            "lineSpacing" 10
-            "x" 65 "y" (add 290 $descPadding)
-            "font" $font
-        }}
-        {{ $descFilter := (images.Text $textDesc $textDescOptions) }}
-        {{ $filters = $filters | append $descFilter }}
+    {{- /* A long filename cannot wrap, so it gets a smaller size. */ -}}
+    {{ range split $title " " }}
+        {{ if gt (strings.RuneCount .) 34 }}
+            {{ $size = 40 }}
+            {{ $width = 44 }}
+        {{ else if and (gt (strings.RuneCount .) 28) (gt $size 48) }}
+            {{ $size = 48 }}
+            {{ $width = 36 }}
+        {{ end }}
     {{ end }}
 
-    {{ $textSiteTitle := $.Site.Title }}
-    {{ with $textSiteTitle }}
-        {{ $textSiteTitleOptions := dict
-            "color" "#5e5e5e"
-            "size" 35
-            "lineSpacing" 10
-            "x" 65 "y" 550
+    {{- /* Wrap by hand: images.Text only wraps at the edge of the image. */ -}}
+    {{ $lines := slice }}
+    {{ $line := "" }}
+    {{ range split $title " " }}
+        {{ $next := trim (printf "%s %s" $line .) " " }}
+        {{ if and $line (gt (strings.RuneCount $next) $width) }}
+            {{ $lines = $lines | append $line }}
+            {{ $line = . }}
+        {{ else }}
+            {{ $line = $next }}
+        {{ end }}
+    {{ end }}
+    {{ $lines = $lines | append $line }}
+
+    {{ $filters := slice (images.Text (delimit $lines "\n") (dict
+        "color" "#f5f5f7"
+        "size" $size
+        "lineSpacing" 12
+        "x" 640 "y" 355
+        "alignx" "center"
+        "aligny" "center"
+        "font" $font
+    )) }}
+
+    {{ with and (ne $title $.Site.Title) $.Site.Title }}
+        {{ $filters = $filters | append (images.Text . (dict
+            "color" "#98989d"
+            "size" 32
+            "x" 640 "y" 530
+            "alignx" "center"
+            "aligny" "center"
             "font" $font
-        }}
-        {{ $siteTitleFilter := (images.Text $textSiteTitle $textSiteTitleOptions)}}
-        {{ $filters = $filters | append $siteTitleFilter }}
+        )) }}
     {{ end }}
 
     {{ $featured = $featured | images.Filter $filters }}
