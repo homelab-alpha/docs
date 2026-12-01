@@ -418,9 +418,8 @@ ADMIN_PASSWORD=StrongUniqueUserPassword9012
 
 Het bestand `my.cnf` wordt in de databasecontainer gekoppeld als `/etc/my.cnf`.
 Het is gelijk aan het bestand op de pagina's
-[Speedtest Tracker](/docker/compose-info/speedtest-tracker/) en
-[MariaDB](/docker/compose-info/mariadb/). Zie [my.cnf] voor het volledige
-bestand met commentaar.
+[Speedtest Tracker](speedtest-tracker.info.md) en [MariaDB](mariadb.info.md).
+Zie [my.cnf] voor het volledige bestand met commentaar.
 
 ## Snel aan de slag {#quick-start}
 

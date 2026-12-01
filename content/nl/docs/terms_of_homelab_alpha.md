@@ -54,12 +54,12 @@ gebruiken, ga je akkoord met de voorwaarden. In het kort staat daarin:
 - Gebruik docs op een verantwoorde en wettige manier.
 - Intimidatie, haatdragende inhoud en het delen van persoonlijke gegevens van
   anderen zijn niet toegestaan. Zie ook de
-  [gedragscode](/bijdragen/gedragscode/).
+  [gedragscode](contributing/code_of_conduct.md).
 - Probeer de beveiliging of de werking van docs niet aan te tasten.
 
 ## 2. Intellectueel eigendom
 
-De inhoud valt onder CC BY-NC-SA 4.0 (zie [licentie](/licentie/)).
+De inhoud valt onder CC BY-NC-SA 4.0 (zie [licentie](license.md)).
 Naamsvermelding is verplicht, en bewerkingen deel je onder dezelfde licentie.
 Bijdragen aan het project vallen onder dezelfde licentie.
 

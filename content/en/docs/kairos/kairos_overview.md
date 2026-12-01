@@ -193,8 +193,8 @@ in the repository for the current state and open items.
 
 ## Getting Started
 
-See the [quickstart guide](/kairos/quickstart/) to prepare Home Assistant and
-install the card, and the [configuration reference](/kairos/configuration/) for
+See the [quickstart guide](kairos_quickstart.md) to prepare Home Assistant and
+install the card, and the [configuration reference](kairos_configuration.md) for
 every option.
 
 ## Contributions to Homelab-Alpha - Kairos
@@ -209,6 +209,6 @@ This project is licensed under the **Apache License 2.0**. See the [LICENSE] and
 [NOTICE] files in the repository for the full license text and the attribution
 requirements.
 
-[contribute]: /contributing/contribute/
+[contribute]: ../contributing/how_to_contribute.md
 [LICENSE]: https://github.com/homelab-alpha/kairos/blob/main/LICENSE
 [NOTICE]: https://github.com/homelab-alpha/kairos/blob/main/NOTICE

@@ -50,9 +50,8 @@ internet via de host (IP-masquerading). Vanaf je LAN bereik je een container
 alleen via een poort die de stack publiceert. Elke stack in `compose-files/`
 gebruikt een eigen bridge-netwerk.
 
-Zie
-[Een netwerkstuurprogramma kiezen](/docker/netwerk-info/netwerkstuurprogramma-kiezen/)
-voor een vergelijking met `ipvlan` en `macvlan`.
+Zie [Een netwerkstuurprogramma kiezen](choosing_a_network_driver.md) voor een
+vergelijking met `ipvlan` en `macvlan`.
 
 ## Voorbeeld met Compose {#compose-example}
 
@@ -246,5 +245,5 @@ en `docker network inspect` dat geen ander netwerk op de host het gebruikt.
 | `Pool overlaps with other one on this address space` | Kies een ander subnet uit het IP-plan.                                                                    |
 
 Zie ook het
-[deel over problemen oplossen](/docker/netwerk-info/netwerkstuurprogramma-kiezen/#troubleshooting)
-van het overzicht.
+[deel over problemen oplossen](choosing_a_network_driver.md#troubleshooting) van
+het overzicht.

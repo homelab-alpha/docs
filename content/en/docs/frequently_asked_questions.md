@@ -89,14 +89,14 @@ Even so, it is advisable to verify the information before you rely on it.
 Yes. Contributions are welcome in all Homelab-Alpha repositories, including the
 source of this site. Kairos is the exception: it does not accept contributions
 until release v1.0.0. Read the
-[contributing guidelines](/contributing/contribute/) first. They describe the
-branch names, the commit messages, and the review process.
+[contributing guidelines](contributing/how_to_contribute.md) first. They
+describe the branch names, the commit messages, and the review process.
 {{< /faq >}}
 
 {{< faq question="Which license applies to the content?" >}}
 The content is licensed under the Creative Commons
 Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA
-4.0). See the [license](/license/) page for the full text. Kairos is the
+4.0). See the [license](license.md) page for the full text. Kairos is the
 exception: it is licensed under the Apache License 2.0.
 {{< /faq >}}
 

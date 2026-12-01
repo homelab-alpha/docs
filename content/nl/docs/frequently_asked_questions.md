@@ -93,14 +93,14 @@ Nederlandse vertaling is ook gemaakt met hulp van Claude.
 Ja. Bijdragen zijn welkom in alle repository's van Homelab-Alpha, ook in de bron
 van deze site. Kairos is de uitzondering: dat neemt pas bijdragen aan vanaf
 release v1.0.0. Lees eerst de
-[richtlijnen voor bijdragen](/bijdragen/hoe-je-bijdraagt/). Daarin staan de
+[richtlijnen voor bijdragen](contributing/how_to_contribute.md). Daarin staan de
 namen van branches, de commitberichten en het reviewproces.
 {{< /faq >}}
 
 {{< faq question="Welke licentie geldt voor de inhoud?" >}}
 De inhoud valt onder de Creative Commons
 Naamsvermelding-NietCommercieel-GelijkDelen 4.0 Internationaal-licentie (CC
-BY-NC-SA 4.0). Zie de pagina [licentie](/licentie/) voor de volledige tekst.
+BY-NC-SA 4.0). Zie de pagina [licentie](license.md) voor de volledige tekst.
 Kairos is de uitzondering: dat valt onder de Apache License 2.0.
 {{< /faq >}}
 

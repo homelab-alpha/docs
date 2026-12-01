@@ -93,6 +93,6 @@ Naamsvermelding-NietCommercieel-GelijkDelen 4.0 Internationaal-licentie** (CC
 BY-NC-SA 4.0). Zie de pagina [licentie][license] voor de volledige licentietekst
 en het bestand [NOTICE] voor de eisen aan de naamsvermelding.
 
-[license]: /licentie/
+[license]: ../license.md
 [NOTICE]: https://github.com/homelab-alpha/dotfiles/blob/main/NOTICE
-[contribute]: /bijdragen/hoe-je-bijdraagt/
+[contribute]: ../contributing/how_to_contribute.md

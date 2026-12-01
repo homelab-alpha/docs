@@ -91,6 +91,6 @@ Attribution-NonCommercial-ShareAlike 4.0 International License** (CC BY-NC-SA
 4.0). See the [license] page for the full license text and the [NOTICE] file for
 the attribution requirements.
 
-[license]: /license/
+[license]: ../license.md
 [NOTICE]: https://github.com/homelab-alpha/dotfiles/blob/main/NOTICE
-[contribute]: /contributing/contribute/
+[contribute]: ../contributing/how_to_contribute.md

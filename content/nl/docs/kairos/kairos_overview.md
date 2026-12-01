@@ -194,8 +194,8 @@ in de repository voor de huidige stand en open punten.
 
 ## Aan de slag {#getting-started}
 
-Zie de [snelstart](/kairos/snelstart/) om Home Assistant voor te bereiden en de
-kaart te installeren, en de [configuratie](/kairos/configuratie/) voor alle
+Zie de [snelstart](kairos_quickstart.md) om Home Assistant voor te bereiden en
+de kaart te installeren, en de [configuratie](kairos_configuration.md) voor alle
 opties.
 
 ## Bijdragen aan Homelab-Alpha - Kairos {#contributions-to-homelab-alpha---kairos}
@@ -210,6 +210,6 @@ Dit project valt onder de **Apache License 2.0**. Zie de bestanden [LICENSE] en
 [NOTICE] in de repository voor de volledige licentietekst en de eisen aan de
 naamsvermelding.
 
-[contribute]: /bijdragen/hoe-je-bijdraagt/
+[contribute]: ../contributing/how_to_contribute.md
 [LICENSE]: https://github.com/homelab-alpha/kairos/blob/main/LICENSE
 [NOTICE]: https://github.com/homelab-alpha/kairos/blob/main/NOTICE

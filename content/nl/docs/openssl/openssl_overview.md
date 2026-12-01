@@ -62,34 +62,35 @@ Elke taak heeft een alias. De alias start het script, en de scriptpagina legt
 het uitgebreid uit.
 
 - **De mappen en configuraties maken**: `new-tls-directory-setup`. Scriptpagina:
-  [tls_directory_setup](/openssl/script-info/tls-directory-setup/).
+  [tls_directory_setup](script-information/tls_directory_setup.info.md).
 - **De autoriteiten maken**: `new-trusted-id`, `new-root-ca`, `new-ca`.
-  Scriptpagina's: [trusted_id](/openssl/script-info/trusted-id/),
-  [root_ca](/openssl/script-info/root-ca/), [ca](/openssl/script-info/ca/).
+  Scriptpagina's: [trusted_id](script-information/trusted_id.info.md),
+  [root_ca](script-information/root_ca.info.md),
+  [ca](script-information/ca.info.md).
 - **Een certificaat uitgeven**: `new-cert-localhost`, `new-cert-server`,
   `new-cert-client`, `new-cert-rsa-server`, `new-cert-rsa-client`.
   Scriptpagina's:
-  [cert_ecdsa_localhost](/openssl/script-info/cert-ecdsa-localhost/),
-  [cert_ecdsa_server](/openssl/script-info/cert-ecdsa-server/),
-  [cert_ecdsa_client](/openssl/script-info/cert-ecdsa-client/),
-  [cert_rsa_server](/openssl/script-info/cert-rsa-server/),
-  [cert_rsa_client](/openssl/script-info/cert-rsa-client/). Deze vijf scripts
-  starten [cert](/openssl/script-info/cert/), dat het werk doet.
+  [cert_ecdsa_localhost](script-information/cert_ecdsa_localhost.info.md),
+  [cert_ecdsa_server](script-information/cert_ecdsa_server.info.md),
+  [cert_ecdsa_client](script-information/cert_ecdsa_client.info.md),
+  [cert_rsa_server](script-information/cert_rsa_server.info.md),
+  [cert_rsa_client](script-information/cert_rsa_client.info.md). Deze vijf
+  scripts starten [cert](script-information/cert.info.md), dat het werk doet.
 - **De vertrouwensketen controleren**: `openssl-verify`. Scriptpagina:
-  [verify_tls_certificates](/openssl/script-info/verify-tls-certificates/).
+  [verify_tls_certificates](script-information/verify_tls_certificates.info.md).
 - **De vervaldatum controleren**: `openssl-status`. Scriptpagina:
-  [tls_certificate_status](/openssl/script-info/tls-certificate-status/).
+  [tls_certificate_status](script-information/tls_certificate_status.info.md).
 - **Vernieuwen voordat het certificaat verloopt**: `openssl-renew`.
   Scriptpagina:
-  [renew_tls_certificates](/openssl/script-info/renew-tls-certificates/).
+  [renew_tls_certificates](script-information/renew_tls_certificates.info.md).
 - **Intrekken en een CRL maken**: `openssl-revoke`. Scriptpagina:
-  [revoke_tls_certificates](/openssl/script-info/revoke-tls-certificates/).
+  [revoke_tls_certificates](script-information/revoke_tls_certificates.info.md).
 - **Een oude map `~/ssl` verplaatsen naar `~/tls`**: `openssl-migrate-tls`.
   Scriptpagina:
-  [tls_directory_migrate](/openssl/script-info/tls-directory-migrate/).
+  [tls_directory_migrate](script-information/tls_directory_migrate.info.md).
 
 De scripts delen hun functies in één bestand. Scriptpagina:
-[common](/openssl/script-info/common/).
+[common](script-information/common.info.md).
 
 Alles wordt bewaard in `~/tls`. Volg de [snelstart][Quickstart Guide] om de
 scripts te installeren en je eerste certificaat te maken.
@@ -181,11 +182,11 @@ Naamsvermelding-NietCommercieel-GelijkDelen 4.0 Internationaal-licentie** (CC
 BY-NC-SA 4.0). Zie de pagina [licentie][license] voor de volledige licentietekst
 en het bestand [NOTICE] voor de eisen aan de naamsvermelding.
 
-[Quickstart Guide]: /openssl/snelstart/
-[contribute]: /bijdragen/hoe-je-bijdraagt/
+[Quickstart Guide]: openssl_quickstart_guide.md
+[contribute]: ../contributing/how_to_contribute.md
 [OpenSSL Official Site]: https://www.openssl.org
 [OpenSSL Wiki]: https://wiki.openssl.org
 [OpenSSL Documentation]: https://www.openssl.org/docs
 [GitHub Repository]: https://github.com/openssl/openssl
-[license]: /licentie/
+[license]: ../license.md
 [NOTICE]: https://github.com/homelab-alpha/openssl/blob/main/NOTICE

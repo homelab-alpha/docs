@@ -46,8 +46,8 @@ through the host (IP masquerading). From your LAN, you reach a container only
 through a port that the stack publishes. Every stack in `compose-files/` uses
 its own bridge network.
 
-See [Choosing a network driver](/docker/network-info/choosing-a-network-driver/)
-for a comparison with `ipvlan` and `macvlan`.
+See [Choosing a network driver](choosing_a_network_driver.md) for a comparison
+with `ipvlan` and `macvlan`.
 
 ## Compose Example
 
@@ -240,5 +240,5 @@ To add a stack, pick a free `<n>` (for example `172.20.13.0/24` or
 | `Pool overlaps with other one on this address space` | Pick another subnet from the IP plan.                                                              |
 
 See also the
-[troubleshooting section](/docker/network-info/choosing-a-network-driver/#troubleshooting)
-of the overview.
+[troubleshooting section](choosing_a_network_driver.md#troubleshooting) of the
+overview.
