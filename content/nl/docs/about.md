@@ -117,6 +117,6 @@ meer informatie de volgende documenten in elke repository (in het Engels):
   https://skillicons.dev/icons?i=bash,bitbucket,debian,docker,git,github,githubactions,gitlab,linux,markdown,raspberrypi,redhat,ubuntu,visualstudio,vscode&theme=light&perline=15
 [My Skills dark]:
   https://skillicons.dev/icons?i=bash,bitbucket,debian,docker,git,github,githubactions,gitlab,linux,markdown,raspberrypi,redhat,ubuntu,visualstudio,vscode&theme=dark&perline=15
-[richtlijnen voor bijdragen]: /bijdragen/hoe-je-bijdraagt/
+[richtlijnen voor bijdragen]: contributing/how_to_contribute.md
 [website van Homelab-Alpha]: https://homelab-alpha.nl
 [GitHub-repository's van Homelab-Alpha]: https://github.com/homelab-alpha

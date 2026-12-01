@@ -480,87 +480,71 @@ Attribution-NonCommercial-ShareAlike 4.0 International License** (CC BY-NC-SA
 4.0). See the [license] page for the full license text and the [NOTICE] file for
 the attribution requirements.
 
-[audio_converter.info]:
-  docs/../../shell-script/script-information/audio_converter.info.md
+[audio_converter.info]: script-information/audio_converter.info.md
 [audio_converter.sh]:
   https://raw.githubusercontent.com/homelab-alpha/shell-script/main/scripts/audio_converter.sh
-[check_pi_throttling.info]:
-  docs/../../shell-script/script-information/check_pi_throttling.info.md
+[check_pi_throttling.info]: script-information/check_pi_throttling.info.md
 [check_pi_throttling.sh]:
   https://raw.githubusercontent.com/homelab-alpha/shell-script/main/scripts/check_pi_throttling.sh
-[check_system_info.info]:
-  docs/../../shell-script/script-information/check_system_info.info.md
+[check_system_info.info]: script-information/check_system_info.info.md
 [check_system_info.sh]:
   https://raw.githubusercontent.com/homelab-alpha/shell-script/main/scripts/check_system_info.sh
-[clearcache.info]: docs/../../shell-script/script-information/clearcache.info.md
+[clearcache.info]: script-information/clearcache.info.md
 [clearcache.sh]:
   https://raw.githubusercontent.com/homelab-alpha/shell-script/main/scripts/clearcache.sh
-[cronjob_template.info]:
-  docs/../../shell-script/script-information/cronjob_template.info.md
+[cronjob_template.info]: script-information/cronjob_template.info.md
 [cronjob_template.sh]:
   https://raw.githubusercontent.com/homelab-alpha/shell-script/main/scripts/cronjob_template.sh
-[github_pr_inspector.info]:
-  docs/../../shell-script/script-information/github_pr_inspector.info.md
+[github_pr_inspector.info]: script-information/github_pr_inspector.info.md
 [github_pr_inspector.sh]:
   https://raw.githubusercontent.com/homelab-alpha/shell-script/main/scripts/github_pr_inspector.sh
 [gnome_keybindings_backup_restore.info]:
-  docs/../../shell-script/script-information/gnome_keybindings_backup_restore.info.md
+  script-information/gnome_keybindings_backup_restore.info.md
 [gnome_keybindings_backup_restore.sh]:
   https://raw.githubusercontent.com/homelab-alpha/shell-script/main/scripts/gnome_keybindings_backup_restore.sh
-[gpg_keygen_script.info]:
-  docs/../../shell-script/script-information/gpg_keygen_script.info.md
+[gpg_keygen_script.info]: script-information/gpg_keygen_script.info.md
 [gpg_keygen_script.sh]:
   https://raw.githubusercontent.com/homelab-alpha/shell-script/main/scripts/gpg_keygen_script.sh
 [install_latest_dart_sass.info]:
-  docs/../../shell-script/script-information/install_latest_dart_sass.info.md
+  script-information/install_latest_dart_sass.info.md
 [install_latest_dart_sass.sh]:
   https://raw.githubusercontent.com/homelab-alpha/shell-script/main/scripts/install_latest_dart_sass.sh
-[install_latest_go.info]:
-  docs/../../shell-script/script-information/install_latest_go.info.md
+[install_latest_go.info]: script-information/install_latest_go.info.md
 [install_latest_go.sh]:
   https://raw.githubusercontent.com/homelab-alpha/shell-script/main/scripts/install_latest_go.sh
-[install_latest_hugo.info]:
-  docs/../../shell-script/script-information/install_latest_hugo.info.md
+[install_latest_hugo.info]: script-information/install_latest_hugo.info.md
 [install_latest_hugo.sh]:
   https://raw.githubusercontent.com/homelab-alpha/shell-script/main/scripts/install_latest_hugo.sh
 [install_latest_jetbrains_mono.info]:
-  docs/../../shell-script/script-information/install_latest_jetbrains_mono.info.md
+  script-information/install_latest_jetbrains_mono.info.md
 [install_latest_jetbrains_mono.sh]:
   https://raw.githubusercontent.com/homelab-alpha/shell-script/main/scripts/install_latest_jetbrains_mono.sh
-[install_latest_protoc.info]:
-  docs/../../shell-script/script-information/install_latest_protoc.info.md
+[install_latest_protoc.info]: script-information/install_latest_protoc.info.md
 [install_latest_protoc.sh]:
   https://raw.githubusercontent.com/homelab-alpha/shell-script/main/scripts/install_latest_protoc.sh
-[maintain_git_repo.info]:
-  docs/../../shell-script/script-information/maintain_git_repo.info.md
+[maintain_git_repo.info]: script-information/maintain_git_repo.info.md
 [maintain_git_repo.sh]:
   https://raw.githubusercontent.com/homelab-alpha/shell-script/main/scripts/maintain_git_repo.sh
 [new_docker_compose_file.info]:
-  docs/../../shell-script/script-information/new_docker_compose_file.info.md
+  script-information/new_docker_compose_file.info.md
 [new_docker_compose_file.sh]:
   https://raw.githubusercontent.com/homelab-alpha/shell-script/main/scripts/new_docker_compose_file.sh
-[new_docker_project.info]:
-  docs/../../shell-script/script-information/new_docker_project.info.md
+[new_docker_project.info]: script-information/new_docker_project.info.md
 [new_docker_project.sh]:
   https://raw.githubusercontent.com/homelab-alpha/shell-script/main/scripts/new_docker_project.sh
-[ssh_keygen_script.info]:
-  docs/../../shell-script/script-information/ssh_keygen_script.info.md
+[ssh_keygen_script.info]: script-information/ssh_keygen_script.info.md
 [ssh_keygen_script.sh]:
   https://raw.githubusercontent.com/homelab-alpha/shell-script/main/scripts/ssh_keygen_script.sh
-[super_linter.info]:
-  docs/../../shell-script/script-information/super_linter.info.md
+[super_linter.info]: script-information/super_linter.info.md
 [super_linter.sh]:
   https://raw.githubusercontent.com/homelab-alpha/shell-script/main/scripts/super_linter.sh
-[sync_containers.info]:
-  docs/../../shell-script/script-information/sync_containers.info.md
+[sync_containers.info]: script-information/sync_containers.info.md
 [sync_containers.sh]:
   https://raw.githubusercontent.com/homelab-alpha/shell-script/main/scripts/sync_containers.sh
-[uptime_kuma_pr_test_v2.info]:
-  docs/../../shell-script/script-information/uptime_kuma_pr_test_v2.info.md
+[uptime_kuma_pr_test_v2.info]: script-information/uptime_kuma_pr_test_v2.info.md
 [uptime_kuma_pr_test_v2.sh]:
   https://raw.githubusercontent.com/homelab-alpha/shell-script/main/scripts/uptime_kuma_pr_test_v2.sh
-[user_accounts_info.info]:
-  docs/../../shell-script/script-information/user_accounts_info.info.md
+[user_accounts_info.info]: script-information/user_accounts_info.info.md
 [user_accounts_info.sh]:
   https://raw.githubusercontent.com/homelab-alpha/shell-script/main/scripts/user_accounts_info.sh
 [cpg.info]: docs/../../shell-script/function-Information/cpg.info.md
@@ -649,8 +633,8 @@ the attribution requirements.
   docs/../../openssl/script-information/verify_tls_certificates.info.md
 [verify_tls_certificates.sh]:
   https://raw.githubusercontent.com/homelab-alpha/openssl/main/scripts/verify_tls_certificates.sh
-[contribute]: /contributing/contribute/
+[contribute]: ../contributing/how_to_contribute.md
 [ShellCheck]: https://www.shellcheck.net/
 [Bash Scripting Guide]: https://www.tldp.org/LDP/abs/html/
-[license]: /license/
+[license]: ../license.md
 [NOTICE]: https://github.com/homelab-alpha/shell-script/blob/main/NOTICE

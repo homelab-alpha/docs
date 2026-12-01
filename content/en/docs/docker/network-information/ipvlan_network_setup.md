@@ -47,8 +47,8 @@ Use it when a container must be reachable on its own address, but your switch,
 access point, or hypervisor limits the number of MAC addresses per port. The
 driver needs Linux kernel 4.2 or later.
 
-See [Choosing a network driver](/docker/network-info/choosing-a-network-driver/)
-for a comparison with `bridge` and `macvlan`.
+See [Choosing a network driver](choosing_a_network_driver.md) for a comparison
+with `bridge` and `macvlan`.
 
 IPvlan has two modes:
 
@@ -222,5 +222,5 @@ permanent.
 | Your router shows many IP addresses for one MAC | Expected with IPvlan; use `macvlan` if you need a MAC address per container.                |
 
 See also the
-[troubleshooting section](/docker/network-info/choosing-a-network-driver/#troubleshooting)
-of the overview.
+[troubleshooting section](choosing_a_network_driver.md#troubleshooting) of the
+overview.

@@ -46,8 +46,8 @@ its own MAC address and IP address. Use it when a container must look like a
 real host on the LAN, for example a DHCP server, or an app that finds devices
 with broadcasts.
 
-See [Choosing a network driver](/docker/network-info/choosing-a-network-driver/)
-for a comparison with `bridge` and `ipvlan`.
+See [Choosing a network driver](choosing_a_network_driver.md) for a comparison
+with `bridge` and `ipvlan`.
 
 {{% alert context="warning" %}}
 The network interface of the host and your switch must accept several MAC
@@ -205,5 +205,5 @@ let the host reach it through that network.
 | Two devices use the same IP address   | Move the container range out of the DHCP pool of the router.                                    |
 
 See also the
-[troubleshooting section](/docker/network-info/choosing-a-network-driver/#troubleshooting)
-of the overview.
+[troubleshooting section](choosing_a_network_driver.md#troubleshooting) of the
+overview.

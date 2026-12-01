@@ -208,4 +208,4 @@ day: today
 ```
 
 Every option is available in the visual editor. See the
-[configuration reference](/kairos/configuration/) for all options.
+[configuration reference](kairos_configuration.md) for all options.

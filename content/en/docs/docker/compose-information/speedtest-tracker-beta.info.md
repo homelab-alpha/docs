@@ -409,10 +409,9 @@ ADMIN_PASSWORD=StrongUniqueUserPassword9012
 ## MariaDB Configuration
 
 The `my.cnf` file is mounted into the database container as `/etc/my.cnf`. It is
-identical to the file of the
-[Speedtest Tracker](/docker/compose-info/speedtest-tracker/) and the
-[MariaDB](/docker/compose-info/mariadb/) pages. See [my.cnf] for the full file
-with comments.
+identical to the file of the [Speedtest Tracker](speedtest-tracker.info.md) and
+the [MariaDB](mariadb.info.md) pages. See [my.cnf] for the full file with
+comments.
 
 ## Quick Start
 

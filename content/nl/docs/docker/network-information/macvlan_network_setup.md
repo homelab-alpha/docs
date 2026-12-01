@@ -50,9 +50,8 @@ met een eigen MAC-adres en IP-adres. Gebruik het als een container eruit moet
 zien als een echte host op het LAN, bijvoorbeeld een DHCP-server, of een app die
 apparaten met broadcasts vindt.
 
-Zie
-[Een netwerkstuurprogramma kiezen](/docker/netwerk-info/netwerkstuurprogramma-kiezen/)
-voor een vergelijking met `bridge` en `ipvlan`.
+Zie [Een netwerkstuurprogramma kiezen](choosing_a_network_driver.md) voor een
+vergelijking met `bridge` en `ipvlan`.
 
 {{% alert context="warning" %}}
 De netwerkinterface van de host en je switch moeten meerdere MAC-adressen op één
@@ -213,5 +212,5 @@ koppelen, zodat de host hem via dat netwerk bereikt.
 | Twee apparaten gebruiken hetzelfde IP-adres | Haal het bereik van de containers uit de DHCP-pool van de router.                                     |
 
 Zie ook het
-[deel over problemen oplossen](/docker/netwerk-info/netwerkstuurprogramma-kiezen/#troubleshooting)
-van het overzicht.
+[deel over problemen oplossen](choosing_a_network_driver.md#troubleshooting) van
+het overzicht.

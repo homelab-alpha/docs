@@ -478,7 +478,7 @@ The `my.cnf` file is mounted into the database container as `/etc/my.cnf`. It
 configures server operation, performance tuning, security, binary logging,
 character encoding, and monitoring. See [my.cnf] for the full file with
 comments. The same file layout is explained in detail on the
-[MariaDB compose page](/docker/compose-info/mariadb/).
+[MariaDB compose page](mariadb.info.md).
 
 - **General**: `server-id`, `datadir`, `skip-name-resolve`, and InnoDB as the
   default storage engine.

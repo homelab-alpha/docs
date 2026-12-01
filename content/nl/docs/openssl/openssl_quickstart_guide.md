@@ -453,7 +453,7 @@ Zie [revoke_tls_certificates] voor de details.
 [Create Your Own Certificate]: #create-your-own-certificate
 [Renew Certificates]: #renew-certificates
 [Passphrases of the Authority Keys]: #passphrases-of-the-authority-keys
-[verify_tls_certificates]: /openssl/script-info/verify-tls-certificates/
-[tls_certificate_status]: /openssl/script-info/tls-certificate-status/
-[renew_tls_certificates]: /openssl/script-info/renew-tls-certificates/
-[revoke_tls_certificates]: /openssl/script-info/revoke-tls-certificates/
+[verify_tls_certificates]: script-information/verify_tls_certificates.info.md
+[tls_certificate_status]: script-information/tls_certificate_status.info.md
+[renew_tls_certificates]: script-information/renew_tls_certificates.info.md
+[revoke_tls_certificates]: script-information/revoke_tls_certificates.info.md

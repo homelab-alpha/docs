@@ -183,6 +183,6 @@ the attribution requirements.
 [Docker Compose]: https://docs.docker.com/compose
 [Docker Documentation]: https://docs.docker.com
 [Docker Compose Documentation]: https://docs.docker.com/compose
-[contribute]: /contributing/contribute/
-[license]: /license/
+[contribute]: ../contributing/how_to_contribute.md
+[license]: ../license.md
 [NOTICE]: https://github.com/homelab-alpha/docker/blob/main/NOTICE

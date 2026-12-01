@@ -57,31 +57,33 @@ Every task has an alias. The alias starts the script, and the script page
 explains it in detail.
 
 - **Create the directories and configs**: `new-tls-directory-setup`. Script
-  page: [tls_directory_setup](/openssl/script-info/tls-directory-setup/).
+  page: [tls_directory_setup](script-information/tls_directory_setup.info.md).
 - **Create the authorities**: `new-trusted-id`, `new-root-ca`, `new-ca`. Script
-  page: [trusted_id](/openssl/script-info/trusted-id/),
-  [root_ca](/openssl/script-info/root-ca/), [ca](/openssl/script-info/ca/).
+  page: [trusted_id](script-information/trusted_id.info.md),
+  [root_ca](script-information/root_ca.info.md),
+  [ca](script-information/ca.info.md).
 - **Issue a certificate**: `new-cert-localhost`, `new-cert-server`,
   `new-cert-client`, `new-cert-rsa-server`, `new-cert-rsa-client`. Script page:
-  [cert_ecdsa_localhost](/openssl/script-info/cert-ecdsa-localhost/),
-  [cert_ecdsa_server](/openssl/script-info/cert-ecdsa-server/),
-  [cert_ecdsa_client](/openssl/script-info/cert-ecdsa-client/),
-  [cert_rsa_server](/openssl/script-info/cert-rsa-server/),
-  [cert_rsa_client](/openssl/script-info/cert-rsa-client/). These five scripts
-  start [cert](/openssl/script-info/cert/), which does the work.
+  [cert_ecdsa_localhost](script-information/cert_ecdsa_localhost.info.md),
+  [cert_ecdsa_server](script-information/cert_ecdsa_server.info.md),
+  [cert_ecdsa_client](script-information/cert_ecdsa_client.info.md),
+  [cert_rsa_server](script-information/cert_rsa_server.info.md),
+  [cert_rsa_client](script-information/cert_rsa_client.info.md). These five
+  scripts start [cert](script-information/cert.info.md), which does the work.
 - **Verify the chain of trust**: `openssl-verify`. Script page:
-  [verify_tls_certificates](/openssl/script-info/verify-tls-certificates/).
+  [verify_tls_certificates](script-information/verify_tls_certificates.info.md).
 - **Check the expiry**: `openssl-status`. Script page:
-  [tls_certificate_status](/openssl/script-info/tls-certificate-status/).
+  [tls_certificate_status](script-information/tls_certificate_status.info.md).
 - **Renew before the certificate expires**: `openssl-renew`. Script page:
-  [renew_tls_certificates](/openssl/script-info/renew-tls-certificates/).
+  [renew_tls_certificates](script-information/renew_tls_certificates.info.md).
 - **Revoke and generate a CRL**: `openssl-revoke`. Script page:
-  [revoke_tls_certificates](/openssl/script-info/revoke-tls-certificates/).
+  [revoke_tls_certificates](script-information/revoke_tls_certificates.info.md).
 - **Move an old `~/ssl` directory to `~/tls`**: `openssl-migrate-tls`. Script
-  page: [tls_directory_migrate](/openssl/script-info/tls-directory-migrate/).
+  page:
+  [tls_directory_migrate](script-information/tls_directory_migrate.info.md).
 
 The scripts share their functions in one file. Script page:
-[common](/openssl/script-info/common/).
+[common](script-information/common.info.md).
 
 Everything is stored in `~/tls`. To install the scripts and create your first
 certificate, follow the [Quickstart Guide].
@@ -175,11 +177,11 @@ Attribution-NonCommercial-ShareAlike 4.0 International License** (CC BY-NC-SA
 4.0). See the [license] page for the full license text and the [NOTICE] file for
 the attribution requirements.
 
-[Quickstart Guide]: /openssl/quickstart-guide/
-[contribute]: /contributing/contribute/
+[Quickstart Guide]: openssl_quickstart_guide.md
+[contribute]: ../contributing/how_to_contribute.md
 [OpenSSL Official Site]: https://www.openssl.org
 [OpenSSL Wiki]: https://wiki.openssl.org
 [OpenSSL Documentation]: https://www.openssl.org/docs
 [GitHub Repository]: https://github.com/openssl/openssl
-[license]: /license/
+[license]: ../license.md
 [NOTICE]: https://github.com/homelab-alpha/openssl/blob/main/NOTICE

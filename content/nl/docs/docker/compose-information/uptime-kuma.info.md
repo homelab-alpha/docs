@@ -488,7 +488,7 @@ Het bestand `my.cnf` wordt in de databasecontainer gekoppeld als `/etc/my.cnf`.
 Het stelt de werking van de server, het afstemmen van de prestaties,
 beveiliging, binaire logging, tekencodering en monitoring in. Zie [my.cnf] voor
 het volledige bestand met commentaar. Dezelfde opbouw wordt uitgebreid uitgelegd
-op de [Compose-pagina van MariaDB](/docker/compose-info/mariadb/).
+op de [Compose-pagina van MariaDB](mariadb.info.md).
 
 - **Algemeen**: `server-id`, `datadir`, `skip-name-resolve` en InnoDB als
   standaardopslagengine.

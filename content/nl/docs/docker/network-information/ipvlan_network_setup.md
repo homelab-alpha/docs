@@ -51,9 +51,8 @@ delen. Gebruik het als een container op een eigen adres bereikbaar moet zijn,
 maar je switch, toegangspunt of hypervisor het aantal MAC-adressen per poort
 beperkt. Het stuurprogramma heeft Linux-kernel 4.2 of nieuwer nodig.
 
-Zie
-[Een netwerkstuurprogramma kiezen](/docker/netwerk-info/netwerkstuurprogramma-kiezen/)
-voor een vergelijking met `bridge` en `macvlan`.
+Zie [Een netwerkstuurprogramma kiezen](choosing_a_network_driver.md) voor een
+vergelijking met `bridge` en `macvlan`.
 
 IPvlan heeft twee modi:
 
@@ -230,5 +229,5 @@ NetworkManager) om ze blijvend te maken.
 | Je router toont veel IP-adressen bij één MAC | Verwacht bij IPvlan; gebruik `macvlan` als je een MAC-adres per container nodig hebt.           |
 
 Zie ook het
-[deel over problemen oplossen](/docker/netwerk-info/netwerkstuurprogramma-kiezen/#troubleshooting)
-van het overzicht.
+[deel over problemen oplossen](choosing_a_network_driver.md#troubleshooting) van
+het overzicht.

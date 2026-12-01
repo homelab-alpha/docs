@@ -213,4 +213,4 @@ day: today
 ```
 
 Elke optie staat in de visuele editor. Zie de
-[configuratie](/kairos/configuratie/) voor alle opties.
+[configuratie](kairos_configuration.md) voor alle opties.

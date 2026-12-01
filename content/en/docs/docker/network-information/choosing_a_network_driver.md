@@ -46,9 +46,9 @@ stacks in the [docker repository](https://github.com/homelab-alpha/docker) use
 or support, and helps you pick one. Each driver has its own guide with Compose
 and CLI examples:
 
-- [Bridge network setup](/docker/network-info/bridge-network-setup/)
-- [IPvlan network setup](/docker/network-info/ipvlan-network-setup/)
-- [Macvlan network setup](/docker/network-info/macvlan-network-setup/)
+- [Bridge network setup](bridge_network_setup.md)
+- [IPvlan network setup](ipvlan_network_setup.md)
+- [Macvlan network setup](macvlan_network_setup.md)
 
 ## Comparison
 

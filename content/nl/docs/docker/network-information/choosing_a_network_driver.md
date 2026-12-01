@@ -51,9 +51,9 @@ die de stacks in de [docker-repository](https://github.com/homelab-alpha/docker)
 gebruiken of ondersteunen, en helpt je er een te kiezen. Elk stuurprogramma
 heeft een eigen gids met voorbeelden voor Compose en de CLI:
 
-- [Een bridge-netwerk opzetten](/docker/netwerk-info/bridge-netwerk-opzetten/)
-- [Een IPvlan-netwerk opzetten](/docker/netwerk-info/ipvlan-netwerk-opzetten/)
-- [Een macvlan-netwerk opzetten](/docker/netwerk-info/macvlan-netwerk-opzetten/)
+- [Een bridge-netwerk opzetten](bridge_network_setup.md)
+- [Een IPvlan-netwerk opzetten](ipvlan_network_setup.md)
+- [Een macvlan-netwerk opzetten](macvlan_network_setup.md)
 
 ## Vergelijking {#comparison}
 

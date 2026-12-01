@@ -188,6 +188,6 @@ en het bestand [NOTICE] voor de eisen aan de naamsvermelding.
 [Docker Compose]: https://docs.docker.com/compose
 [Docker Documentation]: https://docs.docker.com
 [Docker Compose Documentation]: https://docs.docker.com/compose
-[contribute]: /bijdragen/hoe-je-bijdraagt/
-[license]: /licentie/
+[contribute]: ../contributing/how_to_contribute.md
+[license]: ../license.md
 [NOTICE]: https://github.com/homelab-alpha/docker/blob/main/NOTICE
