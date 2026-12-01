@@ -51,8 +51,8 @@ within safe parameters.
 
 - **Filename**: `check_pi_throttling.sh`
 - **Author**: GJS (homelab-alpha)
-- **Date**: May 18, 2024
-- **Version**: 1.0
+- **Date**: December 1, 2026
+- **Version**: 1.1
 - **Description**: This script checks the throttling status of a Raspberry Pi by
   querying the `vcgencmd` tool.
 - **RAW Script**: [check_pi_throttling.sh]
@@ -90,14 +90,22 @@ HAS_SOFT_TEMPLIMIT=0x80000
 These define color codes for output text using `tput` for better readability:
 
 ```bash
-GREEN=$(tput setaf 2)
-RED=$(tput setaf 1)
-NC=$(tput sgr0)
+# Empty when NO_COLOR is set (https://no-color.org)
+if [[ -n "${NO_COLOR:-}" ]]; then
+  GREEN="" RED="" NC=""
+else
+  GREEN=$(tput setaf 2)
+  RED=$(tput setaf 1)
+  NC=$(tput sgr0)
+fi
 ```
 
 - `GREEN`: Sets text color to green.
 - `RED`: Sets text color to red.
 - `NC`: Resets text color to default.
+
+When the `NO_COLOR` environment variable is set, all three are empty, so the
+output has no colors.
 
 ## Output Strings
 
@@ -148,44 +156,46 @@ active and if it has ever been active:
 ```bash
 echo "Undervolted:"
 echo -n "Now: "
-((STATUS & UNDERVOLTED != 0)) && echo "${BAD}" || echo "${GOOD}"
+(((STATUS & UNDERVOLTED) != 0)) && echo "${BAD}" || echo "${GOOD}"
 echo -n "Run: "
-((STATUS & HAS_UNDERVOLTED != 0)) && echo "${BAD}" || echo "${GOOD}"
+(((STATUS & HAS_UNDERVOLTED) != 0)) && echo "${BAD}" || echo "${GOOD}"
 echo ""
 
 echo "Throttled:"
 echo -n "Now: "
-((STATUS & THROTTLED != 0)) && echo "${BAD}" || echo "${GOOD}"
+(((STATUS & THROTTLED) != 0)) && echo "${BAD}" || echo "${GOOD}"
 echo -n "Run: "
-((STATUS & HAS_THROTTLED != 0)) && echo "${BAD}" || echo "${GOOD}"
+(((STATUS & HAS_THROTTLED) != 0)) && echo "${BAD}" || echo "${GOOD}"
 echo ""
 
 echo "Frequency Capped:"
 echo -n "Now: "
-((STATUS & CAPPED != 0)) && echo "${BAD}" || echo "${GOOD}"
+(((STATUS & CAPPED) != 0)) && echo "${BAD}" || echo "${GOOD}"
 echo -n "Run: "
-((STATUS & HAS_CAPPED != 0)) && echo "${BAD}" || echo "${GOOD}"
+(((STATUS & HAS_CAPPED) != 0)) && echo "${BAD}" || echo "${GOOD}"
 echo ""
 
 echo "Softlimit:"
 echo -n "Now: "
-((STATUS & SOFT_TEMPLIMIT != 0)) && echo "${BAD}" || echo "${GOOD}"
+(((STATUS & SOFT_TEMPLIMIT) != 0)) && echo "${BAD}" || echo "${GOOD}"
 echo -n "Run: "
-((STATUS & HAS_SOFT_TEMPLIMIT != 0)) && echo "${BAD}" || echo "${GOOD}"
+(((STATUS & HAS_SOFT_TEMPLIMIT) != 0)) && echo "${BAD}" || echo "${GOOD}"
 echo ""
 ```
+
+The inner parentheses are needed: in Bash, `!=` binds tighter than `&`.
 
 For each condition (Undervolted, Throttled, Frequency Capped, and Softlimit):
 
 1. **Current Status**:
    - `echo -n "Now: "`: Prints "Now: " without a newline.
-   - `((STATUS & CONDITION != 0)) && echo "${BAD}" || echo "${GOOD}"`: Checks if
-     the specific condition is currently active and prints "YES" (in red) if
+   - `(((STATUS & CONDITION) != 0)) && echo "${BAD}" || echo "${GOOD}"`: Checks
+     if the specific condition is currently active and prints "YES" (in red) if
      true, or "NO" (in green) if false.
 
 2. **Historical Status**:
    - `echo -n "Run: "`: Prints "Run: " without a newline.
-   - `((STATUS & HAS_CONDITION != 0)) && echo "${BAD}" || echo "${GOOD}"`:
+   - `(((STATUS & HAS_CONDITION) != 0)) && echo "${BAD}" || echo "${GOOD}"`:
      Checks if the specific condition has ever been active and prints "YES" (in
      red) if true, or "NO" (in green) if false.
 
