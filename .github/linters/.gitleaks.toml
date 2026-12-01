@@ -23,8 +23,8 @@ regexes = ['''UfXXWzQ2B1yVX57GU3QV8EQyTizMUvUm''']
 description = "Example EC private key in the OpenSSL overview, in English and Dutch"
 targetRules = ["private-key"]
 paths = [
-  '''content/docs/openssl/openssl_overview\.md$''',
-  '''content-nl/docs/openssl/openssl_overview\.md$''',
+  '''content/en/docs/openssl/openssl_overview\.md$''',
+  '''content/nl/docs/openssl/openssl_overview\.md$''',
 ]
 
 [[allowlists]]

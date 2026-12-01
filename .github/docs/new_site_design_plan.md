@@ -317,7 +317,7 @@ GitHub Community icons are gone (also from the site header), and Links is a row
 below a separator at the bottom of the sidebar.
 
 Topic colors (at the maintainer's request): every docs topic has a fixed tile
-color in its front matter (`color` in `content/docs/<topic>/_index.md`). The
+color in its front matter (`color` in `content/en/docs/<topic>/_index.md`). The
 docs home, the topics and projects on the landing page, and the projects on
 `/links/` use it (`layouts/partials/docs/tile-color.html`), so a topic has the
 same color everywhere. Pages, the sidebar, and the community links keep the
@@ -328,8 +328,9 @@ Every FAQ question is a disclosure row (`faq` shortcode, a native `<details>`
 element without a script); the rows of a section form one inset grouped list.
 About Us shows the banner with rounded corners, the repositories as the
 topic-colored cards of `/links/` (`project-cards` shortcode, from
-`data/links.yaml`), and the disclaimer as an info alert. The e-reader version
-shows the questions with their answers and the repositories as a plain list.
+`content/en/links.yml`), and the disclaimer as an info alert. The e-reader
+version shows the questions with their answers and the repositories as a plain
+list.
 
 Theme menu (at the maintainer's request): the toggle switch is replaced by a
 theme menu after the theme settings of GitHub. The button opens a panel with the

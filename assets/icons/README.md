@@ -18,8 +18,9 @@ The icon sits in an `<i>` (or, with `"tag" "span"`, a `<span>`) with the class
 layout rules of the theme still apply. The SVG is `1em` square in the text
 color.
 
-The `icon` of a page (front matter), of a link in `data/links.yaml`, and of an
-item in `data/landing.yaml` is the name of a file in `material/`. The build
+The `icon` of a page (front matter), of a link in
+`content/<language>/links.yml`, and of an item in
+`content/<language>/landing.yml` is the name of a file in `material/`. The build
 stops with an error when the file does not exist.
 
 The chevrons of the sidebar groups and the breadcrumbs are the same icon, as a

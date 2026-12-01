@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 {{- /*
-  Link page at /links/ (content/links.md), in the new design: the site header,
-  the logo and title, a section of cards per group from data/links.yaml, and
+  Link page at /links/ (content/<language>/links.md), in the new design: the site header,
+  the logo and title, a section of cards per group from content/<language>/links.yml, and
   the site footer. It uses the docs head and the card style of the docs lists.
 */ -}}
 {{ $.Scratch.Set "pathName" (printf "%s" (.Site.Params.docs.pathName | default "docs")) }}

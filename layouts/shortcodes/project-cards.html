@@ -1,5 +1,5 @@
 {{- /*
-  project-cards shortcode: the links of one section of data/links.yaml (in the
+  project-cards shortcode: the links of one section of content/<language>/links.yml (in the
   language of the page, see partials/data.html) as the topic-colored cards of
   the docs lists, the same cards as the /links/ page. The section is found by
   its id (default "projects") or its title. Usage: {{< project-cards >}} or
@@ -11,7 +11,7 @@
 {{- if not $match }}{{ $match = where $sections "title" $name }}{{ end -}}
 {{- $section := false -}}
 {{- with $match }}{{ $section = index . 0 }}{{ end -}}
-{{- if not $section }}{{ errorf "project-cards: no section %q in data/links.yaml (%s)" $name .Position }}{{ end -}}
+{{- if not $section }}{{ errorf "project-cards: no section %q in content/<language>/links.yml (%s)" $name .Position }}{{ end -}}
 <ul class="docs-list list-unstyled">
   {{- range $section.links }}
   <li>
