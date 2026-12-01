@@ -2,7 +2,7 @@
  * Send Kindle and Kobo browsers to the e-reader version of this page: the
  * href of <link rel="alternate" title="E-reader version"> in the head. The
  * script is the same on every page, so the Content Security Policy needs only
- * one hash for it (layouts/partials/docs/csp.html).
+ * one hash for it (layouts/_partials/docs/csp.html).
  *
  * Plain ES3 on purpose: it must run on old WebKit builds, before any of the
  * heavier scripts of this site would fail there. Every catch block uses its

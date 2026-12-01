@@ -199,7 +199,7 @@ jobs:
           echo "::group::🛡️ Content Security Policy"
 
           # Every inline script must be allowed by a hash in the page's policy
-          # (layouts/partials/docs/csp.html), and no page may use inline event
+          # (layouts/_partials/docs/csp.html), and no page may use inline event
           # handlers or javascript: URLs. A page that breaks this is not deployed.
           if ! python3 .github/scripts/check_csp.py public; then
             echo "::error title=CSP Check Failed::❌ A page has an inline script or handler that its policy blocks"

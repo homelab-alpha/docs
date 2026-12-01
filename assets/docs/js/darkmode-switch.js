@@ -1,4 +1,4 @@
-// Theme menu (layouts/partials/mode-switch.html). The choices are saved in
+// Theme menu (layouts/_partials/mode-switch.html). The choices are saved in
 // localStorage:
 // - "theme-override": "light" or "dark"; absent means follow the system.
 // - "theme-light", "theme-dark": the variant of each mode ("colorblind",

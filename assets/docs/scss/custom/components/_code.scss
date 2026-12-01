@@ -1,5 +1,5 @@
 //
-// code.scss: code blocks (layouts/partials/docs/code-block.html) in the new
+// code.scss: code blocks (layouts/_partials/docs/code-block.html) in the new
 // design. A rounded block in the subtle surface with a header (language,
 // options button, and copy button), the code in JetBrains Mono, and
 // highlighted lines in a soft accent. The syntax colors are in
@@ -228,40 +228,6 @@
   .code-options-button,
   .code-copy {
     transition: none;
-  }
-}
-
-// Tabs shortcode (layouts/shortcodes/tabs.html): a segmented control above
-// the panels.
-.docs-content .main-content .nav-tabs {
-  display: inline-flex;
-  gap: 2px;
-  margin-bottom: 12px;
-  padding: 2px;
-  border: 0;
-  border-radius: 9px;
-  background: var(--color-neutral-muted);
-
-  .nav-link {
-    min-height: 32px;
-    margin: 0;
-    padding: 4px 14px;
-    border: 0;
-    border-radius: 7px;
-    color: var(--color-fg-muted);
-    font-size: 0.8125rem;
-    font-weight: 500;
-    text-decoration: none;
-
-    &:hover {
-      color: var(--color-fg-default);
-    }
-
-    &.active {
-      background: var(--color-segmented-selected);
-      color: var(--color-fg-default);
-      box-shadow: 0 0 0 1px var(--color-border-default);
-    }
   }
 }
 

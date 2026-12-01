@@ -40,7 +40,7 @@
     {{ if or (not (isset .Site.Params.flexsearch "enabled")) (eq .Site.Params.flexsearch.enabled true) -}}
     <!-- Search popover: opens under the search field (Ctrl /). The results are
          a list box; the arrow keys move through them, Enter opens one, and
-         Escape closes the popover. Script: layouts/partials/docs/footer/flexsearch.html -->
+         Escape closes the popover. Script: layouts/_partials/docs/footer/flexsearch.html -->
     <div class="collapse search-popover" id="FlexSearchCollapse">
         <div class="search-popover-panel" role="dialog" aria-label="{{ i18n "search_title" | default "Search" }}">
             <form class="flexsearch search-popover-field" role="search">

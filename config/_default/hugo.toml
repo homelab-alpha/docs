@@ -22,7 +22,7 @@ title                  = "Homelab-Alpha | Your gateway to Homelab-Alpha's open s
 [module]
   # The data files of a language sit next to its pages in content/<language>/.
   # Mount them into data/, where the templates read them
-  # (layouts/partials/data.html).
+  # (layouts/_partials/data.html).
   [[module.mounts]]
     source = "content/en/landing.yml"
     target = "data/landing.yml"
@@ -62,7 +62,7 @@ title                  = "Homelab-Alpha | Your gateway to Homelab-Alpha's open s
   isHTML    = true
 
 # security.txt (RFC 9116) at /.well-known/security.txt, made on every build so
-# its Expires date stays current. See layouts/index.securitytxt.txt.
+# its Expires date stays current. See layouts/home.securitytxt.txt.
 [outputFormats.securitytxt]
   mediaType      = "text/plain"
   baseName       = "security"

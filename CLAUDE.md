@@ -71,7 +71,7 @@ the other linters. For one file, `npx prettier --write <file>` uses the same
   are in `content/<language>/` (mounted in `config/_default/hugo.toml`), and
   Dutch pages go in `content/nl/`. See "Languages" in `README.md`.
 - The site version is the `version` in `package.json`
-  (`layouts/partials/site-version.html`: footer and `Version` meta tag). The
+  (`layouts/_partials/site-version.html`: footer and `Version` meta tag). The
   Release Manager updates it with every release; do not write it anywhere else.
 - `static/robots.txt` is rebuilt by the workflow `dark_visitors_agents.yml` on a
   schedule. Do not edit it by hand.
@@ -87,14 +87,14 @@ the other linters. For one file, `npx prettier --write <file>` uses the same
   tokens, not fixed colors. The plan and its decisions are in
   `.github/docs/new_site_design_plan.md`.
 - Code is highlighted at build time by Hugo (Chroma) through
-  `layouts/partials/docs/code-block.html`; there is no Prism. The Chroma colors
+  `layouts/_partials/docs/code-block.html`; there is no Prism. The Chroma colors
   are in `assets/docs/scss/custom/plugins/chroma/_github.scss`.
 - Security: `config/_default/security.toml` allows only the programs, image
   hosts, and environment variables that the build uses; add an image host there
   before a page uses it. Every page has a Content Security Policy
-  (`layouts/partials/docs/csp.html`): scripts are files with SRI
-  (`layouts/partials/docs/script.html`), and the few scripts that must run
-  inline come from `layouts/partials/docs/inline-script.html`, which adds their
+  (`layouts/_partials/docs/csp.html`): scripts are files with SRI
+  (`layouts/_partials/docs/script.html`), and the few scripts that must run
+  inline come from `layouts/_partials/docs/inline-script.html`, which adds their
   hash. Never add an inline script or an `on...` attribute; the Build & Deploy
   workflow fails on them (`.github/scripts/check_csp.py`).
 - Third-party JavaScript and the KaTeX fonts come unchanged from npm (except the
@@ -102,7 +102,7 @@ the other linters. For one file, `npx prettier --write <file>` uses the same
   Do not edit or format them; after Renovate updates a version, run
   `npm run vendor:update` and commit the files.
 - Markdown attributes and link URLs are written by
-  `layouts/partials/docs/html-attributes.html` (escaped, no event handlers, no
+  `layouts/_partials/docs/html-attributes.html` (escaped, no event handlers, no
   `javascript:` URLs). Raw HTML in Markdown is allowed: review it as code.
 - Every page also has an e-reader version under `/ereader/` (templates with
   `.ereader` in the name). Keep it plain: no scripts, web fonts, or CSS

@@ -20,7 +20,7 @@
 {{- else -}}
   {{- with resources.Get $dest }}{{ $res = . }}{{ end -}}
 {{- end -}}
-{{- define "partials/inline/render-image-img.html" -}}
+{{- define "_partials/inline/render-image-img.html" -}}
   {{- with .res -}}
     {{- if and (eq .MediaType.SubType "svg") (not $.remote) -}}
       {{ .Content | safeHTML }}

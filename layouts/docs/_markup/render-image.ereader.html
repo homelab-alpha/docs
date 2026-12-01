@@ -27,7 +27,7 @@
     {{- $img = $res -}}
   {{- end -}}
 {{- end -}}
-{{- define "partials/inline/ereader-img.html" -}}
+{{- define "_partials/inline/ereader-img.html" -}}
   {{- if .img -}}
 <img src="{{ .img.RelPermalink }}" alt="{{ .alt }}"{{ if reflect.IsImageResourceWithMeta .img }} width="{{ .img.Width }}" height="{{ .img.Height }}"{{ end }}>
   {{- else -}}

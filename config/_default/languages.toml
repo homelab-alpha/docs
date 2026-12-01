@@ -1,7 +1,7 @@
 # Languages of the site. English is the default language at /; Dutch is at
 # /nl/. The interface texts are in i18n/<language>.toml. The pages and data
 # files of a language are in content/<language>/; hugo.toml mounts the data
-# files (see layouts/partials/data.html).
+# files (see layouts/_partials/data.html).
 
 [en]
   contentDir = "content/en"

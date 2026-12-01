@@ -3,8 +3,8 @@
   must come before every script and style in the head.
 
   - Scripts: only files of this site, plus the inline scripts from
-    layouts/partials/docs/inline-script.html, by their SHA-256 hash. All other
-    scripts are files (layouts/partials/docs/script.html). After a build,
+    layouts/_partials/docs/inline-script.html, by their SHA-256 hash. All other
+    scripts are files (layouts/_partials/docs/script.html). After a build,
     .github/scripts/check_csp.py checks that every inline script on every page
     is allowed, and the Build & Deploy workflow fails when one is not.
   - Styles: 'unsafe-inline', because KaTeX, Mermaid, and table alignment use

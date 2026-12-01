@@ -96,7 +96,7 @@ a push, and screenshots.
 9. **Docs home.** `/docs/` with the large title and the topic tiles.
 10. **Landing page, `/links/`, 404, and footer.** In the new style.
 11. **Clean up.** Remove the old Lotus landing stack (`assets/scss/`,
-    `layouts/_default/baseof.html`, `layouts/partials/header.html`, image
+    `layouts/_default/baseof.html`, `layouts/_partials/header.html`, image
     compare), Prism, and unused images, icons, and fonts, such as the old alert
     screenshots.
 12. **Final check.** The full test plan, the maintainer's device tests, and the
@@ -270,7 +270,7 @@ number of pages per topic. The `alert` and `prism` shortcodes have their own
 e-reader templates (a quote with a bold title, and a plain code block), so no
 icons, copy buttons, or classes of the full site reach the e-reader pages. Code
 blocks have a label with the language, with the same names as the full site
-(`layouts/partials/docs/code-label.html`). Math shows as its TeX source in a
+(`layouts/_partials/docs/code-label.html`). Math shows as its TeX source in a
 labeled block. The table of contents is built from the headings, so its indent
 always matches the outline. The footer has a link to the full version of the
 page and the same copyright, license, and links as the site footer. Long words
@@ -287,7 +287,7 @@ parts:
    External links get `noopener noreferrer`. Mermaid is 12.3.0 (DOMPurify
    3.4.17) with `securityLevel: "strict"`. The Dark Visitors workflow has write
    access at job level only.
-2. Content Security Policy on every page (`layouts/partials/docs/csp.html`):
+2. Content Security Policy on every page (`layouts/_partials/docs/csp.html`):
    scripts are files with SRI; the three scripts that must run before the first
    paint are inline with their SHA-256 hash; no inline event handlers. The
    e-reader pages, the alias redirects, and the redirect home page have a policy
@@ -319,7 +319,7 @@ below a separator at the bottom of the sidebar.
 Topic colors (at the maintainer's request): every docs topic has a fixed tile
 color in its front matter (`color` in `content/en/docs/<topic>/_index.md`). The
 docs home, the topics and projects on the landing page, and the projects on
-`/links/` use it (`layouts/partials/docs/tile-color.html`), so a topic has the
+`/links/` use it (`layouts/_partials/docs/tile-color.html`), so a topic has the
 same color everywhere. Pages, the sidebar, and the community links keep the
 accent color.
 

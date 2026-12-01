@@ -1,4 +1,4 @@
-# Links on the page /links/ (layouts/_default/links.html).
+# Links on the page /links/ (layouts/links.html).
 # Each section has an id (the same in every language, used by the
 # project-cards shortcode), a title, and links. A link has a title, a description, a URL,
 # and a Material Symbols icon name (the same icons as the sidebar). A project

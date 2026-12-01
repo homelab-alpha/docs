@@ -1,6 +1,9 @@
 {{- /*
-  JSON-LD structured data. Documentation pages are a TechArticle. A page with
-  params.software in its front matter also describes a SoftwareApplication.
+  JSON-LD structured data. The home page of each language is a WebSite, which
+  search engines use for the site name. Documentation pages are a TechArticle,
+  and overview pages (sections and the links page) a CollectionPage.
+  A page with params.software in its front matter also describes a
+  SoftwareApplication.
   datePublished is only set when the page has a date in its front matter.
   Breadcrumbs are already marked up as microdata (docs/breadcrumbs.html).
   The block is data, not a script, so the Content Security Policy allows it.
@@ -49,4 +52,30 @@
   ) -}}
 {{- end -}}
 <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>
+{{- else if .IsHome -}}
+{{- $website := dict
+  "@context" "https://schema.org"
+  "@type" "WebSite"
+  "name" .Site.Title
+  "url" .Permalink
+  "inLanguage" .Site.Language.Lang
+  "publisher" (dict "@type" "Organization" "name" .Site.Params.head.author "url" .Site.Home.Permalink)
+-}}
+{{- with .Site.Params.head.description -}}
+  {{- $website = merge $website (dict "description" .) -}}
+{{- end -}}
+<script type="application/ld+json">{{ $website | jsonify | safeJS }}</script>
+{{- else if in (slice "section" "page") .Kind -}}
+{{- $collection := dict
+  "@context" "https://schema.org"
+  "@type" "CollectionPage"
+  "name" .Title
+  "url" .Permalink
+  "inLanguage" .Site.Language.Lang
+  "isPartOf" (dict "@type" "WebSite" "name" .Site.Title "url" .Site.Home.Permalink)
+-}}
+{{- with .Description -}}
+  {{- $collection = merge $collection (dict "description" .) -}}
+{{- end -}}
+<script type="application/ld+json">{{ $collection | jsonify | safeJS }}</script>
 {{- end -}}
