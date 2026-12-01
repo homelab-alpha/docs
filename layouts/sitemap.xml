@@ -1,12 +1,14 @@
 {{- /*
   Sitemap of one language. Based on the embedded Hugo template, with two
   differences for translated pages: hreflang is the language without a region
-  (en, nl), and x-default points to the default language.
+  (en, nl), and x-default points to the default language. Taxonomy pages (tags,
+  keywords, series, categories) are left out: the site has no layout for them,
+  so they are not built.
 */ -}}
 {{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   {{- range where .Pages "Sitemap.Disable" "ne" true }}
-  {{- if .Permalink }}
+  {{- if and .Permalink (not (in (slice "taxonomy" "term") .Kind)) }}
   <url>
     <loc>{{ .Permalink }}</loc>
     {{- if not .Lastmod.IsZero }}

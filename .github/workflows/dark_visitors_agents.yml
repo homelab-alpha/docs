@@ -275,9 +275,11 @@ jobs:
             "Undocumented AI Agents"
           )
 
-          # Agents that stay allowed although their category is blocked: link previews on social media and chat,
-          # and tools that validate and test the live site.
+          # Agents that stay allowed although their category is blocked: Applebot for Apple search (Siri,
+          # Spotlight; Applebot-Extended, the AI training opt-out, stays blocked), link previews on social media
+          # and chat, and tools that validate and test the live site.
           ALLOWED_AGENTS=(
+            "Applebot"
             "Discordbot"
             "facebookexternalhit"
             "LighthouseBot"
