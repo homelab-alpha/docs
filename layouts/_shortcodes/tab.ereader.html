@@ -1,3 +1,3 @@
 {{- /* tab shortcode for the e-reader version: the label as a bold line, then the content. */ -}}
 <p><strong>{{ .Get "tabName" | default (printf "Tab %d" (add .Ordinal 1)) }}</strong></p>
-{{ .Inner }}
+{{ .InnerDeindent | .Page.RenderString (dict "display" "block") }}

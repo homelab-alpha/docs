@@ -2,17 +2,20 @@
   tabs shortcode: a tab list with one panel per inner tab shortcode. The tab
   buttons use the Bootstrap Tab plugin (assets/docs/js/bootstrap.js).
 
-  Usage:
+  Usage (the content of a tab is Markdown, so a fenced code block gets the
+  same code block as the rest of the page):
     {{< tabs >}}
-    {{< tab tabName="Linux" >}}...{{< /tab >}}
-    {{< tab tabName="macOS" >}}...{{< /tab >}}
+    {{< tab tabName="Debian" >}}
+    ```bash
+    sudo apt install docker.io
+    ```
+    {{< /tab >}}
+    {{< tab tabName="Fedora" >}}...{{< /tab >}}
     {{< /tabs >}}
 
   Parameters:
     tabRightAlign  optional: numbers of the tabs (from 1) to push to the right,
                    separated by commas, for example "3".
-    tabTotal       optional and ignored: the tabs are counted. Kept so older
-                   pages still build.
 
   The ids come from the position of the shortcode in its file, so they are
   stable and unique on the page. The tab shortcodes store their name and id in
