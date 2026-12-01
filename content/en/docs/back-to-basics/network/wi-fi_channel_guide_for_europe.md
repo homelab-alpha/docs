@@ -3,7 +3,7 @@ title: "Wi-Fi Channel Guide for Europe"
 description:
   "Comprehensive guide on selecting the optimal Wi-Fi channels in Europe for
   different frequency bands and bandwidths."
-url: "back-to-basics/network/"
+url: "back-to-basics/network/wi-fi-channel-guide-for-europe"
 aliases: ""
 icon: "description"
 
