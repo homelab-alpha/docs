@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- docs: record the Kairos card checks [87ff4d6](https://github.com/homelab-alpha/docs/commit/87ff4d64552b083cda9de9349586f890afce40b7) by [@homelab-alpha](https://github.com/homelab-alpha)
+
+### Fixed
+
+- fix(deps): sync the lockfile with glob 15 [907ad10](https://github.com/homelab-alpha/docs/commit/907ad1090943c9d38bb49bde0ee5c77e91a317c7) by [@homelab-alpha](https://github.com/homelab-alpha)
+- fix(site): fix accessibility audit findings [32b8d4a](https://github.com/homelab-alpha/docs/commit/32b8d4af95960b12e4508b5d12c884b4fa4621ab) by [@homelab-alpha](https://github.com/homelab-alpha)
+
 ## [1.1.0] - 2026-11-28
 
 ### Added
