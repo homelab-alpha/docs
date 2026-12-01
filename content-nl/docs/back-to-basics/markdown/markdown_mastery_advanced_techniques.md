@@ -48,11 +48,11 @@ katex: true
 <!-- textlint-disable terminology -->
 <!-- The terminology rules are for English; this page is Dutch. -->
 
-# Meldingen in Markdown {#markdown-alerts}
+## Meldingen in Markdown {#markdown-alerts}
 
 Verschillende stijlen voor meldingen:
 
-## Note
+### Note
 
 Syntaxis:
 
@@ -67,7 +67,7 @@ Uitvoer:
 > [!NOTE]
 > Nuttige informatie die gebruikers moeten weten, ook als ze de inhoud vluchtig lezen.
 
-## Tip
+### Tip
 
 Syntaxis:
 
@@ -82,7 +82,7 @@ Uitvoer:
 > [!TIP]
 > Handig advies om dingen beter of makkelijker te doen.
 
-## Important
+### Important
 
 Syntaxis:
 
@@ -97,7 +97,7 @@ Uitvoer:
 > [!IMPORTANT]
 > Belangrijke informatie die gebruikers nodig hebben om hun doel te bereiken.
 
-## Warning
+### Warning
 
 Syntaxis:
 
@@ -112,7 +112,7 @@ Uitvoer:
 > [!WARNING]
 > Dringende informatie die direct aandacht vraagt, om problemen te voorkomen.
 
-## Caution
+### Caution
 
 Syntaxis:
 
@@ -127,7 +127,7 @@ Uitvoer:
 > [!CAUTION]
 > Waarschuwt voor risico's of negatieve gevolgen van bepaalde acties.
 
-## Note
+### Note
 
 Syntaxis:
 
@@ -141,7 +141,7 @@ Uitvoer:
 > **Note**\
 > Dit is een opmerking
 
-# Afbeeldingen in Markdown {#markdown-images}
+## Afbeeldingen in Markdown {#markdown-images}
 
 Syntaxis:
 
@@ -153,7 +153,7 @@ Uitvoer:
 
 ![Redis](https://res.cloudinary.com/qunux/image/upload/v1643320066/isometric_redis_proxy_icon_nmf5dm.webp)
 
-# Kopjes in Markdown {#markdown-headings}
+## Kopjes in Markdown {#markdown-headings}
 
 # Heading \<h1\>
 
@@ -275,7 +275,7 @@ Uitvoer:
 
 1. ###### Heading
 
-# Meldingen met shortcodes {#shortcode-alerts}
+## Meldingen met shortcodes {#shortcode-alerts}
 
 {{% alert context="danger" %}}
 Dit geldt alleen voor de website van Homelab-Alpha

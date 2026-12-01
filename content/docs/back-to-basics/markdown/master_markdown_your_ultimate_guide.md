@@ -459,14 +459,14 @@ This is the *[Markdown Guide](https://www.markdownguide.org)*.
 
 To denote links as `code`, add backticks _inside_ the brackets:
 
-See the section on [`code`](#code).
+See the section on [`code`](#code-formatting).
 ```
 
 Output:
 
 I love supporting the **[EFF](https://eff.org)**. This is the
 _[Markdown Guide](https://www.markdownguide.org)_. See the section on
-[`code`](#code).
+[`code`](#code-formatting).
 
 ### Attribute a custom anchor to a heading
 

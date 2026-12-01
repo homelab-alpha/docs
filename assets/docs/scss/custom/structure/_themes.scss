@@ -135,7 +135,9 @@ html[data-theme="dark_dimmed"][data-dark-mode] {
   --color-canvas-inset: #151b23;
   --color-fg-default: #d1d7e0;
   --color-fg-on-emphasis: #f0f6fc;
-  --color-accent-fg: #478be6;
+  // Lighter than Primer (#478be6), which has less than 4.5:1 on the subtle and
+  // muted surfaces of this theme (WCAG 1.4.3).
+  --color-accent-fg: #5ca1f5;
   --color-accent-emphasis: #316dca;
   --color-accent-subtle: rgba(65, 132, 228, 0.1);
   --color-accent-muted: rgba(65, 132, 228, 0.4);
@@ -148,8 +150,8 @@ html[data-theme="dark_dimmed"][data-dark-mode] {
   --color-header-bg: rgba(21, 27, 35, 0.85);
   --color-canvas-overlay: #262c36;
   --color-accent-hover: #7eaeee;
-  --primary-hsl: 214, 76%, 59%;
-  --bs-link-color-rgb: 71, 139, 230;
+  --primary-hsl: 213, 88%, 66%;
+  --bs-link-color-rgb: 92, 161, 245;
   --bs-link-hover-color-rgb: 126, 174, 238;
 }
 

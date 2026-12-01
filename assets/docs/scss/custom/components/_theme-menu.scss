@@ -57,6 +57,18 @@
   }
 }
 
+// Very narrow screens: the buttons drop the chevron and part of their padding,
+// so the toolbar fits in 320 px without scrolling sideways (WCAG 1.4.10).
+@media (max-width: 399.98px) {
+  .theme-menu-button {
+    padding: 0 4px;
+
+    .theme-menu-chevron {
+      display: none;
+    }
+  }
+}
+
 html:not([data-theme-mode="light"], [data-theme-mode="dark"])
   .theme-menu-button
   .theme-menu-icon-system,

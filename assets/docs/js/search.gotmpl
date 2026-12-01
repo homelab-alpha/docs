@@ -35,6 +35,15 @@
         flexsearchContainerCollapse.hide()
     })
 
+    // The panel closes when the focus leaves it, so it never covers the link
+    // that has the focus (WCAG 2.4.11). A click outside is handled above.
+    flexsearchContainer.addEventListener('focusout', (event) => {
+        const next = event.relatedTarget;
+        if (next && flexsearchContainer.classList.contains('show') && !flexsearchContainer.contains(next)) {
+            flexsearchContainerCollapse.hide();
+        }
+    });
+
     function inputFocus(e) {
         if (e.ctrlKey && e.key === '/') {
             e.preventDefault();

@@ -150,8 +150,8 @@ same `.prettierrc`.
 The site has development tests for links, accessibility, screenshots, and
 Lighthouse, and a check of the Content Security Policy (`npm test`). They run on
 a built site and need Chrome or Chromium; see
-[`tests/README.md`](./tests/README.md). Only the CSP check also runs in CI, in
-the Build & Deploy workflow.
+[`tests/README.md`](./tests/README.md). Only the CSP check and the accessibility
+check (axe-core) also run in CI, in the Build & Deploy workflow.
 
 ### Languages
 
