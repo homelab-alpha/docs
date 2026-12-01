@@ -1,0 +1,52 @@
+{{- /*
+  JSON-LD structured data. Documentation pages are a TechArticle. A page with
+  params.software in its front matter also describes a SoftwareApplication.
+  datePublished is only set when the page has a date in its front matter.
+  Breadcrumbs are already marked up as microdata (docs/breadcrumbs.html).
+  The block is data, not a script, so the Content Security Policy allows it.
+*/ -}}
+{{- if and .IsPage (eq .Section "docs") -}}
+{{- $iso8601 := "2006-01-02T15:04:05-07:00" -}}
+{{- $publisher := dict "@type" "Organization" "name" .Site.Params.head.author "url" .Site.Home.Permalink -}}
+{{- $author := $publisher -}}
+{{- with .Params.author.name -}}
+  {{- if ne . $.Site.Params.head.author -}}
+    {{- $author = dict "@type" "Person" "name" . -}}
+  {{- end -}}
+{{- end -}}
+{{- $article := dict
+  "@type" "TechArticle"
+  "headline" .Title
+  "url" .Permalink
+  "mainEntityOfPage" .Permalink
+  "inLanguage" .Site.Language.Lang
+  "author" $author
+  "publisher" $publisher
+-}}
+{{- with .Description -}}
+  {{- $article = merge $article (dict "description" .) -}}
+{{- end -}}
+{{- if not .PublishDate.IsZero -}}
+  {{- $article = merge $article (dict "datePublished" (.PublishDate.Format $iso8601)) -}}
+{{- end -}}
+{{- if not .Lastmod.IsZero -}}
+  {{- $article = merge $article (dict "dateModified" (.Lastmod.Format $iso8601)) -}}
+{{- end -}}
+{{- $graph := slice $article -}}
+{{- with .Params.software -}}
+  {{- $graph = $graph | append (dict
+    "@type" "SoftwareApplication"
+    "name" .name
+    "description" $.Description
+    "url" $.Permalink
+    "applicationCategory" .category
+    "operatingSystem" .operating_system
+    "license" .license
+    "downloadUrl" .download
+    "sameAs" .repository
+    "offers" (dict "@type" "Offer" "price" "0" "priceCurrency" "EUR")
+    "publisher" $publisher
+  ) -}}
+{{- end -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>
+{{- end -}}

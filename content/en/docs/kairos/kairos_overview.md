@@ -11,6 +11,13 @@ params:
   author:
     name: "Homelab-Alpha"
     email: ""
+  software:
+    name: "Kairos"
+    category: "UtilitiesApplication"
+    operating_system: "Home Assistant"
+    license: "https://www.apache.org/licenses/LICENSE-2.0"
+    download: "https://github.com/homelab-alpha/kairos/releases"
+    repository: "https://github.com/homelab-alpha/kairos"
 
 categories:
   - Kairos
