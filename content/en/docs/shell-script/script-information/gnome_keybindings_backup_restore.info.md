@@ -1,5 +1,8 @@
 ---
-title: "gnome_keybindings_backup_restore.info"
+title:
+  "Back Up and Restore GNOME Keyboard Shortcuts
+  (gnome_keybindings_backup_restore.sh)"
+linkTitle: "gnome_keybindings_backup_restore.info"
 description:
   "This script simplifies the management of GNOME keybindings by enabling users
   to back up their current keybinding configurations and restore them as needed.
@@ -45,10 +48,13 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this script does in detail. The script is named
-`gnome_keybindings_backup_restore.sh`, authored by GJS (homelab-alpha), and its
-purpose is to manage GNOME keybindings by allowing users to create backups of
-their current keybindings and restore them when needed.
+Custom keyboard shortcuts take time to set up and are easily lost with a
+reinstall. This script saves your GNOME keybindings with `dconf` to a dated
+folder under `~/Backup/Gnome`, and restores a backup that you choose.
+
+Use it before you reinstall or upgrade your desktop, or to copy your shortcuts
+to a second computer. A restore replaces the current shortcuts, so make a backup
+of those first if you want to keep them.
 
 ## Script Metadata
 

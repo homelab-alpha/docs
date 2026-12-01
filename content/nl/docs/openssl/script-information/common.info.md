@@ -1,5 +1,6 @@
 ---
-title: "common.info"
+title: "Gedeelde functies van de OpenSSL-scripts (common.sh)"
+linkTitle: "common.info"
 description:
   "De gedeelde functies van de OpenSSL-scripts: meldingen, de basismap,
   controles van invoer, wachtwoordzinnen, de vergrendeling en het archief."
@@ -40,12 +41,15 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we het script `common.sh` bekijken. Gedeelde functies voor de scripts in
-deze repository. Dit bestand is geen programma: de andere scripts laden het met
-"source". Het bevat de functies die elk script nodig heeft, zoals de meldingen,
-de basismap met de terugval naar de oude naam `~/ssl`, de controle van een FQDN,
-en de functies voor wachtwoordzinnen en het archief van de scripts voor
-certificaatautoriteiten.
+Deze pagina is nuttig als je wilt begrijpen of aanpassen hoe de
+certificaatscripts werken. Een wijziging in dit bestand werkt door in elk script
+dat het laadt, zodat je die niet in elk script hoeft te herhalen.
+
+Gedeelde functies voor de scripts in deze repository. Dit bestand is geen
+programma: de andere scripts laden het met "source". Het bevat de functies die
+elk script nodig heeft, zoals de meldingen, de basismap met de terugval naar de
+oude naam `~/ssl`, de controle van een FQDN, en de functies voor
+wachtwoordzinnen en het archief van de scripts voor certificaatautoriteiten.
 
 ## Scriptgegevens {#script-metadata}
 

@@ -1,5 +1,6 @@
 ---
-title: "cert_ecdsa_client.info"
+title: "Een ECDSA-clientcertificaat maken (cert_ecdsa_client.sh)"
+linkTitle: "cert_ecdsa_client.info"
 description:
   "Dit script automatiseert het maken van een ECDSA-clientcertificaat: sleutel
   maken, CSR maken, certificaat uitgeven, extensiebestand maken, bundelen met de
@@ -52,8 +53,12 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we het script `cert_ecdsa_client.sh` bekijken. Dit script maakt een
-ECDSA-clientcertificaat, ondertekend door de tussenliggende
+Met een clientcertificaat bewijst een persoon of apparaat zijn identiteit aan
+een server, als aanvulling op of in plaats van een wachtwoord. Gebruik dit
+script voor services die wederzijdse TLS (mTLS) vereisen en ECDSA-sleutels
+ondersteunen.
+
+Dit script maakt een ECDSA-clientcertificaat, ondertekend door de tussenliggende
 certificaatautoriteit. Het maakt ook de ketenbundel. Het werk doet `cert.sh` in
 dezelfde map. Dit script start het met `--algo` ecdsa `--role` client en geeft
 alle andere opties door.

@@ -1,5 +1,6 @@
 ---
-title: "renew_tls_certificates.info"
+title: "Renew TLS Certificates Before They Expire (renew_tls_certificates.sh)"
+linkTitle: "renew_tls_certificates.info"
 description:
   "Renew server and client certificates before they expire, with an archive of
   the old files, verification, hooks, and a restore when a step fails."
@@ -40,11 +41,14 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down the script `renew_tls_certificates.sh`. This script renews
-server and client certificates before they expire. It detects the kind of each
-certificate (RSA or ECDSA, server or client) from the existing files and calls
-the matching certificate script in `scripts/certificate/` without questions. It
-does not contain its own issuance logic.
+An expired certificate breaks a service without much warning. Use this script to
+renew server and client certificates in time, without having to remember which
+options each certificate was created with.
+
+This script renews server and client certificates before they expire. It detects
+the kind of each certificate (RSA or ECDSA, server or client) from the existing
+files and calls the matching certificate script in `scripts/certificate/`
+without questions. It does not contain its own issuance logic.
 
 For every renewal the script:
 

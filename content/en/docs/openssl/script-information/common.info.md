@@ -1,5 +1,6 @@
 ---
-title: "common.info"
+title: "Shared Functions of the OpenSSL Scripts (common.sh)"
+linkTitle: "common.info"
 description:
   "The shared functions of the OpenSSL scripts: messages, the base directory,
   input checks, passphrases, the lock, and the archive."
@@ -37,12 +38,15 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down the script `common.sh`. Shared functions for the scripts in
-this repository. This file is not a program: the other scripts load it with
-"source". It holds the functions that every script needs, such as the messages,
-the base directory with the fallback to the old name `~/ssl`, the check of an
-FQDN, and the passphrase and archive functions of the certificate authority
-scripts.
+This page is useful when you want to understand or change how the certificate
+scripts behave. A change in this file affects every script that loads it, so you
+do not have to repeat it in each one.
+
+Shared functions for the scripts in this repository. This file is not a program:
+the other scripts load it with "source". It holds the functions that every
+script needs, such as the messages, the base directory with the fallback to the
+old name `~/ssl`, the check of an FQDN, and the passphrase and archive functions
+of the certificate authority scripts.
 
 ## Script Metadata
 

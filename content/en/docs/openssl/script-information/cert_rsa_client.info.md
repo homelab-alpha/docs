@@ -1,5 +1,6 @@
 ---
-title: "cert_rsa_client.info"
+title: "Create an RSA Client Certificate (cert_rsa_client.sh)"
+linkTitle: "cert_rsa_client.info"
 description:
   "Automate the creation and management of RSA client certificates, including
   key generation, CSR creation, certificate issuance, verification, and
@@ -41,11 +42,14 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down the script `cert_rsa_client.sh`. This script creates an RSA
-client certificate, signed by the intermediate certificate authority. It also
-creates the chain bundle. The work is done by `cert.sh` in the same folder. This
-script starts it with `--algo` rsa `--role` client and passes all other options
-on.
+A client certificate lets a person or device prove its identity to a server, in
+addition to or instead of a password. Use this script when the server or the
+client software for mutual TLS (mTLS) only accepts RSA keys.
+
+This script creates an RSA client certificate, signed by the intermediate
+certificate authority. It also creates the chain bundle. The work is done by
+`cert.sh` in the same folder. This script starts it with `--algo` rsa `--role`
+client and passes all other options on.
 
 ## Script Metadata
 

@@ -1,5 +1,6 @@
 ---
-title: "ssh_keygen_script.info"
+title: "Generate SSH Keys for Linux and PuTTY (ssh_keygen_script.sh)"
+linkTitle: "ssh_keygen_script.info"
 description:
   "This script, automates the creation and conversion of SSH key pairs,
   supporting both ed25519 and RSA key types. It allows users to specify key
@@ -45,13 +46,13 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this script does in detail. The script is named
-`ssh_keygen_script.sh`, authored by GJS (homelab-alpha), and its purpose is to
-automate the generation and conversion of SSH key pairs for secure
-communication. It supports both `ed25519` and `RSA` key types, allowing users to
-specify the desired key type, filename for the key pair, and SSH directory.
-Additionally, the script logs all actions and errors to a designated log file
-for traceability.
+Every server you manage is safer with its own SSH key than with a password. This
+script creates an Ed25519 or RSA key pair with the server name as comment, and
+converts it to a `.ppk` file for PuTTY with `puttygen`.
+
+Use it when you add a new server and also connect from Windows tools that use
+the PuTTY format. Ed25519 is the better choice unless the server only supports
+RSA.
 
 ## Script Metadata
 

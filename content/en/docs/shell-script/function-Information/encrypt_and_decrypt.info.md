@@ -1,8 +1,9 @@
 ---
-title: "encrypt_and_decrypt.info"
+title: "Encrypt and Decrypt Files with OpenSSL (encrypt_and_decrypt.sh)"
+linkTitle: "encrypt_and_decrypt.info"
 description:
-  "A shell script providing functions for AES-256 encryption and decryption of
-  files and directories using OpenSSL."
+  "Shell functions that encrypt and decrypt single files with a password, using
+  OpenSSL and AES-256."
 url: "shell-script/function-info/encrypt-and-decrypt"
 aliases: ""
 icon: "code"
@@ -42,10 +43,13 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this script does in detail. The script is named
-`encrypt_and_decrypt.sh`, authored by GJS (homelab-alpha), and its purpose is to
-provide functions to encrypt and decrypt files or directories using the AES-256
-encryption algorithm with OpenSSL.
+Sometimes a file has to pass through storage that you do not fully trust. The
+functions `file-encrypt` and `file-decrypt` protect a file with a password using
+OpenSSL and AES-256, and do not overwrite an existing output file.
+
+Use them for single files; pack a folder into an archive first. The AES-CTR mode
+used here does not detect changes to the encrypted file, so check the integrity
+in another way when that matters.
 
 ## Script Metadata
 

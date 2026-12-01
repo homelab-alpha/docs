@@ -1,8 +1,9 @@
 ---
-title: "root_ca.info"
+title: "Een root-certificaatautoriteit maken met OpenSSL (root_ca.sh)"
+linkTitle: "root_ca.info"
 description:
-  "Dit script zet een root-certificaatautoriteit op en beheert die: het maakt de
-  sleutel en de CSR, geeft het certificaat uit en controleert het resultaat."
+  "Maak een root-certificaatautoriteit met een versleutelde ECDSA-sleutel,
+  ondertekend door je vertrouwde identiteit."
 url: "openssl/script-info/root-ca"
 aliases: ""
 icon: "code"
@@ -41,13 +42,17 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we het script `root_ca.sh` bekijken. Dit script maakt de
-root-certificaatautoriteit (CA), ondertekend door de vertrouwde identiteit. Het
-maakt een ECDSA-sleutel die met een wachtwoordzin is versleuteld, maakt de
-Certificate Signing Request (CSR), geeft het certificaat uit, maakt de
-ketenbundel en controleert het resultaat. De bestanden worden pas op hun plaats
-gezet als alle controles zijn geslaagd. Een bestaande sleutel en een bestaand
-certificaat worden eerst naar het archief gekopieerd.
+Een root-certificaatautoriteit scheidt het vertrouwensanker op je apparaten van
+de autoriteit die het dagelijkse werk doet. Gebruik dit script nadat je de
+vertrouwde identiteit hebt gemaakt en voordat je de tussenliggende
+certificaatautoriteit maakt.
+
+Dit script maakt de root-certificaatautoriteit (CA), ondertekend door de
+vertrouwde identiteit. Het maakt een ECDSA-sleutel die met een wachtwoordzin is
+versleuteld, maakt de Certificate Signing Request (CSR), geeft het certificaat
+uit, maakt de ketenbundel en controleert het resultaat. De bestanden worden pas
+op hun plaats gezet als alle controles zijn geslaagd. Een bestaande sleutel en
+een bestaand certificaat worden eerst naar het archief gekopieerd.
 
 ## Scriptgegevens {#script-metadata}
 

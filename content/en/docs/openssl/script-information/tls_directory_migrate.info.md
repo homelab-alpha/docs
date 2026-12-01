@@ -1,5 +1,6 @@
 ---
-title: "tls_directory_migrate.info"
+title: "Move Your PKI from ~/ssl to ~/tls (tls_directory_migrate.sh)"
+linkTitle: "tls_directory_migrate.info"
 description:
   "Move the old directory ~/ssl to ~/tls, leave a symbolic link behind, and
   change the old path in the OpenSSL configuration files."
@@ -39,12 +40,15 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down the script `tls_directory_migrate.sh`. This script moves the
-old directory `$HOME/ssl` to `$HOME/tls` and leaves a symbolic link
-`$HOME/ssl ->` tls behind, so old paths (cron jobs, systemd units, hooks, and
-HAProxy or nginx configuration) keep working. It also changes the path
-`$HOME/ssl` in the OpenSSL configuration files in `$HOME/tls/openssl.cnf` to
-`$HOME/tls`. Each changed file is saved first with the extension .pre-tls.
+Earlier versions of these scripts kept everything in `~/ssl`. Use this script
+once if you still have that folder and want to switch to the current location.
+On a new installation you do not need it.
+
+This script moves the old directory `$HOME/ssl` to `$HOME/tls` and leaves a
+symbolic link `$HOME/ssl ->` tls behind, so old paths (cron jobs, systemd units,
+hooks, and HAProxy or nginx configuration) keep working. It also changes the
+path `$HOME/ssl` in the OpenSSL configuration files in `$HOME/tls/openssl.cnf`
+to `$HOME/tls`. Each changed file is saved first with the extension .pre-tls.
 
 The script does not delete any file and does not change a certificate, a key, or
 the database. Run it once. A second run does nothing.

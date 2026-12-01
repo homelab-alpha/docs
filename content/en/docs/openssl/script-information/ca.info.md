@@ -1,5 +1,6 @@
 ---
-title: "ca.info"
+title: "Create an Intermediate CA with OpenSSL (ca.sh)"
+linkTitle: "ca.info"
 description:
   "A detailed script to manage an Intermediate Certificate Authority (CA) using
   OpenSSL, including key generation, CSR creation, certificate issuance, and
@@ -44,11 +45,16 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down the script `ca.sh`. This script creates the Intermediate
-Certificate Authority (CA), signed by the root CA. It generates an ECDSA key,
-creates the Certificate Signing Request (CSR), issues the certificate, creates
-the chain bundle, and verifies the result. The files are put in place after all
-checks passed. An existing key and certificate are copied to the archive first.
+An intermediate certificate authority signs your server and client certificates,
+so the keys higher in the chain are rarely needed. Use this script once the root
+CA exists, or when you want to replace the intermediate CA without changing what
+your devices trust.
+
+This script creates the Intermediate Certificate Authority (CA), signed by the
+root CA. It generates an ECDSA key, creates the Certificate Signing Request
+(CSR), issues the certificate, creates the chain bundle, and verifies the
+result. The files are put in place after all checks passed. An existing key and
+certificate are copied to the archive first.
 
 ## Script Metadata
 

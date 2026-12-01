@@ -1,5 +1,6 @@
 ---
-title: "targzip.info"
+title: "Een gecontroleerd tar.gz-archief maken (targzip.sh)"
+linkTitle: "targzip.info"
 description:
   "Automatiseer het maken en comprimeren van tar-archieven met `targzip.sh`. Dit
   script maakt een tar-archief van een opgegeven map of bestand, comprimeert het
@@ -48,10 +49,13 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit script doet. Het script heet `targzip.sh`,
-is geschreven door GJS (homelab-alpha) en maakt de functie `targzip`, die een
-tar-archief van een map of bestand maakt en het met gzip comprimeert. Het script
-maakt het archief, comprimeert het en controleert het gecomprimeerde bestand.
+Een archief heb je alleen iets aan als je het kunt teruglezen. De functie
+`targzip` pakt een bestand of map in met `tar`, comprimeert het met `gzip` en
+test het resultaat. De bestandsnaam bevat een tijdstempel, zodat eerdere
+archieven blijven bestaan.
+
+Gebruik haar voor een snelle momentopname voordat je een map aanpast, of om
+bestanden te bundelen voor verzending. Het archief is niet versleuteld.
 
 ## Scriptgegevens {#script-metadata}
 

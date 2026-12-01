@@ -1,5 +1,6 @@
 ---
-title: "install_latest_hugo.info"
+title: "De nieuwste Hugo Extended op Linux installeren (install_latest_hugo.sh)"
+linkTitle: "install_latest_hugo.info"
 description:
   "Automatiseer met dit shellscript het ophalen, downloaden, installeren en
   opruimen van de nieuwste versie van Hugo uit de officiële GitHub-repository."
@@ -42,11 +43,13 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Dit script, `install_latest_hugo.sh`, geschreven door GJS (homelab-alpha),
-automatiseert het ophalen, downloaden, installeren en opruimen van de nieuwste
-versie van Hugo uit de officiële GitHub-repository.
+Veel Hugo-thema's hebben een recente extended-release nodig, die pakketten in
+distributies vaak niet bieden. Dit script zoekt de nieuwste release op GitHub,
+downloadt de extended-editie en installeert die in `/usr/local/hugo-extended`.
 
-Zo werkt het script:
+Gebruik het op een 64-bit x86-Linuxmachine om Hugo te installeren of bij te
+werken. Het verwijdert de vorige installatie in die map en heeft `sudo` nodig.
+Legt je site een Hugo-versie vast, installeer dan die versie.
 
 ## Scriptgegevens {#script-metadata}
 

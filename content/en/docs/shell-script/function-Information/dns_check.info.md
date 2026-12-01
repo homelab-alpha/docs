@@ -1,5 +1,6 @@
 ---
-title: "dns_check.info"
+title: "Diagnose DNS and Network Problems (dns_check.sh)"
+linkTitle: "dns_check.info"
 description:
   "The dns_check.info script, offers a robust network diagnostic tool aimed at
   assessing network connectivity and DNS server availability, essential for
@@ -46,11 +47,13 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let’s break down what this script does in detail. The script is named
-`dns_check.sh`, authored by GJS (homelab-alpha), and its purpose of assessing
-network connectivity and the availability of DNS servers. While it doesn't
-execute specific tasks, it's instrumental in diagnosing potential
-network-related issues.
+When a website does not load, the cause can be your DNS server, your internet
+connection, or the site itself. The `dns-checker` function pings your own DNS
+servers and google.com, and falls back to the Quad9 addresses to tell a DNS
+failure apart from a network failure.
+
+Use it when name resolution seems to fail in your homelab. Enter the IP
+addresses of your own DNS servers in the function first.
 
 ## Script Metadata
 

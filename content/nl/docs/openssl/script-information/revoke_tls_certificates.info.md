@@ -1,5 +1,6 @@
 ---
-title: "revoke_tls_certificates.info"
+title: "Certificaten intrekken en een CRL maken (revoke_tls_certificates.sh)"
+linkTitle: "revoke_tls_certificates.info"
 description:
   "Trek een server- of clientcertificaat in en maak een lijst met ingetrokken
   certificaten (CRL), met een kopie van de database en een controle van de CRL."
@@ -43,11 +44,15 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we het script `revoke_tls_certificates.sh` bekijken. Dit script trekt een
-server- of clientcertificaat in en maakt een lijst met ingetrokken certificaten
-(CRL). Het markeert het geldige item (status V) van de FQDN in
-`$HOME/tls/db/index.txt` als ingetrokken (status R) met een reden, en maakt
-daarna een nieuwe CRL in `$HOME/tls/crl/ca_crl.pem`, ondertekend door de
+Een certificaat blijft geldig tot de vervaldatum, ook als de sleutel kwijt is of
+de machine is afgedankt. Gebruik dit script om zo'n certificaat in te trekken en
+een nieuwe intrekkingslijst te publiceren. Clients merken dit alleen als ze die
+lijst ook echt controleren.
+
+Dit script trekt een server- of clientcertificaat in en maakt een lijst met
+ingetrokken certificaten (CRL). Het markeert het geldige item (status V) van de
+FQDN in `$HOME/tls/db/index.txt` als ingetrokken (status R) met een reden, en
+maakt daarna een nieuwe CRL in `$HOME/tls/crl/ca_crl.pem`, ondertekend door de
 tussenliggende CA. Het script controleert de CRL met de CA-keten.
 
 Met `--authority` trekt het script het certificaat van een autoriteit in, in de

@@ -1,5 +1,6 @@
 ---
-title: "cpg.info"
+title: "Copy and Change Directory in One Step (cpg.sh)"
+linkTitle: "cpg.info"
 description:
   "The cpg.info script, provides a versatile function 'cpg' designed for copying
   files or directories from a source to a destination, encompassing single files
@@ -47,11 +48,12 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this script does in detail. The script is named `cpg.sh`,
-authored by GJS (homelab-alpha), and its purpose is to create a function called
-`cpg` that can copy files or directories from a source location to a destination
-location. The script handles both single files and directories, including
-recursive copying for directories.
+After copying a folder you often want to continue working inside the copy. The
+`cpg` function copies a file or folder, and when you copy a folder it also
+changes into the new copy.
+
+Use it in your daily shell work when you would otherwise type `cp -r` followed
+by `cd`. For a folder, the destination must be an existing directory.
 
 ## Script Metadata
 

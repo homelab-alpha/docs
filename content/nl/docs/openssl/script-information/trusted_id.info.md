@@ -1,8 +1,9 @@
 ---
-title: "trusted_id.info"
+title: "Het hoogste certificaat van je eigen PKI maken (trusted_id.sh)"
+linkTitle: "trusted_id.info"
 description:
-  "Dit script maakt en beheert een vertrouwd rootcertificaat: veilige sleutels,
-  het certificaat, controles en de omzetting van formaten."
+  "Maak de vertrouwde identiteit, het zelfondertekende ECDSA-certificaat
+  bovenaan je eigen certificaatketen."
 url: "openssl/script-info/trusted-id"
 aliases: ""
 icon: "code"
@@ -40,13 +41,17 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we het script `trusted_id.sh` bekijken. Dit script maakt de vertrouwde
-identiteit: het zelfondertekende certificaat bovenaan de keten. Het maakt een
-ECDSA-sleutel die met een wachtwoordzin is versleuteld, maakt het
-zelfondertekende certificaat, controleert het en controleert de privésleutel. De
-bestanden worden pas op hun plaats gezet als alle controles zijn geslaagd. Een
-bestaande sleutel en een bestaand certificaat worden eerst naar het archief
-gekopieerd.
+Een eigen certificaatautoriteit begint met één certificaat dat al je apparaten
+vertrouwen. Gebruik dit script wanneer je een nieuwe privé-PKI opzet, of wanneer
+het hoogste certificaat vervangen moet worden. Alles daaronder hangt van dit
+certificaat af, dus bewaar de sleutel en de wachtwoordzin op een veilige plek.
+
+Dit script maakt de vertrouwde identiteit: het zelfondertekende certificaat
+bovenaan de keten. Het maakt een ECDSA-sleutel die met een wachtwoordzin is
+versleuteld, maakt het zelfondertekende certificaat, controleert het en
+controleert de privésleutel. De bestanden worden pas op hun plaats gezet als
+alle controles zijn geslaagd. Een bestaande sleutel en een bestaand certificaat
+worden eerst naar het archief gekopieerd.
 
 ## Scriptgegevens {#script-metadata}
 

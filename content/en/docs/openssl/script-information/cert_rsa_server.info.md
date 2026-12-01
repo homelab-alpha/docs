@@ -1,5 +1,6 @@
 ---
-title: "cert_rsa_server.info"
+title: "Create an RSA Server Certificate (cert_rsa_server.sh)"
+linkTitle: "cert_rsa_server.info"
 description:
   "Automate the process of creating and managing RSA server certificates,
   including key generation, CSR creation, certificate issuance, verification,
@@ -41,11 +42,14 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down the script `cert_rsa_server.sh`. This script creates an RSA
-server certificate, signed by the intermediate certificate authority. It also
-creates the chain bundle and a bundle for HAProxy. The work is done by `cert.sh`
-in the same folder. This script starts it with `--algo` rsa `--role` server and
-passes all other options on.
+Use this script when a service or one of its clients cannot work with ECDSA, for
+example older hardware or appliances. If everything that connects supports
+ECDSA, the ECDSA server script gives you smaller keys.
+
+This script creates an RSA server certificate, signed by the intermediate
+certificate authority. It also creates the chain bundle and a bundle for
+HAProxy. The work is done by `cert.sh` in the same folder. This script starts it
+with `--algo` rsa `--role` server and passes all other options on.
 
 ## Script Metadata
 

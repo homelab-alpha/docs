@@ -1,5 +1,6 @@
 ---
-title: "cpg.info"
+title: "Kopiëren en meteen naar de map gaan (cpg.sh)"
+linkTitle: "cpg.info"
 description:
   "Het script cpg.info biedt de veelzijdige functie 'cpg' om bestanden of mappen
   van een bron naar een doel te kopiëren, losse bestanden en mappen, ook
@@ -49,10 +50,12 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit script doet. Het script heet `cpg.sh`, is
-geschreven door GJS (homelab-alpha) en maakt de functie `cpg`, die bestanden of
-mappen van een bronlocatie naar een doellocatie kopieert. Het script werkt met
-losse bestanden en met mappen, die het recursief kopieert.
+Na het kopiëren van een map wil je vaak in de kopie verder werken. De functie
+`cpg` kopieert een bestand of map, en bij een map gaat ze ook meteen de nieuwe
+kopie in.
+
+Gebruik haar in je dagelijkse werk in de shell, waar je anders `cp -r` en daarna
+`cd` zou typen. Bij een map moet de bestemming een bestaande map zijn.
 
 ## Scriptgegevens {#script-metadata}
 

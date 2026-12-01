@@ -1,8 +1,11 @@
 ---
-title: "maintain_git_repo.info"
+title:
+  "De Git-geschiedenis van een repository opnieuw beginnen
+  (maintain_git_repo.sh)"
+linkTitle: "maintain_git_repo.info"
 description:
-  "Automatiseer het opruimen van je Git-repository: verwijder overbodige
-  bestanden en zet de commitgeschiedenis opnieuw in voor een frisse start."
+  "Vervang de geschiedenis van de branch main door één commit en force-push die.
+  De oude geschiedenis verdwijnt."
 url: "shell-script/script-info/maintain-git-repo"
 aliases: ""
 icon: "code"
@@ -42,12 +45,15 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit script doet. Het script heet
-`maintain_git_repo.sh`, is geschreven door GJS (homelab-alpha) en automatiseert
-het onderhoud van een Git-repository: het ruimt overbodige bestanden op en zet
-de commitgeschiedenis opnieuw in voor een frisse start. Dat is handig na een
-import uit een ander versiebeheersysteem, of voor een schone geschiedenis die
-het projectbeheer en de samenwerking eenvoudiger maakt.
+Soms moet een repository opnieuw beginnen met een schone geschiedenis,
+bijvoorbeeld na een import uit een ander systeem. Dit script vervangt de
+geschiedenis van de branch `main` door één nieuwe commit en force-pusht die naar
+`origin`.
+
+Gebruik het alleen als je zeker weet dat de oude geschiedenis mag verdwijnen.
+Het vraagt niet om bevestiging, en anderen die de repository hebben gekloond,
+moeten dat opnieuw doen. Maak eerst een back-up, bijvoorbeeld met
+`git clone --mirror`.
 
 ## Scriptgegevens {#script-metadata}
 

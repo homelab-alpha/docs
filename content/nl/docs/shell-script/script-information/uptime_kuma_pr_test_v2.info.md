@@ -1,5 +1,7 @@
 ---
-title: "uptime_kuma_pr_test_v2.info"
+title:
+  "Een pull request van Uptime Kuma testen in Docker (uptime_kuma_pr_test_v2.sh)"
+linkTitle: "uptime_kuma_pr_test_v2.info"
 description:
   "Hiermee kunnen ontwikkelaars pull requests voor Uptime Kuma testen, door een
   Docker-container met de opgegeven image van Uptime Kuma te starten op aparte
@@ -41,10 +43,14 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit script doet. Het script heet
-`uptime_kuma_pr_test_v2.sh`, is geschreven door GJS (homelab-alpha) en maakt het
-testen van pull requests voor Uptime Kuma versie 2.x.x in een Docker-container
-eenvoudiger. Hier volgt een uitgebreide uitleg van elk deel:
+Een voorgestelde wijziging in Uptime Kuma uitproberen betekent normaal een
+ontwikkelomgeving opzetten. Dit script start de officiële testimage voor pull
+requests met de repository en branch die je invoert, zodat je de wijziging in je
+browser kunt doorlopen.
+
+Gebruik het om een pull request voor Uptime Kuma 2.x te controleren of te
+beoordelen. Je kunt kiezen voor wel of geen volume dat de gegevens tussen tests
+bewaart. Test alleen code die je op je eigen machine wilt uitvoeren.
 
 ## Scriptgegevens {#script-metadata}
 

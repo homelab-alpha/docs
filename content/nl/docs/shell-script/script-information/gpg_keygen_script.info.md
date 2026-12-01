@@ -1,5 +1,6 @@
 ---
-title: "gpg_keygen_script.info"
+title: "Een GPG-sleutelpaar maken (gpg_keygen_script.sh)"
+linkTitle: "gpg_keygen_script.info"
 description:
   "Een uitgebreid shellscript om GPG-sleutelparen te maken, met een controle van
   de software, logging, uitgebreide uitvoer en een eigen GPG-map. Ideaal om
@@ -45,11 +46,13 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit script doet. Het script heet
-`gpg_keygen_script.sh`, is geschreven door GJS (homelab-alpha) en maakt een
-GPG-sleutelpaar voor veilige communicatie. Het script controleert de benodigde
-software, maakt het sleutelpaar en logt de acties. Het heeft ook opties voor
-uitgebreide uitvoer en voor de GPG-map.
+Met een GPG-sleutel onderteken je commits en bestanden en kun je versleutelde
+berichten ontvangen. Dit script controleert of GPG is geïnstalleerd, start de
+begeleide sleutelgeneratie van GPG en legt vast wat er gebeurt.
+
+Gebruik het wanneer je GPG voor het eerst op een machine instelt. Het script
+stopt als de GPG-map al een sleutelbos bevat, zodat er geen sleutel naast een
+bestaande komt.
 
 ## Scriptgegevens {#script-metadata}
 

@@ -1,5 +1,6 @@
 ---
-title: "mkdirg.info"
+title: "Een map maken en er direct in gaan (mkdirg.sh)"
+linkTitle: "mkdirg.info"
 description:
   "Een shellfunctie die een map maakt als die nog niet bestaat en erin gaat. Het
   script controleert het aantal argumenten en of de map al bestaat, en handelt
@@ -46,10 +47,11 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit script doet. Het script heet `mkdirg.sh`, is
-geschreven door GJS (homelab-alpha) en maakt de functie `mkdirg`, die een map
-maakt als die nog niet bestaat en daarna naar die map gaat. Het script maakt de
-map en maakt de nieuwe map de huidige werkmap.
+Een map maken en er daarna in gaan kost twee commando's. De functie `mkdirg`
+doet beide, inclusief ontbrekende bovenliggende mappen.
+
+Gebruik haar wanneer je een nieuw project of een nieuwe werkmap begint. Bestaat
+de map al, dan meldt de functie dat en doet ze niets.
 
 ## Scriptgegevens {#script-metadata}
 

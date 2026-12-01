@@ -1,5 +1,7 @@
 ---
-title: "new_docker_compose_file.info"
+title:
+  "Create a Docker Compose File from a Template (new_docker_compose_file.sh)"
+linkTitle: "new_docker_compose_file.info"
 description:
   "This guide provides a comprehensive walkthrough for a shell script named
   `new_docker_compose_file.sh`, which is designed to automate the creation of
@@ -48,11 +50,14 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this script does in detail. The script is named
-`new_docker_compose_file.sh`, authored by GJS (homelab-alpha), and its purpose
-is to create a new Docker Compose file along with configuration files based on
-user input. This can help streamline the setup of Docker containers with
-specific configurations.
+Starting a new container often means copying an old Compose file and renaming
+everything by hand. This script asks for a name and creates a folder in
+`~/Docker` with Compose files for production and testing, environment files, and
+a `my.cnf`.
+
+Use it for a quick start with a single service. Replace the placeholder values
+before you start the stack. For a larger layout with separate production and
+testing folders, use `new_docker_project.sh`.
 
 ## Script Metadata
 

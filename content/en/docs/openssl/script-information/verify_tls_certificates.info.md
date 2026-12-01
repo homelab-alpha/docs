@@ -1,5 +1,6 @@
 ---
-title: "verify_tls_certificates.info"
+title: "Verify a TLS Certificate Chain (verify_tls_certificates.sh)"
+linkTitle: "verify_tls_certificates.info"
 description:
   "A comprehensive guide and script for verifying TLS certificates using
   OpenSSL, ensuring proper chain of trust validation from root to individual
@@ -49,8 +50,11 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down the script `verify_tls_certificates.sh`. This script verifies
-TLS certificates against their chain of trust:
+Most TLS errors in a private PKI come from a chain that does not fit together.
+Use this script after you create or renew a certificate, or when a client
+reports that it cannot verify the issuer.
+
+This script verifies TLS certificates against their chain of trust:
 
 - The trusted identity against itself.
 - The root certificate authority against the trusted identity.

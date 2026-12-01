@@ -1,5 +1,6 @@
 ---
-title: "user_accounts_info.info"
+title: "List System and Normal User Accounts on Linux (user_accounts_info.sh)"
+linkTitle: "user_accounts_info.info"
 description:
   "Retrieve and organize detailed information about system and normal user
   accounts, categorizing them based on UID and GID values."
@@ -46,11 +47,13 @@ katex: true
 Therefore, it's advisable to treat the information here with caution and verify
 it if necessary. {{% /alert %}}
 
-Let's break down what this script does in detail. The script is named
-`user_accounts_info.sh`, authored by GJS (homelab-alpha), and its purpose is to
-retrieve and organize information about system user accounts. It categorizes the
-accounts into system and normal user categories and displays relevant details in
-a formatted manner.
+The file `/etc/passwd` mixes service accounts with the accounts of real people.
+This script separates them using the ID ranges in `/etc/login.defs` and shows
+the UID, GID, shell, name, and groups of each account.
+
+Use it for a quick audit of who can use a machine, for example when you take
+over a server or after you remove software. It only reads information and
+changes nothing.
 
 ## Script Metadata
 

@@ -1,5 +1,6 @@
 ---
-title: "renew_tls_certificates.info"
+title: "TLS-certificaten op tijd vernieuwen (renew_tls_certificates.sh)"
+linkTitle: "renew_tls_certificates.info"
 description:
   "Vernieuw server- en clientcertificaten voordat ze verlopen, met een archief
   van de oude bestanden, controle, hooks en herstel als een stap mislukt."
@@ -43,11 +44,15 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we het script `renew_tls_certificates.sh` bekijken. Dit script vernieuwt
-server- en clientcertificaten voordat ze verlopen. Het bepaalt het soort van elk
-certificaat (RSA of ECDSA, server of client) aan de hand van de bestaande
-bestanden en roept zonder vragen het bijbehorende certificaatscript in
-`scripts/certificate/` aan. Het bevat zelf geen logica om uit te geven.
+Een verlopen certificaat legt een service plat zonder veel waarschuwing. Gebruik
+dit script om server- en clientcertificaten op tijd te vernieuwen, zonder te
+hoeven onthouden met welke opties elk certificaat is gemaakt.
+
+Dit script vernieuwt server- en clientcertificaten voordat ze verlopen. Het
+bepaalt het soort van elk certificaat (RSA of ECDSA, server of client) aan de
+hand van de bestaande bestanden en roept zonder vragen het bijbehorende
+certificaatscript in `scripts/certificate/` aan. Het bevat zelf geen logica om
+uit te geven.
 
 Bij elke vernieuwing:
 

@@ -1,5 +1,7 @@
 ---
-title: "tls_dotfiles_installer.info"
+title:
+  "De aliassen voor de OpenSSL-scripts installeren (tls_dotfiles_installer.sh)"
+linkTitle: "tls_dotfiles_installer.info"
 description:
   "Een script dat OpenSSL-aliassen in het bestand .bashrc installeert en
   instelt, zonder dubbele items te maken."
@@ -42,10 +44,14 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we het script `tls_dotfiles_installer.sh` bekijken. Dit script voegt de
-aliassen van deze repository toe aan `~/.bashrc`. Het voorkomt dubbele items
-door te controleren of ze al bestaan, en voegt de inhoud alleen toe als die
-ontbreekt. Het script verwijdert of wijzigt geen ander bestand.
+Steeds het volledige pad naar elk certificaatscript typen is omslachtig. Gebruik
+dit script nadat je de repository hebt gekloond, zodat je de scripts via korte
+aliassen in je shell kunt starten.
+
+Dit script voegt de aliassen van deze repository toe aan `~/.bashrc`. Het
+voorkomt dubbele items door te controleren of ze al bestaan, en voegt de inhoud
+alleen toe als die ontbreekt. Het script verwijdert of wijzigt geen ander
+bestand.
 
 ## Scriptgegevens {#script-metadata}
 

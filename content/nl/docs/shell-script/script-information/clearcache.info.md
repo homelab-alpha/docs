@@ -1,8 +1,9 @@
 ---
-title: "clearcache.info"
+title: "De page cache van Linux legen (clearcache.sh)"
+linkTitle: "clearcache.info"
 description:
-  "Dit script verbetert de prestaties van een Linux-systeem door de caches van
-  het bestandssysteem te legen en geheugen vrij te maken."
+  "Schrijf openstaande gegevens naar de schijf en leeg de page cache van Linux,
+  met een logbestand. Draait als root."
 url: "shell-script/script-info/clearcache"
 aliases: ""
 icon: "code"
@@ -47,11 +48,15 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit script doet. Het script heet
-`clearcache.sh`, is geschreven door GJS (homelab-alpha) en leegt de schone
-caches en de vrij te maken slab-objecten, zoals dentries en inodes, op een
-Linux-systeem. Het script leegt de caches van het bestandssysteem, wat geheugen
-kan vrijmaken en de prestaties kan verbeteren.
+Linux bewaart recent gelezen bestanden in het geheugen; dat heet de page cache.
+Dit script schrijft eerst openstaande gegevens met `sync` naar de schijf en
+vraagt daarna de kernel om die cache te legen. Het moet als root draaien en
+houdt een logbestand bij.
+
+Gebruik het wanneer je schijfprestaties zonder gecachete gegevens wilt meten, of
+bij het onderzoeken van geheugengebruik. Voor normaal gebruik heb je het niet
+nodig: Linux geeft cachegeheugen zelf vrij, en vlak na het legen is het lezen
+van bestanden trager.
 
 ## Scriptgegevens {#script-metadata}
 

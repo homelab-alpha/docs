@@ -1,5 +1,6 @@
 ---
-title: "tls_dotfiles_installer.info"
+title: "Install the OpenSSL Script Aliases (tls_dotfiles_installer.sh)"
+linkTitle: "tls_dotfiles_installer.info"
 description:
   "A script for installing and configuring OpenSSL aliases in the .bashrc file
   without creating duplicate entries."
@@ -39,10 +40,13 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down the script `tls_dotfiles_installer.sh`. This script adds the
-aliases of this repository to `~/.bashrc`. It avoids duplication by checking for
-existing entries and only appends the content if it's missing. The script does
-not remove or change any other file.
+Typing the full path to each certificate script gets tedious. Use this script
+after you have cloned the repository, so you can start the scripts through short
+aliases in your shell.
+
+This script adds the aliases of this repository to `~/.bashrc`. It avoids
+duplication by checking for existing entries and only appends the content if
+it's missing. The script does not remove or change any other file.
 
 ## Script Metadata
 

@@ -1,5 +1,6 @@
 ---
-title: "install_latest_go.info"
+title: "De nieuwste Go op Linux installeren (install_latest_go.sh)"
+linkTitle: "install_latest_go.info"
 description:
   "Automatiseer met dit shellscript het ophalen, downloaden, installeren en
   opruimen van de nieuwste versie van Go van de officiële downloadpagina van Go."
@@ -41,10 +42,13 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit script doet. Het script heet
-`install_latest_go.sh`, is geschreven door GJS (homelab-alpha) en haalt de
-nieuwste versie van Go op van de officiële downloadpagina van Go, downloadt en
-installeert die, en ruimt daarna op.
+De Go-versie in een distributie loopt meestal achter op de officiële releases.
+Dit script vraagt go.dev naar de nieuwste versie, downloadt die en installeert
+hem in `/usr/local/go`.
+
+Gebruik het op een 64-bit x86-Linuxmachine om Go te installeren of bij te
+werken. Het verwijdert eerst de vorige installatie in die map en heeft `sudo`
+nodig.
 
 ## Scriptgegevens {#script-metadata}
 

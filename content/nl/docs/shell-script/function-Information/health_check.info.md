@@ -1,5 +1,6 @@
 ---
-title: "health_check.info"
+title: "Controleren of een website bereikbaar is (health_check.sh)"
+linkTitle: "health_check.info"
 description:
   "Een Bash-script dat controleert of een URL bereikbaar is via HTTP en HTTPS,
   met duidelijke uitvoer in kleur."
@@ -45,9 +46,13 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit script doet. Het script heet
-`health_check.sh`, is geschreven door GJS (homelab-alpha) en controleert of een
-opgegeven URL bereikbaar is via HTTP en HTTPS.
+Voor een snelle controle op bereikbaarheid heb je geen monitoringsysteem nodig.
+De functie `health-check` vraagt de headers van een URL op via HTTPS en daarna
+HTTP, en meldt of de site bereikbaar is.
+
+Gebruik haar in de terminal na een deployment of tijdens het onderzoeken van een
+service. Voor doorlopende bewaking met meldingen gebruik je een programma zoals
+Uptime Kuma.
 
 ## Scriptgegevens {#script-metadata}
 

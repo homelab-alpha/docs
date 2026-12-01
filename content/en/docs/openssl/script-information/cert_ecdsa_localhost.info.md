@@ -1,8 +1,9 @@
 ---
-title: "cert_ecdsa_localhost.info"
+title: "Create a Localhost HTTPS Certificate (cert_ecdsa_localhost.sh)"
+linkTitle: "cert_ecdsa_localhost.info"
 description:
-  "Automates the generation of an ECDSA certificate for localhost, including key
-  creation, CSR, certificate issuance, and format conversion."
+  "Create an ECDSA server certificate for localhost from your own certificate
+  authority."
 url: "openssl/script-info/cert-ecdsa-localhost"
 aliases: ""
 icon: "code"
@@ -42,11 +43,16 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down the script `cert_ecdsa_localhost.sh`. This script creates an
-ECDSA server certificate for localhost, signed by the intermediate certificate
-authority. It also creates the chain bundle and a bundle for HAProxy. The work
-is done by `cert.sh` in the same folder. This script starts it with `--algo`
-ecdsa `--role` server `--localhost` and passes all other options on.
+Some browser features and APIs only work over HTTPS, also during local
+development. Use this script to get a certificate for localhost from your own
+CA, so a development server runs without certificate warnings on machines that
+trust your chain.
+
+This script creates an ECDSA server certificate for localhost, signed by the
+intermediate certificate authority. It also creates the chain bundle and a
+bundle for HAProxy. The work is done by `cert.sh` in the same folder. This
+script starts it with `--algo` ecdsa `--role` server `--localhost` and passes
+all other options on.
 
 ## Script Metadata
 

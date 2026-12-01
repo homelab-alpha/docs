@@ -1,5 +1,6 @@
 ---
-title: "gpg_keygen_script.info"
+title: "Generate a GPG Key Pair (gpg_keygen_script.sh)"
+linkTitle: "gpg_keygen_script.info"
 description:
   "A detailed shell script for generating GPG key pairs, including software
   checks, logging, verbose output options, and GPG directory specification.
@@ -42,11 +43,13 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this script does in detail. The script is named
-`gpg_keygen_script.sh`, authored by GJS (homelab-alpha), and its purpose is to
-generate a GPG key pair for secure communication. The script checks for required
-software, generates the key pair, and logs the actions. It also provides options
-for verbose output and specifying the GPG directory.
+A GPG key lets you sign commits and files, and receive encrypted messages. This
+script checks that GPG is installed, starts the guided key generation of GPG,
+and logs what happens.
+
+Use it when you set up GPG on a machine for the first time. The script stops if
+the GPG folder already contains a keyring, so it does not add a key next to an
+existing one.
 
 ## Script Metadata
 

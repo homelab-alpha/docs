@@ -1,5 +1,6 @@
 ---
-title: "dotfiles_installer.info"
+title: "Install and Remove Homelab-Alpha Dotfiles (dotfiles_installer.sh)"
+linkTitle: "dotfiles_installer.info"
 description:
   "A script for managing the installation and uninstallation of dotfiles. This
   script includes functionalities for backing up existing dotfiles, installing
@@ -45,12 +46,15 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this script does in detail. The script is named
-`dotfiles_installer.sh`, authored by GJS (homelab-alpha), and its purpose is to
-manage the installation and uninstallation of dotfiles. The script backs up
-existing dotfiles before installing new ones and can restore backups during
-uninstallation. It also checks if Git is installed, as it is necessary for
-managing dotfiles repositories.
+Setting up the same shell, editor, Git, and tmux settings on every machine by
+hand takes time. This script copies the Homelab-Alpha dotfiles from `~/dotfiles`
+to your home directory, after it has backed up your current files to
+`~/dotfiles-backup`.
+
+Use it on a new machine, or to go back to your previous settings with the
+uninstall option. Review the files first, including the name and email address
+in `.gitconfig`. The installer replaces existing files and removes the Git data
+from the `~/dotfiles` clone.
 
 Here's a detailed explanation:
 

@@ -1,5 +1,6 @@
 ---
-title: "sync_containers.info"
+title: "Update a List of Docker Images at Once (sync_containers.sh)"
+linkTitle: "sync_containers.info"
 description:
   "A script for synchronizing Docker container images from a predefined list. It
   validates container formats, checks disk space, and logs actions to a file.
@@ -41,11 +42,13 @@ katex: true
 Therefore, it's advisable to treat the information here with caution and verify
 it if necessary. {{% /alert %}}
 
-Let's break down what this script does in detail. The script is named
-`sync_containers.sh`, authored by GJS (homelab-alpha), and its purpose is to
-synchronize Docker container images from a predefined list, validate container
-labels, and perform system disk space checks. It also logs all actions and
-errors to a log file.
+Pulling new versions of many Docker images one by one is repetitive. This script
+pulls every image in a list that is defined in the script, logs the results, and
+reports how many pulls succeeded or failed.
+
+Use it to have fresh images ready before you update your containers. Edit the
+list to match your own setup. The script does not restart or recreate
+containers.
 
 ## Script Metadata
 

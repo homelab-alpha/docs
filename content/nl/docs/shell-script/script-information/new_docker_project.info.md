@@ -1,5 +1,7 @@
 ---
-title: "new_docker_project.info"
+title:
+  "De structuur voor een nieuw Docker-project opzetten (new_docker_project.sh)"
+linkTitle: "new_docker_project.info"
 description:
   "Dit script maakt op basis van je invoer automatisch de mapstructuur en de
   configuratiebestanden voor een nieuwe Docker-container, en controleert of alle
@@ -47,12 +49,14 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit script doet. Het script heet
-`new_docker_project.sh`, is geschreven door GJS (homelab-alpha) en maakt op
-basis van je invoer een nieuwe mapstructuur en configuratiebestanden voor een
-Docker-container. Het script controleert of de benodigde hulpmiddelen
-beschikbaar zijn en of het met de juiste rechten draait, en maakt een volledige
-mapstructuur met configuratiebestanden voor Docker-containers.
+Een homelab blijft overzichtelijk als elk project dezelfde indeling heeft. Dit
+script vraagt om een naam en maakt in `/docker` een projectmap met aparte mappen
+`production` en `testing`, Compose- en omgevingsbestanden, een Dockerfile en een
+README.
+
+Gebruik het voor een project dat je wilt testen voordat je de draaiende versie
+aanpast. Het heeft `sudo` nodig, en met de variabele `docker_base_dir` kies je
+een andere basismap.
 
 ## Scriptgegevens {#script-metadata}
 

@@ -1,5 +1,6 @@
 ---
-title: "ca.info"
+title: "Een tussenliggende CA maken met OpenSSL (ca.sh)"
+linkTitle: "ca.info"
 description:
   "Een uitgebreid script om met OpenSSL een tussenliggende certificaatautoriteit
   (CA) te beheren: sleutel maken, CSR maken, certificaat uitgeven en
@@ -47,12 +48,17 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we het script `ca.sh` bekijken. Dit script maakt de tussenliggende
-certificaatautoriteit (CA), ondertekend door de root-CA. Het maakt een
-ECDSA-sleutel, maakt de certificaataanvraag (CSR), geeft het certificaat uit,
-maakt de ketenbundel en controleert het resultaat. De bestanden worden pas op
-hun plek gezet als alle controles zijn geslaagd. Van een bestaande sleutel en
-een bestaand certificaat wordt eerst een kopie in het archief gezet.
+Een tussenliggende certificaatautoriteit ondertekent je server- en
+clientcertificaten, zodat de sleutels hoger in de keten zelden nodig zijn.
+Gebruik dit script zodra de root-CA bestaat, of wanneer je de tussenliggende CA
+wilt vervangen zonder te veranderen wat je apparaten vertrouwen.
+
+Dit script maakt de tussenliggende certificaatautoriteit (CA), ondertekend door
+de root-CA. Het maakt een ECDSA-sleutel, maakt de certificaataanvraag (CSR),
+geeft het certificaat uit, maakt de ketenbundel en controleert het resultaat. De
+bestanden worden pas op hun plek gezet als alle controles zijn geslaagd. Van een
+bestaande sleutel en een bestaand certificaat wordt eerst een kopie in het
+archief gezet.
 
 ## Scriptgegevens {#script-metadata}
 

@@ -1,5 +1,6 @@
 ---
-title: "cronjob_template.info"
+title: "Sjabloon voor een cronjob met monitoringping (cronjob_template.sh)"
+linkTitle: "cronjob_template.info"
 description:
   "Een sjabloonscript voor een cronjob die pings voor de controle van de
   systeemgezondheid naar een monitoringserver stuurt."
@@ -42,10 +43,14 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit script doet. Het script heet
-`cronjob_template.sh`, is geschreven door GJS (homelab-alpha) en is een sjabloon
-voor een cronjob die een ping naar een monitoringserver stuurt als controle van
-de systeemgezondheid.
+Een geplande taak die ongemerkt stopt, valt makkelijk niet op. Dit sjabloon
+stuurt een ping naar een monitoringserver, zodat de monitor kan waarschuwen als
+de ping uitblijft. Het probeert eerst een gewone aanvraag en daarna nog eens met
+je eigen CA-certificaat.
+
+Gebruik het als startpunt voor je eigen cronjobs, bijvoorbeeld samen met een
+push-monitor in Uptime Kuma. Vul eerst je monitoring-URL en certificaatnaam in
+het script in; het moet als root draaien en heeft `curl` nodig.
 
 ## Scriptgegevens {#script-metadata}
 

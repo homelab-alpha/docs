@@ -1,5 +1,6 @@
 ---
-title: "tarzip.info"
+title: "Create a Password-Protected Zip Archive (tarzip.sh)"
+linkTitle: "tarzip.info"
 description:
   "A comprehensive shell script for creating and verifying compressed archives
   (.zip) of specified directories. The `tarzip.sh` script, combines `tar` and
@@ -49,9 +50,12 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this script does in detail. The script is named
-`tarzip.sh`, authored by GJS (homelab-alpha), and its purpose is to create a
-compressed archive (.zip) of a specified folder using tar and zip commands.
+Some recipients expect a zip file rather than a tar.gz archive. The `tarzip`
+function packs a folder with `tar` and puts that file in a zip archive with a
+password, using the highest compression level, and then tests it.
+
+Use it to share a folder with someone who can open zip files. The classic zip
+password protection is weak, so do not rely on it for sensitive data.
 
 ## Script Metadata
 

@@ -1,5 +1,7 @@
 ---
-title: "install_latest_protoc.info"
+title:
+  "De nieuwste Protoc-compiler op Linux installeren (install_latest_protoc.sh)"
+linkTitle: "install_latest_protoc.info"
 description:
   "Automatiseer met dit shellscript het ophalen, downloaden, installeren en
   opruimen van de nieuwste versie van Protoc (Protocol Buffers) uit de officiële
@@ -43,10 +45,13 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit script doet. Het script heet
-`install_latest_protoc.sh`, is geschreven door GJS (homelab-alpha) en haalt de
-nieuwste versie van Protoc (Protocol Buffers) op uit de officiële
-GitHub-repository, downloadt en installeert die, en ruimt daarna op.
+Protoc vertaalt definities in Protocol Buffers naar code voor je
+programmeertaal. Dit script zoekt de nieuwste release op GitHub, downloadt die
+en installeert hem in `/usr/local/protoc`.
+
+Gebruik het op een 64-bit x86-Linuxmachine wanneer je project een nieuwere
+compiler nodig heeft dan je distributie biedt. Het verwijdert de vorige
+installatie in die map en heeft `sudo` nodig.
 
 ## Scriptgegevens {#script-metadata}
 
