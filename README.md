@@ -63,7 +63,7 @@ basics, and how to contribute.
 
 ## Features
 
-- **Documentation** — Pages in `content/docs/` about AdGuard Home, back to
+- **Documentation** — Pages in `content/en/docs/` about AdGuard Home, back to
   basics, contributing, Docker, dotfiles, help, Kairos, Linux, OpenSSL, and
   shell-script.
 - **Hugo site** — Layouts, shortcodes, styles, and configuration for the site.
@@ -159,12 +159,12 @@ The site is in English at `/` and in Dutch at `/nl/`
 (`config/_default/languages.toml`).
 
 - Interface texts: `i18n/en.toml` and `i18n/nl.toml`, with the same keys.
-- Data files: `data/landing.yaml` and `data/links.yaml`, with Dutch versions in
-  `data/landing_nl.yaml` and `data/links_nl.yaml` (`layouts/partials/data.html`
-  picks the right one).
+- Data files: `landing.yml` and `links.yml` in `content/en/` and `content/nl/`.
+  `config/_default/hugo.toml` mounts them into `data/`, and
+  `layouts/partials/data.html` picks the one of the page language.
 - Menus: `config/_default/menus/menus.<language>.toml`.
-- Pages: a Dutch page goes in `content-nl/`, at the same path as the English
-  page in `content/`, so the language menu links the two.
+- Pages: a Dutch page goes in `content/nl/`, at the same path as the English
+  page in `content/en/`, so the language menu links the two.
 
 When an English page changes, update the Dutch page as well. This includes the
 pages in `script-information/`, which show the text of the scripts.
@@ -258,7 +258,6 @@ docs/
 ├── assets/                                     # Images, styles, and scripts (105 files)
 ├── config/                                     # Hugo configuration (6 files)
 ├── content/                                    # Documentation pages (166 files)
-├── data/                                       # Data files (1 files)
 ├── i18n/                                       # Translations (1 files)
 ├── layouts/                                    # Hugo layouts, partials, and shortcodes (63 files)
 ├── static/                                     # Static files such as fonts, images, and robots.txt (372 files)

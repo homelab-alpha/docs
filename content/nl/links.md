@@ -13,4 +13,4 @@ sitemap:
 <!-- textlint-disable terminology -->
 <!-- The terminology rules are for English; this page is Dutch. -->
 
-<!-- The links come from data/links.yaml; the page uses layouts/_default/links.html. -->
+<!-- The links come from links.yml next to this file; the page uses layouts/_default/links.html. -->
