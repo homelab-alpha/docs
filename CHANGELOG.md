@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- feat(seo): add canonical and link preview bots [13ad46c](https://github.com/homelab-alpha/docs/commit/13ad46c9db36365ce356598e8435f529768d8b39) by [@homelab-alpha](https://github.com/homelab-alpha)
+- feat(seo): add JSON-LD structured data [1b88d65](https://github.com/homelab-alpha/docs/commit/1b88d65c931ab6ab4df7e1388e097aa272fe9ea2) by [@homelab-alpha](https://github.com/homelab-alpha)
+- feat(seo): add social cards in brand style [c4fa2ef](https://github.com/homelab-alpha/docs/commit/c4fa2efc8f0ae95bb6c4bfeed19efbe7e2b29e5e) by [@homelab-alpha](https://github.com/homelab-alpha)
+
+### Changed
+
+- refactor(content): group content by language [9e16794](https://github.com/homelab-alpha/docs/commit/9e16794f5ff69fa34fbad879a5c434a7ee03757e) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs(scripts): sync the throttling check page [a4a442d](https://github.com/homelab-alpha/docs/commit/a4a442d4eaacecc24bee54863a7e1daa7fc12ba0) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs(seo): describe the info pages [59b3665](https://github.com/homelab-alpha/docs/commit/59b366571bb0c02daa7a79399d0f6af07f1f7a24) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs(scripts): sync the pages with script fixes [de2b07c](https://github.com/homelab-alpha/docs/commit/de2b07c61d86071f79ee5eb0837e143db562f862) by [@homelab-alpha](https://github.com/homelab-alpha)
+
 ## [1.2.0] - 2026-12-01
 
 ### Changed
