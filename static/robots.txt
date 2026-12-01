@@ -499,9 +499,6 @@ Disallow: /
 User-agent: Anomura
 Disallow: /
 
-User-agent: Applebot
-Disallow: /
-
 User-agent: atlassian-bot
 Disallow: /
 
@@ -4618,4 +4615,4 @@ Disallow: /
 # Sitemaps
 Sitemap: https://homelab-alpha.nl/sitemap.xml
 
-# Last modified: 2026-12-01T13:22:59+01:00
+# Last modified: 2026-12-01T17:15:10+01:00
