@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - feat(seo): add canonical and link preview bots [13ad46c](https://github.com/homelab-alpha/docs/commit/13ad46c9db36365ce356598e8435f529768d8b39) by [@homelab-alpha](https://github.com/homelab-alpha)
 - feat(seo): add JSON-LD structured data [1b88d65](https://github.com/homelab-alpha/docs/commit/1b88d65c931ab6ab4df7e1388e097aa272fe9ea2) by [@homelab-alpha](https://github.com/homelab-alpha)
 - feat(seo): add social cards in brand style [c4fa2ef](https://github.com/homelab-alpha/docs/commit/c4fa2efc8f0ae95bb6c4bfeed19efbe7e2b29e5e) by [@homelab-alpha](https://github.com/homelab-alpha)
+- feat(seo): translate the Dutch URL paths [d6d71fd](https://github.com/homelab-alpha/docs/commit/d6d71fd2f0dfcc43a354e6885a98c0930a1be83a) by [@homelab-alpha](https://github.com/homelab-alpha)
 
 ### Changed
 
@@ -19,6 +20,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs(scripts): sync the throttling check page [a4a442d](https://github.com/homelab-alpha/docs/commit/a4a442d4eaacecc24bee54863a7e1daa7fc12ba0) by [@homelab-alpha](https://github.com/homelab-alpha)
 - docs(seo): describe the info pages [59b3665](https://github.com/homelab-alpha/docs/commit/59b366571bb0c02daa7a79399d0f6af07f1f7a24) by [@homelab-alpha](https://github.com/homelab-alpha)
 - docs(scripts): sync the pages with script fixes [de2b07c](https://github.com/homelab-alpha/docs/commit/de2b07c61d86071f79ee5eb0837e143db562f862) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs: use relative links to Markdown files [d9353c8](https://github.com/homelab-alpha/docs/commit/d9353c8b24f6f2135494bc24a4d2b2ddc4b95166) by [@homelab-alpha](https://github.com/homelab-alpha)
+
+### Fixed
+
+- fix: repair two English network guide URLs [731ecdd](https://github.com/homelab-alpha/docs/commit/731ecdd2162d1a70e7c31b704608b9bcfe389b57) by [@homelab-alpha](https://github.com/homelab-alpha)
+- fix(seo): drop unbuilt pages, allow Applebot [7948822](https://github.com/homelab-alpha/docs/commit/7948822e8cfa71f781a13cdbf8174583fb335d70) by [@homelab-alpha](https://github.com/homelab-alpha)
+- fix(seo): follow Hugo layouts and tidy metadata [f5a70c9](https://github.com/homelab-alpha/docs/commit/f5a70c917c67a0b9be7d55ebc0cca92056f9c740) by [@homelab-alpha](https://github.com/homelab-alpha)
 
 ## [1.2.0] - 2026-12-01
 
