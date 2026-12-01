@@ -424,6 +424,7 @@
 }
 
 .doc-nav-title {
+  overflow-wrap: anywhere; // long script filenames must not widen a phone screen
   color: var(--color-accent-fg);
   font-size: 1.0625rem;
   font-weight: 600;
