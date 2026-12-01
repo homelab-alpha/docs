@@ -10,7 +10,7 @@
 # General Crawl Instructions
 User-agent: *
 Allow: /
-Crawl-delay: 10
+Crawl-delay: 2
 
 # For bots that aren't playing by the rules:
 # If you're not behaving, you'll be disallowed from crawling our site.
@@ -793,9 +793,6 @@ Disallow: /
 User-agent: Current
 Disallow: /
 
-User-agent: Discordbot
-Disallow: /
-
 User-agent: dlvr.it
 Disallow: /
 
@@ -815,9 +812,6 @@ User-agent: EvernoteRichLinkBot
 Disallow: /
 
 User-agent: facebook
-Disallow: /
-
-User-agent: facebookexternalhit
 Disallow: /
 
 User-agent: Fastmail Bot
@@ -988,12 +982,6 @@ Disallow: /
 User-agent: IntricleBot
 Disallow: /
 
-User-agent: LighthouseBot
-Disallow: /
-
-User-agent: LinkedInBot
-Disallow: /
-
 User-agent: LinkPreview
 Disallow: /
 
@@ -1123,9 +1111,6 @@ Disallow: /
 User-agent: Readybot.io
 Disallow: /
 
-User-agent: redditbot
-Disallow: /
-
 User-agent: Reelevant
 Disallow: /
 
@@ -1181,15 +1166,6 @@ User-agent: Skype
 Disallow: /
 
 User-agent: SkypeUriPreview
-Disallow: /
-
-User-agent: Slackbot
-Disallow: /
-
-User-agent: Slackbot-LinkExpanding
-Disallow: /
-
-User-agent: SlackbotLinkExpanding
 Disallow: /
 
 User-agent: Slack Image Proxy
@@ -1252,9 +1228,6 @@ Disallow: /
 User-agent: Tumblr
 Disallow: /
 
-User-agent: Twitterbot
-Disallow: /
-
 User-agent: upday
 Disallow: /
 
@@ -1265,9 +1238,6 @@ User-agent: videootvBot
 Disallow: /
 
 User-agent: vkShare
-Disallow: /
-
-User-agent: WhatsApp
 Disallow: /
 
 User-agent: WireReaderBot
@@ -3829,9 +3799,6 @@ Disallow: /
 User-agent: ScannerBot
 Disallow: /
 
-User-agent: Schema-Markup-Validator
-Disallow: /
-
 User-agent: score3
 Disallow: /
 
@@ -4651,4 +4618,4 @@ Disallow: /
 # Sitemaps
 Sitemap: https://homelab-alpha.nl/sitemap.xml
 
-# Last modified: 2026-11-17T07:19:38+01:00
+# Last modified: 2026-12-01T13:22:59+01:00
