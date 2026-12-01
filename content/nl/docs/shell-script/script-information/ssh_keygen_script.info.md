@@ -61,8 +61,8 @@ tenzij de server alleen RSA ondersteunt.
 
 - **Bestandsnaam**: `ssh_keygen_script.sh`
 - **Auteur**: GJS (homelab-alpha)
-- **Datum**: 7 december 2024
-- **Versie**: 1.0.1
+- **Datum**: 1 december 2026
+- **Versie**: 1.0.2
 - **Beschrijving**: dit script automatiseert het maken en omzetten van
   SSH-sleutelparen voor veilige communicatie. Het ondersteunt `ed25519` en
   `RSA`; je kiest het soort sleutel, de bestandsnaam van het sleutelpaar en de
@@ -168,12 +168,12 @@ tenzij de server alleen RSA ondersteunt.
    ```
 
 3. **Benodigde software controleren**: zorgt dat de benodigde software
-   (`ssh-keygen` en `putty`) is geïnstalleerd. Ontbreekt er iets, dan stopt het
-   met een fout.
+   (`ssh-keygen` en `puttygen`) is geïnstalleerd. Ontbreekt er iets, dan stopt
+   het met een fout.
 
    ```sh
    check_required_software() {
-     local software_list=("ssh-keygen" "putty")
+     local software_list=("ssh-keygen" "puttygen")
      local missing_software=()
 
      for software in "${software_list[@]}"; do

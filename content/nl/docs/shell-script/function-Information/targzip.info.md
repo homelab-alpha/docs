@@ -61,8 +61,8 @@ bestanden te bundelen voor verzending. Het archief is niet versleuteld.
 
 - **Bestandsnaam**: `targzip.sh`
 - **Auteur**: GJS (homelab-alpha)
-- **Datum**: 26 mei 2024
-- **Versie**: 1.0
+- **Datum**: 1 december 2026
+- **Versie**: 1.1
 - **Beschrijving**: dit script maakt een tar-archief van een map of bestand en
   comprimeert het met gzip.
 - **Gebruik**: `targzip <directory or file>`
@@ -174,12 +174,13 @@ anderen het kunnen lezen (`chmod 644`).
 
 ## De functie aanroepen {#call-the-function}
 
-```bash
-targzip "$1"
-```
+Laad het bestand eenmaal met `source` en roep daarna de functie aan met het
+bestand of de map die je wilt archiveren:
 
-Tot slot roept het script de functie `targzip` aan met het eerste argument van
-het script, waarmee het archiveren en comprimeren begint.
+```bash
+source functions/targzip.sh
+targzip my_folder
+```
 
 ## Conclusie {#conclusion}
 

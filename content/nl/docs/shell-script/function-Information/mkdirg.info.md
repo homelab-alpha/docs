@@ -57,8 +57,8 @@ de map al, dan meldt de functie dat en doet ze niets.
 
 - **Bestandsnaam**: `mkdirg.sh`
 - **Auteur**: GJS (homelab-alpha)
-- **Datum**: 26 mei 2024
-- **Versie**: 1.0
+- **Datum**: 1 december 2026
+- **Versie**: 1.1
 - **Beschrijving**: dit script maakt een map als die nog niet bestaat en gaat
   erin.
 - **RAW-script**: [mkdirg.sh]
@@ -116,47 +116,17 @@ Bestaat de map nog niet, dan maakt het de map en gaat het erin:
 
 ```bash
   # Create the directory and navigate into it
-  mkdir -p "$directory_name" && cd "$directory_name" || exit
+  mkdir -p "$directory_name" && cd "$directory_name" || return 1
 }
 ```
 
-Het commando `mkdir -p` maakt ook de bovenliggende mappen die nodig zijn. Het
-deel `&& cd "$directory_name"` zorgt dat het script alleen van map wisselt als
-het maken is gelukt. Het deel `|| exit` laat het script stoppen als het commando
-`cd` mislukt.
-
-## Controle en aanvulling van de scriptgegevens {#script-metadata-checks-and-updates}
-
-Het script controleert of bepaalde commentaarregels aanwezig zijn en voegt ze
-toe als ze ontbreken:
-
-```bash
-# Check if Description is present in the script, add if not
-grep -q "# Description:" "$0" || sed -i '2i# Description:' "$0"
-
-# Check if Usage Example is present in the script, add if not
-grep -q "# Usage Example:" "$0" || sed -i '/# Description/a# Usage Example:' "$0"
-```
-
-Deze regels zoeken met `grep` naar bepaalde commentaarregels in het script en
-voegen ze met `sed` toe als ze niet worden gevonden.
-
-## Het script tonen {#displaying-the-script}
-
-Tot slot toont het script zijn eigen inhoud:
-
-```bash
-# Show the entire script with improvements
-cat "$0"
-```
-
-Dit deel toont het script met `cat`, wat handig kan zijn om de huidige staat van
-het script na wijzigingen te bekijken.
+Het commando `mkdir -p` maakt ook ontbrekende bovenliggende mappen. De functie
+wisselt alleen van map als dat lukt. Mislukt een stap, dan geeft ze `1` terug en
+blijft je shell open.
 
 ## Conclusie {#conclusion}
 
-Al met al is `mkdirg.sh` een handig hulpmiddel om mappen te maken en erin te
-gaan, terwijl het ook zorgt dat de nodige gegevens in het script zelf staan.
+De functie maakt een map en gaat erin met één commando.
 
 [mkdirg.sh]:
   https://raw.githubusercontent.com/homelab-alpha/shell-script/main/functions/mkdirg.sh

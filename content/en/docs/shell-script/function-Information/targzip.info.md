@@ -58,8 +58,8 @@ transfer. The archive is not encrypted.
 
 - **Filename**: `targzip.sh`
 - **Author**: GJS (homelab-alpha)
-- **Date**: May 26, 2024
-- **Version**: 1.0
+- **Date**: December 1, 2026
+- **Version**: 1.1
 - **Description**: This script creates a tar archive of a directory or file and
   compresses it using gzip.
 - **Usage**: `targzip <directory or file>`
@@ -171,12 +171,13 @@ by the owner and readable by others (`chmod 644`).
 
 ## Call the Function
 
-```bash
-targzip "$1"
-```
+Source the file once, then call the function with the file or folder that you
+want to archive:
 
-Finally, the script calls the `targzip` function with the first argument passed
-to the script, initiating the archiving and compression process.
+```bash
+source functions/targzip.sh
+targzip my_folder
+```
 
 ## Conclusion
 

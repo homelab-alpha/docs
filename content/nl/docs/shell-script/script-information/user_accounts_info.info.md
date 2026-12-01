@@ -63,8 +63,8 @@ verwijderd. Het leest alleen gegevens en verandert niets.
 
 - **Bestandsnaam**: `user_accounts_info.sh`
 - **Auteur**: GJS (homelab-alpha)
-- **Datum**: 7 december 2024
-- **Versie**: 1.0.1
+- **Datum**: 1 december 2026
+- **Versie**: 1.0.2
 - **Beschrijving**: het script haalt informatie op over de gebruikersaccounts
   van het systeem en deelt ze in als systeemaccounts en gewone gebruikers.
 - **RAW-script**: [user_accounts_info.sh]
@@ -149,8 +149,9 @@ ook de groepen van elke gebruiker op en toont die.
 print_header "System User Accounts"
 awk -F':' -v "min_uid=$min_uid" -v "max_uid=$max_uid" -v "min_gid=$min_gid" -v "max_gid=$max_gid" '
     function get_user_groups(username) {
-        "id -Gn " username | getline groups
-        close("id -Gn " username)
+        command = "id -Gn " username
+        command | getline groups
+        close(command)
         return groups
     }
     !($3 >= min_uid && $3 <= max_uid && $4 >= min_gid && $4 <= max_gid) {
@@ -170,8 +171,9 @@ echo "" # Add a blank line between sections
 print_header "Normal User Accounts"
 awk -F':' -v "min_uid=$min_uid" -v "max_uid=$max_uid" -v "min_gid=$min_gid" -v "max_gid=$max_gid" '
     function get_user_groups(username) {
-        "id -Gn " username | getline groups
-        close("id -Gn " username)
+        command = "id -Gn " username
+        command | getline groups
+        close(command)
         return groups
     }
     $3 >= min_uid && $3 <= max_uid && $4 >= min_gid && $4 <= max_gid {

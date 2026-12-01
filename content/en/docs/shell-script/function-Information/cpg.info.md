@@ -59,8 +59,8 @@ by `cd`. For a folder, the destination must be an existing directory.
 
 - **Filename**: `cpg.sh`
 - **Author**: GJS (homelab-alpha)
-- **Date**: May 26, 2024
-- **Version**: 1.0
+- **Date**: December 1, 2026
+- **Version**: 1.1
 - **Description**: The script provides a function `cpg` to copy files or
   directories from a source to a destination, handling both single files and
   directories recursively.
@@ -101,7 +101,7 @@ readable and easier to work with.
 ```bash
   if [ -d "$source" ]; then
     if [ -d "$destination" ]; then
-      cp -r "$source" "$destination" && cd "$destination/$(basename "$source")" || exit
+      cp -r "$source" "$destination" && cd "$destination/$(basename "$source")" || return 1
     else
       echo "Destination is not a directory: $destination"
       return 1
@@ -118,7 +118,7 @@ directory. If both conditions are true, it uses the `cp -r` command to
 recursively copy the `source` directory to the `destination`. After the copy
 operation, it changes the current directory to the newly copied directory within
 the `destination` using the `cd` command. If the directory change fails, the
-script exits with an error.
+function returns `1`.
 
 ## Single File Copy
 
@@ -142,7 +142,7 @@ To summarize, the `cpg` function in the `cpg.sh` script:
    - If `source` is a directory and `destination` is also a directory, it copies
      `source` to `destination` recursively and changes the directory to the
      copied directory.
-   - If `destination` is not a directory, it prints an error and exits.
+   - If `destination` is not a directory, it prints an error and returns `1`.
 4. **Handles Files**: If `source` is a file, it copies the file to
    `destination`.
 

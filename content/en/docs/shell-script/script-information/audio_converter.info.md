@@ -22,7 +22,6 @@ tags:
   - audio conversion
   - shell script
   - mp3 conversion
-  - avconv
   - ffmpeg
   - audio tools
   - linux
@@ -34,7 +33,6 @@ keywords:
   - convert wma to mp3
   - shell script audio conversion
   - ffmpeg mp3 conversion
-  - avconv audio conversion
   - linux audio tools
   - command line audio converter
   - automate audio conversion
@@ -55,133 +53,92 @@ settings, and writes the results to the `mp3_converted` folder, so your
 originals stay as they are.
 
 Use it when you have a folder of mixed audio files that should all play on the
-same device. It needs `ffmpeg` for M4A files and `avconv` for MP3 and WMA files;
-many current distributions no longer ship `avconv`.
+same device. It only needs `ffmpeg`, keeps existing files in the output folder,
+and ends with an error status when a conversion fails.
 
 ## Script Metadata
 
 - **Filename**: `audio_converter.sh`
 - **Author**: GJS (homelab-alpha)
-- **Date**: May 18, 2024
-- **Version**: 1.0
+- **Date**: December 1, 2026
+- **Version**: 1.1
 - **Description**: This script converts audio files in formats such as m4a, mp3,
   and wma to MP3 format with a bitrate of 128k, a sampling rate of 44.1kHz, and
   2-channel audio.
-- **Dependencies**: `avconv`, `ffmpeg`
+- **Dependencies**: `ffmpeg`
 - **RAW Script**: [audio_converter.sh]
 
 ## Setup
 
-1. **Enable Case-Insensitive Matching**:
+The script first stops with an error when `ffmpeg` is not installed. It then
+matches file extensions without regard to case and creates the output folder
+`mp3_converted`:
 
-   ```bash
-   shopt -s nocasematch
-   ```
+```bash
+# Stop early when ffmpeg is missing
+if ! command -v ffmpeg &>/dev/null; then
+  echo "ERROR: ffmpeg is not installed."
+  exit 1
+fi
 
-   This allows the script to match file extensions without regard to case (e.g.,
-   `.MP3` and `.mp3` are treated the same).
+shopt -s nocasematch
+working_directory="./mp3_converted"
 
-2. **Define the Working Directory**:
-
-   ```bash
-   working_directory="./mp3_converted"
-   ```
-
-   This sets the directory where the converted MP3 files will be stored.
-
-3. **Check and Create the Directory**:
-   ```bash
-   if [ ! -d "$working_directory" ]; then
-     echo "Convert directory does not exist: $working_directory"
-     mkdir -p "$working_directory"
-     echo "Convert directory created: $working_directory"
-   fi
-   ```
-   This block checks if the specified directory exists. If it doesn't, it
-   creates the directory.
+# Check if the directory exists, if not, create it
+if [ ! -d "$working_directory" ]; then
+  echo "Convert directory does not exist: $working_directory"
+  mkdir -p "$working_directory" || exit 1
+  echo "Convert directory created: $working_directory"
+fi
+```
 
 ## File Conversion
 
-4. **Loop Through Files in the Current Directory**:
+Every MP3, M4A, and WMA file in the current folder is converted with the same
+settings: 128k bitrate, 44.1 kHz, two channels, and the original metadata. A
+file that already exists in the output folder is skipped.
 
-   ```bash
-   for i in *; do
-   ```
+```bash
+failed=0
 
-   This loop iterates over each file in the current directory.
+# Loop through each file in the current directory
+for i in *; do
+  case $i in
+  *.mp3 | *.m4a | *.wma)
+    # Strip the extension, whatever its case
+    output="$working_directory/${i%.*}.mp3"
 
-5. **Case Statement for File Types**:
-
-   ```bash
-   case $i in
-   *.mp3)
-   ```
-
-   This part of the script handles files based on their extensions. Let's break
-   down each case:
-   - **MP3 Files**:
-
-     ```bash
-     avconv -analyzeduration 999999999 -map_metadata 0 -i "$i" -vn -acodec libmp3lame -ac 2 -ab 128k -ar 44100 "$working_directory/$(basename "$i" .mp3).mp3"
-     echo "$i converted to MP3"
-     ```
-
-     This converts MP3 files using `avconv` with specific parameters: 128k
-     bitrate, 44.1kHz sampling rate, and 2 channels. The metadata is preserved,
-     and the output file is saved in the specified directory.
-
-   - **M4A Files**:
-
-     ```bash
-     ffmpeg -i "$i" -n -acodec libmp3lame -ab 128k "$working_directory/$(basename "$i" .m4a).mp3"
-     echo "$i converted to MP3"
-     ```
-
-     This converts M4A files using `ffmpeg` with similar settings. The `-n`
-     option prevents overwriting existing files.
-
-   - **WMA Files**:
-
-     ```bash
-     avconv -analyzeduration 999999999 -map_metadata 0 -i "$i" -vn -acodec libmp3lame -ac 2 -ab 128k -ar 44100 "$working_directory/$(basename "$i" .wma).mp3"
-     echo "$i converted to MP3"
-     ```
-
-     This converts WMA files using `avconv` with the same parameters as for MP3
-     files.
-
-   - **Unrecognized Files**:
-     ```bash
-     echo "Skipping unrecognized file: $i"
-     ```
-     If the file doesn't match any of the recognized extensions, the script
-     skips it and prints a message.
+    if [ -e "$output" ]; then
+      echo "Skipping $i: $output already exists"
+    elif ffmpeg -nostdin -n -i "./$i" -map_metadata 0 -vn -acodec libmp3lame -ac 2 -ab 128k -ar 44100 "$output"; then
+      echo "$i converted to MP3"
+    else
+      echo "ERROR: failed to convert $i"
+      failed=1
+    fi
+    ;;
+  *)
+    echo "Skipping unrecognized file: $i"
+    ;;
+  esac
+done
+```
 
 ## Cleanup
 
-6. **Disable Case-Insensitive Matching**:
+The script restores case-sensitive matching. The exit status is `1` when one or
+more files could not be converted.
 
-   ```bash
-   shopt -u nocasematch
-   ```
+```bash
+shopt -u nocasematch
 
-   This reverts the case-matching setting to its original state.
-
-7. **Exit the Script**:
-   ```bash
-   exit 0
-   ```
-   This ends the script.
+exit "$failed"
+```
 
 ## Conclusion
 
-The `audio_converter.sh` script is designed to automate the conversion of
-various audio file formats to MP3 with consistent settings. It ensures the
-converted files are stored in a designated directory, handles errors gracefully,
-and avoids overwriting existing files.
-
-This script effectively converts various audio formats to MP3 while maintaining
-the original directory structure and handling errors gracefully.
+The script gives a folder of mixed audio files one format, without changing the
+originals.
 
 [audio_converter.sh]:
   https://raw.githubusercontent.com/homelab-alpha/shell-script/main/scripts/audio_converter.sh

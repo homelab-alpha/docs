@@ -48,18 +48,17 @@ informatie hier en controleer die zo nodig. {{% /alert %}}
 
 Als je een projectmap verplaatst, wil je er meestal achteraan. De functie `mvg`
 verplaatst een bestand of map naar een bestaande map en gaat daarna de
-verplaatste map in.
+verplaatste map in, of die bestaande map als je één bestand verplaatst.
 
-Gebruik haar om mappen te ordenen zonder het pad twee keer te typen. Ze is
-bedoeld voor mappen: verplaats je één bestand, dan mislukt de laatste `cd` en
-voert de functie `exit` uit, wat je terminal kan sluiten.
+Gebruik haar om bestanden en mappen te ordenen zonder het pad twee keer te
+typen. Mislukt een stap, dan blijft je shell open.
 
 ## Scriptgegevens {#script-metadata}
 
 - **Bestandsnaam**: `mvg.sh`
 - **Auteur**: GJS (homelab-alpha)
-- **Datum**: 26 mei 2024
-- **Versie**: 1.0
+- **Datum**: 1 december 2026
+- **Versie**: 1.1
 - **Beschrijving**: dit script verplaatst een bestand of map naar een opgegeven
   doel en gaat daarna naar de doelmap.
 - **RAW-script**: [mvg.sh]
@@ -118,47 +117,26 @@ geen map, dan toont het een foutmelding en stopt de functie met status `1`.
 ### Verplaatsen en naar de map gaan {#move-and-enter-directory}
 
 ```bash
-mv "$source" "$destination" && cd "$destination/$(basename "$source")" || exit
-```
+# Move the source
+local name
+name=$(basename "$source")
+mv "$source" "$destination" || return 1
 
-Slagen beide controles, dan verplaatst het script de bron met `mv` naar het
-doel. Daarna probeert het met `cd` naar de nieuwe locatie van de verplaatste
-bron te gaan. Mislukt een van deze commando's, dan stopt het script.
-
-## Beheer van de scriptgegevens {#script-metadata-management}
-
-Het script kan ook een beschrijving en een gebruiksvoorbeeld aan zichzelf
-toevoegen als die ontbreken.
-
-### Beschrijving toevoegen {#add-description}
-
-```bash
-description=$(grep -c "# Description:" "$0")
-if [ "$description" -eq 0 ]; then
-  sed -i '2i# Description: This script moves a file or directory to a specified destination and then enters the destination directory.' "$0"
+# Enter the moved directory, or the destination directory for a file
+if [ -d "$destination/$name" ]; then
+  cd "$destination/$name" || return 1
+else
+  cd "$destination" || return 1
 fi
 ```
 
-Het controleert met `grep` of de regel met de beschrijving in het script staat.
-Zo niet, dan voegt het de beschrijving met `sed` in na de tweede regel.
-
-### Gebruiksvoorbeeld toevoegen {#add-usage-example}
-
-```bash
-usage_example=$(grep -c "# Example usage:" "$0")
-if [ "$usage_example" -eq 0 ]; then
-  sed -i '4i# Example usage: ./mvg.sh source_file.txt destination_directory/' "$0"
-fi
-```
-
-Het controleert met `grep` of de regel met het gebruiksvoorbeeld in het script
-staat. Zo niet, dan voegt het het voorbeeld met `sed` in na de vierde regel.
+Slagen beide controles, dan verplaatst de functie de bron met `mv`. Daarna gaat
+ze de verplaatste map in, of de doelmap bij één bestand. Mislukt een stap, dan
+geeft ze `1` terug.
 
 ## Conclusie {#conclusion}
 
-Dit script is een handig hulpmiddel om bestanden of mappen naar een nieuwe
-locatie te verplaatsen en de werkmap mee te laten gaan, terwijl het ook zijn
-eigen documentatie bijhoudt.
+De functie combineert verplaatsen en van map wisselen in één commando.
 
 [mvg.sh]:
   https://raw.githubusercontent.com/homelab-alpha/shell-script/main/functions/mvg.sh
