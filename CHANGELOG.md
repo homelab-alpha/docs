@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-01
+
 ### Changed
 
 - docs: record the Kairos card checks [87ff4d6](https://github.com/homelab-alpha/docs/commit/87ff4d64552b083cda9de9349586f890afce40b7) by [@homelab-alpha](https://github.com/homelab-alpha)
