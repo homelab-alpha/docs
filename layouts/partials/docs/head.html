@@ -47,6 +47,7 @@
     {{ block "favicon" . }}{{ partialCached (printf "%s/%s" ($.Scratch.Get "pathName") "head/favicon.html") . }}{{ end }}
     {{- partial (printf "%s/%s" ($.Scratch.Get "pathName") "head/opengraph") . }}
     {{- partial (printf "%s/%s" ($.Scratch.Get "pathName") "head/twitter_cards") . }}
+    {{- partial "schema.html" . }}
     <!-- Dark Mode -->
     {{ if eq .Site.Params.docs.darkMode true -}}
         {{- /* Inline before the first paint; its hash is in the CSP (csp.html). */}}
