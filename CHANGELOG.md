@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-01
+
 ### Added
 
 - feat(seo): add canonical and link preview bots [13ad46c](https://github.com/homelab-alpha/docs/commit/13ad46c9db36365ce356598e8435f529768d8b39) by [@homelab-alpha](https://github.com/homelab-alpha)
