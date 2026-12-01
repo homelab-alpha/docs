@@ -1,3 +1,9 @@
+{{- /*
+  katex shortcode: math in TeX, rendered in the browser by KaTeX. The page needs
+  "katex: true" in its front matter. A block starts with $$; anything else is
+  passed on as is, for inline math such as \(a^2\). The e-reader version is
+  katex.ereader.html.
+*/ -}}
 {{- $inner := trim .Inner "\r\n" }}
 {{- if hasPrefix $inner "$$" }}
   <div class="equation leqno" >
