@@ -166,9 +166,10 @@ The site is in English at `/` and in Dutch at `/nl/`
 - Pages: a Dutch page goes in `content/nl/`, at the same path as the English
   page in `content/en/`, so the language menu links the two.
 - URLs: set with `url:` in the front matter. Dutch pages have Dutch URL paths;
-  product, command, and script names stay as they are. Links in Dutch pages use
-  the Dutch paths. When a URL changes, add the old one to `aliases`, which
-  creates a redirect page.
+  product, command, and script names stay as they are. When a URL changes, add
+  the old one to `aliases`, which creates a redirect page.
+- Links between pages: a relative path to the Markdown file, for example
+  `../license.md`. It works on GitHub, and Hugo turns it into the page URL.
 
 When an English page changes, update the Dutch page as well. This includes the
 pages in `script-information/`, which show the text of the scripts.
