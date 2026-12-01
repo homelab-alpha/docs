@@ -48,6 +48,12 @@ body {
   text-wrap: pretty;
 }
 
+// A long word (a URL or a key such as com.docker.network.bridge.name) breaks
+// instead of making the page scroll sideways (WCAG 1.4.10).
+.docs-content .main-content {
+  overflow-wrap: break-word;
+}
+
 // Title hierarchy: Large Title 40, Title 1 28, Title 2 22, Title 3 20, and
 // Headline 17 (semibold).
 .docs-content .content-title {

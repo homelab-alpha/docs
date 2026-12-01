@@ -211,6 +211,50 @@ jobs:
           echo "::notice title=CSP Check::✅ Every page matches its Content Security Policy"
           echo "::endgroup::"
 
+      - name: 🟢 Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: package.json
+          cache: npm
+
+      - name: ♿ Check accessibility
+        id: a11y
+        env:
+          HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
+          HUGO_ENVIRONMENT: production
+          TZ: Europe/Amsterdam
+          SITE_DIR: ${{ runner.temp }}/a11y_site
+        run: |
+          set -Eeuo pipefail
+          echo "::group::♿ Accessibility (axe-core)"
+
+          # The dev tooling from the lockfile, with install scripts off.
+          npm ci --ignore-scripts
+
+          # The test pages (tests/helpers/config.mjs) are built again with the base URL of the local test
+          # server, so the server serves their styles and scripts.
+          hugo --gc --minify --quiet --baseURL http://localhost:8765/ -d "${SITE_DIR}"
+
+          # npm does not download a browser; the runner has Chrome.
+          CHROMIUM_PATH="$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)"
+          if [[ -z "${CHROMIUM_PATH}" ]]; then
+            echo "::error title=Accessibility Check::❌ No Chrome or Chromium on the runner"
+            echo "::endgroup::"
+            exit 1
+          fi
+          export CHROMIUM_PATH
+
+          # axe-core, the WCAG 2.2 A and AA rules, light and dark, desktop and smartphone (tests/a11y.mjs).
+          # A page with a violation is not deployed.
+          if ! npm run test:a11y; then
+            echo "::error title=Accessibility Check Failed::❌ axe-core found WCAG violations on a test page"
+            echo "::endgroup::"
+            exit 1
+          fi
+
+          echo "::notice title=Accessibility Check::✅ No WCAG violations on the test pages"
+          echo "::endgroup::"
+
       - name: 📤 Upload artifact
         id: upload
         if: env.DRY_RUN != 'true'
@@ -223,6 +267,7 @@ jobs:
         env:
           BUILD_STATUS: ${{ steps.hugo_build.outcome == 'success' && '✅ Success' || '❌ Failed' }}
           CSP_STATUS: ${{ steps.csp.outcome == 'success' && '✅ Passed' || '❌ Failed' }}
+          A11Y_STATUS: ${{ steps.a11y.outcome == 'success' && '✅ Passed' || '❌ Failed' }}
           SASS_STATUS: ${{ steps.dart_sass.outcome == 'success' && '✅ Success' || '❌ Failed' }}
           UPLOAD_STATUS: ${{ steps.upload.outcome == 'success' && '✅ Uploaded' || '⏭️ Skipped' }}
           STEP_PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
@@ -242,6 +287,7 @@ jobs:
           | 🎨 Dart Sass Install | $SASS_STATUS   |
           | 🔨 Hugo Compilation  | $BUILD_STATUS  |
           | 🛡️ CSP Check         | $CSP_STATUS    |
+          | ♿ Accessibility     | $A11Y_STATUS   |
           | 📤 Artifact Upload   | $UPLOAD_STATUS |
 
           ### ⚙️ Runtime Configuration

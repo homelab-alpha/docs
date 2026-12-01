@@ -44,11 +44,11 @@ toc: true
 katex: true
 ---
 
-# Markdown Alerts
+## Markdown Alerts
 
 Various alert notification styles:
 
-## Note
+### Note
 
 Syntax:
 
@@ -63,7 +63,7 @@ Output:
 > [!NOTE]
 > Useful information that users should know, even when skimming content.
 
-## Tip
+### Tip
 
 Syntax:
 
@@ -78,7 +78,7 @@ Output:
 > [!TIP]
 > Helpful advice for doing things better or more easily.
 
-## Important
+### Important
 
 Syntax:
 
@@ -93,7 +93,7 @@ Output:
 > [!IMPORTANT]
 > Key information users need to know to achieve their goal.
 
-## Warning
+### Warning
 
 Syntax:
 
@@ -108,7 +108,7 @@ Output:
 > [!WARNING]
 > Urgent info that needs immediate user attention to avoid problems.
 
-## Caution
+### Caution
 
 Syntax:
 
@@ -123,7 +123,7 @@ Output:
 > [!CAUTION]
 > Advises about risks or negative outcomes of certain actions.
 
-## Note
+### Note
 
 Syntax:
 
@@ -137,7 +137,7 @@ Output:
 > **Note**\
 > This is a note
 
-# Markdown Images
+## Markdown Images
 
 Syntax:
 
@@ -149,7 +149,7 @@ Output:
 
 ![Redis](https://res.cloudinary.com/qunux/image/upload/v1643320066/isometric_redis_proxy_icon_nmf5dm.webp)
 
-# Markdown Headings
+## Markdown Headings
 
 # Heading \<h1\>
 
@@ -271,7 +271,7 @@ Output:
 
 1. ###### Heading
 
-# Shortcode Alerts
+## Shortcode Alerts
 
 {{% alert context="danger" %}}
 This only applies to Homelab-Alpha website

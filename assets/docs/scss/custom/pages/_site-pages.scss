@@ -78,6 +78,12 @@
   align-items: center;
   min-height: 44px;
   padding: 0 10px;
+
+  // Very narrow screens: less padding, so the header fits in 320 px (WCAG
+  // 1.4.10).
+  @media (max-width: 399.98px) {
+    padding: 0 6px;
+  }
   border-radius: 8px;
   color: var(--color-fg-muted);
   font-size: 0.9375rem;

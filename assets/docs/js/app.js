@@ -155,6 +155,41 @@ if (!window.matchMedia("(min-width: 1024px)").matches) {
   }
 }
 
+// Keyboard use of the menu on narrow screens (WCAG 2.4.3, 2.4.11): opening it
+// moves the focus to the current page in it, and it closes when the focus moves
+// to the dimmed page behind it. mobile-bar.js keeps aria-expanded in step and
+// closes the menu on Escape.
+(() => {
+  const toggle = document.getElementById("close-sidebar");
+  const sidebar = document.getElementById("sidebar");
+  const pageWrapper = document.querySelector(".page-wrapper");
+  if (!toggle || !sidebar || !pageWrapper) return;
+  const narrow = window.matchMedia("(max-width: 1024px)");
+  const isOpen = () => narrow.matches && !pageWrapper.classList.contains("toggled");
+
+  toggle.addEventListener("click", () => {
+    if (!isOpen()) return;
+    const target =
+      sidebar.querySelector('.sidebar-menu a[aria-current="page"]') ||
+      sidebar.querySelector(".sidebar-menu a[href], .sidebar-menu button");
+    if (!target) return;
+    // The menu becomes visible after its class changes (also with Reduce Motion,
+    // where the transition is very short), so try for a few frames.
+    let frames = 0;
+    const focus = () => {
+      target.focus();
+      if (document.activeElement !== target && isOpen() && ++frames < 30) requestAnimationFrame(focus);
+    };
+    requestAnimationFrame(focus);
+  });
+
+  document.addEventListener("focusin", (event) => {
+    if (isOpen() && !sidebar.contains(event.target) && !toggle.contains(event.target)) {
+      pageWrapper.classList.add("toggled");
+    }
+  });
+})();
+
 // Clickable Menu
 if (document.getElementById("navigation")) {
   var elements = document.getElementById("navigation").getElementsByTagName("a");

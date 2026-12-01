@@ -158,8 +158,9 @@ Only results on real devices count as verified.
 
 The scripts are in `tests/` (see `tests/README.md`) and run with npm:
 `test:links`, `test:a11y`, `test:screenshots`, and `test:lighthouse`. They are
-development tools and do not run in CI. They use three new dev dependencies with
-exact versions: `playwright-core` (drives Chromium), `axe-core` (the WCAG
+development tools and do not run in CI, except `test:a11y`, which the Build &
+Deploy workflow runs since December 1, 2026. They use three new dev dependencies
+with exact versions: `playwright-core` (drives Chromium), `axe-core` (the WCAG
 rules), and `lighthouse` (the scores). npm does not download a browser; the
 tests use an installed Chrome or Chromium (`CHROMIUM_PATH`).
 

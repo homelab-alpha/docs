@@ -39,6 +39,7 @@
         </button>
     </figcaption>
     <div class="code-block-body" tabindex="0" role="region" aria-label="{{ $label }} {{ i18n "code" | default "code" }}">
-        {{ transform.Highlight .code $lexer $options }}
+        {{- /* Chroma makes the pre focusable; the region above is the one that scrolls, so it is the only stop. */ -}}
+        {{ transform.Highlight .code $lexer $options | replaceRE `<pre tabindex="0"` "<pre" | safeHTML }}
     </div>
 </figure>

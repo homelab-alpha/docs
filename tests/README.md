@@ -3,8 +3,10 @@
 Development tests for the built site: links, accessibility, screenshots, and
 Lighthouse. They belong to the test plan in
 [`.github/docs/new_site_design_plan.md`](../.github/docs/new_site_design_plan.md).
-They do not run in CI, except the CSP check (`.github/scripts/check_csp.py`),
-which the Build & Deploy workflow runs on every build.
+They do not run in CI, except the CSP check (`.github/scripts/check_csp.py`) and
+the accessibility check (`npm run test:a11y`), which the Build & Deploy workflow
+runs on every build. For the accessibility check it builds the site a second
+time with the base URL of the test server and uses the Chrome of the runner.
 
 ## Requirements
 
