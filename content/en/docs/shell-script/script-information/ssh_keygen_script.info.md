@@ -58,8 +58,8 @@ RSA.
 
 - **Filename**: `ssh_keygen_script.sh`
 - **Author**: GJS (homelab-alpha)
-- **Date**: December 07, 2024
-- **Version**: 1.0.1
+- **Date**: December 1, 2026
+- **Version**: 1.0.2
 - **Description**: This script automates the generation and conversion of SSH
   key pairs for secure communication. It supports both `ed25519` and `RSA` key
   types, allowing users to specify the desired key type, filename for the key
@@ -166,11 +166,11 @@ RSA.
    ```
 
 3. **Check Required Software**: Ensures required software (`ssh-keygen` and
-   `putty`) are installed. Exits with an error if any are missing.
+   `puttygen`) are installed. Exits with an error if any are missing.
 
    ```sh
    check_required_software() {
-     local software_list=("ssh-keygen" "putty")
+     local software_list=("ssh-keygen" "puttygen")
      local missing_software=()
 
      for software in "${software_list[@]}"; do

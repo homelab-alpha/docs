@@ -61,8 +61,8 @@ Gebruik haar in je dagelijkse werk in de shell, waar je anders `cp -r` en daarna
 
 - **Bestandsnaam**: `cpg.sh`
 - **Auteur**: GJS (homelab-alpha)
-- **Datum**: 26 mei 2024
-- **Versie**: 1.0
+- **Datum**: 1 december 2026
+- **Versie**: 1.1
 - **Beschrijving**: het script biedt de functie `cpg` om bestanden of mappen van
   een bron naar een doel te kopiëren; losse bestanden en mappen, recursief.
 - **RAW-script**: [cpg.sh]
@@ -102,7 +102,7 @@ mee te werken.
 ```bash
   if [ -d "$source" ]; then
     if [ -d "$destination" ]; then
-      cp -r "$source" "$destination" && cd "$destination/$(basename "$source")" || exit
+      cp -r "$source" "$destination" && cd "$destination/$(basename "$source")" || return 1
     else
       echo "Destination is not a directory: $destination"
       return 1
@@ -117,7 +117,8 @@ Daarna controleert het script met de vlag `-d` of `source` een map is. Is
 `source` een map, dan controleert het of `destination` ook een map is. Klopt dat
 allebei, dan kopieert het de map `source` recursief naar `destination` met
 `cp -r`. Na het kopiëren gaat het met `cd` naar de zojuist gekopieerde map in
-`destination`. Mislukt dat, dan stopt het script met een fout.
+`destination`. Mislukt dat, dan geeft de functie `1` terug en blijft je shell
+open.
 
 ## Een los bestand kopiëren {#single-file-copy}
 
@@ -141,7 +142,7 @@ Samengevat doet de functie `cpg` in het script `cpg.sh` het volgende:
 3. **Verwerkt mappen**:
    - Zijn `source` en `destination` allebei mappen, dan kopieert ze `source`
      recursief naar `destination` en gaat ze naar de gekopieerde map.
-   - Is `destination` geen map, dan toont ze een fout en stopt ze.
+   - Is `destination` geen map, dan toont ze een fout en geeft ze `1` terug.
 4. **Verwerkt bestanden**: is `source` een bestand, dan kopieert ze het bestand
    naar `destination`.
 

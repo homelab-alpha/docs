@@ -54,8 +54,8 @@ exists, the function reports that and does nothing.
 
 - **Filename**: `mkdirg.sh`
 - **Author**: GJS (homelab-alpha)
-- **Date**: May 26, 2024
-- **Version**: 1.0
+- **Date**: December 1, 2026
+- **Version**: 1.1
 - **Description**: This script creates a directory if it doesn't exist and
   navigates into it.
 - **RAW Script**: [mkdirg.sh]
@@ -113,48 +113,17 @@ If the directory does not exist, it creates the directory and navigates into it:
 
 ```bash
   # Create the directory and navigate into it
-  mkdir -p "$directory_name" && cd "$directory_name" || exit
+  mkdir -p "$directory_name" && cd "$directory_name" || return 1
 }
 ```
 
-The `mkdir -p` command ensures that any necessary parent directories are
-created. The `&& cd "$directory_name"` part ensures that the script only changes
-the directory if the creation is successful. The `|| exit` part ensures the
-script exits if the `cd` command fails.
-
-## Script Metadata Checks and Updates
-
-The script includes a mechanism to check if certain comments are present and
-adds them if they are missing:
-
-```bash
-# Check if Description is present in the script, add if not
-grep -q "# Description:" "$0" || sed -i '2i# Description:' "$0"
-
-# Check if Usage Example is present in the script, add if not
-grep -q "# Usage Example:" "$0" || sed -i '/# Description/a# Usage Example:' "$0"
-```
-
-These lines use `grep` to search for specific comments in the script and `sed`
-to insert them if they are not found.
-
-## Displaying the Script
-
-Finally, the script prints its own contents:
-
-```bash
-# Show the entire script with improvements
-cat "$0"
-```
-
-This part uses `cat` to display the script, potentially useful for reviewing the
-current state of the script after any modifications.
+The `mkdir -p` command also creates missing parent directories. The function
+changes the directory only when that succeeds. When a step fails, it returns `1`
+and your shell stays open.
 
 ## Conclusion
 
-Overall, the `mkdirg.sh` script is a useful tool for creating directories and
-navigating into them while also ensuring that necessary metadata is present in
-the script itself.
+The function creates a directory and enters it in one command.
 
 [mkdirg.sh]:
   https://raw.githubusercontent.com/homelab-alpha/shell-script/main/functions/mkdirg.sh

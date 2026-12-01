@@ -46,18 +46,17 @@ information here with caution and verify it if necessary. {{% /alert %}}
 
 When you move a project folder, you usually want to follow it. The `mvg`
 function moves a file or folder to an existing directory and then changes into
-the moved folder.
+the moved folder, or into that directory when you move a single file.
 
-Use it to reorganize folders without typing the path twice. It is meant for
-folders: when you move a single file, the final `cd` fails and the function runs
-`exit`, which can close your terminal.
+Use it to reorganize files and folders without typing the path twice. When a
+step fails, your shell stays open.
 
 ## Script Metadata
 
 - **Filename**: `mvg.sh`
 - **Author**: GJS (homelab-alpha)
-- **Date**: May 26, 2024
-- **Version**: 1.0
+- **Date**: December 1, 2026
+- **Version**: 1.1
 - **Description**: This script moves a file or directory to a specified
   destination and then enters the destination directory.
 - **RAW Script**: [mvg.sh]
@@ -118,47 +117,26 @@ function with a status of `1`.
 ### Move and Enter Directory
 
 ```bash
-mv "$source" "$destination" && cd "$destination/$(basename "$source")" || exit
-```
+# Move the source
+local name
+name=$(basename "$source")
+mv "$source" "$destination" || return 1
 
-If both checks pass, the script moves the source to the destination using the
-`mv` command. Then, it tries to change the directory to the new location of the
-moved source using `cd`. If either of these commands fails, it exits the script.
-
-## Script Metadata Management
-
-The script also includes functionality to add metadata descriptions and usage
-examples if they are missing from the script.
-
-### Add Description
-
-```bash
-description=$(grep -c "# Description:" "$0")
-if [ "$description" -eq 0 ]; then
-  sed -i '2i# Description: This script moves a file or directory to a specified destination and then enters the destination directory.' "$0"
+# Enter the moved directory, or the destination directory for a file
+if [ -d "$destination/$name" ]; then
+  cd "$destination/$name" || return 1
+else
+  cd "$destination" || return 1
 fi
 ```
 
-It checks if the description line is present in the script using `grep`. If not,
-it inserts the description after the second line using `sed`.
-
-### Add Usage Example
-
-```bash
-usage_example=$(grep -c "# Example usage:" "$0")
-if [ "$usage_example" -eq 0 ]; then
-  sed -i '4i# Example usage: ./mvg.sh source_file.txt destination_directory/' "$0"
-fi
-```
-
-It checks if the usage example line is present in the script using `grep`. If
-not, it inserts the usage example after the fourth line using `sed`.
+If both checks pass, the function moves the source with `mv`. It then enters the
+moved folder, or the destination directory for a single file. When a step fails,
+it returns `1`.
 
 ## Conclusion
 
-This script is a useful tool for moving files or directories to a new location
-and ensuring the working directory is updated to the new location, while also
-maintaining its own documentation.
+The function combines moving and changing directory in one command.
 
 [mvg.sh]:
   https://raw.githubusercontent.com/homelab-alpha/shell-script/main/functions/mvg.sh

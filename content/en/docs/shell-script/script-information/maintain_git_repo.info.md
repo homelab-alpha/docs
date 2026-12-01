@@ -44,112 +44,110 @@ Sometimes a repository should start over with a clean history, for example after
 an import from another system. This script replaces the history of the `main`
 branch with a single new commit and force-pushes it to `origin`.
 
-Use it only when you are sure that the old history may disappear. It does not
-ask for confirmation, and others who cloned the repository have to clone it
-again. Make a backup first, for example with `git clone --mirror`.
+Use it only when you are sure that the old history may disappear. It asks you to
+type `yes` first, and others who cloned the repository have to clone it again.
+Make a backup first, for example with `git clone --mirror`.
 
 ## Script Metadata
 
 - **Filename**: `maintain_git_repo.sh`
 - **Author**: GJS (homelab-alpha)
-- **Date**: May 18, 2024
-- **Version**: 1.0
-- **Description**: The script automates the process of cleaning up a Git
-  repository by removing unnecessary files and resetting the commit history.
-  This helps in organizing the repository and reducing its size.
+- **Date**: December 1, 2026
+- **Version**: 1.1
+- **Description**: The script replaces the history of `main` with a single
+  commit and force-pushes it, after you confirm.
 - **RAW Script**: [maintain_git_repo.sh]
 
 ## Description
 
-The script is designed to streamline the process of cleaning up a Git
-repository. It creates a new branch without the previous commit history, adds
-all files to this new branch, and then replaces the old main branch with this
-new clean branch. The result is a repository with a single, clean commit, which
-can help in managing the repository more effectively.
+The script creates a branch without history, commits all files to it, replaces
+`main` with that branch, and force-pushes it to `origin`.
 
-## Create a New Branch Without History
+## Checks Before Anything Changes
 
-```sh
+The script stops at the first command that fails. It also stops when you are not
+in a repository, when `origin` or `main` is missing, or when `cleaned-history`
+already exists.
+
+```bash
+# Stop at the first command that fails
+set -euo pipefail
+
+# Check that everything the script needs is there before changing anything
+if ! repository=$(git rev-parse --show-toplevel 2>/dev/null); then
+  echo "ERROR: this is not a Git repository." >&2
+  exit 1
+fi
+if ! remote_url=$(git remote get-url origin 2>/dev/null); then
+  echo "ERROR: the remote \"origin\" does not exist." >&2
+  exit 1
+fi
+if ! git show-ref --verify --quiet refs/heads/main; then
+  echo "ERROR: the local branch \"main\" does not exist." >&2
+  exit 1
+fi
+if git show-ref --verify --quiet refs/heads/cleaned-history; then
+  echo "ERROR: the branch \"cleaned-history\" already exists." >&2
+  exit 1
+fi
+```
+
+## Confirmation
+
+It shows the repository and the remote, and continues only when you type `yes`.
+
+```bash
+# Ask for confirmation, because this cannot be undone on the remote
+echo "Repository: $repository"
+echo "Remote:     $remote_url"
+echo
+echo "This replaces the history of \"main\" with one commit and force-pushes it."
+echo "All files that are not ignored go into that commit, also uncommitted ones."
+read -r -p "Type \"yes\" to continue: " answer || answer=""
+if [ "$answer" != "yes" ]; then
+  echo "Aborted. Nothing was changed."
+  exit 1
+fi
+```
+
+## Rewrite the History
+
+All files that are not ignored go into the new commit, also changes that you had
+not committed yet.
+
+```bash
+# Create a new branch named "cleaned-history" without commit history
 git checkout --orphan cleaned-history
-```
 
-This command creates a new branch called `cleaned-history` without any commit
-history. This is useful for starting fresh without bringing over the old commit
-history.
-
-## Add All Files to the Staging Area
-
-```sh
+# Add all files to the staging area
 git add -A
-```
 
-This command stages all files in the repository, preparing them for the next
-commit.
+# Make an initial commit with all files
+git commit -m "maintenance: New start, a clean history"
 
-## Make an Initial Commit
-
-```sh
-git commit -am "maintenance: New start, a clean history"
-```
-
-This commits all staged files with a message indicating that this is a
-maintenance action to start with a clean history.
-
-## Delete the Old `main` Branch
-
-```sh
+# Delete the old "main" branch
 git branch -D main
-```
 
-This command deletes the old `main` branch. This step is necessary to replace
-the old branch with the new one.
-
-## Rename the Current Branch to `main`
-
-```sh
+# Rename the current branch to "main"
 git branch -m main
-```
 
-This renames the current branch (previously `cleaned-history`) to `main`, making
-it the new main branch of the repository.
-
-## Push the New `main` Branch to the Remote Repository
-
-```sh
+# Push the new "main" branch to the remote repository, forcing if necessary
 git push -f origin main
-```
 
-This forcefully pushes the new `main` branch to the remote repository, replacing
-the old `main` branch. The `-f` (force) option is necessary because the
-histories of the branches do not match.
-
-## Close the Terminal
-
-```sh
 exit 0
 ```
 
-This command closes the terminal session. The script ends here.
-
 ## Example Usage
 
-Suppose you have a Git repository with accumulated unnecessary files or a messy
-commit history. You can use this script to clean up the repository and start
-fresh. Here’s how you would use it:
-
-1. Navigate to your Git repository directory.
-2. Execute the script by running `./maintain_git_repo.sh`.
-3. Review the changes to ensure everything is as expected.
-4. Push the changes to your remote repository.
-5. Inform your team members about the maintenance activity to avoid any
-   conflicts or misunderstandings.
+1. Make a backup with `git clone --mirror`.
+2. Go to the repository and run `./maintain_git_repo.sh`.
+3. Check the repository and remote, then type `yes`.
+4. Tell your team members to clone the repository again.
 
 ## Conclusion
 
-This script provides an efficient way to clean up a Git repository by resetting
-its history and organizing its structure. It is particularly useful for
-maintaining a clear and concise project history, which can enhance collaboration
-and project management.
+The script gives a repository a fresh start. The old history cannot be brought
+back from the remote, so keep your backup.
 
 [maintain_git_repo.sh]:
   https://raw.githubusercontent.com/homelab-alpha/shell-script/main/scripts/maintain_git_repo.sh
