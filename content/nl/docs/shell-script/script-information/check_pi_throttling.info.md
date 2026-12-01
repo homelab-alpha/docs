@@ -54,8 +54,8 @@ binnen veilige grenzen werkt.
 
 - **Bestandsnaam**: `check_pi_throttling.sh`
 - **Auteur**: GJS (homelab-alpha)
-- **Datum**: 18 mei 2024
-- **Versie**: 1.0
+- **Datum**: 1 december 2026
+- **Versie**: 1.1
 - **Beschrijving**: dit script controleert met het hulpmiddel `vcgencmd` of een
   Raspberry Pi wordt afgeknepen.
 - **RAW-script**: [check_pi_throttling.sh]
@@ -95,14 +95,22 @@ Deze bepalen met `tput` de kleurcodes voor de uitvoer, zodat die beter leesbaar
 is:
 
 ```bash
-GREEN=$(tput setaf 2)
-RED=$(tput setaf 1)
-NC=$(tput sgr0)
+# Empty when NO_COLOR is set (https://no-color.org)
+if [[ -n "${NO_COLOR:-}" ]]; then
+  GREEN="" RED="" NC=""
+else
+  GREEN=$(tput setaf 2)
+  RED=$(tput setaf 1)
+  NC=$(tput sgr0)
+fi
 ```
 
 - `GREEN`: maakt de tekst groen.
 - `RED`: maakt de tekst rood.
 - `NC`: zet de tekstkleur terug naar de standaard.
+
+Is de omgevingsvariabele `NO_COLOR` gezet, dan zijn alle drie leeg en heeft de
+uitvoer geen kleuren.
 
 ## Uitvoerteksten {#output-strings}
 
@@ -153,44 +161,46 @@ heeft gespeeld:
 ```bash
 echo "Undervolted:"
 echo -n "Now: "
-((STATUS & UNDERVOLTED != 0)) && echo "${BAD}" || echo "${GOOD}"
+(((STATUS & UNDERVOLTED) != 0)) && echo "${BAD}" || echo "${GOOD}"
 echo -n "Run: "
-((STATUS & HAS_UNDERVOLTED != 0)) && echo "${BAD}" || echo "${GOOD}"
+(((STATUS & HAS_UNDERVOLTED) != 0)) && echo "${BAD}" || echo "${GOOD}"
 echo ""
 
 echo "Throttled:"
 echo -n "Now: "
-((STATUS & THROTTLED != 0)) && echo "${BAD}" || echo "${GOOD}"
+(((STATUS & THROTTLED) != 0)) && echo "${BAD}" || echo "${GOOD}"
 echo -n "Run: "
-((STATUS & HAS_THROTTLED != 0)) && echo "${BAD}" || echo "${GOOD}"
+(((STATUS & HAS_THROTTLED) != 0)) && echo "${BAD}" || echo "${GOOD}"
 echo ""
 
 echo "Frequency Capped:"
 echo -n "Now: "
-((STATUS & CAPPED != 0)) && echo "${BAD}" || echo "${GOOD}"
+(((STATUS & CAPPED) != 0)) && echo "${BAD}" || echo "${GOOD}"
 echo -n "Run: "
-((STATUS & HAS_CAPPED != 0)) && echo "${BAD}" || echo "${GOOD}"
+(((STATUS & HAS_CAPPED) != 0)) && echo "${BAD}" || echo "${GOOD}"
 echo ""
 
 echo "Softlimit:"
 echo -n "Now: "
-((STATUS & SOFT_TEMPLIMIT != 0)) && echo "${BAD}" || echo "${GOOD}"
+(((STATUS & SOFT_TEMPLIMIT) != 0)) && echo "${BAD}" || echo "${GOOD}"
 echo -n "Run: "
-((STATUS & HAS_SOFT_TEMPLIMIT != 0)) && echo "${BAD}" || echo "${GOOD}"
+(((STATUS & HAS_SOFT_TEMPLIMIT) != 0)) && echo "${BAD}" || echo "${GOOD}"
 echo ""
 ```
+
+De binnenste haakjes zijn nodig: in Bash gaat `!=` vóór `&`.
 
 Voor elke situatie (Undervolted, Throttled, Frequency Capped en Softlimit):
 
 1. **Huidige status**:
    - `echo -n "Now: "`: toont "Now: " zonder nieuwe regel.
-   - `((STATUS & CONDITION != 0)) && echo "${BAD}" || echo "${GOOD}"`:
+   - `(((STATUS & CONDITION) != 0)) && echo "${BAD}" || echo "${GOOD}"`:
      controleert of de situatie nu speelt en toont dan "YES" (in rood), anders
      "NO" (in groen).
 
 2. **Eerdere status**:
    - `echo -n "Run: "`: toont "Run: " zonder nieuwe regel.
-   - `((STATUS & HAS_CONDITION != 0)) && echo "${BAD}" || echo "${GOOD}"`:
+   - `(((STATUS & HAS_CONDITION) != 0)) && echo "${BAD}" || echo "${GOOD}"`:
      controleert of de situatie ooit heeft gespeeld en toont dan "YES" (in
      rood), anders "NO" (in groen).
 
