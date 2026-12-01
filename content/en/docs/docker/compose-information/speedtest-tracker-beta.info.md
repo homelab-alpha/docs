@@ -1,5 +1,6 @@
 ---
-title: "speedtest-tracker-beta.info"
+title: "Speedtest Tracker Beta with Docker Compose"
+linkTitle: "speedtest-tracker-beta.info"
 description:
   "This file deploys the Speedtest Tracker Beta with a MariaDB database. It uses
   the `alexjustesen` image, its own network, and ports 80 and 443."
@@ -42,9 +43,13 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this `compose.yml` file does in detail. This file deploys
-the Speedtest Tracker Beta with a MariaDB database. It uses the `alexjustesen`
-image, its own network, and ports 80 and 443.
+Speedtest Tracker measures your internet connection on a schedule and keeps the
+history. This `compose.yml` is a separate test setup with the `alexjustesen`
+image and a MariaDB database.
+
+Use it to try a version next to your normal installation. It stores data under
+`testing`, has its own network, and publishes ports 80 and 443, which must be
+free on the host.
 
 Here's a detailed explanation:
 

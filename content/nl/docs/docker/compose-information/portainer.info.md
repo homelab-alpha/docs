@@ -1,5 +1,6 @@
 ---
-title: "portainer.info"
+title: "Portainer Business Edition met Docker Compose"
+linkTitle: "portainer.info"
 description:
   "Rol Portainer uit om Docker-omgevingen te beheren. Met de configuratie van
   een eigen Docker-netwerk en de service Portainer, voor een goede en veilige
@@ -47,9 +48,13 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit bestand `compose.yml` doet. Het bestand
-stelt services in en rolt ze uit met Docker Compose; het zet een instantie van
-Portainer op om Docker-omgevingen te beheren.
+Portainer is een webinterface om containers, images, netwerken en stacks te
+beheren. Dit `compose.yml` gebruikt het image van de Business Edition
+(`portainer-ee`).
+
+Gebruik het om Docker vanuit de browser te beheren op poort 9443; poort 8000 is
+voor Edge-agents. Portainer koppelt de Docker-socket, dus wie kan inloggen,
+beheert Docker op deze host.
 
 Hier volgt een uitgebreide uitleg:
 

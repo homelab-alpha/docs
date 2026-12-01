@@ -1,5 +1,6 @@
 ---
-title: "haproxy.info"
+title: "HAProxy met Docker Compose"
+linkTitle: "haproxy.info"
 description:
   "Rol HAProxy uit met Docker Compose, een snelle load balancer voor TCP/HTTP.
   Deze gids behandelt een eigen netwerk, de configuratie van de service, het
@@ -53,8 +54,12 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit bestand `compose.yml` doet om HAProxy uit te
-rollen, een betrouwbare, snelle load balancer voor TCP/HTTP.
+HAProxy is een load balancer en reverse proxy voor TCP en HTTP. Het ontvangt
+inkomende verbindingen en geeft ze door aan de servers erachter.
+
+Gebruik dit `compose.yml` als je meerdere diensten achter één ingang wilt
+zetten. Je eigen `haproxy.cfg` en certificaten worden vanaf de host gekoppeld,
+en de statistiekenpagina staat op poort 8404.
 
 Hier volgt een uitgebreide uitleg:
 

@@ -1,5 +1,6 @@
 ---
-title: "adguard-home.info"
+title: "AdGuard Home with Docker Compose"
+linkTitle: "adguard-home.info"
 description:
   "Deploy AdGuard Home, a network-wide software for blocking ads and tracking,
   using Docker Compose. This guide covers custom network settings, service
@@ -44,9 +45,13 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this `compose.yml` file does in detail for deploying
-AdGuard Home, a network-wide software for blocking ads and tracking, with Docker
-Compose.
+AdGuard Home blocks ads and trackers for your whole network by answering DNS
+requests. Devices need no extra software; they only have to use it as their DNS
+server.
+
+Use this `compose.yml` to run it yourself on a Docker host. It publishes plain
+DNS on port 53, the encrypted DNS ports, DHCP, and the web interface, so check
+that these ports are free on the host.
 
 Here's a detailed explanation:
 

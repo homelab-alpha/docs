@@ -1,5 +1,6 @@
 ---
-title: "pi-hole.info"
+title: "Pi-hole with Docker Compose"
+linkTitle: "pi-hole.info"
 description:
   "Deploy Pi-hole, a self-hosted, user-friendly DNS sinkhole and DHCP server.
   This guide covers the custom Docker network settings, Pi-hole service
@@ -46,10 +47,12 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-This guide explains the setup for **Pi-hole**, a network-level advertisement and
-tracker blocker that acts as a DNS sinkhole and optionally a DHCP server. Below
-is a breakdown of the `compose.yml` file configuration for deploying Pi-hole on
-Docker.
+Pi-hole blocks ads and trackers for your whole network. It works as a DNS
+sinkhole: requests for blocked domains get no real answer.
+
+Use this `compose.yml` to run it on a Docker host. Note that DNS is published on
+host port 5353, not 53, and the web interface on port 3080. Most clients expect
+DNS on port 53, so adjust this to your network.
 
 ## Compose File Metadata
 

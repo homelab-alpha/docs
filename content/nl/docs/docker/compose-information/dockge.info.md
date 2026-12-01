@@ -1,5 +1,6 @@
 ---
-title: "dockge.info"
+title: "Dockge met Docker Compose"
+linkTitle: "dockge.info"
 description:
   "Rol Dockge uit, een gebruiksvriendelijke interface die je zelf host om stacks
   van Docker Compose te beheren. Met eigen Docker-netwerkinstellingen, de
@@ -50,9 +51,13 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit bestand `compose.yml` doet om Dockge uit te
-rollen, een gebruiksvriendelijke interface om stacks van Docker Compose te
-beheren.
+Dockge is een webinterface om Docker Compose-stacks te beheren. Je start, stopt
+en bewerkt stacks in de browser, en de stacks blijven gewone Compose-bestanden
+op de host.
+
+Gebruik dit `compose.yml` als je meerdere stacks beheert en overzicht wilt
+zonder je bestanden uit handen te geven. Dockge koppelt de Docker-socket, dus
+bescherm de toegang: wie Dockge kan gebruiken, beheert Docker op deze host.
 
 Hier volgt een uitgebreide uitleg:
 

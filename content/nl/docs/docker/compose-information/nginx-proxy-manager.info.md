@@ -1,5 +1,6 @@
 ---
-title: "nginx-proxy-manager.info"
+title: "Nginx Proxy Manager met Docker Compose"
+linkTitle: "nginx-proxy-manager.info"
 description:
   "Rol Nginx Proxy Manager uit met Docker Compose, een gebruiksvriendelijk
   hulpmiddel om reverse proxy's te beheren. Deze gids behandelt een eigen
@@ -48,9 +49,12 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit bestand `compose.yml` doet om een eigen
-Docker-netwerk op te zetten voor Nginx Proxy Manager, een gebruiksvriendelijk
-hulpmiddel om reverse proxy's te beheren.
+Nginx Proxy Manager is een reverse proxy die je in een webinterface instelt. Je
+bereikt diensten op naam en voegt TLS-certificaten toe zonder Nginx-configuratie
+te schrijven.
+
+Gebruik dit `compose.yml` om het met een MariaDB-database te draaien. Het
+luistert op poort 80 en 443, en de beheerinterface staat op poort 81.
 
 Hier volgt een uitgebreide uitleg:
 

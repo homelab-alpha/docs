@@ -1,5 +1,6 @@
 ---
-title: "uptime-kuma-beta.info"
+title: "Uptime Kuma Beta with Docker Compose"
+linkTitle: "uptime-kuma-beta.info"
 description:
   "Deploy Uptime Kuma Beta, a self-hosted monitoring tool that allows you to
   monitor uptime, status, and notifications for various services and domains."
@@ -45,8 +46,13 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this `compose.yml` file does in detail for deploying
-Uptime Kuma Beta, a self-hosted monitoring tool.
+Uptime Kuma checks whether your websites and services are reachable. This
+`compose.yml` runs a beta version with its own MariaDB database and a read-only
+Docker socket proxy.
+
+Use it to try a new major version next to your normal installation. It stores
+data under `testing` and publishes port 3003. A beta can contain bugs, so do not
+rely on it for important alerts.
 
 Here's a detailed explanation:
 

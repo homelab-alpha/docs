@@ -1,5 +1,6 @@
 ---
-title: "it-tools.info"
+title: "IT-Tools met Docker Compose"
+linkTitle: "it-tools.info"
 description:
   "Rol IT-Tools uit met Docker Compose, een verzameling handige online
   hulpmiddelen voor ontwikkelaars. Deze gids behandelt een eigen netwerk, de
@@ -52,9 +53,12 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit bestand `compose.yml` doet om IT-Tools uit
-te rollen, een verzameling handige online hulpmiddelen voor ontwikkelaars, met
-de netwerk- en beveiligingsconfiguratie.
+IT-Tools is een verzameling kleine online hulpmiddelen voor ontwikkelaars en
+beheerders, zoals omzetters en generatoren. Door het zelf te hosten gaat je
+invoer niet naar een openbare website.
+
+Gebruik dit `compose.yml` om het op poort 3014 te draaien. De container heeft
+een alleen-lezen rootbestandssysteem en slechts een beperkte set capabilities.
 
 Hier volgt een uitgebreide uitleg:
 

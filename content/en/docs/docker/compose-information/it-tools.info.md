@@ -1,5 +1,6 @@
 ---
-title: "it-tools.info"
+title: "IT-Tools with Docker Compose"
+linkTitle: "it-tools.info"
 description:
   "Deploy IT-Tools, a suite of useful online tools for developers, using Docker
   Compose. This guide includes custom network setup, service configuration,
@@ -48,9 +49,12 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this `compose.yml` file does in detail for deploying
-IT-Tools, a collection of handy online tools for developers, along with its
-network and security configuration.
+IT-Tools is a collection of small online tools for developers and
+administrators, such as converters and generators. Hosting it yourself means
+your input does not go to a public website.
+
+Use this `compose.yml` to run it on port 3014. The container has a read-only
+root file system and only a limited set of capabilities.
 
 Here's a detailed explanation:
 

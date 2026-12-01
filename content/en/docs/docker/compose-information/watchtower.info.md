@@ -1,5 +1,6 @@
 ---
-title: "watchtower.info"
+title: "Watchtower with Docker Compose (Automatic Updates)"
+linkTitle: "watchtower.info"
 description:
   "Deploy Watchtower for automated Docker container updates. It covers the
   configuration of a custom Docker network and the Watchtower service, ensuring
@@ -44,9 +45,12 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this `compose.yml` file does in detail. This file is used
-to configure and deploy a service using Docker Compose, specifically setting up
-Watchtower for automated Docker container updates.
+Watchtower updates running containers when a newer image is available, so you do
+not have to pull and recreate them by hand.
+
+This `compose.yml` checks every hour and removes old images afterwards. Use it
+only if automatic updates are acceptable for your containers: a new version can
+break a service. It needs the Docker socket.
 
 Here's a detailed explanation:
 

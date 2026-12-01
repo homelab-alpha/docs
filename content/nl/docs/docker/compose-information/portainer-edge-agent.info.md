@@ -1,10 +1,10 @@
 ---
-title: "portainer-edge-agent.info"
+title: "Portainer Edge Agent met Docker Compose"
+linkTitle: "portainer-edge-agent.info"
 description:
-  "Rol de Portainer Edge Agent uit, voor een gebruiksvriendelijk beheer van
-  stacks van Docker Compose dat je zelf host. Met eigen
-  Docker-netwerkinstellingen, de configuratie van de service en
-  beveiligingsmaatregelen voor een efficiënte en veilige werking."
+  "Rol de Portainer Edge Agent uit met Docker Compose om een externe Docker-
+  host vanaf een centrale Portainer-server te beheren, inclusief netwerk- en
+  beveiligingsinstellingen."
 url: "docker/compose-info/portainer-edge-agent"
 aliases: ""
 icon: "code"
@@ -50,9 +50,13 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit bestand `compose.yml` doet om de Portainer
-Edge Agent uit te rollen, voor een gebruiksvriendelijk beheer van stacks van
-Docker Compose.
+De Portainer Edge Agent verbindt een externe Docker-host met je centrale
+Portainer-server. De agent legt zelf de verbinding, dus je hoeft op de externe
+host geen poort te openen.
+
+Gebruik dit `compose.yml` op elke host die je vanuit Portainer wilt beheren. Vul
+de ID en sleutel van de agent uit Portainer in. De agent krijgt de Docker-socket
+en een alleen-lezen weergave van het bestandssysteem van de host.
 
 Hier volgt een uitgebreide uitleg:
 

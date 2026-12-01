@@ -1,5 +1,6 @@
 ---
-title: "dockge.info"
+title: "Dockge with Docker Compose"
+linkTitle: "dockge.info"
 description:
   "Deploy Dockge, a self-hosted, user-friendly Docker Compose stack management
   interface. It includes details on custom Docker network settings, service
@@ -46,8 +47,13 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this `compose.yml` file does in detail for deploying
-Dockge, a user-friendly Docker Compose stack management interface.
+Dockge is a web interface for managing Docker Compose stacks. You start, stop,
+and edit stacks in the browser, and the stacks stay ordinary Compose files on
+the host.
+
+Use this `compose.yml` if you manage several stacks and want an overview without
+giving up your files. Dockge mounts the Docker socket, so protect access to it:
+whoever can use Dockge controls Docker on this host.
 
 Here's a detailed explanation:
 

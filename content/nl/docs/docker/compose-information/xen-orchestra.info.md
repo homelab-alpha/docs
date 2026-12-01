@@ -1,5 +1,6 @@
 ---
-title: "xen-orchestra.info"
+title: "Xen Orchestra met Docker Compose"
+linkTitle: "xen-orchestra.info"
 description:
   "Rol Xen Orchestra uit met Docker Compose, voor een efficiënt beheer van een
   infrastructuur met XCP-ng of XenServer. Met de netwerkconfiguratie, de
@@ -52,9 +53,11 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit bestand `compose.yml` doet. Het bestand
-stelt een service in en rolt die uit met Docker Compose; het zet Xen Orchestra
-op om een infrastructuur met XCP-ng of XenServer te beheren.
+Xen Orchestra is een webinterface om XCP-ng- en XenServer-hosts te beheren,
+inclusief hun virtuele machines en back-ups.
+
+Gebruik dit `compose.yml` om het op een Docker-host te draaien, op poort 3006.
+De container heeft extra capabilities nodig (`SYS_ADMIN` en `DAC_READ_SEARCH`).
 
 Hier volgt een uitgebreide uitleg:
 

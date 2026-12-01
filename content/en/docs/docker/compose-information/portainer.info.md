@@ -1,5 +1,6 @@
 ---
-title: "portainer.info"
+title: "Portainer Business Edition with Docker Compose"
+linkTitle: "portainer.info"
 description:
   "Deploy Portainer for managing Docker environments. It covers the
   configuration of a custom Docker network and the Portainer service, ensuring
@@ -44,9 +45,12 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this `compose.yml` file does in detail. This file is used
-to configure and deploy services using Docker Compose, specifically setting up a
-Portainer instance for managing Docker environments.
+Portainer is a web interface for managing containers, images, networks, and
+stacks. This `compose.yml` uses the Business Edition image (`portainer-ee`).
+
+Use it to manage Docker from the browser on port 9443; port 8000 is for Edge
+agents. Portainer mounts the Docker socket, so whoever can sign in controls
+Docker on this host.
 
 Here's a detailed explanation:
 

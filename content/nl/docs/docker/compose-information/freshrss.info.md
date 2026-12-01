@@ -1,5 +1,6 @@
 ---
-title: "freshrss.info"
+title: "FreshRSS met Docker Compose en MariaDB"
+linkTitle: "freshrss.info"
 description:
   "Rol FreshRSS uit met Docker Compose, een RSS-feedlezer die je zelf host. Deze
   opzet heeft eigen Docker-netwerkinstellingen en configuraties voor FreshRSS en
@@ -44,9 +45,11 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit bestand `compose.yml` doet om FreshRSS uit
-te rollen, een RSS-feedlezer die je zelf host, samen met de MariaDB-database
-voor het gegevensbeheer.
+FreshRSS is een RSS-lezer die je zelf host. Het verzamelt de nieuwsfeeds die je
+volgt op één plek, zonder dat een derde partij bijhoudt wat je leest.
+
+Gebruik dit `compose.yml` om het met een MariaDB-database te draaien. Feeds
+worden elke 10 minuten ververst en de webinterface staat op poort 3002.
 
 Hier volgt een uitgebreide uitleg:
 

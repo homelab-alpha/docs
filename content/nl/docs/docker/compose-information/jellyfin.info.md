@@ -1,5 +1,6 @@
 ---
-title: "jellyfin.info"
+title: "Jellyfin met Docker Compose"
+linkTitle: "jellyfin.info"
 description:
   "Rol de mediaserver Jellyfin uit. Met uitgebreide instructies om een eigen
   Docker-netwerk en de service Jellyfin in te stellen, voor een soepel en veilig
@@ -47,9 +48,13 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit bestand `compose.yml` doet. Het bestand
-stelt een mediaserver met Jellyfin in en rolt die uit met Docker Compose, voor
-een soepel beheer en streamen van media.
+Jellyfin is een mediaserver die je zelf host. Het streamt je eigen films, series
+en muziek naar televisies, telefoons en browsers.
+
+Gebruik dit `compose.yml` om het op een Docker-host te draaien, met je media
+alleen-lezen gekoppeld. Het geeft `/dev/dri` door aan de container voor
+hardwarematig transcoderen, dus verwijder die apparaten als je host ze niet
+heeft.
 
 Hier volgt een uitgebreide uitleg:
 

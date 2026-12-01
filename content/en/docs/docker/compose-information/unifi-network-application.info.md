@@ -1,5 +1,6 @@
 ---
-title: "unifi-network-application.info"
+title: "UniFi Network Application with Docker Compose"
+linkTitle: "unifi-network-application.info"
 description:
   "Deploy the UniFi Network Application, a network management tool, with a
   MongoDB database using Docker Compose. It covers the custom Docker network,
@@ -44,10 +45,12 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this `compose.yml` file does in detail. This file is used
-to deploy the UniFi Network Application (formerly the UniFi Controller), a
-network management tool, together with a MongoDB database. The application
-starts only after the database is healthy.
+The UniFi Network Application, formerly the UniFi Controller, manages UniFi
+access points, switches, and gateways from one web interface.
+
+Use this `compose.yml` to host it yourself with a MongoDB database. The
+application starts only after the database is healthy, and the web interface is
+on port 8443.
 
 Here's a detailed explanation:
 

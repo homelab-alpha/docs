@@ -1,5 +1,6 @@
 ---
-title: "freshrss.info"
+title: "FreshRSS with Docker Compose and MariaDB"
+linkTitle: "freshrss.info"
 description:
   "Deploy FreshRSS, a self-hostable RSS feed aggregator, using Docker Compose.
   This setup includes custom Docker network settings and configurations for
@@ -42,9 +43,11 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this `compose.yml` file does in detail for deploying
-FreshRSS, a self-hostable RSS feed aggregator, along with its MariaDB database
-for data management.
+FreshRSS is a self-hosted RSS reader. It collects the news feeds you follow in
+one place, without a third party tracking what you read.
+
+Use this `compose.yml` to run it with a MariaDB database. Feeds are refreshed
+every 10 minutes and the web interface is published on port 3002.
 
 Here's a detailed explanation:
 

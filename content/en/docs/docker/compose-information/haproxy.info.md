@@ -1,5 +1,6 @@
 ---
-title: "haproxy.info"
+title: "HAProxy with Docker Compose"
+linkTitle: "haproxy.info"
 description:
   "Deploy HAProxy, a high-performance TCP/HTTP load balancer, using Docker
   Compose. This guide covers custom network setup, service configurations,
@@ -50,8 +51,12 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this `compose.yml` file does in detail for deploying
-HAProxy, a reliable, high-performance TCP/HTTP load balancer.
+HAProxy is a load balancer and reverse proxy for TCP and HTTP. It receives
+incoming connections and passes them on to the servers behind it.
+
+Use this `compose.yml` when you want to put several services behind one entry
+point. Your own `haproxy.cfg` and certificates are mounted from the host, and
+the statistics page is on port 8404.
 
 Here's a detailed explanation:
 

@@ -1,5 +1,6 @@
 ---
-title: "adguard-home.info"
+title: "AdGuard Home met Docker Compose"
+linkTitle: "adguard-home.info"
 description:
   "Rol AdGuard Home uit met Docker Compose, software die op het hele netwerk
   advertenties en tracking blokkeert. Deze gids behandelt eigen
@@ -48,9 +49,13 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit bestand `compose.yml` doet om met Docker
-Compose AdGuard Home uit te rollen, software die op het hele netwerk
-advertenties en tracking blokkeert.
+AdGuard Home blokkeert advertenties en trackers voor je hele netwerk door
+DNS-verzoeken te beantwoorden. Apparaten hebben geen extra software nodig; ze
+hoeven het alleen als DNS-server te gebruiken.
+
+Gebruik dit `compose.yml` om het zelf op een Docker-host te draaien. Het
+publiceert gewone DNS op poort 53, de poorten voor versleutelde DNS, DHCP en de
+webinterface, dus controleer of die poorten op de host vrij zijn.
 
 Hier volgt een uitgebreide uitleg:
 

@@ -1,5 +1,6 @@
 ---
-title: "dozzle.info"
+title: "Dozzle with Docker Compose (Docker Log Viewer)"
+linkTitle: "dozzle.info"
 description:
   "Deploy Dozzle, a web-based interface for real-time Docker log monitoring. It
   includes custom Docker network settings, service configurations, and security
@@ -46,8 +47,12 @@ katex: true
 Therefore, it's advisable to treat the information here with caution and verify
 it if necessary. {{% /alert %}}
 
-Let's break down what this `compose.yml` file does in detail for deploying
-Dozzle, a web-based interface for real-time Docker log monitoring.
+Dozzle shows the logs of your containers live in the browser. This saves you
+from signing in to the host and running `docker logs` for each container.
+
+Use it to follow or troubleshoot containers. The Docker socket is mounted
+read-only, and actions and shell access are disabled. Authentication is set to
+`none` in this file, so enable it before others can reach the web interface.
 
 Here's a detailed explanation:
 

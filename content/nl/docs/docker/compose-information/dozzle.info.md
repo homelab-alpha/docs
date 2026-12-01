@@ -1,5 +1,6 @@
 ---
-title: "dozzle.info"
+title: "Dozzle met Docker Compose (Docker-logviewer)"
+linkTitle: "dozzle.info"
 description:
   "Rol Dozzle uit, een webinterface om de logs van Docker live te volgen. Met
   eigen Docker-netwerkinstellingen, de configuratie van de service en
@@ -49,8 +50,13 @@ katex: true
 daarom voorzichtig met de informatie hier en controleer die zo nodig.
 {{% /alert %}}
 
-Laten we in detail bekijken wat dit bestand `compose.yml` doet om Dozzle uit te
-rollen, een webinterface om de logs van Docker live te volgen.
+Dozzle toont de logs van je containers live in de browser. Zo hoef je niet op de
+host in te loggen en per container `docker logs` uit te voeren.
+
+Gebruik het om containers te volgen of problemen te zoeken. De Docker-socket is
+alleen-lezen gekoppeld en acties en shelltoegang staan uit. Authenticatie staat
+in dit bestand op `none`, dus zet die aan voordat anderen bij de webinterface
+kunnen.
 
 Hier volgt een uitgebreide uitleg:
 

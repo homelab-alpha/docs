@@ -1,5 +1,6 @@
 ---
-title: "netdata.info"
+title: "Netdata with Docker Compose"
+linkTitle: "netdata.info"
 description:
   "Deploy Netdata instance for infrastructure monitoring and troubleshooting. It
   details the configuration of a custom Docker network and the Netdata service,
@@ -44,9 +45,12 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this `compose.yml` file does in detail. This file is used
-to configure and deploy a Netdata instance for monitoring and troubleshooting
-infrastructure using Docker Compose.
+Netdata monitors a server in real time: processor, memory, disks, network, and
+containers. It helps you find the cause when a host becomes slow.
+
+Use this `compose.yml` to monitor a Docker host on port 19999. It reads host
+information through mounts and extra capabilities, and resolves container names
+through a read-only Docker socket proxy.
 
 Here's a detailed explanation:
 

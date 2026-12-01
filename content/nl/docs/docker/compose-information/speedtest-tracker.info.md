@@ -1,5 +1,6 @@
 ---
-title: "speedtest-tracker.info"
+title: "Speedtest Tracker met Docker Compose en MariaDB"
+linkTitle: "speedtest-tracker.info"
 description:
   "Rol Speedtest Tracker uit en beheer het met Docker Compose. Een toepassing
   die je zelf host en die de snelheid en beschikbaarheid van je
@@ -48,9 +49,12 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit bestand `compose.yml` doet om Speedtest
-Tracker uit te rollen, een toepassing die je zelf host om de prestaties van je
-internetverbinding te bewaken, samen met de MariaDB-database.
+Speedtest Tracker meet je internetverbinding volgens een schema en bewaart de
+geschiedenis. Zo zie je of je echt de snelheid krijgt waarvoor je betaalt, ook
+op momenten dat je niet kijkt.
+
+Gebruik dit `compose.yml` om het met een MariaDB-database op poort 3013 te
+draaien. Het test elke 10 minuten en bewaart de resultaten 31 dagen.
 
 Hier volgt een uitgebreide uitleg:
 

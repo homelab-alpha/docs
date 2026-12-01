@@ -1,5 +1,6 @@
 ---
-title: "speedtest-tracker-beta.info"
+title: "Speedtest Tracker Beta met Docker Compose"
+linkTitle: "speedtest-tracker-beta.info"
 description:
   "Dit bestand rolt de bètaversie van Speedtest Tracker uit met een
   MariaDB-database. Het gebruikt de image `alexjustesen`, een eigen netwerk en
@@ -46,9 +47,13 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit bestand `compose.yml` doet. Het rolt de
-bètaversie van Speedtest Tracker uit met een MariaDB-database. Het gebruikt de
-image `alexjustesen`, een eigen netwerk en de poorten 80 en 443.
+Speedtest Tracker meet je internetverbinding volgens een schema en bewaart de
+geschiedenis. Dit `compose.yml` is een aparte testopzet met het image van
+`alexjustesen` en een MariaDB-database.
+
+Gebruik het om een versie naast je gewone installatie te proberen. Het bewaart
+gegevens onder `testing`, heeft een eigen netwerk en publiceert poort 80 en 443,
+die op de host vrij moeten zijn.
 
 Hier volgt een uitgebreide uitleg:
 

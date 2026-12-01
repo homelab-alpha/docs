@@ -1,5 +1,6 @@
 ---
-title: "mini-qr.info"
+title: "Mini QR with Docker Compose"
+linkTitle: "mini-qr.info"
 description:
   "This file deploys Mini QR, a customizable QR code generator, behind an Nginx
   reverse proxy."
@@ -42,8 +43,11 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this `compose.yml` file does in detail. This file deploys
-Mini QR, a customizable QR code generator, behind an Nginx reverse proxy.
+Mini QR is a web application that creates QR codes in your own style. This
+`compose.yml` runs it behind an Nginx reverse proxy.
+
+Use it when you want to make QR codes without an external website. The proxy is
+published on port 3017, and both containers have a read-only root file system.
 
 Here's a detailed explanation:
 

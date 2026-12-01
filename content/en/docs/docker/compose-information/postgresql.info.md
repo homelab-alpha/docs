@@ -1,5 +1,6 @@
 ---
-title: "postgresql.info"
+title: "PostgreSQL with Docker Compose"
+linkTitle: "postgresql.info"
 description:
   "This file deploys a PostgreSQL database with a custom configuration file, a
   persistent data directory, and a health check."
@@ -41,9 +42,12 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this `compose.yml` file does in detail. This file deploys
-a PostgreSQL database with a custom configuration file, a persistent data
-directory, and a health check.
+PostgreSQL is a relational database server. This `compose.yml` runs it with your
+own configuration file, a persistent data directory, and a health check.
+
+Use it when you need a separate database server on a Docker host. Port 5432 is
+only published on `127.0.0.1`, so other machines cannot connect unless you
+change that.
 
 Here's a detailed explanation:
 

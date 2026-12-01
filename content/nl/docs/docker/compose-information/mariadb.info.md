@@ -1,5 +1,6 @@
 ---
-title: "mariadb.info"
+title: "MariaDB met Docker Compose"
+linkTitle: "mariadb.info"
 description:
   "Rol een MariaDB-instantie uit met Docker Compose, met de netwerkconfiguratie,
   de instellingen van de service en beveiligingsmaatregelen voor een optimale
@@ -46,11 +47,13 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit bestand `compose.yml` doet. Het bestand
-stelt een MariaDB-instantie in en rolt die uit met Docker Compose, voor een
-efficiënt databasebeheer en een veilige werking. Het bevat netwerkinstellingen,
-omgevingsvariabelen voor de configuratie en health checks om het systeem stabiel
-te houden.
+MariaDB is een relationele databaseserver die veel zelfgehoste applicaties
+kunnen gebruiken. Dit `compose.yml` draait die met je eigen `my.cnf` en een
+healthcheck.
+
+Gebruik het als je een aparte databaseserver op een Docker-host nodig hebt.
+Poort 3306 wordt alleen op `127.0.0.1` gepubliceerd, dus andere machines kunnen
+niet verbinden tenzij je dat aanpast.
 
 ## Gegevens van het Compose-bestand {#compose-file-metadata}
 

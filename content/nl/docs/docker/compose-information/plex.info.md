@@ -1,5 +1,6 @@
 ---
-title: "plex.info"
+title: "Plex Media Server met Docker Compose"
+linkTitle: "plex.info"
 description:
   "Rol Plex Media Server uit met Docker Compose en eigen netwerkinstellingen,
   voor een efficiënt beheer en streamen van media. Deze opzet heeft uitgebreide
@@ -45,9 +46,12 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit bestand `compose.yml` doet. Deze
-configuratie is speciaal bedoeld om Plex Media Server uit te rollen met Docker
-Compose, voor een efficiënt beheer en streamen van media.
+Plex Media Server ordent je eigen films, series en muziek en streamt ze naar je
+apparaten.
+
+Gebruik dit `compose.yml` om het te draaien met je media alleen-lezen gekoppeld
+en `/dev/dri` doorgegeven voor hardwarematig transcoderen. Het heeft in het
+omgevingsbestand een claimtoken en het IP-adres van je server nodig.
 
 Hier volgt een uitgebreide uitleg:
 
