@@ -1,5 +1,6 @@
 ---
-title: "super_linter.info"
+title: "Run GitHub Super-Linter Locally with Docker (super_linter.sh)"
+linkTitle: "super_linter.info"
 description:
   "This script streamlines the local linting process for code repositories by
   utilizing the GitHub Super Linter tool within a Docker container. It provides
@@ -45,11 +46,13 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this script does in detail. The script is named
-`super_linter.sh`, authored by GJS (homelab-alpha), and its purpose is to
-facilitate local linting of code repositories using the GitHub Super Linter
-tool. It wraps the Super Linter Docker container, providing options for linting
-either a local Git repository or a specific folder.
+Waiting for a pipeline to report a formatting error costs time. This script runs
+the Super-Linter container on your own machine, on the whole repository or on a
+local file or folder.
+
+Use it before you push, especially in repositories that also use Super-Linter in
+GitHub Actions. It needs Docker and always pulls the latest image; add `--debug`
+for more output.
 
 ## Script Metadata
 

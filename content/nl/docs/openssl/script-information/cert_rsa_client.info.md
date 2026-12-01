@@ -1,5 +1,6 @@
 ---
-title: "cert_rsa_client.info"
+title: "Een RSA-clientcertificaat maken (cert_rsa_client.sh)"
+linkTitle: "cert_rsa_client.info"
 description:
   "Automatiseer het maken en beheren van RSA-clientcertificaten: sleutel maken,
   CSR maken, certificaat uitgeven, controleren en de ketenbundels voorbereiden."
@@ -43,11 +44,15 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we het script `cert_rsa_client.sh` bekijken. Dit script maakt een
-RSA-clientcertificaat, ondertekend door de tussenliggende certificaatautoriteit.
-Het maakt ook de ketenbundel. Het werk doet `cert.sh` in dezelfde map. Dit
-script start het met `--algo` rsa `--role` client en geeft alle andere opties
-door.
+Met een clientcertificaat bewijst een persoon of apparaat zijn identiteit aan
+een server, als aanvulling op of in plaats van een wachtwoord. Gebruik dit
+script wanneer de server of de clientsoftware voor wederzijdse TLS (mTLS) alleen
+RSA-sleutels accepteert.
+
+Dit script maakt een RSA-clientcertificaat, ondertekend door de tussenliggende
+certificaatautoriteit. Het maakt ook de ketenbundel. Het werk doet `cert.sh` in
+dezelfde map. Dit script start het met `--algo` rsa `--role` client en geeft
+alle andere opties door.
 
 ## Scriptgegevens {#script-metadata}
 

@@ -1,5 +1,7 @@
 ---
-title: "install_latest_jetbrains_mono.info"
+title:
+  "Install the JetBrains Mono Font on Linux (install_latest_jetbrains_mono.sh)"
+linkTitle: "install_latest_jetbrains_mono.info"
 description:
   "Automate the installation of the latest JetBrains Mono font. This script
   fetches the latest release from GitHub, downloads it, installs it system-wide,
@@ -45,11 +47,13 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this script does in detail. The script is named
-`install_latest_jetbrains_mono.sh`, authored by GJS (homelab-alpha), and its
-purpose is to fetch the latest version of JetBrains Mono from the official
-GitHub repository, download it, install it to the system-wide fonts directory,
-and clean up the downloaded files.
+JetBrains Mono is a monospaced font made for reading code. This script downloads
+the latest release from GitHub, installs it for all users in
+`/usr/share/fonts/jetbrains-mono`, and refreshes the font cache.
+
+Use it to install the font or to update it to a newer release. It replaces the
+contents of that folder, needs `sudo`, and requires `curl`, `wget`, `unzip`, and
+`fc-cache`.
 
 ## Script Metadata
 

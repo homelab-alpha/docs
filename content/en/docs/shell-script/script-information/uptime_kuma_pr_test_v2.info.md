@@ -1,5 +1,6 @@
 ---
-title: "uptime_kuma_pr_test_v2.info"
+title: "Test an Uptime Kuma Pull Request in Docker (uptime_kuma_pr_test_v2.sh)"
+linkTitle: "uptime_kuma_pr_test_v2.info"
 description:
   "Enables developers to verify pull requests for Uptime-Kuma by running a
   Docker container with the specified Uptime-Kuma image on designated ports for
@@ -38,10 +39,14 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this script does in detail. The script is named
-`uptime_kuma_pr_test_v2.sh`, authored by GJS (homelab-alpha), and its purpose is
-to facilitate the testing of pull requests for Uptime-Kuma version 2.x.x in a
-Docker container environment. Here’s a detailed look at each section:
+Trying a proposed change to Uptime Kuma normally means setting up a development
+environment. This script starts the official pull request test image with the
+repository and branch that you enter, so you can click through the change in
+your browser.
+
+Use it to verify or review a pull request for Uptime Kuma 2.x. You can run it
+with or without a volume that keeps the data between tests. Only test code that
+you are willing to run on your machine.
 
 ## Script Metadata
 

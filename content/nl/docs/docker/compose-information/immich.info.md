@@ -1,5 +1,6 @@
 ---
-title: "immich.info"
+title: "Immich met Docker Compose"
+linkTitle: "immich.info"
 description:
   "Uitgebreide opzet met Docker Compose voor Immich, een oplossing die je zelf
   host om foto's en video's te beheren, met PostgreSQL, caching met Redis en
@@ -54,11 +55,12 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit bestand `compose.yml` doet om Immich uit te
-rollen, een oplossing die je zelf host om foto's en video's te beheren, samen
-met de ondersteunende services: MariaDB voor het databasebeheer, Redis voor
-caching en een onderdeel voor machine learning voor betere automatisering van
-media.
+Immich is een oplossing voor foto's en video's die je zelf host. Je bibliotheek
+blijft op je eigen hardware in plaats van in een commerciële cloud.
+
+Gebruik dit `compose.yml` om de Immich-server te draaien met een
+PostgreSQL-database, een Valkey-cache (compatibel met Redis) en de service voor
+machine learning. De webinterface staat op poort 3015.
 
 Hier volgt een uitgebreide uitleg:
 

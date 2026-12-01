@@ -1,5 +1,6 @@
 ---
-title: "mvg.info"
+title: "Verplaatsen en meteen naar de map gaan (mvg.sh)"
+linkTitle: "mvg.info"
 description:
   "Deze documentatie legt het script `mvg.sh` van Homelab-Alpha uitgebreid uit.
   Het script verplaatst een bestand of map naar een opgegeven doel en maakt
@@ -45,11 +46,13 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit script doet. Het script heet `mvg.sh`, is
-geschreven door GJS (homelab-alpha) en maakt de functie `mvg`, die een bestand
-of map naar een opgegeven doel verplaatst en daarna naar de doelmap gaat. Het
-script controleert ook of de bron en het doel geldig zijn, en kan zijn eigen
-gegevens aanvullen als die ontbreken.
+Als je een projectmap verplaatst, wil je er meestal achteraan. De functie `mvg`
+verplaatst een bestand of map naar een bestaande map en gaat daarna de
+verplaatste map in.
+
+Gebruik haar om mappen te ordenen zonder het pad twee keer te typen. Ze is
+bedoeld voor mappen: verplaats je één bestand, dan mislukt de laatste `cd` en
+voert de functie `exit` uit, wat je terminal kan sluiten.
 
 ## Scriptgegevens {#script-metadata}
 

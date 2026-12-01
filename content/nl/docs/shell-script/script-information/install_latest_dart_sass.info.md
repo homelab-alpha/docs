@@ -1,5 +1,7 @@
 ---
-title: "install_latest_dart_sass.info"
+title:
+  "De nieuwste Dart Sass op Linux installeren (install_latest_dart_sass.sh)"
+linkTitle: "install_latest_dart_sass.info"
 description:
   "Automatiseer met dit shellscript het ophalen, downloaden, installeren en
   opruimen van de nieuwste versie van Dart Sass uit de officiële
@@ -43,10 +45,13 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit script doet. Het script heet
-`install_latest_dart_sass.sh`, is geschreven door GJS (homelab-alpha) en haalt
-de nieuwste versie van Dart Sass op uit de officiële GitHub-repository,
-downloadt en installeert die, en ruimt daarna op.
+Pakketten voor Sass in distributies zijn vaak oud of ontbreken. Dit script zoekt
+de nieuwste Dart Sass-release op GitHub, downloadt die en installeert hem in
+`/usr/local/dart-sass`.
+
+Gebruik het op een 64-bit x86-Linuxmachine om Sass te installeren of bij te
+werken, bijvoorbeeld voor een Hugo-site. Het verwijdert de vorige installatie in
+die map en heeft `sudo` nodig.
 
 ## Scriptgegevens {#script-metadata}
 

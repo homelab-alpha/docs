@@ -1,5 +1,6 @@
 ---
-title: "harborguard.info"
+title: "HarborGuard met Docker Compose"
+linkTitle: "harborguard.info"
 description:
   "Dit bestand rolt HarborGuard uit, een platform om containers op beveiliging
   te scannen, met een webinterface om de beveiligingsbeoordelingen van
@@ -47,11 +48,14 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit bestand `compose.yml` doet. Het rolt
-HarborGuard uit, een platform om containers op beveiliging te scannen, met een
-webinterface om de beveiligingsbeoordelingen van Docker-images te beheren en in
-beeld te brengen. Het gebruikt een interne PostgreSQL-database en bewaart geen
-gegevens.
+HarborGuard scant Docker-images op beveiligingsproblemen en toont de resultaten
+in een webinterface. Het combineert meerdere scanners, zoals Trivy en Grype.
+
+Gebruik dit `compose.yml` om te zien welke images in je homelab aandacht nodig
+hebben. Het gebruikt een interne PostgreSQL-database en bewaart geen gegevens,
+dus de resultaten zijn weg als de container opnieuw wordt aangemaakt. De
+Docker-socket is alleen-lezen gekoppeld; die vlag beperkt niet wat de Docker-API
+toestaat.
 
 Hier volgt een uitgebreide uitleg:
 

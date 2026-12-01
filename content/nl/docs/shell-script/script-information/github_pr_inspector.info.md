@@ -1,5 +1,6 @@
 ---
-title: "github_pr_inspector.info"
+title: "GitHub-pull requests bekijken in de terminal (github_pr_inspector.sh)"
+linkTitle: "github_pr_inspector.info"
 description:
   "Dit script biedt een interactieve interface om .patch- en .diff-links te
   maken voor pull requests op GitHub. Zo kun je de wijzigingen van een PR direct
@@ -50,10 +51,13 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit script doet. Het script heet
-`github_pr_inspector.sh`, is geschreven door GJS (homelab-alpha) en helpt je
-pull requests op GitHub te bekijken: het maakt `.patch`- en `.diff`-links en
-toont de wijzigingen van een PR direct in de terminal.
+Om de wijzigingen van een pull request te lezen heb je niet altijd een browser
+of een lokale kopie nodig. Dit script maakt de `.patch`- of `.diff`-link van een
+pull request en toont de inhoud in je terminal.
+
+Gebruik het wanneer je snel een wijziging wilt beoordelen, ook op een server
+zonder desktop. In het menu kies je een repository van Homelab-Alpha, Uptime
+Kuma of een andere openbare repository. Het heeft `curl` en `less` nodig.
 
 ## Scriptgegevens {#script-metadata}
 

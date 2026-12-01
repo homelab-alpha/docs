@@ -1,5 +1,6 @@
 ---
-title: "netdata.info"
+title: "Netdata met Docker Compose"
+linkTitle: "netdata.info"
 description:
   "Rol een instantie van Netdata uit om infrastructuur te bewaken en problemen
   op te lossen. Met de configuratie van een eigen Docker-netwerk en de service
@@ -47,9 +48,12 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit bestand `compose.yml` doet. Het bestand
-stelt een instantie van Netdata in en rolt die uit met Docker Compose, om
-infrastructuur te bewaken en problemen op te lossen.
+Netdata bewaakt een server in realtime: processor, geheugen, schijven, netwerk
+en containers. Het helpt je de oorzaak te vinden als een host traag wordt.
+
+Gebruik dit `compose.yml` om een Docker-host op poort 19999 te bewaken. Het
+leest hostinformatie via mounts en extra capabilities, en zoekt containernamen
+op via een alleen-lezen Docker-socketproxy.
 
 Hier volgt een uitgebreide uitleg:
 

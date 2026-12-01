@@ -1,5 +1,6 @@
 ---
-title: "cert.info"
+title: "Issue Server and Client Certificates with OpenSSL (cert.sh)"
+linkTitle: "cert.info"
 description:
   "The script that issues every server and client certificate, with an ECDSA or
   RSA key, signed by the intermediate certificate authority."
@@ -40,11 +41,16 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down the script `cert.sh`. This script creates a server or client
-certificate with an ECDSA or RSA key, signed by the intermediate certificate
-authority. The scripts `cert_ecdsa_server.sh`, `cert_rsa_server.sh`,
-`cert_ecdsa_client.sh`, `cert_rsa_client.sh`, and `cert_ecdsa_localhost.sh`
-start this script with the matching options.
+Services in a homelab often run on names that a public certificate authority
+will not sign. This script issues certificates for them from your own CA. Use it
+directly when you want to choose all options yourself, or use one of the wrapper
+scripts for the common cases.
+
+This script creates a server or client certificate with an ECDSA or RSA key,
+signed by the intermediate certificate authority. The scripts
+`cert_ecdsa_server.sh`, `cert_rsa_server.sh`, `cert_ecdsa_client.sh`,
+`cert_rsa_client.sh`, and `cert_ecdsa_localhost.sh` start this script with the
+matching options.
 
 The script generates the private key, the Certificate Signing Request (CSR), and
 the extension file in a temporary folder, issues the certificate, and verifies

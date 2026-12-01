@@ -1,5 +1,6 @@
 ---
-title: "health_check.info"
+title: "Check Whether a Website Is Up (health_check.sh)"
+linkTitle: "health_check.info"
 description:
   "A Bash script to check the availability of a URL using both HTTP and HTTPS
   protocols, with user-friendly color-coded output."
@@ -42,9 +43,12 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this script does in detail. The script is named
-`health_check.sh`, authored by GJS (homelab-alpha), and its purpose is to check
-the availability of a given URL using both HTTP and HTTPS protocols.
+A quick availability check does not need a monitoring system. The `health-check`
+function requests the headers of a URL over HTTPS and then HTTP, and tells you
+whether the site is up.
+
+Use it from the terminal after a deployment or while troubleshooting a service.
+For continuous monitoring and alerts, use a tool such as Uptime Kuma.
 
 ## Script Metadata
 

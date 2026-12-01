@@ -1,5 +1,8 @@
 ---
-title: "check_system_info.info"
+title:
+  "De toestand van je Linux-systeem in één keer controleren
+  (check_system_info.sh)"
+linkTitle: "check_system_info.info"
 description:
   "Dit script geeft uitgebreide systeeminformatie: uptime, hardware,
   temperatuur, de status van systemctl, het geheugengebruik (RAM en SWAP),
@@ -52,11 +55,14 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit script doet. Het script heet
-`check_system_info.sh`, is geschreven door GJS (homelab-alpha) en controleert
-verschillende onderdelen van het systeem. Het toont de uptime, hardware,
-temperatuur, de status van systemctl, het gebruik van RAM en SWAP,
-schijfgebruik, inodes en de laatste herstarts en afsluitingen.
+De toestand van een server controleren kost meestal een reeks losse commando's.
+Dit script bundelt ze in één rapport: uptime, hardwaregegevens, temperaturen,
+mislukte services, geheugen en swap, schijf- en inodegebruik, en de laatste
+keren dat het systeem is afgesloten.
+
+Gebruik het als eerste blik wanneer een machine zich vreemd gedraagt, of als
+vaste controle na updates en herstarts. Het maakt gebruik van programma's zoals
+`hostnamectl`, `sensors`, `df` en `last`.
 
 ## Scriptgegevens {#script-metadata}
 

@@ -1,5 +1,6 @@
 ---
-title: "mariadb.info"
+title: "MariaDB with Docker Compose"
+linkTitle: "mariadb.info"
 description:
   "Deploy a MariaDB instance with Docker Compose, detailing network
   configurations, service settings, and security measures for optimal operation."
@@ -42,11 +43,12 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let’s break down what this `compose.yml` file does in detail. This file is used
-to configure and deploy a MariaDB instance using Docker Compose, ensuring
-efficient database management and secure operations. It includes network
-settings, environment variables for configuration, and health checks to maintain
-the system's stability.
+MariaDB is a relational database server that many self-hosted applications can
+use. This `compose.yml` runs it with your own `my.cnf` and a health check.
+
+Use it when you need a separate database server on a Docker host. Port 3306 is
+only published on `127.0.0.1`, so other machines cannot connect unless you
+change that.
 
 ## Compose File Metadata
 

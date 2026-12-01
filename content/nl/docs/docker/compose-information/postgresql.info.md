@@ -1,5 +1,6 @@
 ---
-title: "postgresql.info"
+title: "PostgreSQL met Docker Compose"
+linkTitle: "postgresql.info"
 description:
   "Dit bestand rolt een PostgreSQL-database uit met een eigen
   configuratiebestand, een blijvende gegevensmap en een health check."
@@ -44,9 +45,12 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit bestand `compose.yml` doet. Het rolt een
-PostgreSQL-database uit met een eigen configuratiebestand, een blijvende
-gegevensmap en een health check.
+PostgreSQL is een relationele databaseserver. Dit `compose.yml` draait die met
+je eigen configuratiebestand, een blijvende gegevensmap en een healthcheck.
+
+Gebruik het als je een aparte databaseserver op een Docker-host nodig hebt.
+Poort 5432 wordt alleen op `127.0.0.1` gepubliceerd, dus andere machines kunnen
+niet verbinden tenzij je dat aanpast.
 
 Hier volgt een uitgebreide uitleg:
 

@@ -1,5 +1,6 @@
 ---
-title: "immich.info"
+title: "Immich with Docker Compose"
+linkTitle: "immich.info"
 description:
   "Comprehensive Docker Compose setup for Immich, a self-hosted photo and video
   management solution featuring PostgreSQL, Redis caching, and machine learning
@@ -50,10 +51,12 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this `compose.yml` file does in detail for deploying
-Immich, a self-hosted photo and video management solution, along with its
-supporting services including MariaDB for database management, Redis for
-caching, and a machine learning component for enhanced media automation.
+Immich is a self-hosted solution for photos and videos. It keeps your library on
+your own hardware instead of in a commercial cloud.
+
+Use this `compose.yml` to run the Immich server with a PostgreSQL database, a
+Valkey cache (Redis compatible), and the machine learning service. The web
+interface is published on port 3015.
 
 Here's a detailed explanation:
 

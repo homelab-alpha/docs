@@ -1,5 +1,6 @@
 ---
-title: "mvg.info"
+title: "Move and Change Directory in One Step (mvg.sh)"
+linkTitle: "mvg.info"
 description:
   "This documentation provides an in-depth explanation of the `mvg.sh` script,
   authored by Homelab-Alpha. The script is designed to move a file or directory
@@ -43,11 +44,13 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this script does in detail. The script is named `mvg.sh`,
-authored by GJS (homelab-alpha), and its purpose is to create a function called
-`mvg` that moves a file or directory to a specified destination and then enters
-the destination directory. The script also ensures the source and destination
-are valid and provides functionality to add metadata to itself if it's missing.
+When you move a project folder, you usually want to follow it. The `mvg`
+function moves a file or folder to an existing directory and then changes into
+the moved folder.
+
+Use it to reorganize folders without typing the path twice. It is meant for
+folders: when you move a single file, the final `cd` fails and the function runs
+`exit`, which can close your terminal.
 
 ## Script Metadata
 

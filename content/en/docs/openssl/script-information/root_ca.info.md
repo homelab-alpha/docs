@@ -1,8 +1,9 @@
 ---
-title: "root_ca.info"
+title: "Create a Root Certificate Authority with OpenSSL (root_ca.sh)"
+linkTitle: "root_ca.info"
 description:
-  "This script sets up and manages a Root Certificate Authority, handling key
-  generation, CSR creation, certificate issuance, and verification processes."
+  "Create a root certificate authority with an encrypted ECDSA key, signed by
+  your trusted identity."
 url: "openssl/script-info/root-ca"
 aliases: ""
 icon: "code"
@@ -38,12 +39,15 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down the script `root_ca.sh`. This script creates the Root
-Certificate Authority (CA), signed by the trusted identity. It generates an
-ECDSA key that is encrypted with a passphrase, creates the Certificate Signing
-Request (CSR), issues the certificate, creates the chain bundle, and verifies
-the result. The files are put in place after all checks passed. An existing key
-and certificate are copied to the archive first.
+A root certificate authority separates the trust anchor on your devices from the
+authority that does the daily work. Use this script after you have created the
+trusted identity and before you create the intermediate certificate authority.
+
+This script creates the Root Certificate Authority (CA), signed by the trusted
+identity. It generates an ECDSA key that is encrypted with a passphrase, creates
+the Certificate Signing Request (CSR), issues the certificate, creates the chain
+bundle, and verifies the result. The files are put in place after all checks
+passed. An existing key and certificate are copied to the archive first.
 
 ## Script Metadata
 

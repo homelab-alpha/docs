@@ -1,9 +1,9 @@
 ---
-title: "trusted_id.info"
+title: "Create the Top Certificate of Your Own PKI (trusted_id.sh)"
+linkTitle: "trusted_id.info"
 description:
-  "This script automates the generation and management of a trusted root
-  certificate, ensuring secure key generation, certificate creation,
-  verification, and format conversion."
+  "Generate the trusted identity, the self-signed ECDSA certificate at the top
+  of your own certificate chain."
 url: "openssl/script-info/trusted-id"
 aliases: ""
 icon: "code"
@@ -38,12 +38,16 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down the script `trusted_id.sh`. This script generates the trusted
-identity: the self-signed certificate at the top of the chain. It generates an
-ECDSA key that is encrypted with a passphrase, creates the self-signed
-certificate, verifies it, and checks the private key. The files are put in place
-after all checks passed. An existing key and certificate are copied to the
-archive first.
+Running your own certificate authority starts with one certificate that every
+device trusts. Use this script when you set up a new private PKI, or when the
+top certificate has to be replaced. Everything below it depends on this
+certificate, so keep its key and passphrase in a safe place.
+
+This script generates the trusted identity: the self-signed certificate at the
+top of the chain. It generates an ECDSA key that is encrypted with a passphrase,
+creates the self-signed certificate, verifies it, and checks the private key.
+The files are put in place after all checks passed. An existing key and
+certificate are copied to the archive first.
 
 ## Script Metadata
 

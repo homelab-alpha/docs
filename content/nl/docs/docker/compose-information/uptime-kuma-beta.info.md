@@ -1,5 +1,6 @@
 ---
-title: "uptime-kuma-beta.info"
+title: "Uptime Kuma Beta met Docker Compose"
+linkTitle: "uptime-kuma-beta.info"
 description:
   "Rol de bètaversie van Uptime Kuma uit, een monitoringhulpmiddel dat je zelf
   host om de beschikbaarheid, de status en meldingen van verschillende diensten
@@ -49,8 +50,13 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit bestand `compose.yml` doet om de bètaversie
-van Uptime Kuma uit te rollen, een monitoringhulpmiddel dat je zelf host.
+Uptime Kuma controleert of je websites en diensten bereikbaar zijn. Dit
+`compose.yml` draait een bètaversie met een eigen MariaDB-database en een
+alleen-lezen Docker-socketproxy.
+
+Gebruik het om een nieuwe hoofdversie naast je gewone installatie te proberen.
+Het bewaart gegevens onder `testing` en publiceert poort 3003. Een bèta kan
+fouten bevatten, dus vertrouw er niet op voor belangrijke meldingen.
 
 Hier volgt een uitgebreide uitleg:
 

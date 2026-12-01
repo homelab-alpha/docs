@@ -16,7 +16,7 @@
                 <li class="breadcrumb-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
                     {{- $data.Add "counter" 1 }}
                     <a itemprop="item" href="{{ .RelPermalink }}">
-                        <span itemprop="name">{{ .Title }}</span>
+                        <span itemprop="name">{{ .LinkTitle }}</span>
                     </a>
                     <meta itemprop="position" content='{{ $data.Get "counter"}}' />
                 </li>
@@ -31,7 +31,7 @@
         {{ else }}
             <li class="breadcrumb-item active" aria-current="page" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
                 {{- $data.Add "counter" 1 }}
-                <span itemprop="name">{{ .Title }}</span>
+                <span itemprop="name">{{ .LinkTitle }}</span>
                 <meta itemprop="position" content='{{ $data.Get "counter"}}' />
             </li>
         {{ end }}

@@ -1,5 +1,6 @@
 ---
-title: "sync_containers.info"
+title: "Een lijst Docker-images in één keer bijwerken (sync_containers.sh)"
+linkTitle: "sync_containers.info"
 description:
   "Een script dat Docker-containerimages synchroniseert uit een vaste lijst. Het
   controleert het formaat van de containers en de vrije schijfruimte, en logt de
@@ -44,11 +45,13 @@ katex: true
 daarom voorzichtig met de informatie hier en controleer die zo nodig.
 {{% /alert %}}
 
-Laten we in detail bekijken wat dit script doet. Het script heet
-`sync_containers.sh`, is geschreven door GJS (homelab-alpha) en synchroniseert
-Docker-containerimages uit een vaste lijst, controleert de labels van de
-containers en de vrije schijfruimte van het systeem. Het logt ook alle acties en
-fouten in een logbestand.
+Nieuwe versies van veel Docker-images één voor één ophalen is eentonig werk. Dit
+script haalt elke image op uit een lijst die in het script staat, houdt een
+logbestand bij en meldt hoeveel er zijn gelukt of mislukt.
+
+Gebruik het om verse images klaar te hebben voordat je je containers bijwerkt.
+Pas de lijst aan op je eigen opstelling. Het script herstart of hermaakt geen
+containers.
 
 ## Scriptgegevens {#script-metadata}
 

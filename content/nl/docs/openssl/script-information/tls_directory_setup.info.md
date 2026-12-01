@@ -1,9 +1,9 @@
 ---
-title: "tls_directory_setup.info"
+title: "De mappenstructuur voor je PKI opzetten (tls_directory_setup.sh)"
+linkTitle: "tls_directory_setup.info"
 description:
-  "Zet de mappen voor TLS-certificaatbeheer op, maakt willekeurige serienummers
-  en maakt de benodigde OpenSSL-configuratiebestanden voor een
-  root-certificaatautoriteit (CA) en een time-stamping authority (TSA)."
+  "Maak de mappen, databasebestanden en OpenSSL-configuratiebestanden die de
+  certificaatscripts onder ~/tls nodig hebben."
 url: "openssl/script-info/tls-directory-setup"
 aliases:
   - "openssl/script-info/ssl-directory-setup"
@@ -46,9 +46,13 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we het script `tls_directory_setup.sh` bekijken. Dit script zet de
-mapstructuur voor TLS-certificaatbeheer op in `$HOME/tls`. Het maakt de
-databasebestanden en kopieert de OpenSSL-configuratiebestanden uit de
+De certificaatscripts verwachten vaste mappen, databasebestanden en
+OpenSSL-configuratiebestanden. Gebruik dit script als eerste op een nieuwe
+machine, voordat je een certificaat maakt, of voer het opnieuw uit om iets te
+herstellen dat ontbreekt.
+
+Dit script zet de mapstructuur voor TLS-certificaatbeheer op in `$HOME/tls`. Het
+maakt de databasebestanden en kopieert de OpenSSL-configuratiebestanden uit de
 repository.
 
 Het script kan veilig opnieuw worden uitgevoerd: het maakt wat ontbreekt en

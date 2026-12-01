@@ -1,5 +1,6 @@
 ---
-title: "new_docker_project.info"
+title: "Set Up a New Docker Project Structure (new_docker_project.sh)"
+linkTitle: "new_docker_project.info"
 description:
   "This script automates the creation of a new Docker container's directory
   structure and configuration files based on user input, ensuring all necessary
@@ -44,12 +45,14 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this script does in detail. The script is named
-`new_docker_project.sh`, authored by GJS (homelab-alpha), and its purpose is to
-create a new Docker container directory structure and configuration files based
-on user input. The script ensures that the necessary tools are available, checks
-for proper execution permissions, and creates a comprehensive directory
-structure and configuration files for Docker containers.
+A homelab stays manageable when every project has the same layout. This script
+asks for a name and creates a project folder in `/docker` with separate
+`production` and `testing` folders, Compose and environment files, a Dockerfile,
+and a README.
+
+Use it for a project that you want to test before you change the running
+version. It needs `sudo`, and you can choose another base folder with the
+`docker_base_dir` variable.
 
 ## Script Metadata
 

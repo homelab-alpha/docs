@@ -1,5 +1,6 @@
 ---
-title: "check_system_info.info"
+title: "Check Linux System Health at a Glance (check_system_info.sh)"
+linkTitle: "check_system_info.info"
 description:
   "This script provides comprehensive system information, including system
   uptime, hardware details, temperature readings, systemctl status, memory (RAM
@@ -49,11 +50,14 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this script does in detail. The script is named
-`check_system_info.sh`, authored by GJS (homelab-alpha), and its purpose is to
-check various aspects of system information. It provides details about system
-uptime, hardware information, system temperature, systemctl status, RAM/SWAP
-usage, disk usage, disk usage inodes, and last reboot/shutdown events.
+Checking the state of a server usually takes a series of separate commands. This
+script collects them in one report: uptime, hardware details, temperatures,
+failed services, memory and swap, disk and inode usage, and the most recent
+shutdowns.
+
+Use it as a first look when a machine behaves oddly, or as a routine check after
+updates and reboots. It relies on tools such as `hostnamectl`, `sensors`, `df`,
+and `last`.
 
 ## Script Metadata
 

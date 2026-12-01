@@ -1,5 +1,6 @@
 ---
-title: "cert_rsa_server.info"
+title: "Een RSA-servercertificaat maken (cert_rsa_server.sh)"
+linkTitle: "cert_rsa_server.info"
 description:
   "Automatiseer het maken en beheren van RSA-servercertificaten: sleutel maken,
   CSR maken, certificaat uitgeven, controleren en omzetten naar andere formaten."
@@ -43,11 +44,14 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we het script `cert_rsa_server.sh` bekijken. Dit script maakt een
-RSA-servercertificaat, ondertekend door de tussenliggende certificaatautoriteit.
-Het maakt ook de ketenbundel en een bundel voor HAProxy. Het werk doet `cert.sh`
-in dezelfde map. Dit script start het met `--algo` rsa `--role` server en geeft
-alle andere opties door.
+Gebruik dit script wanneer een service of een van de clients niet met ECDSA
+overweg kan, bijvoorbeeld oudere hardware of appliances. Ondersteunt alles wat
+verbinding maakt ECDSA, dan geeft het ECDSA-serverscript je kleinere sleutels.
+
+Dit script maakt een RSA-servercertificaat, ondertekend door de tussenliggende
+certificaatautoriteit. Het maakt ook de ketenbundel en een bundel voor HAProxy.
+Het werk doet `cert.sh` in dezelfde map. Dit script start het met `--algo` rsa
+`--role` server en geeft alle andere opties door.
 
 ## Scriptgegevens {#script-metadata}
 

@@ -1,5 +1,6 @@
 ---
-title: "tarzip.info"
+title: "Een zip-archief met wachtwoord maken (tarzip.sh)"
+linkTitle: "tarzip.info"
 description:
   "Een uitgebreid shellscript om gecomprimeerde archieven (.zip) van opgegeven
   mappen te maken en te controleren. Het script `tarzip.sh` combineert de
@@ -52,9 +53,13 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit script doet. Het script heet `tarzip.sh`, is
-geschreven door GJS (homelab-alpha) en maakt een gecomprimeerd archief (.zip)
-van een opgegeven map met de commando's tar en zip.
+Sommige ontvangers verwachten een zip-bestand in plaats van een tar.gz-archief.
+De functie `tarzip` pakt een map in met `tar`, zet dat bestand met een
+wachtwoord in een zip-archief met de hoogste compressie en test het daarna.
+
+Gebruik haar om een map te delen met iemand die zip-bestanden kan openen. De
+klassieke wachtwoordbeveiliging van zip is zwak, dus vertrouw er niet op voor
+gevoelige gegevens.
 
 ## Scriptgegevens {#script-metadata}
 

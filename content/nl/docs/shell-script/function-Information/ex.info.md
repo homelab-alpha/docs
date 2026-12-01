@@ -1,5 +1,6 @@
 ---
-title: "ex.info"
+title: "Elk archief met één commando uitpakken (ex.sh)"
+linkTitle: "ex.info"
 description:
   "Een veelzijdig shellscript dat het uitpakken van allerlei archiefformaten
   eenvoudiger maakt, door het bestandstype zelf te herkennen en de juiste manier
@@ -51,10 +52,13 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit script doet. Het script heet `ex.sh`, is
-geschreven door GJS (homelab-alpha) en biedt een handige manier om allerlei
-archiefformaten uit te pakken. Het herkent het formaat zelf en kiest de juiste
-manier van uitpakken.
+Elk archiefformaat heeft zijn eigen commando en opties. De functie `ex` kijkt
+naar de bestandsextensie en start het bijbehorende programma, voor formaten
+zoals tar, gzip, bzip2, zip en rar.
+
+Gebruik haar als je niet wilt onthouden hoe je elk formaat uitpakt. Het
+programma voor dat formaat, zoals `unzip` of `unrar`, moet geïnstalleerd zijn.
+Wees voorzichtig met archieven uit onbekende bron.
 
 ## Scriptgegevens {#script-metadata}
 

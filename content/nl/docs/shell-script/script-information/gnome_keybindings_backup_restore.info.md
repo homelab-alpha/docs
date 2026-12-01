@@ -1,5 +1,8 @@
 ---
-title: "gnome_keybindings_backup_restore.info"
+title:
+  "Sneltoetsen van GNOME back-uppen en terugzetten
+  (gnome_keybindings_backup_restore.sh)"
+linkTitle: "gnome_keybindings_backup_restore.info"
 description:
   "Dit script maakt het beheer van de sneltoetsen van GNOME eenvoudiger: je
   maakt een back-up van je huidige sneltoetsen en zet die terug wanneer nodig.
@@ -47,10 +50,13 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit script doet. Het script heet
-`gnome_keybindings_backup_restore.sh`, is geschreven door GJS (homelab-alpha) en
-beheert de sneltoetsen van GNOME: je maakt een back-up van je huidige
-sneltoetsen en zet die terug wanneer nodig.
+Eigen sneltoetsen instellen kost tijd en na een herinstallatie ben je ze zo
+kwijt. Dit script slaat je GNOME-sneltoetsen met `dconf` op in een map met datum
+onder `~/Backup/Gnome` en zet een back-up terug die je zelf kiest.
+
+Gebruik het voordat je je desktop opnieuw installeert of bijwerkt, of om je
+sneltoetsen naar een tweede computer over te zetten. Terugzetten vervangt de
+huidige sneltoetsen, dus maak daar eerst een back-up van als je ze wilt bewaren.
 
 ## Scriptgegevens {#script-metadata}
 

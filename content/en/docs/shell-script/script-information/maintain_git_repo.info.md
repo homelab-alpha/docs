@@ -1,8 +1,9 @@
 ---
-title: "maintain_git_repo.info"
+title: "Reset the Git History of a Repository (maintain_git_repo.sh)"
+linkTitle: "maintain_git_repo.info"
 description:
-  "Automate the cleanup of your Git repository by removing unnecessary files and
-  resetting commit history for a fresh start."
+  "Replace the history of the main branch with a single commit and force-push
+  it. This removes the old history."
 url: "shell-script/script-info/maintain-git-repo"
 aliases: ""
 icon: "code"
@@ -39,12 +40,13 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this script does in detail. The script is named
-`maintain_git_repo.sh`, authored by GJS (homelab-alpha), and its purpose is to
-automate the maintenance of a Git repository by cleaning up unnecessary files
-and resetting the commit history to provide a fresh start. This can be useful
-after importing from another version control system or to ensure a clean history
-for better project management and collaboration.
+Sometimes a repository should start over with a clean history, for example after
+an import from another system. This script replaces the history of the `main`
+branch with a single new commit and force-pushes it to `origin`.
+
+Use it only when you are sure that the old history may disappear. It does not
+ask for confirmation, and others who cloned the repository have to clone it
+again. Make a backup first, for example with `git clone --mirror`.
 
 ## Script Metadata
 

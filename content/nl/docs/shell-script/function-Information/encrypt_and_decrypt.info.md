@@ -1,8 +1,10 @@
 ---
-title: "encrypt_and_decrypt.info"
+title:
+  "Bestanden versleutelen en ontsleutelen met OpenSSL (encrypt_and_decrypt.sh)"
+linkTitle: "encrypt_and_decrypt.info"
 description:
-  "Een shellscript met functies om bestanden en mappen met AES-256 en OpenSSL te
-  versleutelen en te ontsleutelen."
+  "Shellfuncties die losse bestanden met een wachtwoord versleutelen en
+  ontsleutelen, met OpenSSL en AES-256."
 url: "shell-script/function-info/encrypt-and-decrypt"
 aliases: ""
 icon: "code"
@@ -45,10 +47,13 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit script doet. Het script heet
-`encrypt_and_decrypt.sh`, is geschreven door GJS (homelab-alpha) en biedt
-functies om bestanden of mappen te versleutelen en te ontsleutelen met het
-versleutelingsalgoritme AES-256 en OpenSSL.
+Soms moet een bestand langs opslag die je niet volledig vertrouwt. De functies
+`file-encrypt` en `file-decrypt` beveiligen een bestand met een wachtwoord via
+OpenSSL en AES-256, en overschrijven geen bestaand uitvoerbestand.
+
+Gebruik ze voor losse bestanden; pak een map eerst in een archief in. De hier
+gebruikte AES-CTR-modus merkt wijzigingen in het versleutelde bestand niet op,
+dus controleer de integriteit op een andere manier als dat belangrijk is.
 
 ## Scriptgegevens {#script-metadata}
 

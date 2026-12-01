@@ -1,5 +1,6 @@
 ---
-title: "cert_ecdsa_server.info"
+title: "Create an ECDSA Server Certificate (cert_ecdsa_server.sh)"
+linkTitle: "cert_ecdsa_server.info"
 description:
   "This script automates the generation of an ECDSA server certificate, handling
   key generation, CSR creation, certificate issuance, and verification. It
@@ -42,11 +43,14 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down the script `cert_ecdsa_server.sh`. This script creates an ECDSA
-server certificate, signed by the intermediate certificate authority. It also
-creates the chain bundle and a bundle for HAProxy. The work is done by `cert.sh`
-in the same folder. This script starts it with `--algo` ecdsa `--role` server
-and passes all other options on.
+Use this script when a web server, proxy, or other service on your network needs
+a TLS certificate from your own CA. ECDSA keys are small and fast, and current
+clients support them, which makes this the usual choice for a new service.
+
+This script creates an ECDSA server certificate, signed by the intermediate
+certificate authority. It also creates the chain bundle and a bundle for
+HAProxy. The work is done by `cert.sh` in the same folder. This script starts it
+with `--algo` ecdsa `--role` server and passes all other options on.
 
 ## Script Metadata
 

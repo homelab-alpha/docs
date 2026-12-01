@@ -1,5 +1,6 @@
 ---
-title: "up.info"
+title: "Go Up Several Directory Levels at Once (up.sh)"
+linkTitle: "up.info"
 description:
   "Simplifies navigating up multiple directory levels in the file system.
   Instead of typing multiple `cd ../` commands, users can specify the number of
@@ -44,11 +45,11 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this script does in detail. The script is named `up.sh`,
-authored by GJS (homelab-alpha), and its purpose is to create a function called
-`up` that allows users to navigate up a specified number of directory levels in
-the file system. This is useful for quickly moving up multiple directory levels
-without having to type `cd ../../..` repeatedly.
+Typing `cd ../../..` is slow and easy to get wrong. The `up` function takes the
+number of levels and moves you up that far in one command.
+
+Use it when you work in deeply nested folders. Without a number it goes up one
+level.
 
 ## Script Metadata
 

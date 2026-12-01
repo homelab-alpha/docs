@@ -1,5 +1,6 @@
 ---
-title: "cronjob_template.info"
+title: "Cron Job Template with a Monitoring Ping (cronjob_template.sh)"
+linkTitle: "cronjob_template.info"
 description:
   "Template script for setting up a cron job to send system health check pings
   to a monitoring server."
@@ -39,10 +40,14 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this script does in detail. The script is named
-`cronjob_template.sh`, authored by GJS (homelab-alpha), and its purpose is to
-provide a template for a cron job that sends a ping to a monitoring server for
-system health checks.
+A scheduled job that silently stops working is easy to miss. This template sends
+a ping to a monitoring server, so the monitor can raise an alert when the ping
+no longer arrives. It first tries a normal request and then retries with your
+own CA certificate.
+
+Use it as a starting point for your own cron jobs, for example together with a
+push monitor in Uptime Kuma. Enter your monitoring URL and certificate name in
+the script first; it must run as root and needs `curl`.
 
 ## Script Metadata
 

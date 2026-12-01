@@ -1,5 +1,6 @@
 ---
-title: "dns_check.info"
+title: "DNS- en netwerkproblemen onderzoeken (dns_check.sh)"
+linkTitle: "dns_check.info"
 description:
   "Het script dns_check.info is een degelijk hulpmiddel om de netwerkverbinding
   en de bereikbaarheid van DNS-servers te controleren, onmisbaar bij het
@@ -49,10 +50,13 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit script doet. Het script heet `dns_check.sh`,
-is geschreven door GJS (homelab-alpha) en controleert de netwerkverbinding en de
-bereikbaarheid van DNS-servers. Het voert geen vaste taak uit, maar helpt bij
-het vinden van mogelijke netwerkproblemen.
+Als een website niet laadt, kan dat aan je DNS-server, je internetverbinding of
+de site zelf liggen. De functie `dns-checker` pingt je eigen DNS-servers en
+google.com, en gebruikt daarna de adressen van Quad9 om een DNS-storing van een
+netwerkstoring te onderscheiden.
+
+Gebruik haar wanneer het omzetten van namen in je homelab lijkt te mislukken.
+Vul eerst de IP-adressen van je eigen DNS-servers in de functie in.
 
 ## Scriptgegevens {#script-metadata}
 

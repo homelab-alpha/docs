@@ -1,5 +1,6 @@
 ---
-title: "plex.info"
+title: "Plex Media Server with Docker Compose"
+linkTitle: "plex.info"
 description:
   "Deploy Plex Media Server using Docker Compose with custom network settings
   for efficient media management and streaming. This setup includes detailed
@@ -42,9 +43,12 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this `compose.yml` file does in detail. This configuration
-is specifically designed to deploy Plex Media Server using Docker Compose,
-ensuring efficient management and streaming of media.
+Plex Media Server organizes your own films, series, and music and streams them
+to your devices.
+
+Use this `compose.yml` to run it with your media mounted read-only and
+`/dev/dri` passed through for hardware transcoding. It needs a claim token and
+the IP address of your server in the environment file.
 
 Here's a detailed explanation:
 

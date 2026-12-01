@@ -1,5 +1,6 @@
 ---
-title: "openspeedtest.info"
+title: "OpenSpeedTest met Docker Compose"
+linkTitle: "openspeedtest.info"
 description:
   "Rol OpenSpeedTest uit, een server om de netwerksnelheid te testen. Met eigen
   Docker-netwerkinstellingen, de configuratie van de service en
@@ -49,8 +50,12 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we het bestand `compose.yml` voor OpenSpeedTest bekijken, dat een
-Docker-omgeving opzet voor een server om de netwerksnelheid te testen.
+OpenSpeedTest is een server voor snelheidstests die in de browser werkt. Het
+meet de snelheid tussen een apparaat en je eigen server, niet die van je
+internetprovider.
+
+Gebruik dit `compose.yml` om traag wifi of slechte bekabeling in je netwerk te
+vinden. De test staat op poort 3009 (HTTP) en 3010 (HTTPS).
 
 Hier volgt een uitgebreide uitleg:
 

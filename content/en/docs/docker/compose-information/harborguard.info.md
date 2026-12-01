@@ -1,5 +1,6 @@
 ---
-title: "harborguard.info"
+title: "HarborGuard with Docker Compose"
+linkTitle: "harborguard.info"
 description:
   "This file deploys HarborGuard, a container security scanning platform with a
   web interface for managing and visualizing security assessments of Docker
@@ -43,10 +44,13 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this `compose.yml` file does in detail. This file deploys
-HarborGuard, a container security scanning platform with a web interface for
-managing and visualizing security assessments of Docker images. It uses an
-internal PostgreSQL database and does not persist data.
+HarborGuard scans Docker images for security problems and shows the results in a
+web interface. It combines several scanners, such as Trivy and Grype.
+
+Use this `compose.yml` to check which images in your homelab need attention. It
+uses an internal PostgreSQL database and does not persist data, so results are
+lost when the container is recreated. The Docker socket is mounted read-only;
+that flag does not limit what the Docker API allows.
 
 Here's a detailed explanation:
 

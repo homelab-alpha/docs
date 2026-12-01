@@ -1,10 +1,9 @@
 ---
-title: "portainer-edge-agent.info"
+title: "Portainer Edge Agent with Docker Compose"
+linkTitle: "portainer-edge-agent.info"
 description:
-  "Deploy Portainer Edge Agent, a self-hosted, user-friendly Docker Compose
-  stack management interface. It includes details on custom Docker network
-  settings, service configurations, and security measures for efficient and
-  secure operation."
+  "Deploy the Portainer Edge Agent with Docker Compose to manage a remote Docker
+  host from a central Portainer server, including network and security settings."
 url: "docker/compose-info/portainer-edge-agent"
 aliases: ""
 icon: "code"
@@ -47,8 +46,13 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this `compose.yml` file does in detail for deploying
-Portainer Edge Agent, a user-friendly Docker Compose stack management interface.
+The Portainer Edge Agent connects a remote Docker host to your central Portainer
+server. The agent makes the connection itself, so you do not have to open a port
+on the remote host.
+
+Use this `compose.yml` on every host that you want to manage from Portainer.
+Fill in the agent ID and key from Portainer. The agent gets the Docker socket
+and a read-only view of the host file system.
 
 Here's a detailed explanation:
 

@@ -1,5 +1,6 @@
 ---
-title: "jellyfin.info"
+title: "Jellyfin with Docker Compose"
+linkTitle: "jellyfin.info"
 description:
   "Deploy Jellyfin media server. It includes comprehensive instructions on
   configuring a custom Docker network and Jellyfin service, ensuring smooth and
@@ -44,9 +45,12 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this `compose.yml` file does in detail. This file is used
-to configure and deploy a Jellyfin media server using Docker Compose, ensuring
-smooth management and streaming of media content.
+Jellyfin is a self-hosted media server. It streams your own films, series, and
+music to televisions, phones, and browsers.
+
+Use this `compose.yml` to run it on a Docker host with your media mounted
+read-only. It passes `/dev/dri` to the container for hardware transcoding, so
+remove those devices if your host does not have them.
 
 Here's a detailed explanation:
 

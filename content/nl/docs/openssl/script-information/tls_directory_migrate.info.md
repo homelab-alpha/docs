@@ -1,5 +1,6 @@
 ---
-title: "tls_directory_migrate.info"
+title: "Je PKI verhuizen van ~/ssl naar ~/tls (tls_directory_migrate.sh)"
+linkTitle: "tls_directory_migrate.info"
 description:
   "Verplaats de oude map ~/ssl naar ~/tls, laat een symbolische koppeling achter
   en wijzig het oude pad in de OpenSSL-configuratiebestanden."
@@ -42,12 +43,16 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we het script `tls_directory_migrate.sh` bekijken. Dit script verplaatst
-de oude map `$HOME/ssl` naar `$HOME/tls` en laat een symbolische koppeling
-`$HOME/ssl ->` tls achter, zodat oude paden (cronjobs, systemd-units, hooks en
-de configuratie van HAProxy of nginx) blijven werken. Het wijzigt ook het pad
-`$HOME/ssl` in de OpenSSL-configuratiebestanden in `$HOME/tls/openssl.cnf` naar
-`$HOME/tls`. Elk gewijzigd bestand wordt eerst bewaard met de extensie .pre-tls.
+Eerdere versies van deze scripts bewaarden alles in `~/ssl`. Gebruik dit script
+eenmalig als je die map nog hebt en wilt overstappen op de huidige locatie. Bij
+een nieuwe installatie heb je het niet nodig.
+
+Dit script verplaatst de oude map `$HOME/ssl` naar `$HOME/tls` en laat een
+symbolische koppeling `$HOME/ssl ->` tls achter, zodat oude paden (cronjobs,
+systemd-units, hooks en de configuratie van HAProxy of nginx) blijven werken.
+Het wijzigt ook het pad `$HOME/ssl` in de OpenSSL-configuratiebestanden in
+`$HOME/tls/openssl.cnf` naar `$HOME/tls`. Elk gewijzigd bestand wordt eerst
+bewaard met de extensie .pre-tls.
 
 Het script verwijdert geen enkel bestand en wijzigt geen certificaat, sleutel of
 database. Voer het één keer uit. Een tweede keer doet niets.

@@ -1,5 +1,6 @@
 ---
-title: "cloudbeaver.info"
+title: "CloudBeaver with Docker Compose"
+linkTitle: "cloudbeaver.info"
 description:
   "Deploy CloudBeaver, a self-hosted, user-friendly web application for
   all-around data management, using Docker Compose. This guide covers custom
@@ -47,8 +48,13 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this `compose.yml` file does in detail for deploying
-CloudBeaver, a lightweight web application for all-around data management.
+CloudBeaver is a web application for working with databases. You browse tables
+and run queries in the browser, without installing a database client on every
+computer.
+
+Use this `compose.yml` when you want one central place to manage your homelab
+databases. The web interface is published on port 3978 and the workspace is
+stored on the host.
 
 Here's a detailed explanation:
 

@@ -1,5 +1,6 @@
 ---
-title: "super_linter.info"
+title: "GitHub Super-Linter lokaal draaien met Docker (super_linter.sh)"
+linkTitle: "super_linter.info"
 description:
   "Dit script maakt lokaal linten van repository's eenvoudiger met GitHub Super
   Linter in een Docker-container. Je lint een hele lokale Git-repository of een
@@ -47,10 +48,13 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit script doet. Het script heet
-`super_linter.sh`, is geschreven door GJS (homelab-alpha) en maakt lokaal linten
-van repository's mogelijk met GitHub Super Linter. Het start de Docker-container
-van Super Linter en kan een lokale Git-repository of een bepaalde map linten.
+Wachten tot een pipeline een opmaakfout meldt, kost tijd. Dit script draait de
+container van Super-Linter op je eigen machine, op de hele repository of op een
+lokaal bestand of een lokale map.
+
+Gebruik het voordat je pusht, vooral bij repository's die Super-Linter ook in
+GitHub Actions gebruiken. Het heeft Docker nodig en haalt altijd de nieuwste
+image op; met `--debug` krijg je meer uitvoer.
 
 ## Scriptgegevens {#script-metadata}
 

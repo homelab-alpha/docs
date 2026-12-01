@@ -1,5 +1,8 @@
 ---
-title: "install_latest_jetbrains_mono.info"
+title:
+  "Het lettertype JetBrains Mono op Linux installeren
+  (install_latest_jetbrains_mono.sh)"
+linkTitle: "install_latest_jetbrains_mono.info"
 description:
   "Automatiseer de installatie van het nieuwste lettertype JetBrains Mono. Dit
   script haalt de nieuwste release op van GitHub, downloadt die, installeert die
@@ -48,11 +51,13 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit script doet. Het script heet
-`install_latest_jetbrains_mono.sh`, is geschreven door GJS (homelab-alpha) en
-haalt de nieuwste versie van JetBrains Mono op uit de officiële
-GitHub-repository, downloadt die, installeert die in de systeembrede
-lettertypemap en ruimt de gedownloade bestanden op.
+JetBrains Mono is een lettertype met vaste breedte, gemaakt om code te lezen.
+Dit script downloadt de nieuwste release van GitHub, installeert die voor alle
+gebruikers in `/usr/share/fonts/jetbrains-mono` en ververst de lettertypecache.
+
+Gebruik het om het lettertype te installeren of bij te werken naar een nieuwere
+release. Het vervangt de inhoud van die map, heeft `sudo` nodig en vereist
+`curl`, `wget`, `unzip` en `fc-cache`.
 
 ## Scriptgegevens {#script-metadata}
 

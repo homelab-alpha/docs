@@ -1,5 +1,6 @@
 ---
-title: "watchtower.info"
+title: "Watchtower met Docker Compose (automatische updates)"
+linkTitle: "watchtower.info"
 description:
   "Rol Watchtower uit om Docker-containers automatisch bij te werken. Met de
   configuratie van een eigen Docker-netwerk en de service Watchtower, voor een
@@ -47,9 +48,12 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit bestand `compose.yml` doet. Het bestand
-stelt een service in en rolt die uit met Docker Compose; het zet Watchtower op
-om Docker-containers automatisch bij te werken.
+Watchtower werkt draaiende containers bij als er een nieuwer image is, zodat je
+ze niet met de hand hoeft op te halen en opnieuw aan te maken.
+
+Dit `compose.yml` controleert elk uur en verwijdert daarna oude images. Gebruik
+het alleen als automatische updates voor je containers acceptabel zijn: een
+nieuwe versie kan een dienst breken. Het heeft de Docker-socket nodig.
 
 Hier volgt een uitgebreide uitleg:
 

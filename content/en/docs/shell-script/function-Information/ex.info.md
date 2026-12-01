@@ -1,5 +1,6 @@
 ---
-title: "ex.info"
+title: "Extract Any Archive with One Command (ex.sh)"
+linkTitle: "ex.info"
 description:
   "A versatile shell script designed to simplify the extraction of various
   archive formats by automatically detecting the file type and applying the
@@ -48,11 +49,13 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this script does in detail. The script is named `ex.sh`,
-authored by GJS (homelab-alpha), and its purpose is to provide a convenient way
-to extract various archive formats. It simplifies the extraction process by
-automatically detecting the file format and applying the appropriate extraction
-method.
+Every archive format has its own command and options. The `ex` function looks at
+the file extension and runs the matching tool, for formats such as tar, gzip,
+bzip2, zip, and rar.
+
+Use it when you do not want to remember how to unpack each format. The tool for
+that format, such as `unzip` or `unrar`, must be installed. Be careful with
+archives from unknown sources.
 
 ## Script Metadata
 

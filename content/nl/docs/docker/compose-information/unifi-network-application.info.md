@@ -1,5 +1,6 @@
 ---
-title: "unifi-network-application.info"
+title: "UniFi Network Application met Docker Compose"
+linkTitle: "unifi-network-application.info"
 description:
   "Rol de UniFi Network Application uit met Docker Compose, een hulpmiddel voor
   netwerkbeheer, met een MongoDB-database. Met het eigen Docker-netwerk, de
@@ -47,10 +48,12 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit bestand `compose.yml` doet. Het bestand rolt
-de UniFi Network Application uit (voorheen de UniFi Controller), een hulpmiddel
-voor netwerkbeheer, samen met een MongoDB-database. De toepassing start pas als
-de database gezond is.
+De UniFi Network Application, voorheen de UniFi Controller, beheert
+UniFi-accesspoints, switches en gateways vanuit één webinterface.
+
+Gebruik dit `compose.yml` om die zelf te hosten met een MongoDB-database. De
+applicatie start pas als de database gezond is, en de webinterface staat op
+poort 8443.
 
 Hier volgt een uitgebreide uitleg:
 

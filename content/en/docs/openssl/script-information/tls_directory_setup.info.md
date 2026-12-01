@@ -1,9 +1,9 @@
 ---
-title: "tls_directory_setup.info"
+title: "Set Up the Directory Structure for Your PKI (tls_directory_setup.sh)"
+linkTitle: "tls_directory_setup.info"
 description:
-  "Automates the setup of TLS certificate management directories, generates
-  random serial numbers, and creates necessary OpenSSL configuration files for a
-  root certificate authority (CA) and a time-stamping authority (TSA)."
+  "Create the folders, database files, and OpenSSL configuration files that the
+  certificate scripts need under ~/tls."
 url: "openssl/script-info/tls-directory-setup"
 aliases:
   - "openssl/script-info/ssl-directory-setup"
@@ -43,10 +43,13 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down the script `tls_directory_setup.sh`. This script sets up the
-directory structure for TLS certificate management under `$HOME/tls`. It creates
-the database files and copies the OpenSSL configuration files from the
-repository.
+The certificate scripts expect fixed folders, database files, and OpenSSL
+configuration files. Use this script first on a new machine, before you create
+any certificate, or run it again to restore something that is missing.
+
+This script sets up the directory structure for TLS certificate management under
+`$HOME/tls`. It creates the database files and copies the OpenSSL configuration
+files from the repository.
 
 The script is safe to run again: it creates what is missing and does not change
 a file that exists. The database files (`index.txt`, `index.txt.attr`, serial,

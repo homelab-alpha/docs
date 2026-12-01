@@ -1,5 +1,6 @@
 ---
-title: "install_latest_hugo.info"
+title: "Install the Latest Hugo Extended on Linux (install_latest_hugo.sh)"
+linkTitle: "install_latest_hugo.info"
 description:
   "Automate the process of fetching, downloading, installing, and cleaning up
   the latest version of Hugo from the official GitHub repository with this shell
@@ -40,11 +41,13 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-This script, named `install_latest_hugo.sh` and authored by GJS (homelab-alpha),
-automates the process of fetching, downloading, installing, and cleaning up the
-latest version of Hugo from the official GitHub repository.
+Many Hugo themes need a recent extended release, which distribution packages
+often do not offer. This script looks up the latest release on GitHub, downloads
+the extended edition, and installs it in `/usr/local/hugo-extended`.
 
-Here's a breakdown of the script's operations:
+Use it on a 64-bit x86 Linux machine to install or update Hugo. It removes the
+previous installation in that folder and needs `sudo`. If your site pins a Hugo
+version, install that version instead.
 
 ## Script Metadata
 

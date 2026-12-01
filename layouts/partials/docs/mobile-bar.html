@@ -28,7 +28,7 @@
         <span>{{ i18n "on_this_page" | default "On this page" }}</span>
     </button>
     {{- else }}
-    <span class="mobile-bar-title">{{ .Title }}</span>
+    <span class="mobile-bar-title">{{ .LinkTitle }}</span>
     {{- end }}
     {{- with $next }}
     <a class="mobile-bar-button" href="{{ .RelPermalink }}" rel="next" aria-label="{{ i18n "next" | default "Next" }}: {{ .Title }}" title="{{ .Title }}">

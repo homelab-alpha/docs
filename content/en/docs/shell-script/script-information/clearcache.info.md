@@ -1,8 +1,9 @@
 ---
-title: "clearcache.info"
+title: "Drop the Linux Page Cache (clearcache.sh)"
+linkTitle: "clearcache.info"
 description:
-  "This script is designed to optimize Linux system performance by clearing file
-  system caches and reclaiming memory."
+  "Write pending data to disk and drop the Linux page cache, with logging. Runs
+  as root."
 url: "shell-script/script-info/clearcache"
 aliases: ""
 icon: "code"
@@ -44,11 +45,14 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this script does in detail. The script is named
-`clearcache.sh`, authored by GJS (homelab-alpha), and its purpose is to drop
-clean caches and reclaimable slab objects like dentries and inodes on a Linux
-system. This script ensures that the file system's caches are cleared, which can
-help in freeing up memory and improving system performance.
+Linux keeps recently read files in memory, which is called the page cache. This
+script first writes pending data to disk with `sync` and then tells the kernel
+to drop that cache. It must run as root and logs what it does.
+
+Use it when you want to measure disk performance without cached data, or while
+troubleshooting memory use. For normal operation you do not need it: Linux
+releases cache memory by itself, and reading files is slower right after a
+flush.
 
 ## Script Metadata
 

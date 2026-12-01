@@ -1,5 +1,6 @@
 ---
-title: "verify_tls_certificates.info"
+title: "Een TLS-certificaatketen controleren (verify_tls_certificates.sh)"
+linkTitle: "verify_tls_certificates.info"
 description:
   "Een uitgebreide uitleg en een script om TLS-certificaten met OpenSSL te
   controleren, met een controle van de vertrouwensketen van de root tot de
@@ -52,8 +53,11 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we het script `verify_tls_certificates.sh` bekijken. Dit script
-controleert TLS-certificaten tegen hun vertrouwensketen:
+De meeste TLS-fouten in een privé-PKI komen door een keten die niet op elkaar
+aansluit. Gebruik dit script nadat je een certificaat hebt gemaakt of vernieuwd,
+of wanneer een client meldt dat hij de uitgever niet kan controleren.
+
+Dit script controleert TLS-certificaten tegen hun vertrouwensketen:
 
 - De vertrouwde identiteit tegen zichzelf.
 - De root-certificaatautoriteit tegen de vertrouwde identiteit.

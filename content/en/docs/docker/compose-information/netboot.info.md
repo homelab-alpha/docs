@@ -1,5 +1,6 @@
 ---
-title: "netboot.info"
+title: "netboot.xyz with Docker Compose"
+linkTitle: "netboot.info"
 description:
   "Deploy NetBoot, enabling network booting of various operating systems and
   utility disks. It details the Docker network settings, service configurations,
@@ -46,9 +47,12 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this `compose.yml` file does in detail. This file is used
-to configure and deploy the NetBoot service using Docker Compose, enabling
-network booting of various operating systems and utility disks.
+netboot.xyz lets computers start an operating system installer or utility over
+the network. You no longer need a separate USB stick for every system.
+
+Use this `compose.yml` to serve boot files with TFTP on port 69, with a web
+configuration interface on port 3011. Your network, usually the DHCP server,
+must point clients to this host.
 
 Here's a detailed explanation:
 

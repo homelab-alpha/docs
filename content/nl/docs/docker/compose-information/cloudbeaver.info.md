@@ -1,5 +1,6 @@
 ---
-title: "cloudbeaver.info"
+title: "CloudBeaver met Docker Compose"
+linkTitle: "cloudbeaver.info"
 description:
   "Rol CloudBeaver uit met Docker Compose, een gebruiksvriendelijke
   webtoepassing die je zelf host voor allerlei gegevensbeheer. Deze gids
@@ -50,8 +51,13 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit bestand `compose.yml` doet om CloudBeaver
-uit te rollen, een lichte webtoepassing voor allerlei gegevensbeheer.
+CloudBeaver is een webapplicatie om met databases te werken. Je bekijkt tabellen
+en voert query's uit in de browser, zonder op elke computer een databaseclient
+te installeren.
+
+Gebruik dit `compose.yml` als je de databases van je homelab op één centrale
+plek wilt beheren. De webinterface staat op poort 3978 en de werkruimte wordt op
+de host bewaard.
 
 Hier volgt een uitgebreide uitleg:
 

@@ -1,5 +1,6 @@
 ---
-title: "audio_converter.info"
+title: "Audiobestanden omzetten naar MP3 (audio_converter.sh)"
+linkTitle: "audio_converter.info"
 description:
   "Een shellscript dat audiobestanden in verschillende formaten (m4a, mp3, wma)
   omzet naar MP3, met een vaste bitrate, samplefrequentie en kanaalindeling."
@@ -50,10 +51,15 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit script doet. Het script heet
-`audio_converter.sh`, is geschreven door GJS (homelab-alpha) en zet
-audiobestanden in verschillende formaten (m4a, mp3, wma) om naar MP3, met vaste
-instellingen voor de bitrate, de samplefrequentie en de kanaalindeling.
+Niet elke speler, autoradio of telefoon kan met elk audioformaat overweg. Dit
+script zet de M4A-, MP3- en WMA-bestanden in de huidige map om naar MP3 met
+vaste instellingen en plaatst het resultaat in de map `mp3_converted`, zodat je
+originelen blijven zoals ze zijn.
+
+Gebruik het wanneer je een map met gemengde audiobestanden hebt die allemaal op
+hetzelfde apparaat moeten afspelen. Het heeft `ffmpeg` nodig voor M4A-bestanden
+en `avconv` voor MP3- en WMA-bestanden; veel actuele distributies leveren
+`avconv` niet meer mee.
 
 ## Scriptgegevens {#script-metadata}
 

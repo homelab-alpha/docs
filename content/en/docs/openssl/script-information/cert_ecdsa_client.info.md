@@ -1,5 +1,6 @@
 ---
-title: "cert_ecdsa_client.info"
+title: "Create an ECDSA Client Certificate (cert_ecdsa_client.sh)"
+linkTitle: "cert_ecdsa_client.info"
 description:
   "This script is designed to automate the creation of an ECDSA client
   certificate. It covers key generation, CSR creation, certificate issuance,
@@ -50,11 +51,14 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down the script `cert_ecdsa_client.sh`. This script creates an ECDSA
-client certificate, signed by the intermediate certificate authority. It also
-creates the chain bundle. The work is done by `cert.sh` in the same folder. This
-script starts it with `--algo` ecdsa `--role` client and passes all other
-options on.
+A client certificate lets a person or device prove its identity to a server, in
+addition to or instead of a password. Use this script for services that require
+mutual TLS (mTLS) and support ECDSA keys.
+
+This script creates an ECDSA client certificate, signed by the intermediate
+certificate authority. It also creates the chain bundle. The work is done by
+`cert.sh` in the same folder. This script starts it with `--algo` ecdsa `--role`
+client and passes all other options on.
 
 ## Script Metadata
 

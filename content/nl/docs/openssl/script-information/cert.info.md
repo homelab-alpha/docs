@@ -1,5 +1,6 @@
 ---
-title: "cert.info"
+title: "Server- en clientcertificaten uitgeven met OpenSSL (cert.sh)"
+linkTitle: "cert.info"
 description:
   "Het script dat elk server- en clientcertificaat uitgeeft, met een ECDSA- of
   RSA-sleutel, ondertekend door de tussenliggende certificaatautoriteit."
@@ -43,11 +44,16 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we het script `cert.sh` bekijken. Dit script maakt een server- of
-clientcertificaat met een ECDSA- of RSA-sleutel, ondertekend door de
-tussenliggende certificaatautoriteit. De scripts `cert_ecdsa_server.sh`,
-`cert_rsa_server.sh`, `cert_ecdsa_client.sh`, `cert_rsa_client.sh` en
-`cert_ecdsa_localhost.sh` starten dit script met de bijbehorende opties.
+Services in een homelab draaien vaak op namen die een publieke
+certificaatautoriteit niet ondertekent. Dit script geeft daarvoor certificaten
+uit vanuit je eigen CA. Gebruik het direct als je alle opties zelf wilt kiezen,
+of gebruik een van de hulpscripts voor de gangbare gevallen.
+
+Dit script maakt een server- of clientcertificaat met een ECDSA- of RSA-sleutel,
+ondertekend door de tussenliggende certificaatautoriteit. De scripts
+`cert_ecdsa_server.sh`, `cert_rsa_server.sh`, `cert_ecdsa_client.sh`,
+`cert_rsa_client.sh` en `cert_ecdsa_localhost.sh` starten dit script met de
+bijbehorende opties.
 
 Het script maakt de privésleutel, de certificaataanvraag (CSR) en het
 extensiebestand in een tijdelijke map, geeft het certificaat uit en controleert

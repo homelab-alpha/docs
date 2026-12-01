@@ -1,5 +1,7 @@
 ---
-title: "user_accounts_info.info"
+title:
+  "Systeem- en gewone gebruikersaccounts op Linux tonen (user_accounts_info.sh)"
+linkTitle: "user_accounts_info.info"
 description:
   "Haal uitgebreide informatie op over systeemaccounts en gewone
   gebruikersaccounts en deel ze in op basis van de waarden van UID en GID."
@@ -49,11 +51,13 @@ katex: true
 daarom voorzichtig met de informatie hier en controleer die zo nodig.
 {{% /alert %}}
 
-Laten we in detail bekijken wat dit script doet. Het script heet
-`user_accounts_info.sh`, is geschreven door GJS (homelab-alpha) en haalt
-informatie op over de gebruikersaccounts van het systeem en ordent die. Het
-deelt de accounts in als systeemaccounts en gewone gebruikers en toont de
-belangrijkste gegevens in een vaste opmaak.
+Het bestand `/etc/passwd` zet serviceaccounts en accounts van echte mensen door
+elkaar. Dit script splitst ze aan de hand van de ID-bereiken in
+`/etc/login.defs` en toont per account de UID, GID, shell, naam en groepen.
+
+Gebruik het voor een snelle controle van wie een machine kan gebruiken,
+bijvoorbeeld wanneer je een server overneemt of nadat je software hebt
+verwijderd. Het leest alleen gegevens en verandert niets.
 
 ## Scriptgegevens {#script-metadata}
 

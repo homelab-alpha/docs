@@ -1,5 +1,6 @@
 ---
-title: "ssh_keygen_script.info"
+title: "SSH-sleutels maken voor Linux en PuTTY (ssh_keygen_script.sh)"
+linkTitle: "ssh_keygen_script.info"
 description:
   "Dit script automatiseert het maken en omzetten van SSH-sleutelparen, met
   ondersteuning voor ed25519 en RSA. Je kiest het soort sleutel, de bestandsnaam
@@ -48,12 +49,13 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit script doet. Het script heet
-`ssh_keygen_script.sh`, is geschreven door GJS (homelab-alpha) en automatiseert
-het maken en omzetten van SSH-sleutelparen voor veilige communicatie. Het
-ondersteunt `ed25519` en `RSA`; je kiest het soort sleutel, de bestandsnaam van
-het sleutelpaar en de SSH-map. Daarnaast logt het script alle acties en fouten
-in een logbestand, zodat je ze kunt nalopen.
+Elke server die je beheert is veiliger met een eigen SSH-sleutel dan met een
+wachtwoord. Dit script maakt een Ed25519- of RSA-sleutelpaar met de servernaam
+als commentaar en zet het met `puttygen` om naar een `.ppk`-bestand voor PuTTY.
+
+Gebruik het wanneer je een nieuwe server toevoegt en ook verbinding maakt vanuit
+Windows-programma's die het PuTTY-formaat gebruiken. Ed25519 is de beste keuze,
+tenzij de server alleen RSA ondersteunt.
 
 ## Scriptgegevens {#script-metadata}
 

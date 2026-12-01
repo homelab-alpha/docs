@@ -1,8 +1,9 @@
 ---
-title: "cert_ecdsa_localhost.info"
+title: "Een HTTPS-certificaat voor localhost maken (cert_ecdsa_localhost.sh)"
+linkTitle: "cert_ecdsa_localhost.info"
 description:
-  "Automatiseert het maken van een ECDSA-certificaat voor localhost: sleutel
-  maken, CSR, certificaat uitgeven en omzetten naar andere formaten."
+  "Maak een ECDSA-servercertificaat voor localhost vanuit je eigen
+  certificaatautoriteit."
 url: "openssl/script-info/cert-ecdsa-localhost"
 aliases: ""
 icon: "code"
@@ -45,11 +46,15 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we het script `cert_ecdsa_localhost.sh` bekijken. Dit script maakt een
-ECDSA-servercertificaat voor localhost, ondertekend door de tussenliggende
-certificaatautoriteit. Het maakt ook de ketenbundel en een bundel voor HAProxy.
-Het werk doet `cert.sh` in dezelfde map. Dit script start het met `--algo` ecdsa
-`--role` server `--localhost` en geeft alle andere opties door.
+Sommige browserfuncties en API's werken alleen via HTTPS, ook tijdens lokale
+ontwikkeling. Gebruik dit script voor een localhost-certificaat van je eigen CA,
+zodat een ontwikkelserver zonder certificaatwaarschuwingen draait op machines
+die je keten vertrouwen.
+
+Dit script maakt een ECDSA-servercertificaat voor localhost, ondertekend door de
+tussenliggende certificaatautoriteit. Het maakt ook de ketenbundel en een bundel
+voor HAProxy. Het werk doet `cert.sh` in dezelfde map. Dit script start het met
+`--algo` ecdsa `--role` server `--localhost` en geeft alle andere opties door.
 
 ## Scriptgegevens {#script-metadata}
 

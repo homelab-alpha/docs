@@ -1,5 +1,8 @@
 ---
-title: "new_docker_compose_file.info"
+title:
+  "Een Docker Compose-bestand uit een sjabloon maken
+  (new_docker_compose_file.sh)"
+linkTitle: "new_docker_compose_file.info"
 description:
   "Deze gids legt het shellscript `new_docker_compose_file.sh` uitgebreid uit.
   Het script maakt op basis van je invoer automatisch Docker Compose-bestanden
@@ -49,10 +52,14 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit script doet. Het script heet
-`new_docker_compose_file.sh`, is geschreven door GJS (homelab-alpha) en maakt op
-basis van je invoer een nieuw Docker Compose-bestand met configuratiebestanden.
-Zo richt je Docker-containers met een vaste configuratie sneller in.
+Een nieuwe container beginnen betekent vaak een oud Compose-bestand kopiëren en
+alles met de hand hernoemen. Dit script vraagt om een naam en maakt in
+`~/Docker` een map met Compose-bestanden voor productie en test,
+omgevingsbestanden en een `my.cnf`.
+
+Gebruik het voor een snelle start met één service. Vervang de voorbeeldwaarden
+voordat je de stack start. Voor een uitgebreidere opzet met aparte mappen voor
+productie en test gebruik je `new_docker_project.sh`.
 
 ## Scriptgegevens {#script-metadata}
 

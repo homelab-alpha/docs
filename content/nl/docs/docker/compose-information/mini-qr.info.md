@@ -1,5 +1,6 @@
 ---
-title: "mini-qr.info"
+title: "Mini QR met Docker Compose"
+linkTitle: "mini-qr.info"
 description:
   "Dit bestand rolt Mini QR uit, een aanpasbare QR-codegenerator, achter een
   reverse proxy met Nginx."
@@ -45,8 +46,11 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit bestand `compose.yml` doet. Het rolt Mini QR
-uit, een aanpasbare QR-codegenerator, achter een reverse proxy met Nginx.
+Mini QR is een webapplicatie die QR-codes in je eigen stijl maakt. Dit
+`compose.yml` draait het achter een Nginx reverse proxy.
+
+Gebruik het als je QR-codes wilt maken zonder externe website. De proxy staat op
+poort 3017 en beide containers hebben een alleen-lezen rootbestandssysteem.
 
 Hier volgt een uitgebreide uitleg:
 

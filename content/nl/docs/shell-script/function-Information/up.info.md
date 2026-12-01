@@ -1,5 +1,6 @@
 ---
-title: "up.info"
+title: "In één keer meerdere mappen omhoog (up.sh)"
+linkTitle: "up.info"
 description:
   "Maakt het eenvoudiger om meerdere mapniveaus omhoog te gaan in het
   bestandssysteem. In plaats van meerdere keren `cd ../` te typen, geef je met
@@ -47,10 +48,11 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit script doet. Het script heet `up.sh`, is
-geschreven door GJS (homelab-alpha) en maakt de functie `up`, waarmee je een
-opgegeven aantal mapniveaus omhoog gaat in het bestandssysteem. Zo ga je snel
-meerdere niveaus omhoog zonder steeds `cd ../../..` te typen.
+`cd ../../..` typen gaat traag en je vergist je snel. De functie `up` krijgt het
+aantal niveaus mee en brengt je met één commando zo ver omhoog.
+
+Gebruik haar als je in diep geneste mappen werkt. Zonder getal ga je één niveau
+omhoog.
 
 ## Scriptgegevens {#script-metadata}
 

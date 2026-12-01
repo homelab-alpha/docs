@@ -1,5 +1,6 @@
 ---
-title: "uptime-kuma.info"
+title: "Uptime Kuma with MariaDB in Docker Compose"
+linkTitle: "uptime-kuma.info"
 description:
   "Deploy an Uptime Kuma instance with a MariaDB database for monitoring website
   uptime and alerting. It covers the custom Docker network, the database
@@ -46,10 +47,15 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this `compose.yml` file does in detail. This file is used
-to configure and deploy an Uptime Kuma instance for monitoring website uptime
-and alerting. Uptime Kuma stores its data in a separate MariaDB container, which
-is started first and must be healthy before Uptime Kuma starts.
+Uptime Kuma is a self-hosted monitoring tool. It checks whether your websites
+and services are reachable and can send an alert when they are not. This
+`compose.yml` runs it with a separate MariaDB database on its own Docker
+network.
+
+Use this setup when you want to monitor your homelab yourself instead of relying
+on an external service. Uptime Kuma starts only after the database is healthy,
+and it reads Docker information through a read-only socket proxy instead of the
+Docker socket.
 
 Here's a detailed explanation:
 

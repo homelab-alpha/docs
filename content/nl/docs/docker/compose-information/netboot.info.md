@@ -1,5 +1,6 @@
 ---
-title: "netboot.info"
+title: "netboot.xyz met Docker Compose"
+linkTitle: "netboot.info"
 description:
   "Rol NetBoot uit, waarmee je verschillende besturingssystemen en
   hulpprogramma's via het netwerk opstart. Met de Docker-netwerkinstellingen, de
@@ -50,10 +51,12 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit bestand `compose.yml` doet. Het bestand
-stelt de service NetBoot in en rolt die uit met Docker Compose, zodat je
-verschillende besturingssystemen en hulpprogramma's via het netwerk kunt
-opstarten.
+Met netboot.xyz kunnen computers een installatieprogramma of hulpmiddel via het
+netwerk starten. Je hebt niet meer voor elk systeem een aparte USB-stick nodig.
+
+Gebruik dit `compose.yml` om opstartbestanden via TFTP op poort 69 aan te
+bieden, met een webinterface voor de configuratie op poort 3011. Je netwerk,
+meestal de DHCP-server, moet clients naar deze host verwijzen.
 
 Hier volgt een uitgebreide uitleg:
 

@@ -1,5 +1,6 @@
 ---
-title: "targzip.info"
+title: "Create a Verified tar.gz Archive (targzip.sh)"
+linkTitle: "targzip.info"
 description:
   "Automate the process of creating and compressing tar archives with
   `targzip.sh`. This script generates a tar archive of a specified directory or
@@ -46,11 +47,12 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this script does in detail. The script is named
-`targzip.sh`, authored by GJS (homelab-alpha), and its purpose is to create a
-function called `targzip` that creates a tar archive of a directory or file and
-compresses it using gzip. The script handles the creation of the archive,
-compression, and verification of the compressed file.
+An archive is only useful if you can read it back. The `targzip` function packs
+a file or folder with `tar`, compresses it with `gzip`, and tests the result.
+The filename contains a timestamp, so earlier archives are kept.
+
+Use it for a quick snapshot before you change a folder, or to bundle files for
+transfer. The archive is not encrypted.
 
 ## Script Metadata
 

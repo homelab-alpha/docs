@@ -1,5 +1,6 @@
 ---
-title: "cert_ecdsa_server.info"
+title: "Een ECDSA-servercertificaat maken (cert_ecdsa_server.sh)"
+linkTitle: "cert_ecdsa_server.info"
 description:
   "Dit script automatiseert het maken van een ECDSA-servercertificaat: sleutel
   maken, CSR maken, certificaat uitgeven en controleren. Het bepaalt ook de
@@ -44,8 +45,12 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we het script `cert_ecdsa_server.sh` bekijken. Dit script maakt een
-ECDSA-servercertificaat, ondertekend door de tussenliggende
+Gebruik dit script wanneer een webserver, proxy of andere service in je netwerk
+een TLS-certificaat van je eigen CA nodig heeft. ECDSA-sleutels zijn klein en
+snel, en actuele clients ondersteunen ze. Daarom is dit de gebruikelijke keuze
+voor een nieuwe service.
+
+Dit script maakt een ECDSA-servercertificaat, ondertekend door de tussenliggende
 certificaatautoriteit. Het maakt ook de ketenbundel en een bundel voor HAProxy.
 Het werk doet `cert.sh` in dezelfde map. Dit script start het met `--algo` ecdsa
 `--role` server en geeft alle andere opties door.

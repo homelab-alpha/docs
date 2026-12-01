@@ -1,5 +1,6 @@
 ---
-title: "revoke_tls_certificates.info"
+title: "Revoke Certificates and Create a CRL (revoke_tls_certificates.sh)"
+linkTitle: "revoke_tls_certificates.info"
 description:
   "Revoke a server or client certificate and generate a Certificate Revocation
   List (CRL), with a copy of the database and a check of the CRL."
@@ -40,12 +41,15 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down the script `revoke_tls_certificates.sh`. This script revokes a
-server or client certificate and generates a Certificate Revocation List (CRL).
-It marks the valid entry (status V) of the FQDN in `$HOME/tls/db/index.txt` as
-revoked (status R) with a reason, and then creates a new CRL in
-`$HOME/tls/crl/ca_crl.pem`, signed by the intermediate CA. The script verifies
-the CRL with the CA chain.
+A certificate stays valid until it expires, even when its key is lost or the
+machine is retired. Use this script to withdraw such a certificate and publish a
+new revocation list. Clients only notice this when they actually check the list.
+
+This script revokes a server or client certificate and generates a Certificate
+Revocation List (CRL). It marks the valid entry (status V) of the FQDN in
+`$HOME/tls/db/index.txt` as revoked (status R) with a reason, and then creates a
+new CRL in `$HOME/tls/crl/ca_crl.pem`, signed by the intermediate CA. The script
+verifies the CRL with the CA chain.
 
 With `--authority` the script revokes the certificate of an authority, in the
 database of the authority that signed it, and generates the CRL of that signer:

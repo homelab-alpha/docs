@@ -1,5 +1,6 @@
 ---
-title: "tls_certificate_status.info"
+title: "Check TLS Certificate Expiry (tls_certificate_status.sh)"
+linkTitle: "tls_certificate_status.info"
 description:
   "Report the expiry date and the days left of all certificates under the TLS
   directory, with exit codes for use in cron or a systemd timer."
@@ -40,15 +41,17 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down the script `tls_certificate_status.sh`. This script reports the
-expiry status of all certificates under `$HOME/tls/certs`: the trusted identity,
-the root CA, the intermediate CA, and all server and client certificates. For
-each certificate it shows the Common Name (CN), the type (root, intermediate,
-server, or client), the expiry date, and the number of days left. The list is
-sorted by days left.
+An expired certificate breaks HTTPS and client authentication, often without any
+warning beforehand. `tls_certificate_status.sh` lists all certificates under
+`$HOME/tls/certs` with their expiry date and the number of days left, sorted by
+days left.
 
-The script is read only. It never changes a file. It is suitable for use in cron
-or in a systemd timer because it reports the result in its exit code.
+Use it to check your homelab certificates by hand, or run it from cron or a
+systemd timer and act on the exit code. The list covers the trusted identity,
+the root CA, the intermediate CA, and all server and client certificates, with
+the Common Name (CN) and type of each.
+
+The script is read only. It never changes a file.
 
 ## Script Metadata
 

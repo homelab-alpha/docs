@@ -1,5 +1,6 @@
 ---
-title: "audio_converter.info"
+title: "Convert Audio Files to MP3 (audio_converter.sh)"
+linkTitle: "audio_converter.info"
 description:
   "A shell script for converting audio files in various formats (m4a, mp3, wma)
   to MP3 format with specified bitrate, sampling rate, and channel
@@ -48,10 +49,14 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this script does in detail. The script is named
-`audio_converter.sh`, authored by GJS (homelab-alpha), and its purpose is to
-convert audio files in various formats (m4a, mp3, wma) to MP3 format with
-specific settings for bitrate, sampling rate, and channel configuration.
+Not every player, car stereo, or phone handles every audio format. This script
+converts the M4A, MP3, and WMA files in the current folder to MP3 with fixed
+settings, and writes the results to the `mp3_converted` folder, so your
+originals stay as they are.
+
+Use it when you have a folder of mixed audio files that should all play on the
+same device. It needs `ffmpeg` for M4A files and `avconv` for MP3 and WMA files;
+many current distributions no longer ship `avconv`.
 
 ## Script Metadata
 

@@ -1,5 +1,6 @@
 ---
-title: "mkdirg.info"
+title: "Create a Directory and Enter It (mkdirg.sh)"
+linkTitle: "mkdirg.info"
 description:
   "A shell script function that creates a directory if it doesn't exist and
   navigates into it. The script ensures the correct number of arguments, checks
@@ -43,11 +44,11 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this script does in detail. The script is named
-`mkdirg.sh`, authored by GJS (homelab-alpha), and its purpose is to create a
-function called `mkdirg` that creates a directory if it doesn't already exist
-and then navigates into that directory. This script handles the creation of
-directories and changes the current working directory to the newly created one.
+Creating a folder and then changing into it takes two commands. The `mkdirg`
+function does both, including any missing parent directories.
+
+Use it when you start a new project or working folder. If the directory already
+exists, the function reports that and does nothing.
 
 ## Script Metadata
 
