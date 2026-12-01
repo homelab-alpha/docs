@@ -4,8 +4,9 @@ description:
   "Word beter in Nano met deze uitgebreide gids, met gevorderde technieken als
   werken met meerdere buffers, syntaxmarkering, zoeken en vervangen met
   reguliere expressies en meer."
-url: "back-to-basics/nano/advanced-guide"
-aliases: ""
+url: "terug-naar-de-basis/nano/gevorderde-gids"
+aliases:
+  - "/back-to-basics/nano/advanced-guide/"
 icon: "description"
 
 params:

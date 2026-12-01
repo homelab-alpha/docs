@@ -3,8 +3,9 @@ title: "Spoedcursus Docker Compose"
 description:
   "Leer Docker Compose vanaf de basis met deze uitgebreide spoedcursus. Verken
   het beheer en de orkestratie van Docker-containers en DevOps-werkwijzen."
-url: "back-to-basics/docker-compose/crash-course"
-aliases: ""
+url: "terug-naar-de-basis/docker-compose/spoedcursus"
+aliases:
+  - "/back-to-basics/docker-compose/crash-course/"
 icon: "description"
 
 params:

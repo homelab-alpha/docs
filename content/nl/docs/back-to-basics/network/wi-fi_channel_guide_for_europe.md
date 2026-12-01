@@ -3,7 +3,7 @@ title: "Gids voor wifikanalen in Europa"
 description:
   "Een uitgebreide gids om in Europa de beste wifikanalen te kiezen voor de
   verschillende frequentiebanden en bandbreedtes."
-url: "back-to-basics/network/"
+url: "terug-naar-de-basis/netwerken/wifi-kanalen-gids-europa"
 aliases: ""
 icon: "description"
 

@@ -5,8 +5,9 @@ description:
   "Een uitgebreide gids over DHCP, met de belangrijkste begrippen,
   configuratiestappen, soorten berichten, veelgebruikte opties, tips voor het
   oplossen van problemen en gevorderde onderwerpen als relay en failover."
-url: "back-to-basics/network/comprehensive-dhcp-cheat-sheet"
-aliases: ""
+url: "terug-naar-de-basis/netwerken/dhcp-spiekbriefje"
+aliases:
+  - "/back-to-basics/network/comprehensive-dhcp-cheat-sheet/"
 icon: "description"
 
 params:

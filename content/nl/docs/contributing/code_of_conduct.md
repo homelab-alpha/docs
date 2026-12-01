@@ -3,8 +3,9 @@ title: "Gedragscode"
 description:
   "Lees de gedragscode van het Contributor Covenant, voor een gastvrije en
   inclusieve community."
-url: "contributing/code-of-conduct"
-aliases: ""
+url: "bijdragen/gedragscode"
+aliases:
+  - "/contributing/code-of-conduct/"
 icon: "handshake"
 
 params:

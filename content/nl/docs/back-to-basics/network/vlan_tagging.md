@@ -5,8 +5,9 @@ description:
   herkennen en te scheiden. Deze uitgebreide gids legt uit hoe VLAN-tagging
   werkt, welke soorten tags er zijn en hoe ze in modern netwerkbeheer worden
   gebruikt."
-url: "back-to-basics/network/vlan-tagging"
-aliases: ""
+url: "terug-naar-de-basis/netwerken/vlan-tagging"
+aliases:
+  - "/back-to-basics/network/vlan-tagging/"
 icon: "description"
 
 params:

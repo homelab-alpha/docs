@@ -1,8 +1,9 @@
 ---
 title: "Over ons"
 description: "Ontdek de opensourcedocumentatie van Homelab-Alpha"
-url: "about-us"
-aliases: ""
+url: "over-ons"
+aliases:
+  - "/about-us/"
 icon: "info_i"
 
 params:
@@ -116,6 +117,6 @@ meer informatie de volgende documenten in elke repository (in het Engels):
   https://skillicons.dev/icons?i=bash,bitbucket,debian,docker,git,github,githubactions,gitlab,linux,markdown,raspberrypi,redhat,ubuntu,visualstudio,vscode&theme=light&perline=15
 [My Skills dark]:
   https://skillicons.dev/icons?i=bash,bitbucket,debian,docker,git,github,githubactions,gitlab,linux,markdown,raspberrypi,redhat,ubuntu,visualstudio,vscode&theme=dark&perline=15
-[richtlijnen voor bijdragen]: /contributing/contribute/
+[richtlijnen voor bijdragen]: /bijdragen/hoe-je-bijdraagt/
 [website van Homelab-Alpha]: https://homelab-alpha.nl
 [GitHub-repository's van Homelab-Alpha]: https://github.com/homelab-alpha

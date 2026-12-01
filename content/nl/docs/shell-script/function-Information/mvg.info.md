@@ -6,8 +6,9 @@ description:
   Het script verplaatst een bestand of map naar een opgegeven doel en maakt
   daarna de nieuwe locatie de werkmap. Het controleert de bron en het doel, en
   kan zijn eigen gegevens aanvullen als die ontbreken."
-url: "shell-script/function-info/mvg"
-aliases: ""
+url: "shell-script/functie-info/mvg"
+aliases:
+  - "/shell-script/function-info/mvg/"
 icon: "code"
 
 params:

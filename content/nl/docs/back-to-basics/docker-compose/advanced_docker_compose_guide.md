@@ -3,8 +3,9 @@ title: "Gevorderde gids voor Docker Compose"
 description:
   "Haal alles uit Docker Compose met gevorderde technieken om toepassingen met
   meerdere containers efficiënt te orkestreren."
-url: "back-to-basics/docker-compose/advanced-guide"
-aliases: ""
+url: "terug-naar-de-basis/docker-compose/gevorderde-gids"
+aliases:
+  - "/back-to-basics/docker-compose/advanced-guide/"
 icon: "description"
 
 author:

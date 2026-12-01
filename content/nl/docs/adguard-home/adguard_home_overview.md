@@ -3,8 +3,9 @@ title: "Overzicht van AdGuard Home"
 description:
   "Ontdek de functies en mogelijkheden van AdGuard Home in dit uitgebreide
   overzicht."
-url: "adguard-home/overview"
-aliases: ""
+url: "adguard-home/overzicht"
+aliases:
+  - "/adguard-home/overview/"
 icon: "overview"
 
 params:
@@ -105,7 +106,7 @@ Naamsvermelding-NietCommercieel-GelijkDelen 4.0 Internationaal-licentie** (CC
 BY-NC-SA 4.0). Zie de pagina [licentie][license] voor de volledige licentietekst
 en het bestand [NOTICE] voor de eisen aan de naamsvermelding.
 
-[license]: /license/
+[license]: /licentie/
 [NOTICE]: https://github.com/homelab-alpha/adguard-home/blob/main/NOTICE
 [**Bekende Malafide Handelspartijen:**]:
   https://raw.githubusercontent.com/homelab-alpha/adguard-home/main/filters/bekende_malafide_handelspartijen.txt
@@ -145,4 +146,4 @@ en het bestand [NOTICE] voor de eisen aan de naamsvermelding.
   https://raw.githubusercontent.com/homelab-alpha/adguard-home/main/filters/whitelist.txt
 [**Wildcard:**]:
   https://raw.githubusercontent.com/homelab-alpha/adguard-home/main/filters/wildcard.txt
-[contribute]: /contributing/contribute/
+[contribute]: /bijdragen/hoe-je-bijdraagt/

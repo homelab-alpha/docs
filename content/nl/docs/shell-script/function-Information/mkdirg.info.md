@@ -6,8 +6,9 @@ description:
   script controleert het aantal argumenten en of de map al bestaat, en handelt
   fouten netjes af. Daarnaast controleert en vult het de gegevens in de
   commentaarregels van het script aan."
-url: "shell-script/function-info/mkdirg"
-aliases: ""
+url: "shell-script/functie-info/mkdirg"
+aliases:
+  - "/shell-script/function-info/mkdirg/"
 icon: "code"
 
 params:

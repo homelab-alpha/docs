@@ -5,8 +5,9 @@ description:
   ideaal voor beginners en professionals. Begrijp de kenmerken, het gebruik en
   de voordelen van verschillende soorten netwerken, van persoonlijk tot
   wereldwijd."
-url: "back-to-basics/network/understanding-the-different-types-of-networks"
-aliases: ""
+url: "terug-naar-de-basis/netwerken/soorten-netwerken"
+aliases:
+  - "/back-to-basics/network/understanding-the-different-types-of-networks/"
 icon: "description"
 
 params:

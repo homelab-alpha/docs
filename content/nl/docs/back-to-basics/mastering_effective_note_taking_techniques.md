@@ -3,8 +3,9 @@ title: "Goed aantekeningen maken"
 description:
   "Ontdek de belangrijkste onderdelen en strategieën om goed aantekeningen te
   maken, voor beter leren, onthouden en productief zijn."
-url: "back-to-basics/mastering-effective-note-taking-techniques"
-aliases: []
+url: "terug-naar-de-basis/goed-aantekeningen-maken"
+aliases:
+  - "/back-to-basics/mastering-effective-note-taking-techniques/"
 icon: "description"
 
 params:

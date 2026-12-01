@@ -4,8 +4,9 @@ linkTitle: "health_check.info"
 description:
   "Een Bash-script dat controleert of een URL bereikbaar is via HTTP en HTTPS,
   met duidelijke uitvoer in kleur."
-url: "shell-script/function-info/health-check"
-aliases: ""
+url: "shell-script/functie-info/health-check"
+aliases:
+  - "/shell-script/function-info/health-check/"
 icon: "code"
 
 params:

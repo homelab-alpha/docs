@@ -4,8 +4,9 @@ description:
   "Deze gids legt uit hoe je een Docker-netwerk van het type `ipvlan` opzet in
   de L2- en L3-modus, met VLAN's en IPv6, en hoe de host de containers bereikt
   via een shim-interface."
-url: "docker/network-info/ipvlan-network-setup"
-aliases: ""
+url: "docker/netwerk-info/ipvlan-netwerk-opzetten"
+aliases:
+  - "/docker/network-info/ipvlan-network-setup/"
 icon: "code"
 
 params:
@@ -51,7 +52,7 @@ maar je switch, toegangspunt of hypervisor het aantal MAC-adressen per poort
 beperkt. Het stuurprogramma heeft Linux-kernel 4.2 of nieuwer nodig.
 
 Zie
-[Een netwerkstuurprogramma kiezen](/docker/network-info/choosing-a-network-driver/)
+[Een netwerkstuurprogramma kiezen](/docker/netwerk-info/netwerkstuurprogramma-kiezen/)
 voor een vergelijking met `bridge` en `macvlan`.
 
 IPvlan heeft twee modi:
@@ -229,5 +230,5 @@ NetworkManager) om ze blijvend te maken.
 | Je router toont veel IP-adressen bij één MAC | Verwacht bij IPvlan; gebruik `macvlan` als je een MAC-adres per container nodig hebt.           |
 
 Zie ook het
-[deel over problemen oplossen](/docker/network-info/choosing-a-network-driver/#troubleshooting)
+[deel over problemen oplossen](/docker/netwerk-info/netwerkstuurprogramma-kiezen/#troubleshooting)
 van het overzicht.

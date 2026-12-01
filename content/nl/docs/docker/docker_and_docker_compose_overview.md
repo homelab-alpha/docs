@@ -3,8 +3,9 @@ title: "Overzicht van Docker en Docker Compose"
 description:
   "Ontdek Docker en Docker Compose met dit uitgebreide overzicht van hun
   functies, werking en voordelen voor ontwikkelen en uitrollen."
-url: "docker/overview"
-aliases: ""
+url: "docker/overzicht"
+aliases:
+  - "/docker/overview/"
 icon: "overview"
 
 params:
@@ -187,6 +188,6 @@ en het bestand [NOTICE] voor de eisen aan de naamsvermelding.
 [Docker Compose]: https://docs.docker.com/compose
 [Docker Documentation]: https://docs.docker.com
 [Docker Compose Documentation]: https://docs.docker.com/compose
-[contribute]: /contributing/contribute/
-[license]: /license/
+[contribute]: /bijdragen/hoe-je-bijdraagt/
+[license]: /licentie/
 [NOTICE]: https://github.com/homelab-alpha/docker/blob/main/NOTICE

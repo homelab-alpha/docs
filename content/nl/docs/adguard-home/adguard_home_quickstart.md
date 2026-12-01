@@ -3,8 +3,9 @@ title: "Snelstart AdGuard Home"
 description:
   "Ga snel aan de slag met AdGuard Home met deze beknopte snelstarthandleiding,
   en verbeter de veiligheid en privacy van je internet."
-url: "adguard-home/quickstart"
-aliases: ""
+url: "adguard-home/snelstart"
+aliases:
+  - "/adguard-home/quickstart/"
 icon: "rocket_launch"
 
 params:

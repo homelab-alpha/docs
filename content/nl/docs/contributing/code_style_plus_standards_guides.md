@@ -3,8 +3,9 @@ title: "Codestijl en standaarden"
 description:
   "Lees de afspraken over codestijl en standaarden, voor consistente en
   duidelijke ontwikkeling van het project."
-url: "contributing/code-style-plus-standards-guides"
-aliases: ""
+url: "bijdragen/codestijl-en-standaarden"
+aliases:
+  - "/contributing/code-style-plus-standards-guides/"
 icon: "handshake"
 
 params:

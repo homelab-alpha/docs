@@ -3,8 +3,9 @@ title: "Markdown beheersen: verder dan de basis"
 description:
   "Breng je vaardigheden met Markdown naar een hoger niveau met een diepgaande
   verkenning van de syntaxis, de filosofie, blokelementen en inline-elementen."
-url: "back-to-basics/markdown/vanilla"
-aliases: ""
+url: "terug-naar-de-basis/markdown/verder-dan-de-basis"
+aliases:
+  - "/back-to-basics/markdown/vanilla/"
 icon: "icecream"
 
 params:

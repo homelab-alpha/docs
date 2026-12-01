@@ -2,8 +2,9 @@
 title: "ASUS Q-CODE (foutcode)"
 description:
   "Voor het ASUS ROG STRIX B650E-E GAMING WIFI (moederbord voor AMD Socket AM5)"
-url: "help/qcode"
+url: "hulp/qcode"
 aliases:
+  - "/help/qcode/"
   - /qcode
 icon: "tools_wrench"
 

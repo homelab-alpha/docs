@@ -3,8 +3,9 @@ title: "De leesmethode SQ3R beheersen: een complete gids voor effectief lezen"
 description:
   "Verken de leesmethode SQ3R, een gestructureerde aanpak om teksten beter te
   begrijpen en te onthouden door er actief mee bezig te zijn."
-url: "back-to-basics/mastering-the-sq3r-reading-method"
+url: "terug-naar-de-basis/leesmethode-sq3r"
 aliases:
+  - "/back-to-basics/mastering-the-sq3r-reading-method/"
 icon: "description"
 
 params:

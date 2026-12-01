@@ -4,8 +4,9 @@ description:
   "Deze gids legt uit hoe je een Docker-netwerk van het type `macvlan` opzet,
   met VLAN's en IPv6, en hoe de host de containers bereikt via een
   shim-interface."
-url: "docker/network-info/macvlan-network-setup"
-aliases: ""
+url: "docker/netwerk-info/macvlan-netwerk-opzetten"
+aliases:
+  - "/docker/network-info/macvlan-network-setup/"
 icon: "code"
 
 params:
@@ -50,7 +51,7 @@ zien als een echte host op het LAN, bijvoorbeeld een DHCP-server, of een app die
 apparaten met broadcasts vindt.
 
 Zie
-[Een netwerkstuurprogramma kiezen](/docker/network-info/choosing-a-network-driver/)
+[Een netwerkstuurprogramma kiezen](/docker/netwerk-info/netwerkstuurprogramma-kiezen/)
 voor een vergelijking met `bridge` en `ipvlan`.
 
 {{% alert context="warning" %}}
@@ -212,5 +213,5 @@ koppelen, zodat de host hem via dat netwerk bereikt.
 | Twee apparaten gebruiken hetzelfde IP-adres | Haal het bereik van de containers uit de DHCP-pool van de router.                                     |
 
 Zie ook het
-[deel over problemen oplossen](/docker/network-info/choosing-a-network-driver/#troubleshooting)
+[deel over problemen oplossen](/docker/netwerk-info/netwerkstuurprogramma-kiezen/#troubleshooting)
 van het overzicht.

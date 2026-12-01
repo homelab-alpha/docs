@@ -4,8 +4,9 @@ description:
   "Een complete gids om het Domain Name System (DNS) te begrijpen, met de
   belangrijkste onderdelen, soorten records, manieren van opvragen, caching en
   het oplossen van problemen. Ideaal voor netwerkbeheerders en webontwikkelaars."
-url: "back-to-basics/network/dns-cheat-sheet"
-aliases: ""
+url: "terug-naar-de-basis/netwerken/dns-spiekbriefje"
+aliases:
+  - "/back-to-basics/network/dns-cheat-sheet/"
 icon: "description"
 
 params:

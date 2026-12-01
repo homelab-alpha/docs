@@ -1,8 +1,9 @@
 ---
 title: "Snelstart OpenSSL"
 description: "Begin snel met OpenSSL met deze snelstarthandleiding"
-url: "openssl/quickstart-guide"
-aliases: ""
+url: "openssl/snelstart"
+aliases:
+  - "/openssl/quickstart-guide/"
 icon: "rocket_launch"
 
 params:

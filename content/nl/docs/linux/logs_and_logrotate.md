@@ -4,8 +4,9 @@ description:
   "Leer waar Ubuntu en Fedora hun logs bewaren, hoe je ze leest met journalctl,
   en hoe je logbestanden in de hand houdt met limieten voor journald en met
   logrotate."
-url: "linux/logs-and-logrotate"
-aliases: ""
+url: "linux/logs-en-logrotate"
+aliases:
+  - "/linux/logs-and-logrotate/"
 icon: "description"
 
 params:

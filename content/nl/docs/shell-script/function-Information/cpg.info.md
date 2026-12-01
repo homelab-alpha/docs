@@ -5,8 +5,9 @@ description:
   "Het script cpg.info biedt de veelzijdige functie 'cpg' om bestanden of mappen
   van een bron naar een doel te kopiëren, losse bestanden en mappen, ook
   recursief. Ontdek hoe het werkt en hoe het bestandsbeheer eenvoudiger maakt."
-url: "shell-script/function-info/cpg"
-aliases: ""
+url: "shell-script/functie-info/cpg"
+aliases:
+  - "/shell-script/function-info/cpg/"
 icon: "code"
 
 params:

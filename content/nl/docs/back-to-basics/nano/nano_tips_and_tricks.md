@@ -1,8 +1,9 @@
 ---
 title: "Tips en trucs voor Nano"
 description: "Bewerk tekst prettiger met handige tips en trucs voor Nano."
-url: "back-to-basics/nano/tips-and-tricks"
-aliases: ""
+url: "terug-naar-de-basis/nano/tips-en-trucs"
+aliases:
+  - "/back-to-basics/nano/tips-and-tricks/"
 icon: "description"
 
 params:

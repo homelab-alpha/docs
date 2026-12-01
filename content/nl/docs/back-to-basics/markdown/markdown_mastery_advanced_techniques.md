@@ -5,8 +5,9 @@ description:
   bijzondere of zeldzame opmaak te testen. Verken meldingen met shortcodes, pas
   de grootte van afbeeldingen aan en maak genummerde en ongenummerde lijsten met
   kopjes."
-url: "back-to-basics/markdown/unorthodox"
-aliases: ""
+url: "terug-naar-de-basis/markdown/gevorderde-technieken"
+aliases:
+  - "/back-to-basics/markdown/unorthodox/"
 icon: "fingerprint"
 
 params:

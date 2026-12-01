@@ -1,8 +1,9 @@
 ---
 title: "Overzicht van OpenSSL"
 description: "Ontdek OpenSSL met dit uitgebreide overzicht"
-url: "openssl/overview"
-aliases: ""
+url: "openssl/overzicht"
+aliases:
+  - "/openssl/overview/"
 icon: "overview"
 
 params:
@@ -180,11 +181,11 @@ Naamsvermelding-NietCommercieel-GelijkDelen 4.0 Internationaal-licentie** (CC
 BY-NC-SA 4.0). Zie de pagina [licentie][license] voor de volledige licentietekst
 en het bestand [NOTICE] voor de eisen aan de naamsvermelding.
 
-[Quickstart Guide]: /openssl/quickstart-guide/
-[contribute]: /contributing/contribute/
+[Quickstart Guide]: /openssl/snelstart/
+[contribute]: /bijdragen/hoe-je-bijdraagt/
 [OpenSSL Official Site]: https://www.openssl.org
 [OpenSSL Wiki]: https://wiki.openssl.org
 [OpenSSL Documentation]: https://www.openssl.org/docs
 [GitHub Repository]: https://github.com/openssl/openssl
-[license]: /license/
+[license]: /licentie/
 [NOTICE]: https://github.com/homelab-alpha/openssl/blob/main/NOTICE

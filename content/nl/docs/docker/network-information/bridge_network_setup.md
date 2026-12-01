@@ -4,8 +4,9 @@ description:
   "Deze gids legt uit hoe je een Docker-netwerk van het type `bridge` opzet in
   Compose en met de CLI, behandelt de opties van het stuurprogramma en IPv6, en
   beschrijft het IP-plan van de stacks van Homelab-Alpha."
-url: "docker/network-info/bridge-network-setup"
-aliases: ""
+url: "docker/netwerk-info/bridge-netwerk-opzetten"
+aliases:
+  - "/docker/network-info/bridge-network-setup/"
 icon: "code"
 
 params:
@@ -50,7 +51,7 @@ alleen via een poort die de stack publiceert. Elke stack in `compose-files/`
 gebruikt een eigen bridge-netwerk.
 
 Zie
-[Een netwerkstuurprogramma kiezen](/docker/network-info/choosing-a-network-driver/)
+[Een netwerkstuurprogramma kiezen](/docker/netwerk-info/netwerkstuurprogramma-kiezen/)
 voor een vergelijking met `ipvlan` en `macvlan`.
 
 ## Voorbeeld met Compose {#compose-example}
@@ -245,5 +246,5 @@ en `docker network inspect` dat geen ander netwerk op de host het gebruikt.
 | `Pool overlaps with other one on this address space` | Kies een ander subnet uit het IP-plan.                                                                    |
 
 Zie ook het
-[deel over problemen oplossen](/docker/network-info/choosing-a-network-driver/#troubleshooting)
+[deel over problemen oplossen](/docker/netwerk-info/netwerkstuurprogramma-kiezen/#troubleshooting)
 van het overzicht.

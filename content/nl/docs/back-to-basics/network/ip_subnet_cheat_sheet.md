@@ -4,8 +4,9 @@ description:
   "Je ultieme gids om subnetten met IP onder de knie te krijgen, met klassen van
   IP-adressen, subnetmaskers, de CIDR-notatie en praktische berekeningen van
   subnetten."
-url: "back-to-basics/network/ip-subnet-cheat-sheet"
-aliases: ""
+url: "terug-naar-de-basis/netwerken/ip-subnet-spiekbriefje"
+aliases:
+  - "/back-to-basics/network/ip-subnet-cheat-sheet/"
 icon: "description"
 
 params:

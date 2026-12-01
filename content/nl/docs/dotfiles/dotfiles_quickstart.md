@@ -2,8 +2,9 @@
 title: "Snelstart dotfiles"
 description:
   "Begin met het beheren van je dotfiles met deze snelstarthandleiding"
-url: "dotfiles/quickstart"
-aliases: ""
+url: "dotfiles/snelstart"
+aliases:
+  - "/dotfiles/quickstart/"
 icon: "rocket_launch"
 
 params:

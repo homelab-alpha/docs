@@ -5,8 +5,9 @@ description:
   macvlan, helpt je er een te kiezen, legt uit wanneer je een netwerk in Compose
   of met de CLI definieert en geeft veelvoorkomende stappen om problemen op te
   lossen."
-url: "docker/network-info/choosing-a-network-driver"
-aliases: ""
+url: "docker/netwerk-info/netwerkstuurprogramma-kiezen"
+aliases:
+  - "/docker/network-info/choosing-a-network-driver/"
 icon: "code"
 
 params:
@@ -50,9 +51,9 @@ die de stacks in de [docker-repository](https://github.com/homelab-alpha/docker)
 gebruiken of ondersteunen, en helpt je er een te kiezen. Elk stuurprogramma
 heeft een eigen gids met voorbeelden voor Compose en de CLI:
 
-- [Een bridge-netwerk opzetten](/docker/network-info/bridge-network-setup/)
-- [Een IPvlan-netwerk opzetten](/docker/network-info/ipvlan-network-setup/)
-- [Een macvlan-netwerk opzetten](/docker/network-info/macvlan-network-setup/)
+- [Een bridge-netwerk opzetten](/docker/netwerk-info/bridge-netwerk-opzetten/)
+- [Een IPvlan-netwerk opzetten](/docker/netwerk-info/ipvlan-netwerk-opzetten/)
+- [Een macvlan-netwerk opzetten](/docker/netwerk-info/macvlan-netwerk-opzetten/)
 
 ## Vergelijking {#comparison}
 

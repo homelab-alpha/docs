@@ -2,7 +2,9 @@
 title: "Bijdragen"
 description:
   "Help ons de documentatie of de code te verbeteren. We waarderen je bijdragen."
-url: "contributing"
+url: "bijdragen"
+aliases:
+  - "/contributing/"
 icon: "heart_plus"
 color: "pink"
 
