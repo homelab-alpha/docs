@@ -1,5 +1,6 @@
 ---
-title: "check_pi_throttling.info"
+title: "Check Raspberry Pi Throttling (check_pi_throttling.sh)"
+linkTitle: "check_pi_throttling.info"
 description:
   "Monitor the throttling status of your Raspberry Pi with this shell script,
   which checks for undervolting, frequency capping, and temperature limits using
@@ -41,11 +42,18 @@ katex: true
 Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
-Let's break down what this script does in detail. The script is named
-`check_pi_throttling.sh`, authored by GJS (homelab-alpha), and its purpose is to
-check the throttling status of a Raspberry Pi by querying the `vcgencmd` tool.
-This is useful for monitoring the system's health and ensuring it is operating
-within safe parameters.
+A Raspberry Pi lowers its performance when the power supply is too weak or the
+board gets too hot. This is called throttling. It often shows up only as a slow
+or unstable system, without a clear error message.
+
+Use `check_pi_throttling.sh` when your Pi feels slow, restarts unexpectedly, or
+when you want to test a new power supply, case, or cooling setup. The script
+reads the status with `vcgencmd get_throttled` and reports undervoltage,
+frequency capping, throttling, and the soft temperature limit, both now and
+since the last reboot.
+
+The script is written by GJS (homelab-alpha). The sections below explain how it
+works.
 
 ## Script Metadata
 

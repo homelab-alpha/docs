@@ -69,6 +69,7 @@
 }
 
 .docs-content .content-title {
+  overflow-wrap: anywhere; // Titles can hold long script filenames.
   font-weight: 700;
   align-self: center;
 }

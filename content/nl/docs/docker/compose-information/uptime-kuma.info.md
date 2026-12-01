@@ -1,5 +1,6 @@
 ---
-title: "uptime-kuma.info"
+title: "Uptime Kuma met MariaDB in Docker Compose"
+linkTitle: "uptime-kuma.info"
 description:
   "Rol een instantie van Uptime Kuma uit met een MariaDB-database, om de
   beschikbaarheid van websites te bewaken en meldingen te sturen. Met het eigen
@@ -49,11 +50,15 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit bestand `compose.yml` doet. Het bestand
-stelt een instantie van Uptime Kuma in en rolt die uit, om de beschikbaarheid
-van websites te bewaken en meldingen te sturen. Uptime Kuma bewaart zijn
-gegevens in een aparte MariaDB-container, die eerst start en gezond moet zijn
-voordat Uptime Kuma start.
+Uptime Kuma is een monitoringtool die je zelf host. Het controleert of je
+websites en diensten bereikbaar zijn en kan een melding sturen als dat niet zo
+is. Dit `compose.yml` draait het met een aparte MariaDB-database op een eigen
+Docker-netwerk.
+
+Gebruik deze opzet als je je homelab zelf wilt bewaken in plaats van met een
+externe dienst. Uptime Kuma start pas als de database gezond is, en leest
+Docker-informatie via een alleen-lezen socket-proxy in plaats van de
+Docker-socket.
 
 Hier volgt een uitgebreide uitleg:
 

@@ -1,5 +1,7 @@
 ---
-title: "tls_certificate_status.info"
+title:
+  "Vervaldatum van TLS-certificaten controleren (tls_certificate_status.sh)"
+linkTitle: "tls_certificate_status.info"
 description:
   "Toon de vervaldatum en het aantal resterende dagen van alle certificaten in
   de TLS-map, met afsluitcodes voor gebruik in cron of een systemd-timer."
@@ -43,16 +45,17 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we het script `tls_certificate_status.sh` bekijken. Dit script toont de
-vervalstatus van alle certificaten in `$HOME/tls/certs`: de vertrouwde
-identiteit, de root-CA, de tussenliggende CA en alle server- en
-clientcertificaten. Per certificaat toont het de Common Name (CN), het soort
-(root, tussenliggend, server of client), de vervaldatum en het aantal resterende
-dagen. De lijst is gesorteerd op resterende dagen.
+Een verlopen certificaat breekt HTTPS en clientauthenticatie, vaak zonder
+waarschuwing vooraf. `tls_certificate_status.sh` toont alle certificaten in
+`$HOME/tls/certs` met hun vervaldatum en het aantal resterende dagen, gesorteerd
+op resterende dagen.
 
-Het script leest alleen. Het wijzigt nooit een bestand. Het is geschikt voor
-cron of een systemd-timer, omdat het het resultaat in zijn afsluitcode
-teruggeeft.
+Gebruik het om de certificaten van je homelab handmatig te controleren, of start
+het met cron of een systemd-timer en reageer op de afsluitcode. De lijst bevat
+de vertrouwde identiteit, de root-CA, de tussenliggende CA en alle server- en
+clientcertificaten, met per certificaat de Common Name (CN) en het soort.
+
+Het script leest alleen. Het wijzigt nooit een bestand.
 
 ## Scriptgegevens {#script-metadata}
 

@@ -1,5 +1,6 @@
 ---
-title: "check_pi_throttling.info"
+title: "Throttling van je Raspberry Pi controleren (check_pi_throttling.sh)"
+linkTitle: "check_pi_throttling.info"
 description:
   "Bewaak met dit shellscript of je Raspberry Pi wordt afgeknepen. Het
   controleert met het hulpmiddel `vcgencmd` op te lage spanning, een begrensde
@@ -44,11 +45,18 @@ katex: true
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
-Laten we in detail bekijken wat dit script doet. Het script heet
-`check_pi_throttling.sh`, is geschreven door GJS (homelab-alpha) en controleert
-met het hulpmiddel `vcgencmd` of een Raspberry Pi wordt afgeknepen (throttling).
-Dat is handig om de gezondheid van het systeem te bewaken en te zorgen dat het
-binnen veilige grenzen werkt.
+Een Raspberry Pi verlaagt zijn prestaties als de voeding te zwak is of het
+bordje te warm wordt. Dat heet throttling (afknijpen). Vaak merk je het alleen
+aan een traag of instabiel systeem, zonder duidelijke foutmelding.
+
+Gebruik `check_pi_throttling.sh` als je Pi traag aanvoelt of onverwacht
+herstart, of als je een nieuwe voeding, behuizing of koeling wilt testen. Het
+script leest de status met `vcgencmd get_throttled` en meldt te lage spanning,
+een begrensde frequentie, throttling en de zachte temperatuurgrens, zowel nu als
+sinds de laatste herstart.
+
+Het script is geschreven door GJS (homelab-alpha). Hieronder lees je hoe het
+werkt.
 
 ## Scriptgegevens {#script-metadata}
 

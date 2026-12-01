@@ -50,7 +50,7 @@
         <li class="sidebar-dropdown depth-{{ .depth }}{{ if $inPath }} current active{{ end }}">
             <button class="sidebar-row" type="button" aria-expanded="{{ if $inPath }}true{{ else }}false{{ end }}">
                 {{- if $icon }}{{ partial "svg-icon.html" (dict "name" ($page.Params.icon | default "notes") "tag" "span" "class" "sidebar-icon") }}{{ end -}}
-                <span class="sidebar-label">{{ $page.Title }}</span>
+                <span class="sidebar-label">{{ $page.LinkTitle }}</span>
                 <span class="sidebar-chevron" aria-hidden="true"></span>
             </button>
             <div class="sidebar-submenu{{ if $inPath }} d-block{{ end }}">
@@ -65,7 +65,7 @@
         <li class="depth-{{ .depth }}{{ if $isCurrent }} current{{ end }}{{ if .separator }} sidebar-separator{{ end }}">
             <a class="sidebar-row{{ if eq .depth 0 }} sidebar-root-link{{ else }} sidebar-nested-link{{ end }}" href="{{ $page.RelPermalink }}"{{ if $isCurrent }} aria-current="page"{{ end }}>
                 {{- if $icon }}{{ partial "svg-icon.html" (dict "name" ($page.Params.icon | default "notes") "tag" "span" "class" "sidebar-icon") }}{{ end -}}
-                <span class="sidebar-label">{{ $page.Title }}</span>
+                <span class="sidebar-label">{{ $page.LinkTitle }}</span>
             </a>
         </li>
     {{- end -}}
