@@ -22,6 +22,9 @@
     {{- end }}
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     {{- partial (printf "%s/%s" ($.Scratch.Get "pathName") "head/ereader.html") . }}
+    {{- if ne .Kind "404" }}
+    <link rel="canonical" href="{{ .Permalink }}">
+    {{- end }}
     {{- with .Description | default (.Site.Params.head.description) }}
     <meta name="description" content="{{ . }}">
     {{- end }}

@@ -1,6 +1,7 @@
 ---
 # Retrieves the list of known crawlers and bots from Known Agents (formerly Dark Visitors), groups them by category,
-# and rebuilds `static/robots.txt` with a `Disallow: /` rule for every agent in the selected categories.
+# and rebuilds `static/robots.txt` with a `Disallow: /` rule for every agent in the selected categories, except the
+# agents in `ALLOWED_AGENTS`.
 #
 # When the generated content differs from the current file (ignoring the 'Last modified' line), the timestamp is
 # updated and the change is proposed through a pull request (the default branch is protected by a ruleset, so a direct
@@ -274,6 +275,22 @@ jobs:
             "Undocumented AI Agents"
           )
 
+          # Agents that stay allowed although their category is blocked: link previews on social media and chat,
+          # and tools that validate and test the live site.
+          ALLOWED_AGENTS=(
+            "Discordbot"
+            "facebookexternalhit"
+            "LighthouseBot"
+            "LinkedInBot"
+            "redditbot"
+            "Schema-Markup-Validator"
+            "Slackbot"
+            "Slackbot-LinkExpanding"
+            "SlackbotLinkExpanding"
+            "Twitterbot"
+            "WhatsApp"
+          )
+
           # Print the agent names found in the section of a category (the section ends at the next <h2>).
           extract_agents() {
             awk -v section="$1" '
@@ -299,7 +316,7 @@ jobs:
           # General Crawl Instructions
           User-agent: *
           Allow: /
-          Crawl-delay: 10
+          Crawl-delay: 2
 
           # For bots that aren't playing by the rules:
           # If you're not behaving, you'll be disallowed from crawling our site.
@@ -308,7 +325,8 @@ jobs:
           EOF
 
             for category in "${AGENT_CATEGORIES[@]}"; do
-              AGENTS="$(extract_agents "$category")"
+              AGENTS="$(extract_agents "$category" |
+                grep -Fxv -f <(printf '%s\n' "${ALLOWED_AGENTS[@]}") || true)"
 
               if [ -z "$AGENTS" ]; then
                 echo "No agents found for category: $category" >&2
