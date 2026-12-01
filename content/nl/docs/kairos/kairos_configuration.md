@@ -2,8 +2,9 @@
 title: "Kairos configureren"
 description:
   "Alle opties van de Kairos-kaart, gegroepeerd zoals in de visuele editor"
-url: "kairos/configuration"
-aliases: ""
+url: "kairos/configuratie"
+aliases:
+  - "/kairos/configuration/"
 icon: "tune"
 
 params:

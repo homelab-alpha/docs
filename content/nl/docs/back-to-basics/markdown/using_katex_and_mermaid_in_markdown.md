@@ -3,8 +3,9 @@ title: "KaTeX en Mermaid gebruiken in Markdown"
 description:
   "Ontdek hoe je KaTeX gebruikt voor wiskundige formules in LaTeX en Mermaid
   voor allerlei diagrammen in Markdown-documenten."
-url: "back-to-basics/markdown/katex-plus-mermaid"
-aliases: ""
+url: "terug-naar-de-basis/markdown/katex-en-mermaid"
+aliases:
+  - "/back-to-basics/markdown/katex-plus-mermaid/"
 icon: "function"
 
 params:

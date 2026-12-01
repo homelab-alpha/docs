@@ -4,8 +4,9 @@ description:
   "Een beknopte gids over veelgebruikte waarderingsschalen, van 3 tot 10
   sterren. Leer wat elke waardering betekent, met de bijbehorende emoji's, om
   beoordelingen beter te begrijpen en toe te passen."
-url: "back-to-basics/understanding-star-rating-scales"
-aliases: ""
+url: "terug-naar-de-basis/sterrenschalen-begrijpen"
+aliases:
+  - "/back-to-basics/understanding-star-rating-scales/"
 icon: "description"
 
 params:

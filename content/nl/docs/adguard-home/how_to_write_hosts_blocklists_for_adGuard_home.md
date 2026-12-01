@@ -5,8 +5,9 @@ description:
   Adblock-syntaxis, de syntaxis van /etc/hosts of alleen domeinnamen. Maak
   effectieve blokkeerlijsten die werken met adblockers in browsers en met
   AdGuard Home."
-url: "adguard-home/how-to-write-hosts-blocklists"
-aliases: ""
+url: "adguard-home/hosts-blokkeerlijsten-schrijven"
+aliases:
+  - "/adguard-home/how-to-write-hosts-blocklists/"
 icon: "description"
 
 params:

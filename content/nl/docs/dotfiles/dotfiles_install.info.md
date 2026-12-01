@@ -7,8 +7,9 @@ description:
   "Een script dat dotfiles installeert en verwijdert. Het maakt een back-up van
   bestaande dotfiles, installeert nieuwe en zet bij het verwijderen de back-up
   terug. Het controleert ook of Git is geïnstalleerd."
-url: "dotfiles/installer"
-aliases: ""
+url: "dotfiles/installatie"
+aliases:
+  - "/dotfiles/installer/"
 icon: "code"
 
 params:

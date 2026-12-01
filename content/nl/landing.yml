@@ -64,11 +64,11 @@ docs:
     - title: "Terug naar de basis"
       icon: design_services
       description: "Handleidingen over Docker, Markdown en meer, voor beginners en als opfrisser."
-      url: "/back-to-basics/"
+      url: "/terug-naar-de-basis/"
     - title: "Bijdragen"
       icon: heart_plus
       description: "Help de documentatie of de code te verbeteren."
-      url: "/contributing/"
+      url: "/bijdragen/"
     - title: "Docker"
       icon: devices
       description: "Compose-stacks, netwerken en images voor een homelab met containers."

@@ -1,8 +1,9 @@
 ---
 title: "Snelstartgids voor Docker"
 description: "Begin aan je reis met Docker met deze snelstartgids"
-url: "docker/quickstart"
-aliases: ""
+url: "docker/snelstart"
+aliases:
+  - "/docker/quickstart/"
 icon: "rocket_launch"
 
 params:

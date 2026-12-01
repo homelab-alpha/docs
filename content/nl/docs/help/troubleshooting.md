@@ -2,8 +2,9 @@
 title: "Problemen oplossen"
 description:
   "Vind oplossingen voor veelvoorkomende problemen met deze handleiding"
-url: "help/troubleshooting"
+url: "hulp/problemen-oplossen"
 aliases:
+  - "/help/troubleshooting/"
   - /troubleshooting
 icon: "tools_wrench"
 

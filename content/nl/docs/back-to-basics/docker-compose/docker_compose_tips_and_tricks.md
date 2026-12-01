@@ -3,8 +3,9 @@ title: "Tips en trucs voor Docker Compose"
 description:
   "Leer belangrijke tips en trucs voor Docker Compose om je werk te stroomlijnen
   en containers beter te beheren."
-url: "back-to-basics/docker-compose/tips-and-tricks"
-aliases: ""
+url: "terug-naar-de-basis/docker-compose/tips-en-trucs"
+aliases:
+  - "/back-to-basics/docker-compose/tips-and-tricks/"
 icon: "description"
 
 params:

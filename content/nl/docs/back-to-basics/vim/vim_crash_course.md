@@ -3,8 +3,9 @@ title: "Spoedcursus Vim"
 description:
   "Begin goed met Vim met deze spoedcursus over de belangrijkste commando's en
   modi voor efficiënt tekst bewerken."
-url: "back-to-basics/vim/crash-course"
-aliases: ""
+url: "terug-naar-de-basis/vim/spoedcursus"
+aliases:
+  - "/back-to-basics/vim/crash-course/"
 icon: "description"
 
 params:

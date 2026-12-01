@@ -5,8 +5,9 @@ description:
   formule afstand = snelheid × tijd toe te passen. Deze gids behandelt
   eenvoudige eenheden omrekenen en geeft een voorbeeld, stap voor stap, om een
   afstand in meters te berekenen."
-url: "back-to-basics/calculations/how-to-calculate-distance-using-speed-and-time"
-aliases: ""
+url: "terug-naar-de-basis/berekeningen/afstand-berekenen-met-snelheid-en-tijd"
+aliases:
+  - "/back-to-basics/calculations/how-to-calculate-distance-using-speed-and-time/"
 icon: "description"
 
 params:

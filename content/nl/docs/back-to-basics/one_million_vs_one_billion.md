@@ -5,8 +5,9 @@ description:
   deze grote getallen zich tot tijd verhouden, en krijg een duidelijker beeld
   van de verrassende omvang van een miljard seconden vergeleken met een miljoen
   seconden."
-url: "back-to-basics/one-million-vs-one-billion"
-aliases: ""
+url: "terug-naar-de-basis/miljoen-of-miljard"
+aliases:
+  - "/back-to-basics/one-million-vs-one-billion/"
 icon: "description"
 
 params:

@@ -5,8 +5,9 @@ description:
   optimaliseren: Docker Compose gebruiken, layer caching benutten, het gebruik
   van bronnen bewaken, hosts en containers beveiligen, updates automatiseren en
   meer."
-url: "back-to-basics/docker/tips-and-tricks"
-aliases: ""
+url: "terug-naar-de-basis/docker/tips-en-trucs"
+aliases:
+  - "/back-to-basics/docker/tips-and-tricks/"
 icon: "description"
 
 params:

@@ -14,8 +14,8 @@
             </p>
             <nav aria-label="{{ i18n "legal" | default "Legal" }}">
                 <ul class="site-footer-links list-unstyled mb-0">
-                    <li><a href="{{ partial "docs/lang-link.html" "license/" }}">{{ i18n "license" | default "License" }}</a></li>
-                    <li><a href="{{ partial "docs/lang-link.html" "terms-of-homelab-alpha/" }}">{{ i18n "terms" | default "Terms" }}</a></li>
+                    <li><a href="{{ with site.GetPage "/docs/license" }}{{ .RelPermalink }}{{ end }}">{{ i18n "license" | default "License" }}</a></li>
+                    <li><a href="{{ with site.GetPage "/docs/terms_of_homelab_alpha" }}{{ .RelPermalink }}{{ end }}">{{ i18n "terms" | default "Terms" }}</a></li>
                     {{- with partialCached "site-version.html" "site-version" }}
                     <li><a href="{{ site.Params.docs.repoURL }}/releases/tag/{{ . }}" title="{{ i18n "release_notes" | default "Release notes" }}">{{ . }}</a></li>
                     {{- end }}

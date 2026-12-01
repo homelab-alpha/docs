@@ -1,8 +1,9 @@
 ---
 title: "Snelstart Kairos"
 description: "Bereid Home Assistant voor en installeer de Kairos-kaart"
-url: "kairos/quickstart"
-aliases: ""
+url: "kairos/snelstart"
+aliases:
+  - "/kairos/quickstart/"
 icon: "rocket_launch"
 
 params:
@@ -212,4 +213,4 @@ day: today
 ```
 
 Elke optie staat in de visuele editor. Zie de
-[configuratie](/kairos/configuration/) voor alle opties.
+[configuratie](/kairos/configuratie/) voor alle opties.

@@ -4,8 +4,9 @@ description:
   "Wil je beter worden in Markdown? Duik in deze uitgebreide spoedcursus, die je
   vaardigheden met Markdown een flinke boost geeft en alles uit de opmaak van je
   documenten haalt!"
-url: "back-to-basics/markdown/crash-course"
-aliases: ""
+url: "terug-naar-de-basis/markdown/spoedcursus"
+aliases:
+  - "/back-to-basics/markdown/crash-course/"
 icon: "description"
 
 params:

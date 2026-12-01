@@ -3,8 +3,9 @@ title: "Tips en trucs voor Vim"
 description:
   "Ontdek belangrijke tips en trucs om Vim efficiënt te beheersen en
   productiever te werken."
-url: "back-to-basics/vim/tips-and-tricks"
-aliases: ""
+url: "terug-naar-de-basis/vim/tips-en-trucs"
+aliases:
+  - "/back-to-basics/vim/tips-and-tricks/"
 icon: "description"
 
 params:

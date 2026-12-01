@@ -1,8 +1,9 @@
 ---
 title: "Overzicht van shellscripts"
 description: "Ontdek de basis van shellscripts met dit uitgebreide overzicht"
-url: "shell-script/overview"
-aliases: ""
+url: "shell-script/overzicht"
+aliases:
+  - "/shell-script/overview/"
 icon: "overview"
 
 params:
@@ -596,8 +597,8 @@ en het bestand [NOTICE] voor de eisen aan de naamsvermelding.
   docs/../../openssl/script-information/verify_tls_certificates.info.md
 [verify_tls_certificates.sh]:
   https://raw.githubusercontent.com/homelab-alpha/openssl/main/scripts/verify_tls_certificates.sh
-[contribute]: /contributing/contribute/
+[contribute]: /bijdragen/hoe-je-bijdraagt/
 [ShellCheck]: https://www.shellcheck.net/
 [Bash Scripting Guide]: https://www.tldp.org/LDP/abs/html/
-[license]: /license/
+[license]: /licentie/
 [NOTICE]: https://github.com/homelab-alpha/shell-script/blob/main/NOTICE

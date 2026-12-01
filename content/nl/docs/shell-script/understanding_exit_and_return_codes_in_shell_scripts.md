@@ -4,8 +4,9 @@ description:
   "Een uitgebreide gids over afsluit- en returncodes in shellscripts. Leer wat
   deze codes betekenen, welke waarden veel voorkomen en hoe je ze goed gebruikt
   in je scripts."
-url: "shell-script/understanding-exit-and-return-codes-in-shell-scripts"
-aliases: ""
+url: "shell-script/exit-en-returncodes-in-shellscripts"
+aliases:
+  - "/shell-script/understanding-exit-and-return-codes-in-shell-scripts/"
 icon: "overview"
 
 params:

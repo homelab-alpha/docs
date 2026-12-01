@@ -5,7 +5,9 @@ description:
   werkt met eenvoudige rekensommen, het omrekenen van eenheden of ingewikkeldere
   formules, deze handleiding helpt je verschillende soorten berekeningen te
   begrijpen en uit te voeren."
-url: "back-to-basics/calculations"
+url: "terug-naar-de-basis/berekeningen"
+aliases:
+  - "/back-to-basics/calculations/"
 icon: "foundation"
 
 weight: 2100

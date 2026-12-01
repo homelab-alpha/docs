@@ -7,8 +7,9 @@ description:
   commando's `tar` en `zip` voor degelijk archiveren en comprimeren, met extra
   controles. Ideaal voor systeembeheerders en gebruikers die een efficiënte
   back-up nodig hebben."
-url: "shell-script/function-info/tarzip"
-aliases: ""
+url: "shell-script/functie-info/tarzip"
+aliases:
+  - "/shell-script/function-info/tarzip/"
 icon: "code"
 
 params:

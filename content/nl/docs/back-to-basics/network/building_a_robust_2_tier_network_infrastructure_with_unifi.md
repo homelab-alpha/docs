@@ -5,10 +5,10 @@ description:
   apparatuur van UniFi van Ubiquiti. Deze gids behandelt de basis van het
   samenvoegen van de core- en distributielaag, met een aparte toegangslaag, voor
   kleine tot middelgrote netwerken."
-url:
-  "back-to-basics/network/building-a-robust-2-tier-network-infrastructure
-  with-unifi"
-aliases: ""
+url: "terug-naar-de-basis/netwerken/netwerkinfrastructuur-in-2-lagen-met-unifi"
+aliases:
+  - "/back-to-basics/network/building-a-robust-2-tier-network-infrastructure
+    with-unifi/"
 icon: "description"
 
 params:

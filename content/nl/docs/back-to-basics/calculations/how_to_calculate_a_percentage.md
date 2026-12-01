@@ -4,8 +4,9 @@ description:
   "Leer met deze uitgebreide gids hoe je percentages berekent. Begrijp de
   formules en stappen om percentages te bepalen, waarden met een percentage te
   verhogen of te verlagen en het procentuele verschil te vinden."
-url: "back-to-basics/calculations/how-to-calculate-a-percentage"
-aliases: ""
+url: "terug-naar-de-basis/berekeningen/percentage-berekenen"
+aliases:
+  - "/back-to-basics/calculations/how-to-calculate-a-percentage/"
 icon: "description"
 
 params:

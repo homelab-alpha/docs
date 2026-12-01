@@ -4,8 +4,9 @@ description:
   "Richtlijnen om duidelijke en consistente commitberichten te schrijven,
   ingedeeld naar soort wijziging, voor een betere samenwerking en een beter
   beheer van code bij softwareontwikkeling."
-url: "back-to-basics/git/commit-messages"
-aliases: ""
+url: "terug-naar-de-basis/git/commitberichten"
+aliases:
+  - "/back-to-basics/git/commit-messages/"
 icon: "commit"
 
 params:

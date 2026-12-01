@@ -5,8 +5,9 @@ linkTitle: "encrypt_and_decrypt.info"
 description:
   "Shellfuncties die losse bestanden met een wachtwoord versleutelen en
   ontsleutelen, met OpenSSL en AES-256."
-url: "shell-script/function-info/encrypt-and-decrypt"
-aliases: ""
+url: "shell-script/functie-info/encrypt-and-decrypt"
+aliases:
+  - "/shell-script/function-info/encrypt-and-decrypt/"
 icon: "code"
 
 params:

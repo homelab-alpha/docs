@@ -3,8 +3,9 @@ title: "Tips en trucs voor Git"
 description:
   "Ontdek belangrijke tips en trucs voor Git om je werk met versiebeheer te
   verbeteren, van basiscommando's tot gevorderde technieken."
-url: "back-to-basics/git/tips-and-tricks"
-aliases: ""
+url: "terug-naar-de-basis/git/tips-en-trucs"
+aliases:
+  - "/back-to-basics/git/tips-and-tricks/"
 icon: "description"
 
 params:

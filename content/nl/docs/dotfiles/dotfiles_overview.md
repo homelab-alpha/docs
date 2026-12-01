@@ -1,8 +1,9 @@
 ---
 title: "Overzicht van dotfiles"
 description: "Maak kennis met dotfiles en de aanpassingen erin"
-url: "dotfiles/overview"
-aliases: ""
+url: "dotfiles/overzicht"
+aliases:
+  - "/dotfiles/overview/"
 icon: "overview"
 
 params:
@@ -92,6 +93,6 @@ Naamsvermelding-NietCommercieel-GelijkDelen 4.0 Internationaal-licentie** (CC
 BY-NC-SA 4.0). Zie de pagina [licentie][license] voor de volledige licentietekst
 en het bestand [NOTICE] voor de eisen aan de naamsvermelding.
 
-[license]: /license/
+[license]: /licentie/
 [NOTICE]: https://github.com/homelab-alpha/dotfiles/blob/main/NOTICE
-[contribute]: /contributing/contribute/
+[contribute]: /bijdragen/hoe-je-bijdraagt/

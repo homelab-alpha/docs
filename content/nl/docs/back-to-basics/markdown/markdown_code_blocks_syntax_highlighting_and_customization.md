@@ -3,8 +3,9 @@ title: "Codeblokken in Markdown: syntaxmarkering en aanpassing"
 description:
   "Leer hoe je de codeblokken van Markdown gebruikt, met syntaxmarkering door
   Chroma en mogelijkheden om ze aan te passen."
-url: "back-to-basics/markdown/code-blocks"
-aliases: ""
+url: "terug-naar-de-basis/markdown/codeblokken"
+aliases:
+  - "/back-to-basics/markdown/code-blocks/"
 icon: "code_blocks"
 
 params:

@@ -4,8 +4,9 @@ description:
   "Ga aan de slag met Docker met deze spoedcursus over de belangrijkste
   begrippen, basiscommando's, het maken van Dockerfiles, het bouwen van images,
   het draaien van containers en het publiceren op Docker Hub."
-url: "back-to-basics/docker/crash-course"
-aliases: ""
+url: "terug-naar-de-basis/docker/spoedcursus"
+aliases:
+  - "/back-to-basics/docker/crash-course/"
 icon: "description"
 
 params:

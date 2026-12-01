@@ -4,8 +4,9 @@ description:
   "Benut de kracht van Linux met deze uitgebreide handleiding over de
   belangrijkste commando's. Navigeer door mappen, beheer bestanden en regel
   systeembeheer moeiteloos. Geschikt voor beginners en ervaren gebruikers."
-url: "linux/linux-commands"
-aliases: ""
+url: "linux/linux-commandos"
+aliases:
+  - "/linux/linux-commands/"
 icon: "terminal"
 
 params:

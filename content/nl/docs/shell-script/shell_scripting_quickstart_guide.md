@@ -1,8 +1,9 @@
 ---
 title: "Snelstartgids voor shellscripts"
 description: "Begin aan je reis met shellscripts met deze snelstartgids"
-url: "shell-script/quickstart"
-aliases: ""
+url: "shell-script/snelstart"
+aliases:
+  - "/shell-script/quickstart/"
 icon: "rocket_launch"
 
 params:

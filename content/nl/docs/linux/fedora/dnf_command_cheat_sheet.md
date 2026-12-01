@@ -5,8 +5,9 @@ description:
   distributies op basis van RPM, met dit uitgebreide spiekbriefje. Leer de
   belangrijkste commando's voor pakketbeheer, repository's, systeemupgrades en
   meer."
-url: "linux/fedora/dnf-cheat-sheet"
-aliases: ""
+url: "linux/fedora/dnf-spiekbriefje"
+aliases:
+  - "/linux/fedora/dnf-cheat-sheet/"
 icon: "terminal"
 
 params:

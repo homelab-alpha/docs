@@ -3,8 +3,9 @@ title: "Hoe je bijdraagt"
 description:
   "Leer hoe je code bijdraagt, de documentatie verbetert en de community van
   Homelab-Alpha steunt."
-url: "contributing/contribute"
-aliases: ""
+url: "bijdragen/hoe-je-bijdraagt"
+aliases:
+  - "/contributing/contribute/"
 icon: "volunteer_activism"
 
 params:

@@ -5,8 +5,9 @@ description:
   "Een veelzijdig shellscript dat het uitpakken van allerlei archiefformaten
   eenvoudiger maakt, door het bestandstype zelf te herkennen en de juiste manier
   van uitpakken te kiezen."
-url: "shell-script/function-info/ex"
-aliases: ""
+url: "shell-script/functie-info/ex"
+aliases:
+  - "/shell-script/function-info/ex/"
 icon: "code"
 
 params:

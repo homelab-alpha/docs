@@ -1,8 +1,9 @@
 ---
 title: "Licentie"
 description: "Uitleg over de licentie en het auteursrecht van Homelab-Alpha"
-url: "license"
-aliases: ""
+url: "licentie"
+aliases:
+  - "/license/"
 icon: "copyright"
 
 params:

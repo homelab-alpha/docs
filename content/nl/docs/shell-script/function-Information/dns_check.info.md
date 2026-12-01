@@ -6,8 +6,9 @@ description:
   en de bereikbaarheid van DNS-servers te controleren, onmisbaar bij het
   oplossen van netwerkproblemen. Ontdek hoe het werkt en hoe het helpt bij het
   vinden van netwerkproblemen."
-url: "shell-script/function-info/dns-check"
-aliases: ""
+url: "shell-script/functie-info/dns-check"
+aliases:
+  - "/shell-script/function-info/dns-check/"
 icon: "code"
 
 params:

@@ -4,8 +4,9 @@ description:
   "Verken de basis van VLAN's (Virtual Local Area Networks), hun voordelen voor
   netwerksegmentatie, beveiliging en prestaties, en leer hoe ze werken en worden
   gebruikt in modern netwerkbeheer."
-url: "back-to-basics/network/understanding-vlans"
-aliases: ""
+url: "terug-naar-de-basis/netwerken/vlans-begrijpen"
+aliases:
+  - "/back-to-basics/network/understanding-vlans/"
 icon: "description"
 
 params:

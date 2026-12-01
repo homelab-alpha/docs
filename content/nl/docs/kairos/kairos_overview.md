@@ -3,8 +3,9 @@ title: "Overzicht van Kairos"
 description:
   "Maak kennis met Kairos, een Lovelace-kaart voor Home Assistant met de
   stroomprijzen van morgen"
-url: "kairos/overview"
-aliases: ""
+url: "kairos/overzicht"
+aliases:
+  - "/kairos/overview/"
 icon: "overview"
 
 params:
@@ -193,8 +194,8 @@ in de repository voor de huidige stand en open punten.
 
 ## Aan de slag {#getting-started}
 
-Zie de [snelstart](/kairos/quickstart/) om Home Assistant voor te bereiden en de
-kaart te installeren, en de [configuratie](/kairos/configuration/) voor alle
+Zie de [snelstart](/kairos/snelstart/) om Home Assistant voor te bereiden en de
+kaart te installeren, en de [configuratie](/kairos/configuratie/) voor alle
 opties.
 
 ## Bijdragen aan Homelab-Alpha - Kairos {#contributions-to-homelab-alpha---kairos}
@@ -209,6 +210,6 @@ Dit project valt onder de **Apache License 2.0**. Zie de bestanden [LICENSE] en
 [NOTICE] in de repository voor de volledige licentietekst en de eisen aan de
 naamsvermelding.
 
-[contribute]: /contributing/contribute/
+[contribute]: /bijdragen/hoe-je-bijdraagt/
 [LICENSE]: https://github.com/homelab-alpha/kairos/blob/main/LICENSE
 [NOTICE]: https://github.com/homelab-alpha/kairos/blob/main/NOTICE

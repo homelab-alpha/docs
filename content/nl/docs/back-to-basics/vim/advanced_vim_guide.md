@@ -3,8 +3,9 @@ title: "Gevorderde gids voor Vim"
 description:
   "Haal alles uit Vim met gevorderde technieken en mogelijkheden om het aan te
   passen, voor efficiënt tekst bewerken."
-url: "back-to-basics/vim/advanced-guide"
-aliases: ""
+url: "terug-naar-de-basis/vim/gevorderde-gids"
+aliases:
+  - "/back-to-basics/vim/advanced-guide/"
 icon: "description"
 
 params:

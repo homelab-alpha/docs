@@ -5,8 +5,9 @@ description:
   "Automatiseer het maken en comprimeren van tar-archieven met `targzip.sh`. Dit
   script maakt een tar-archief van een opgegeven map of bestand, comprimeert het
   met gzip en controleert het gecomprimeerde bestand, betrouwbaar en efficiënt."
-url: "shell-script/function-info/targzip"
-aliases: ""
+url: "shell-script/functie-info/targzip"
+aliases:
+  - "/shell-script/function-info/targzip/"
 icon: "code"
 
 params:

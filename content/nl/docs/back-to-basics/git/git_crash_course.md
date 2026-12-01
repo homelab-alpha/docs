@@ -3,8 +3,9 @@ title: "Spoedcursus Git"
 description:
   "Leer Git vanaf de basis met deze uitgebreide spoedcursus. Beheers de basis-
   en gevorderde commando's, beheer repository's, los conflicten op en meer."
-url: "back-to-basics/git/crash-course"
-aliases: ""
+url: "terug-naar-de-basis/git/spoedcursus"
+aliases:
+  - "/back-to-basics/git/crash-course/"
 icon: "description"
 
 params:

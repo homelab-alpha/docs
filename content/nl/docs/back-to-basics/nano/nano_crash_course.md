@@ -1,8 +1,9 @@
 ---
 title: "Spoedcursus Nano"
 description: "Leer Nano snel kennen: navigeren, bewerken, opslaan en meer."
-url: "back-to-basics/nano/crash-course"
-aliases: ""
+url: "terug-naar-de-basis/nano/spoedcursus"
+aliases:
+  - "/back-to-basics/nano/crash-course/"
 icon: "description"
 
 params:

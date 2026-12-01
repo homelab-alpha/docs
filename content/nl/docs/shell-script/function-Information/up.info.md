@@ -5,8 +5,9 @@ description:
   "Maakt het eenvoudiger om meerdere mapniveaus omhoog te gaan in het
   bestandssysteem. In plaats van meerdere keren `cd ../` te typen, geef je met
   één commando het aantal niveaus op"
-url: "shell-script/function-info/up"
-aliases: ""
+url: "shell-script/functie-info/up"
+aliases:
+  - "/shell-script/function-info/up/"
 icon: "code"
 
 params:

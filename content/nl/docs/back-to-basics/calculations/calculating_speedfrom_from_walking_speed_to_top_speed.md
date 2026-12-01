@@ -4,8 +4,9 @@ description:
   "Leer hoe je je snelheid berekent, van wandelen tot de hoogste fietssnelheden.
   Deze gids legt uit hoe terrein, hellingen, tijd en afstand je tempo
   beïnvloeden."
-url: "back-to-basics/calculations/from-walking-speed-to-top-speed"
-aliases: ""
+url: "terug-naar-de-basis/berekeningen/van-wandelen-tot-topsnelheid"
+aliases:
+  - "/back-to-basics/calculations/from-walking-speed-to-top-speed/"
 icon: "description"
 
 params:

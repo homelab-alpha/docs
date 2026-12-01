@@ -4,8 +4,9 @@ description:
   "Verbeter je vaardigheden met Git met gevorderde technieken en werkwijzen.
   Leer goed werken met branches, mergen, rebasen, stashen en de geschiedenis
   herschrijven."
-url: "back-to-basics/git/advanced-guide"
-aliases: ""
+url: "terug-naar-de-basis/git/gevorderde-gids"
+aliases:
+  - "/back-to-basics/git/advanced-guide/"
 icon: "description"
 
 params:

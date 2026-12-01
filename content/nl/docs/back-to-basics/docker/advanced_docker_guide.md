@@ -6,8 +6,9 @@ description:
   werkwijzen voor Dockerfiles, private registries, service discovery, integratie
   met CI/CD, Kubernetes, microservices, Infrastructure as Code en monitoring en
   logging."
-url: "back-to-basics/docker/advanced-guide"
-aliases: ""
+url: "terug-naar-de-basis/docker/gevorderde-gids"
+aliases:
+  - "/back-to-basics/docker/advanced-guide/"
 icon: "description"
 
 params:
