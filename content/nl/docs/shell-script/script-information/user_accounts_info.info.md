@@ -18,12 +18,12 @@ params:
 categories:
   - Shell Script
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
-  - user management
-  - account information
-  - system administration
-  - shell script
+  - gebruikersbeheer
+  - accountgegevens
+  - systeembeheer
+  - shellscript
   - Linux
 keywords:
   - gebruiker

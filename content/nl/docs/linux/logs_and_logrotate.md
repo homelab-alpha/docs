@@ -26,7 +26,7 @@ tags:
   - rsyslog
   - Ubuntu
   - Fedora
-  - System Administration
+  - systeembeheer
 keywords:
   - Linux-logs
   - logrotate

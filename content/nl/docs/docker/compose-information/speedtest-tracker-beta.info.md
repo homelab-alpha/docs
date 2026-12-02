@@ -23,7 +23,7 @@ tags:
   - Docker
   - Speedtest Tracker Beta
   - Docker Compose
-  - Container Management
+  - containerbeheer
 keywords:
   - Docker
   - Speedtest Tracker Beta

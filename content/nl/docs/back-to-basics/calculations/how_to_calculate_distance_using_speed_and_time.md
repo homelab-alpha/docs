@@ -17,15 +17,14 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
-  - Calculations
+  - Berekeningen
 tags:
-  - Distance Calculation
-  - Speed and Time Formula
-  - Unit Conversion
-  - How to Calculate Distance
-  - Physics Basics
+  - afstand berekenen
+  - formule voor snelheid en tijd
+  - eenheden omrekenen
+  - basis van natuurkunde
 keywords:
   - afstand berekenen
   - snelheid en tijd

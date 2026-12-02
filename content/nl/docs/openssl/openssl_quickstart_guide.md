@@ -13,15 +13,15 @@ params:
     email: ""
 
 categories:
-  - OpenSSl
+  - OpenSSL
 series:
-  - OpenSSl
+  - OpenSSL
 tags:
   - openssl
-  - quickstart
+  - snelstart
   - tls
-  - certificate-authority
-  - security
+  - certificaatautoriteit
+  - beveiliging
 keywords:
   - OpenSSL-handleiding
   - handleiding OpenSSL instellen

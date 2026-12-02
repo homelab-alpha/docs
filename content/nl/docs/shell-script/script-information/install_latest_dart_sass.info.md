@@ -19,13 +19,13 @@ params:
 categories:
   - Shell Script
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - Shell Script
   - Dart Sass
   - GitHub
-  - Automation
-  - Installation
+  - automatisering
+  - installatie
 keywords:
   - Dart Sass installeren
   - shellscript

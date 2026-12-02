@@ -16,7 +16,7 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
   - Docker
 tags:
@@ -25,8 +25,8 @@ tags:
   - Dockerfile
   - Docker Hub
   - DevOps
-  - virtualization
-  - deployment
+  - virtualisatie
+  - uitrol
 keywords:
   - basis van Docker
   - containerisatie

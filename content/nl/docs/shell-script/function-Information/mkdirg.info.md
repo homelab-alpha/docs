@@ -20,13 +20,13 @@ params:
 categories:
   - Shell Script
 series:
-  - Function Information
+  - Functie-informatie
 tags:
-  - Shell Scripting
-  - Bash Function
-  - Directory Management
-  - Script Documentation
-  - Automation
+  - shellscripting
+  - Bash-functie
+  - mappenbeheer
+  - scriptdocumentatie
+  - automatisering
 keywords:
   - mkdirg
   - Bash-script

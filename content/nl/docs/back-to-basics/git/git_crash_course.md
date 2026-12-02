@@ -15,15 +15,15 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
   - Git
 tags:
-  - version control
-  - collaboration
-  - repository management
-  - Git commands
-  - Git workflow
+  - versiebeheer
+  - samenwerking
+  - repositorybeheer
+  - Git-commando's
+  - Git-workflow
 keywords:
   - Git-spoedcursus
   - basis van Git

@@ -22,7 +22,7 @@ tags:
   - Docker
   - Mini QR
   - Docker Compose
-  - Container Management
+  - containerbeheer
 keywords:
   - Docker
   - Mini QR

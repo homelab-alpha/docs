@@ -17,12 +17,12 @@ params:
 categories:
   - Homelab-Alpha
 series:
-  - Back to Basics
+  - Terug naar de basis
 tags:
-  - note-taking
-  - productivity
-  - learning
-  - strategies
+  - aantekeningen maken
+  - productiviteit
+  - leren
+  - strategieën
 keywords:
   - effectief aantekeningen maken
   - leertechnieken

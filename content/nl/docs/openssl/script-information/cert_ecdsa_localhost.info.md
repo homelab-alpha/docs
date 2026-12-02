@@ -17,13 +17,13 @@ params:
 categories:
   - OpenSSL
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - ECDSA
   - SSL
-  - Certificate Generation
-  - OpenSSL Script
-  - Localhost Security
+  - certificaten maken
+  - OpenSSL-script
+  - beveiliging van localhost
 keywords:
   - ECDSA-certificaat
   - SSL voor localhost

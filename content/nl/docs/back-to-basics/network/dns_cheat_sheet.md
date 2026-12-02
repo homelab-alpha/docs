@@ -16,16 +16,16 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
-  - Network
+  - Netwerken
 tags:
   - DNS
-  - Network Administration
-  - Web Development
-  - DNS Records
-  - Network Security
-  - IT Infrastructure
+  - netwerkbeheer
+  - webontwikkeling
+  - DNS-records
+  - netwerkbeveiliging
+  - IT-infrastructuur
 keywords:
   - basis van DNS
   - DNS-spiekbriefje

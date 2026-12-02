@@ -17,12 +17,12 @@ params:
 categories:
   - Homelab-Alpha
 series:
-  - Help
+  - Hulp
 tags:
-  - terms of use
+  - gebruiksvoorwaarden
   - privacy
-  - security
-  - legal
+  - beveiliging
+  - juridisch
 keywords:
   - Homelab-Alpha
   - gebruiksvoorwaarden

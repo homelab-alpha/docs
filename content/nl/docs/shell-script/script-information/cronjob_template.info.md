@@ -17,13 +17,13 @@ params:
 categories:
   - Shell Script
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - cron job
-  - system monitoring
-  - shell script
-  - automation
-  - server health check
+  - systeemmonitoring
+  - shellscript
+  - automatisering
+  - gezondheidscontrole van de server
 keywords:
   - sjabloon voor een cronjob
   - script voor systeemcontrole

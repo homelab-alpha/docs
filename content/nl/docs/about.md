@@ -15,7 +15,7 @@ params:
 categories:
   - Homelab-Alpha
 series:
-  - Help
+  - Hulp
 tags:
   - homelab-alpha
 keywords:

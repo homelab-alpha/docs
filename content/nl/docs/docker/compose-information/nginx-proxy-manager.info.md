@@ -26,7 +26,7 @@ tags:
   - Nginx Proxy Manager
   - Reverse Proxy
   - MariaDB
-  - Networking
+  - netwerken
 keywords:
   - nginx proxy manager
   - docker compose

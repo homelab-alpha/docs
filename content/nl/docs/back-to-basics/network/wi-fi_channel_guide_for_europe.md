@@ -14,13 +14,13 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
-  - Network
+  - Netwerken
 tags:
   - Wi-Fi
-  - Networking
-  - Channels
+  - netwerken
+  - kanalen
 
 keywords:
   - wifikanalen

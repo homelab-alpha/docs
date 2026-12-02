@@ -17,16 +17,16 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
-  - Network
+  - Netwerken
 tags:
-  - Networking
+  - netwerken
   - DHCP
-  - Network Configuration
-  - IP Management
-  - IT Essentials
-  - Network Administration
+  - netwerkconfiguratie
+  - IP-beheer
+  - IT-basiskennis
+  - netwerkbeheer
 keywords:
   - DHCP-handleiding
   - IP-adresbeheer

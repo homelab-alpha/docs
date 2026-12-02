@@ -17,10 +17,10 @@ params:
 categories:
   - OpenSSL
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - OpenSSL
-  - Certificate Management
+  - certificaatbeheer
   - ECDSA
   - RSA
   - Bash

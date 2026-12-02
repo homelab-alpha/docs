@@ -18,10 +18,10 @@ categories:
 series:
   - DNS
 tags:
-  - top-level domains
+  - topleveldomeinen
   - TLDs
-  - domain registration
-  - internet infrastructure
+  - domeinregistratie
+  - internetinfrastructuur
 keywords:
   - landcode-TLD's
   - generieke TLD's

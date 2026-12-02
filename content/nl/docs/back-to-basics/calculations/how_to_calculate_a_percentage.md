@@ -16,14 +16,14 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
-  - Calculations
+  - Berekeningen
 tags:
-  - Troubleshooting
-  - Math Guide
-  - Calculation Tips
-  - Percentage Calculation
+  - probleemoplossing
+  - rekenhandleiding
+  - rekentips
+  - percentage berekenen
 keywords:
   - percentage berekenen
   - percentages berekenen

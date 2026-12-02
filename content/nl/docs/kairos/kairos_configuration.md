@@ -18,8 +18,8 @@ categories:
 series:
   - Kairos
 tags:
-  - kairos configuration
-  - card options
+  - Kairos-configuratie
+  - kaartopties
 keywords:
   - Kairos-configuratie
   - Kairos-opties

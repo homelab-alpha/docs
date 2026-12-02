@@ -22,7 +22,7 @@ tags:
   - Docker
   - PostgreSQL
   - Docker Compose
-  - Container Management
+  - containerbeheer
 keywords:
   - Docker
   - PostgreSQL

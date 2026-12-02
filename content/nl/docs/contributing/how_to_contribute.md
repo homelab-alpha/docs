@@ -17,13 +17,13 @@ params:
 categories:
   - Homelab-Alpha
 series:
-  - Contributing
+  - Bijdragen
 tags:
-  - code contribution
-  - documentation improvement
-  - community support
-  - bug reporting
-  - feature requests
+  - code bijdragen
+  - documentatie verbeteren
+  - communityondersteuning
+  - bugs melden
+  - functieverzoeken
   - GitHub flow
 keywords:
   - code bijdragen

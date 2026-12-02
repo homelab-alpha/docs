@@ -18,12 +18,12 @@ params:
 categories:
   - Docker
 series:
-  - Docker Network
+  - Docker-netwerk
 tags:
   - Docker
-  - Network
+  - Netwerken
   - Bridge
-  - Container Networking
+  - containernetwerken
   - IPAM
 keywords:
   - Docker-bridgenetwerk

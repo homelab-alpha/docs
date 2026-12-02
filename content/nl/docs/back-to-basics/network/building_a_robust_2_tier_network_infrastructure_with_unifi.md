@@ -18,15 +18,15 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
-  - Network
+  - Netwerken
 tags:
   - UniFi
-  - Network Design
-  - 2-Tier Architecture
-  - Network Infrastructure
-  - Homelab Setup
+  - netwerkontwerp
+  - architectuur in twee lagen
+  - netwerkinfrastructuur
+  - homelab inrichten
 keywords:
   - netwerkontwerp in twee lagen
   - UniFi-netwerkinfrastructuur

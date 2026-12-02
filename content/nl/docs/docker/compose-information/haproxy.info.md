@@ -24,12 +24,12 @@ tags:
   - HAProxy
   - Docker
   - Docker Compose
-  - Load Balancer
-  - TCP Load Balancer
-  - HTTP Load Balancer
-  - Networking
+  - loadbalancer
+  - TCP-loadbalancer
+  - HTTP-loadbalancer
+  - netwerken
   - DevOps
-  - Containerization
+  - containerisatie
 keywords:
   - haproxy
   - docker-compose

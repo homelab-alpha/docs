@@ -16,19 +16,19 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
   - Git
 tags:
   - Git
-  - Version Control
-  - Branching
-  - Merging
-  - Rebasing
-  - Stashing
-  - History Rewriting
+  - versiebeheer
+  - branches
+  - mergen
+  - rebasen
+  - stashen
+  - geschiedenis herschrijven
   - Git Hooks
-  - Git Workflows
+  - Git-workflows
 keywords:
   - geavanceerde Git-commando's
   - branches in Git

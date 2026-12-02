@@ -19,13 +19,13 @@ params:
 categories:
   - Shell Script
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - Docker
   - Shell Script
-  - Automation
+  - automatisering
   - DevOps
-  - Containerization
+  - containerisatie
 keywords:
   - Docker-project opzetten
   - automatisering met shellscripts

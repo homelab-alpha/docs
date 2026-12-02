@@ -23,8 +23,8 @@ tags:
   - Docker
   - Portainer
   - Docker Compose
-  - Container Management
-  - Infrastructure Management
+  - containerbeheer
+  - infrastructuurbeheer
 keywords:
   - Docker
   - Portainer

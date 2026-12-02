@@ -19,12 +19,12 @@ params:
 categories:
   - Shell Script
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - Shell Script
   - GitHub
-  - Automation
-  - Installation
+  - automatisering
+  - installatie
   - Protocol Buffers
 keywords:
   - Protoc installeren

@@ -17,12 +17,12 @@ params:
 categories:
   - Shell Script
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - Shell Script
   - Go
-  - Automation
-  - Installation
+  - automatisering
+  - installatie
 keywords:
   - Go installeren
   - shellscript

@@ -16,16 +16,16 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
   - Git
 tags:
   - Git
-  - version control
-  - commit messages
-  - software development
-  - collaboration
-  - code management
+  - versiebeheer
+  - commitberichten
+  - softwareontwikkeling
+  - samenwerking
+  - codebeheer
 keywords:
   - richtlijnen voor commitberichten
   - categorieën van commitberichten

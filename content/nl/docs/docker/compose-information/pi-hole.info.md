@@ -24,8 +24,8 @@ tags:
   - Docker
   - Pi-hole
   - Docker Compose
-  - Container Management
-  - Infrastructure Management
+  - containerbeheer
+  - infrastructuurbeheer
 keywords:
   - Docker
   - Pi-hole

@@ -18,11 +18,11 @@ params:
 categories:
   - Shell Script
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - GPG
-  - Key Generation
-  - Security
+  - sleutels maken
+  - beveiliging
   - Shell Script
   - Homelab
 keywords:

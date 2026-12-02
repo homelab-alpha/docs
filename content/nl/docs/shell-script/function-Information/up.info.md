@@ -19,15 +19,15 @@ params:
 categories:
   - Shell Script
 series:
-  - Function Information
+  - Functie-informatie
 tags:
   - shell-script
   - bash
   - linux
-  - command-line
-  - filesystem-navigation
+  - opdrachtregel
+  - navigeren door het bestandssysteem
   - scripting
-  - utility
+  - hulpprogramma
 keywords:
   - mapniveaus omhoog navigeren
   - Bash-functie

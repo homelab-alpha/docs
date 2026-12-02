@@ -15,11 +15,11 @@ params:
 categories:
   - Homelab-Alpha
 series:
-  - Help
+  - Hulp
 tags:
-  - license
-  - copyright
-  - legal
+  - licentie
+  - auteursrecht
+  - juridisch
 keywords:
   - licentievoorwaarden
   - auteursrechtvoorwaarden

@@ -18,13 +18,13 @@ params:
 categories:
   - OpenSSL
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - OpenSSL
-  - TLS Certificates
+  - TLS-certificaten
   - Script
-  - Security
-  - Automation
+  - beveiliging
+  - automatisering
 keywords:
   - TLS instellen
   - OpenSSL-script

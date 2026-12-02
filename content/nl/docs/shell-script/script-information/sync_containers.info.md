@@ -19,13 +19,13 @@ params:
 categories:
   - Shell Script
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - Docker
-  - Container Management
-  - Automation
-  - System Maintenance
-  - Synchronization
+  - containerbeheer
+  - automatisering
+  - systeemonderhoud
+  - synchronisatie
 keywords:
   - Docker-containers
   - containers synchroniseren

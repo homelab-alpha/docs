@@ -28,7 +28,7 @@ series:
 tags:
   - kairos
   - home assistant
-  - electricity prices
+  - stroomprijzen
 keywords:
   - Kairos
   - Home Assistant

@@ -21,13 +21,13 @@ params:
 categories:
   - Dotfiles
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - dotfiles
   - script
-  - installation
-  - backup
-  - uninstallation
+  - installatie
+  - back-up
+  - verwijderen
   - Git
 keywords:
   - installatieprogramma voor dotfiles

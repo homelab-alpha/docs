@@ -18,12 +18,12 @@ params:
 categories:
   - OpenSSL
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
-  - certificate renewal
-  - OpenSSL scripts
-  - certificate management
-  - certificate automation
+  - certificaten vernieuwen
+  - OpenSSL-scripts
+  - certificaatbeheer
+  - certificaatautomatisering
   - hooks
 keywords:
   - certificaten vernieuwen

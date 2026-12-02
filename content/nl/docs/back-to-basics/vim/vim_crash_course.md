@@ -15,15 +15,15 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
   - Vim
 tags:
   - Vim
-  - text editor
-  - productivity
-  - text editing
-  - crash course
+  - teksteditor
+  - productiviteit
+  - tekstbewerking
+  - spoedcursus
 keywords:
   - Vim
   - teksteditor

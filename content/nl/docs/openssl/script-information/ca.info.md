@@ -18,15 +18,15 @@ params:
 categories:
   - OpenSSL
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - OpenSSL
-  - Certificate Authority
+  - certificaatautoriteit
   - ECDSA
-  - Security
-  - Scripting
+  - beveiliging
+  - scripting
   - SSL/TLS
-  - Cryptography
+  - cryptografie
 keywords:
   - tussenliggende certificaatautoriteit
   - OpenSSL-script

@@ -17,16 +17,16 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
-  - Calculations
+  - Berekeningen
 tags:
-  - Speed calculation
-  - Distance and time
-  - Unit conversions
-  - Kilometers per hour
-  - Physics basics
-  - Calculations tutorial
+  - snelheid berekenen
+  - afstand en tijd
+  - eenheden omrekenen
+  - kilometer per uur
+  - basis van natuurkunde
+  - handleiding berekeningen
 keywords:
   - formule voor snelheid
   - snelheid berekenen

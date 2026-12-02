@@ -24,11 +24,11 @@ tags:
   - IT-Tools
   - Docker
   - Docker Compose
-  - Developer Tools
+  - ontwikkeltools
   - DevOps
-  - Networking
-  - Containers
-  - Productivity
+  - netwerken
+  - containers
+  - productiviteit
 keywords:
   - it-tools
   - docker-compose

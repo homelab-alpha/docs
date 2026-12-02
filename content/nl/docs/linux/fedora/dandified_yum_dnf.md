@@ -19,11 +19,11 @@ categories:
 series:
   - Fedora
 tags:
-  - package manager
+  - pakketbeheerder
   - RPM
-  - software management
-  - Linux administration
-  - Fedora tools
+  - softwarebeheer
+  - Linux-beheer
+  - Fedora-tools
   - DNF
   - YUM
 keywords:

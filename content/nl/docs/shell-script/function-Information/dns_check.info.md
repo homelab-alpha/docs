@@ -20,15 +20,15 @@ params:
 categories:
   - Shell Script
 series:
-  - Function Information
+  - Functie-informatie
 tags:
   - Shell Script
-  - Network Diagnostics
-  - DNS Server
-  - Network Connectivity
-  - Troubleshooting
-  - Ping Test
-  - Network Interface
+  - netwerkdiagnose
+  - DNS-server
+  - netwerkverbinding
+  - probleemoplossing
+  - pingtest
+  - netwerkinterface
 keywords:
   - dns_check.info
   - shellscript

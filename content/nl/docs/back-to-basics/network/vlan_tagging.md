@@ -17,16 +17,16 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
-  - Network
+  - Netwerken
 tags:
   - VLAN
-  - Network Segmentation
+  - netwerksegmentatie
   - IEEE 802.1Q
-  - Network Management
-  - Trunk Ports
-  - Access Ports
+  - netwerkbeheer
+  - trunkpoorten
+  - accesspoorten
 keywords:
   - VLAN-tagging
   - netwerkverkeer scheiden

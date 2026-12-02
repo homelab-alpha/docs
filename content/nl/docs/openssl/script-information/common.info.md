@@ -17,12 +17,12 @@ params:
 categories:
   - OpenSSL
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - OpenSSL
   - Bash
   - Shell Script
-  - Library
+  - bibliotheek
 keywords:
   - OpenSSL-script
   - Bash-bibliotheek

@@ -22,13 +22,13 @@ series:
   - Fedora
 tags:
   - DNF
-  - package management
+  - pakketbeheer
   - RPM
   - Fedora
-  - Linux administration
-  - system upgrades
-  - repository management
-  - kernel management
+  - Linux-beheer
+  - systeemupgrades
+  - repositorybeheer
+  - kernelbeheer
 keywords:
   - spiekbriefje DNF-commando's
   - DNF-pakketbeheerder

@@ -23,14 +23,14 @@ series:
 tags:
   - Immich
   - Docker Compose
-  - Self-Hosted
-  - Photo Management
-  - Video Management
+  - zelf gehost
+  - fotobeheer
+  - videobeheer
   - PostgreSQL
   - Redis
-  - Machine Learning
-  - Media Automation
-  - Privacy
+  - machinelearning
+  - media-automatisering
+  - privacy
 keywords:
   - immich docker compose
   - zelf gehoste fotobeheerder

@@ -17,13 +17,13 @@ params:
 categories:
   - Shell Script
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - Shell Script
   - Hugo
   - GitHub
-  - Automation
-  - Installation
+  - automatisering
+  - installatie
 keywords:
   - Hugo installeren
   - shellscript

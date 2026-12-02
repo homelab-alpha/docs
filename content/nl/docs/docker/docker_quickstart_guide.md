@@ -17,7 +17,7 @@ categories:
 series:
   - Docker
 tags:
-  - Containerization
+  - containerisatie
   - DevOps
   - Docker
   - Linux

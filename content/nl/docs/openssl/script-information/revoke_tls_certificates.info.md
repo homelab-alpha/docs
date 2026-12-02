@@ -18,12 +18,12 @@ params:
 categories:
   - OpenSSL
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
-  - certificate revocation
+  - certificaten intrekken
   - CRL
-  - OpenSSL scripts
-  - certificate management
+  - OpenSSL-scripts
+  - certificaatbeheer
   - exit codes
 keywords:
   - certificaat intrekken

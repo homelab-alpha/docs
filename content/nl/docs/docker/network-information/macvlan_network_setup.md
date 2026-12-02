@@ -18,12 +18,12 @@ params:
 categories:
   - Docker
 series:
-  - Docker Network
+  - Docker-netwerk
 tags:
   - Docker
-  - Network
+  - Netwerken
   - Macvlan
-  - Container Networking
+  - containernetwerken
   - IPAM
   - VLAN
 keywords:

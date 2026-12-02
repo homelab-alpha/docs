@@ -19,7 +19,7 @@ params:
 categories:
   - Shell Script
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - Uptime-Kuma
   - Docker

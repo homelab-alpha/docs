@@ -15,15 +15,15 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
-  - MarkDown
+  - Markdown
 tags:
   - Markdown
-  - syntax
-  - philosophy
-  - block elements
-  - span elements
+  - syntaxis
+  - filosofie
+  - blokelementen
+  - inline-elementen
 keywords:
   - Markdown
   - syntaxis

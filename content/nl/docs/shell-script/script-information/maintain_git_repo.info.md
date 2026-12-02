@@ -19,13 +19,13 @@ params:
 categories:
   - Shell Script
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - git
-  - repository maintenance
-  - automation
+  - repository-onderhoud
+  - automatisering
   - script
-  - version control
+  - versiebeheer
 keywords:
   - Git-repository opschonen
   - commitgeschiedenis resetten

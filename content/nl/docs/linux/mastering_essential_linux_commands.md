@@ -20,8 +20,8 @@ categories:
 series:
   - Linux
 tags:
-  - Linux Commands
-  - System Administration
+  - Linux-commando's
+  - systeembeheer
   - CLI
   - Terminal
   - Shell

@@ -14,16 +14,16 @@ author:
   email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
   - Docker Compose
 tags:
   - Docker
-  - Containerization
-  - Orchestration
-  - Deployment
+  - containerisatie
+  - orkestratie
+  - uitrol
   - DevOps
-  - Scalability
+  - schaalbaarheid
 keywords:
   - Docker Compose
   - meerdere containers

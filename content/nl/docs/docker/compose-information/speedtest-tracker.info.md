@@ -24,10 +24,10 @@ tags:
   - Docker
   - Docker Compose
   - Speedtest Tracker
-  - Internet Monitoring
-  - Self-Hosted
+  - internetmonitoring
+  - zelf gehost
   - MariaDB
-  - Network Performance
+  - netwerkprestaties
 keywords:
   - speedtest tracker
   - internetsnelheid monitoren

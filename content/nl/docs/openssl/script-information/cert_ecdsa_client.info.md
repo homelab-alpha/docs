@@ -20,15 +20,15 @@ params:
 categories:
   - OpenSSL
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - ECDSA
-  - Client Certificate
+  - clientcertificaat
   - OpenSSL
-  - Certificate Automation
+  - certificaatautomatisering
   - CSR
-  - Certificate Issuance
-  - Certificate Verification
+  - certificaten uitgeven
+  - certificaten controleren
 keywords:
   - ECDSA-clientcertificaat maken
   - scripts met OpenSSL

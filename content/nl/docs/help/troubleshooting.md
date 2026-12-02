@@ -17,9 +17,9 @@ params:
 categories:
   - Homelab-Alpha
 series:
-  - Help
+  - Hulp
 tags:
-  - troubleshooting
+  - probleemoplossing
 keywords:
   - problemen oplossen
   - handleiding probleemoplossing

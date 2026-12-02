@@ -25,7 +25,7 @@ tags:
   - Uptime Kuma
   - MariaDB
   - Docker Compose
-  - Container Management
+  - containerbeheer
 keywords:
   - Docker
   - Uptime Kuma

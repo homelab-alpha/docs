@@ -22,11 +22,11 @@ series:
 tags:
   - postgresql
   - docker
-  - database-backup
-  - database-restore
-  - export-import
-  - migration
-  - sql-transfer
+  - databaseback-up
+  - database terugzetten
+  - exporteren en importeren
+  - migratie
+  - SQL-overdracht
 keywords:
   - PostgreSQL-database exporteren in Docker
   - PostgreSQL importeren in een Docker-container

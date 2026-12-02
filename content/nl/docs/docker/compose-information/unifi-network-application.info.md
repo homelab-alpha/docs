@@ -26,8 +26,8 @@ tags:
   - UniFi Network Application
   - MongoDB
   - Docker Compose
-  - Network Management
-  - Docker Networking
+  - netwerkbeheer
+  - netwerken in Docker
 keywords:
   - UniFi Network Application in Docker instellen
   - UniFi-configuratie met Docker Compose

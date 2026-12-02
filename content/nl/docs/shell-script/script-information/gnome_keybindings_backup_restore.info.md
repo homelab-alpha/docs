@@ -21,14 +21,14 @@ params:
 categories:
   - Shell Script
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - GNOME
-  - keybindings
-  - backup
-  - restore
+  - sneltoetsen
+  - back-up
+  - terugzetten
   - Linux
-  - shell script
+  - shellscript
 keywords:
   - GNOME-sneltoetsen
   - back-up van sneltoetsen

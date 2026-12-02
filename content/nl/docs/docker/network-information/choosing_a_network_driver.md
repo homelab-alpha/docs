@@ -19,14 +19,14 @@ params:
 categories:
   - Docker
 series:
-  - Docker Network
+  - Docker-netwerk
 tags:
   - Docker
-  - Network
+  - Netwerken
   - Bridge
   - IPvlan
   - Macvlan
-  - Container Networking
+  - containernetwerken
 keywords:
   - Docker-netwerkstuurprogramma's
   - bridge of macvlan

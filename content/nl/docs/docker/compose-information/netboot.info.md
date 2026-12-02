@@ -24,8 +24,8 @@ tags:
   - Docker
   - NetBoot
   - Docker Compose
-  - Container Management
-  - Network Booting
+  - containerbeheer
+  - opstarten via het netwerk
 keywords:
   - Docker
   - NetBoot

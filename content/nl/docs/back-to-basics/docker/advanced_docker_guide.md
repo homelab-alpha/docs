@@ -18,21 +18,21 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
   - Docker
 tags:
   - Docker
   - DevOps
-  - containerization
+  - containerisatie
   - Docker Compose
   - Docker Swarm
-  - Docker security
+  - Docker-beveiliging
   - Dockerfile
   - CI/CD
   - Kubernetes
   - microservices
-  - Infrastructure as Code
+  - infrastructuur als code
   - monitoring
   - logging
 keywords:

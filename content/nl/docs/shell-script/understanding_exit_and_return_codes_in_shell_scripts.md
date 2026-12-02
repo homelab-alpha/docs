@@ -20,10 +20,10 @@ categories:
 series:
   - Shell Script
 tags:
-  - Shell Scripting
-  - Exit Codes
-  - Return Codes
-  - Script Debugging
+  - shellscripting
+  - exitcodes
+  - returncodes
+  - scripts debuggen
 keywords:
   - exitcodes van shellscripts
   - returncodes in shellscripts

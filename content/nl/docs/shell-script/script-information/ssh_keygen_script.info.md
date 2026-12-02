@@ -19,13 +19,13 @@ params:
 categories:
   - Shell Script
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - SSH
-  - Key Generation
+  - sleutels maken
   - Shell Script
-  - Automation
-  - Security
+  - automatisering
+  - beveiliging
 keywords:
   - SSH keygen
   - shellscript

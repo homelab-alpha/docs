@@ -20,11 +20,11 @@ params:
 categories:
   - Shell Script
 series:
-  - Function Information
+  - Functie-informatie
 tags:
   - shell-scripting
-  - file-management
-  - automation
+  - bestandsbeheer
+  - automatisering
   - linux
 keywords:
   - shellscript

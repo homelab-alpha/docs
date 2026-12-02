@@ -24,7 +24,7 @@ tags:
   - Docker
   - Xen Orchestra
   - Docker Compose
-  - Infrastructure Management
+  - infrastructuurbeheer
   - XCP-ng
   - XenServer
 keywords:

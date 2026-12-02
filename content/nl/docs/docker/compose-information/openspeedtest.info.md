@@ -23,8 +23,8 @@ tags:
   - Docker
   - OpenSpeedTest
   - Docker Compose
-  - Network Testing
-  - Infrastructure Management
+  - netwerk testen
+  - infrastructuurbeheer
 keywords:
   - Docker
   - OpenSpeedTest

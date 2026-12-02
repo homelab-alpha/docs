@@ -17,15 +17,15 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
-  - Network
+  - Netwerken
 tags:
-  - Network Basics
-  - Networking Guide
-  - IT Infrastructure
-  - Network Types
-  - Cheat Sheet
+  - basis van netwerken
+  - netwerkhandleiding
+  - IT-infrastructuur
+  - netwerktypen
+  - spiekbriefje
 keywords:
   - overzicht van netwerktypen
   - persoonlijk netwerk (PAN)

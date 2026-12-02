@@ -19,16 +19,16 @@ params:
 categories:
   - Shell Script
 series:
-  - Function Information
+  - Functie-informatie
 tags:
   - Shell Script
-  - File Management
-  - Copy Files
-  - Copy Directories
-  - Recursive Copy
-  - Scripting
-  - Bash Script
-  - Function
+  - bestandsbeheer
+  - bestanden kopiëren
+  - mappen kopiëren
+  - recursief kopiëren
+  - scripting
+  - Bash-script
+  - functie
 keywords:
   - cpg.info
   - shellscript

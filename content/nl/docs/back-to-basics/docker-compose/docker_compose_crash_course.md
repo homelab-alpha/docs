@@ -15,13 +15,13 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
   - Docker Compose
 tags:
   - Docker
-  - Containerization
-  - Orchestration
+  - containerisatie
+  - orkestratie
   - DevOps
 keywords:
   - Docker Compose

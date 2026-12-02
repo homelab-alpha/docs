@@ -17,11 +17,11 @@ params:
 categories:
   - Homelab-Alpha
 series:
-  - Contributing
+  - Bijdragen
 tags:
-  - code of conduct
+  - gedragscode
   - contributor covenant
-  - community guidelines
+  - communityrichtlijnen
 keywords:
   - gedragscode
   - contributor covenant

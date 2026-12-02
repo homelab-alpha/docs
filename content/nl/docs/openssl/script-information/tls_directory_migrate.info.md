@@ -17,12 +17,12 @@ params:
 categories:
   - OpenSSL
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
-  - directory migration
-  - OpenSSL scripts
-  - certificate management
-  - backward compatibility
+  - mappen migreren
+  - OpenSSL-scripts
+  - certificaatbeheer
+  - achterwaartse compatibiliteit
   - TLS
 keywords:
   - van ssl naar tls migreren

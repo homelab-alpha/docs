@@ -17,12 +17,12 @@ params:
 categories:
   - OpenSSL
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - OpenSSL
   - RSA
-  - certificates
-  - automation
+  - certificaten
+  - automatisering
 keywords:
   - RSA-clientcertificaten
   - certificaatautomatisering

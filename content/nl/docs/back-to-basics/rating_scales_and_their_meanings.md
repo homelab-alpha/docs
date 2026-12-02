@@ -18,12 +18,12 @@ params:
 categories:
   - Homelab-Alpha
 series:
-  - Back to Basics
+  - Terug naar de basis
 tags:
-  - Rating Scales
-  - Star Ratings
-  - Reviews
-  - Guide to Ratings
+  - beoordelingsschalen
+  - sterrenbeoordelingen
+  - recensies
+  - gids voor beoordelingen
 keywords:
   - betekenis van beoordelingsschalen
   - 5-sterrenschaal

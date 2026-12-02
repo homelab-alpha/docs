@@ -22,13 +22,13 @@ params:
 categories:
   - Shell Script
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - Shell Script
-  - System Information
+  - systeeminformatie
   - Linux
-  - System Administration
-  - Scripting
+  - systeembeheer
+  - scripting
 keywords:
   - shellscript
   - systeeminformatie

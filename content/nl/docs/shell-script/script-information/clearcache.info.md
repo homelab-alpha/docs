@@ -17,14 +17,14 @@ params:
 categories:
   - Shell Script
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - Shell Script
   - Linux
-  - System Administration
-  - Cache Management
-  - Performance Optimization
-  - Memory Management
+  - systeembeheer
+  - cachebeheer
+  - prestaties optimaliseren
+  - geheugenbeheer
 keywords:
   - cache wissen
   - Linux-shellscript

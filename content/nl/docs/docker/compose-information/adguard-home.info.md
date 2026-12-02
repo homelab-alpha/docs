@@ -24,8 +24,8 @@ tags:
   - Docker
   - AdGuard Home
   - Docker Compose
-  - Container Management
-  - Infrastructure Management
+  - containerbeheer
+  - infrastructuurbeheer
 keywords:
   - Docker
   - AdGuard Home

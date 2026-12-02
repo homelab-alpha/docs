@@ -17,15 +17,15 @@ params:
 categories:
   - Shell Script
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
-  - audio conversion
-  - shell script
-  - mp3 conversion
+  - audioconversie
+  - shellscript
+  - mp3-conversie
   - ffmpeg
-  - audio tools
+  - audiotools
   - linux
-  - command line
+  - opdrachtregel
   - scripting
 keywords:
   - audioconverter

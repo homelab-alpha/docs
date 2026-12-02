@@ -22,11 +22,11 @@ series:
 tags:
   - mariadb
   - docker
-  - database-backup
-  - database-restore
-  - export-import
-  - migration
-  - sql-transfer
+  - databaseback-up
+  - database terugzetten
+  - exporteren en importeren
+  - migratie
+  - SQL-overdracht
 keywords:
   - MariaDB-database exporteren in Docker
   - MariaDB importeren in een Docker-container

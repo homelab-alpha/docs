@@ -18,13 +18,13 @@ params:
 categories:
   - Shell Script
 series:
-  - Function Information
+  - Functie-informatie
 tags:
-  - Shell Scripting
-  - URL Monitoring
-  - Health Check
+  - shellscripting
+  - URL-monitoring
+  - gezondheidscontrole
   - Bash
-  - Automation
+  - automatisering
 keywords:
   - shellscript
   - gezondheidscontrole van een URL

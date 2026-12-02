@@ -24,7 +24,7 @@ tags:
   - Docker
   - HarborGuard
   - Docker Compose
-  - Container Management
+  - containerbeheer
 keywords:
   - Docker
   - HarborGuard

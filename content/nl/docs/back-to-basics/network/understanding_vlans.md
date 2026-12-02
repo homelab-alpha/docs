@@ -16,15 +16,15 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
-  - Network
+  - Netwerken
 tags:
   - VLAN
-  - Network Segmentation
-  - Network Security
-  - Networking Basics
-  - Network Management
+  - netwerksegmentatie
+  - netwerkbeveiliging
+  - basis van netwerken
+  - netwerkbeheer
 keywords:
   - VLAN
   - virtueel lokaal netwerk (VLAN)

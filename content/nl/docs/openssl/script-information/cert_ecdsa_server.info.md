@@ -19,13 +19,13 @@ params:
 categories:
   - OpenSSL
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - OpenSSL
   - ECDSA
-  - Server Certificate
-  - Automation
-  - Certificate Management
+  - servercertificaat
+  - automatisering
+  - certificaatbeheer
 keywords:
   - ECDSA-servercertificaat
   - sleutels maken

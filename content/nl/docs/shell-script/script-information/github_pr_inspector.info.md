@@ -19,16 +19,16 @@ params:
 categories:
   - Shell Script
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - GitHub
   - Pull Request
   - PR Inspector
-  - .patch
-  - .diff
+  - ".patch"
+  - ".diff"
   - Terminal
   - Shell Script
-  - Interactive Menu
+  - interactief menu
   - Script
 keywords:
   - GitHub Pull Request

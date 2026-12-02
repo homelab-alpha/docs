@@ -13,9 +13,9 @@ params:
     email: ""
 
 categories:
-  - OpenSSl
+  - OpenSSL
 series:
-  - OpenSSl
+  - OpenSSL
 tags:
   - openssl
 keywords:

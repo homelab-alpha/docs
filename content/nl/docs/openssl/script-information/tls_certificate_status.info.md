@@ -19,12 +19,12 @@ params:
 categories:
   - OpenSSL
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
-  - certificate expiry
+  - vervaldatum van certificaten
   - monitoring
-  - OpenSSL scripts
-  - certificate management
+  - OpenSSL-scripts
+  - certificaatbeheer
   - exit codes
 keywords:
   - vervaldatum van certificaten controleren

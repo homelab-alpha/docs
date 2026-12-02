@@ -19,14 +19,14 @@ params:
 categories:
   - Shell Script
 series:
-  - Function Information
+  - Functie-informatie
 tags:
   - shell
   - script
-  - extraction
-  - archive
-  - automation
-  - command-line
+  - uitpakken
+  - archief
+  - automatisering
+  - opdrachtregel
   - linux
   - unix
 keywords:

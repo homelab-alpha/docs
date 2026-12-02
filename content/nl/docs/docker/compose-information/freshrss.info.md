@@ -23,8 +23,8 @@ tags:
   - Docker
   - FreshRSS
   - Docker Compose
-  - RSS Feed
-  - Self-hosted
+  - RSS-feed
+  - zelf gehost
   - MariaDB
 keywords:
   - FreshRSS in Docker instellen

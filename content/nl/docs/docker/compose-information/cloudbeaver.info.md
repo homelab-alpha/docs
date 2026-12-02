@@ -24,8 +24,8 @@ tags:
   - Docker
   - CloudBeaver
   - Docker Compose
-  - Container Management
-  - Infrastructure Management
+  - containerbeheer
+  - infrastructuurbeheer
 keywords:
   - Docker
   - CloudBeaver

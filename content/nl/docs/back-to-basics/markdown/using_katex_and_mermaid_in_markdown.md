@@ -15,15 +15,15 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
-  - MarkDown
+  - Markdown
 tags:
   - KaTeX
   - Mermaid
   - LaTeX
-  - mathematical expressions
-  - diagrams
+  - wiskundige formules
+  - diagrammen
 keywords:
   - KaTeX
   - Mermaid

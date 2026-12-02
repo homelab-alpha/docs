@@ -16,17 +16,17 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
   - Markdown
 tags:
   - Markdown
-  - Crash Course
-  - Formatting
-  - Syntax
-  - Guide
-  - Documentation
-  - Writing
+  - spoedcursus
+  - opmaak
+  - syntaxis
+  - handleiding
+  - documentatie
+  - schrijven
 keywords:
   - Markdown-syntaxis
   - opmaak in Markdown

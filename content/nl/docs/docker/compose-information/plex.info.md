@@ -24,9 +24,9 @@ tags:
   - Docker
   - Plex Media Server
   - Docker Compose
-  - Media Streaming
-  - Containerization
-  - Docker Networking
+  - mediastreaming
+  - containerisatie
+  - netwerken in Docker
 keywords:
   - Plex Media Server in Docker instellen
   - Plex-configuratie met Docker Compose

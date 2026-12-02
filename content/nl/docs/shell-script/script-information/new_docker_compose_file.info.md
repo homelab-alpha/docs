@@ -23,13 +23,13 @@ params:
 categories:
   - Shell Script
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - Docker
   - Shell Script
-  - Automation
+  - automatisering
   - DevOps
-  - Container Management
+  - containerbeheer
 keywords:
   - automatisering met Docker Compose
   - shellscript voor Docker

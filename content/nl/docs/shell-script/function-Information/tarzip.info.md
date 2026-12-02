@@ -21,13 +21,13 @@ params:
 categories:
   - Shell Script
 series:
-  - Function Information
+  - Functie-informatie
 tags:
   - Bash
-  - Archiving
-  - Compression
-  - Backup
-  - Shell Scripting
+  - archiveren
+  - compressie
+  - back-up
+  - shellscripting
   - tar
   - zip
 keywords:

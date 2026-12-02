@@ -23,8 +23,8 @@ tags:
   - Docker
   - Dozzle
   - Docker Compose
-  - Container Management
-  - Log Monitoring
+  - containerbeheer
+  - logmonitoring
 keywords:
   - Docker
   - Dozzle

@@ -23,8 +23,8 @@ tags:
   - Docker
   - Uptime Kuma
   - Docker Compose
-  - Container Management
-  - Infrastructure Monitoring
+  - containerbeheer
+  - infrastructuurmonitoring
 keywords:
   - Docker
   - Uptime Kuma

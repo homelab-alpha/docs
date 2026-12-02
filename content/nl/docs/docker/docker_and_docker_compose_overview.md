@@ -21,9 +21,9 @@ series:
 tags:
   - Docker
   - Docker Compose
-  - containerization
-  - development
-  - deployment
+  - containerisatie
+  - ontwikkeling
+  - uitrol
 keywords:
   - Docker
   - Docker Compose

@@ -18,8 +18,8 @@ series:
   - Dotfiles
 tags:
   - dotfiles
-  - configuration files
-  - customization
+  - configuratiebestanden
+  - aanpassen
 keywords:
   - dotfiles
   - overzicht van de dotfiles

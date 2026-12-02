@@ -22,12 +22,12 @@ series:
   - AdGuard Home
 tags:
   - AdGuard Home
-  - blocklists
-  - hostlists
-  - Adblock syntax
-  - /etc/hosts syntax
-  - domains-only syntax
-  - DNS filtering
+  - blokkeerlijsten
+  - hostlijsten
+  - Adblock-syntaxis
+  - "/etc/hosts-syntaxis"
+  - syntaxis met alleen domeinen
+  - DNS-filtering
 keywords:
   - AdGuard Home-blokkeerlijsten
   - blokkeerlijsten schrijven

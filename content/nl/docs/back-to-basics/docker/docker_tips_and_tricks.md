@@ -17,20 +17,20 @@ name: "Homelab-Alpha"
 email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
   - Docker
 tags:
   - Docker
   - DevOps
-  - containerization
+  - containerisatie
   - Docker Compose
   - Docker Hub
-  - Docker security
-  - Docker optimization
-  - Docker best practices
-  - Docker monitoring
-  - Docker updates
+  - Docker-beveiliging
+  - Docker optimaliseren
+  - best practices voor Docker
+  - Docker-monitoring
+  - Docker-updates
 keywords:
   - Docker-tips
   - Docker-trucs

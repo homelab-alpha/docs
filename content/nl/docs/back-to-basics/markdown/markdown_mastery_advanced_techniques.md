@@ -17,17 +17,16 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
-  - MarkDown
+  - Markdown
 tags:
   - Markdown
-  - custom Markdown
-  - Markdown examples
-  - notifications
-  - alerts
-  - image sizes
-  - heading lists
+  - aangepaste Markdown
+  - Markdown-voorbeelden
+  - meldingen
+  - afbeeldingsgroottes
+  - koppen in lijsten
 keywords:
   - Markdown
   - aangepaste Markdown

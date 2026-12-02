@@ -19,14 +19,14 @@ params:
 categories:
   - Shell Script
 series:
-  - Function Information
+  - Functie-informatie
 tags:
-  - encryption
-  - decryption
+  - versleuteling
+  - ontsleuteling
   - AES-256
   - OpenSSL
-  - shell script
-  - data security
+  - shellscript
+  - gegevensbeveiliging
 keywords:
   - bestanden versleutelen
   - bestanden ontsleutelen

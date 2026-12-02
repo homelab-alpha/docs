@@ -17,11 +17,11 @@ categories:
 series:
   - Shell Script
 tags:
-  - shell scripting
-  - shell script
-  - automation
-  - system configuration
-  - Unix-like systems
+  - shellscripting
+  - shellscript
+  - automatisering
+  - systeemconfiguratie
+  - Unix-achtige systemen
 keywords:
   - shellscripting
   - overzicht van shellscripts

@@ -15,15 +15,15 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
   - Docker Compose
 tags:
   - docker
   - containers
-  - development
-  - deployment
-  - optimization
+  - ontwikkeling
+  - uitrol
+  - optimalisatie
 keywords:
   - Docker Compose
   - Docker-tips

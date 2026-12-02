@@ -19,12 +19,12 @@ params:
 categories:
   - OpenSSL
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - OpenSSL
   - Bash
   - Shell Script
-  - Configuration
+  - configuratie
 keywords:
   - OpenSSL-installatieprogramma
   - Bash-script

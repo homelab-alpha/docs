@@ -19,14 +19,14 @@ params:
 categories:
   - OpenSSL
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - TLS
-  - Certificates
+  - certificaten
   - OpenSSL
-  - Security
-  - Verification
-  - Scripting
+  - beveiliging
+  - controle
+  - scripting
   - Homelab
   - DevOps
 keywords:

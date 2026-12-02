@@ -15,16 +15,16 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
   - Vim
 tags:
   - Vim
-  - text editor
-  - productivity
-  - text editing
-  - advanced techniques
-  - customization
+  - teksteditor
+  - productiviteit
+  - tekstbewerking
+  - geavanceerde technieken
+  - aanpassen
 keywords:
   - Vim
   - teksteditor

@@ -15,9 +15,9 @@ params:
 categories:
   - Homelab-Alpha
 series:
-  - Help
+  - Hulp
 tags:
-  - faq
+  - veelgestelde vragen
   - hulp
   - documentatie
   - ondersteuning

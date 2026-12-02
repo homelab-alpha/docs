@@ -23,8 +23,8 @@ tags:
   - Docker
   - MariaDB
   - Docker Compose
-  - Container Management
-  - Infrastructure Management
+  - containerbeheer
+  - infrastructuurbeheer
 keywords:
   - Docker
   - MariaDB

@@ -18,11 +18,11 @@ params:
 categories:
   - Shell Script
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - Raspberry Pi
   - Throttling
-  - System Monitoring
+  - systeemmonitoring
   - Shell Script
 keywords:
   - throttling van de Raspberry Pi

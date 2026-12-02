@@ -19,13 +19,13 @@ params:
 categories:
   - Shell Script
 series:
-  - Function Information
+  - Functie-informatie
 tags:
   - shell-script
   - tar
   - gzip
-  - archiving
-  - compression
+  - archiveren
+  - compressie
 keywords:
   - shellscript
   - tar-commando

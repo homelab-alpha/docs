@@ -17,7 +17,7 @@ categories:
 series:
   - Shell Script
 tags:
-  - shell scripting
+  - shellscripting
 keywords:
   - shellscripting
   - snelstartgids

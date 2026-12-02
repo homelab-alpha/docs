@@ -17,16 +17,16 @@ params:
 categories:
   - Homelab-Alpha
 series:
-  - Contributing
+  - Bijdragen
 tags:
-  - coding standards
-  - code style
-  - programming conventions
+  - codeerstandaarden
+  - codestijl
+  - programmeerconventies
   - best practices
-  - consistency
-  - readability
-  - maintainability
-  - project development
+  - consistentie
+  - leesbaarheid
+  - onderhoudbaarheid
+  - projectontwikkeling
 keywords:
   - codeerstandaarden
   - codestijl

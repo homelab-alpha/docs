@@ -19,14 +19,14 @@ params:
 categories:
   - Shell Script
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - linting
-  - code quality
+  - codekwaliteit
   - GitHub Super Linter
   - Docker
-  - automation
-  - shell script
+  - automatisering
+  - shellscript
 keywords:
   - lokale linting
   - GitHub Super Linter

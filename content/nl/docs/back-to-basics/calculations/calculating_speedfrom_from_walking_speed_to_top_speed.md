@@ -16,16 +16,16 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
-  - Calculations
+  - Berekeningen
 tags:
-  - Speed Calculations
-  - Walking Speed
-  - Cycling Speed
-  - Terrain Impact
-  - Distance and Time
-  - Speed Estimation
+  - snelheid berekenen
+  - wandelsnelheid
+  - fietssnelheid
+  - invloed van het terrein
+  - afstand en tijd
+  - snelheid schatten
 keywords:
   - snelheid berekenen
   - van wandel- tot fietssnelheid

@@ -17,12 +17,12 @@ params:
 categories:
   - OpenSSL
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - OpenSSL
-  - certificate
-  - root certificate
-  - security
+  - certificaat
+  - rootcertificaat
+  - beveiliging
 keywords:
   - vertrouwd rootcertificaat
   - sleutels maken

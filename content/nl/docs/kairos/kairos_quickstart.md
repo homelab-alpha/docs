@@ -17,7 +17,7 @@ categories:
 series:
   - Kairos
 tags:
-  - kairos installation
+  - Kairos installeren
   - home assistant
 keywords:
   - Kairos-snelstart
