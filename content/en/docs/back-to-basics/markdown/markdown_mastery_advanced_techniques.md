@@ -17,7 +17,7 @@ params:
 categories:
   - Back to Basics
 series:
-  - MarkDown
+  - Markdown
 tags:
   - Markdown
   - custom Markdown

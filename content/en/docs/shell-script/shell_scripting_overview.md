@@ -3,7 +3,7 @@ title: "Shell Scripting Overview"
 description:
   "Discover the Fundamentals of Shell Scripting with This Comprehensive Overview"
 url: "shell-script/overview"
-lastmod: "2026-12-01T15:37:02+01:00"
+lastmod: "2026-12-02T11:29:46+00:00"
 aliases: ""
 icon: "overview"
 
@@ -338,7 +338,7 @@ dotfiles, including creating backups and restoring them if necessary.\
 
 ## OpenSSL Scripts
 
-Here's a brief overview of scripts that are available in Homelab-Alpha OpenSSl
+Here's a brief overview of scripts that are available in Homelab-Alpha OpenSSL
 repositorie:
 
 ### tls_dotfiles_installer.sh
