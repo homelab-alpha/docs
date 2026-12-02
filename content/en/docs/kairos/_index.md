@@ -4,7 +4,7 @@ description:
   "A Home Assistant Lovelace card for day-ahead electricity prices. Charge at
   the right moment."
 url: "kairos"
-lastmod: "2026-11-05T11:53:44+01:00"
+lastmod: "2026-12-02T10:47:19+00:00"
 icon: "bolt"
 color: "orange"
 

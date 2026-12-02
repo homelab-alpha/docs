@@ -6,7 +6,7 @@ description:
   open-source technologies and software, making it a popular choice for
   developers, system administrators, and tech enthusiasts."
 url: "linux/fedora"
-lastmod: "2024-09-22T12:15:42+02:00"
+lastmod: "2026-12-02T10:47:19+00:00"
 icon: "code"
 
 weight: 8100

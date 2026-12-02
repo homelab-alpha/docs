@@ -6,7 +6,7 @@ description:
   nieuwste opensourcetechnologie en software en is daarom populair bij
   ontwikkelaars, systeembeheerders en techliefhebbers."
 url: "linux/fedora"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-02T10:47:19+00:00"
 icon: "code"
 
 weight: 8100

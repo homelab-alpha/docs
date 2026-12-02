@@ -5,7 +5,7 @@ description:
   hoe je het start en de volledige broncode."
 
 url: "shell-script/script-info"
-lastmod: "2026-12-01T16:55:06+01:00"
+lastmod: "2026-12-02T10:47:19+00:00"
 icon: "foundation"
 
 weight: 10200

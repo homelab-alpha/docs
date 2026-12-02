@@ -4,7 +4,7 @@ description:
   "Explore the world of containerization with Docker and Docker Compose. These
   powerful tools package, distribute, and manage containerized applications."
 url: "docker"
-lastmod: "2024-09-22T12:15:42+02:00"
+lastmod: "2026-12-02T10:47:19+00:00"
 icon: "devices"
 color: "blue"
 

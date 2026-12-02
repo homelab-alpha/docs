@@ -6,7 +6,7 @@ description:
   formules, deze handleiding helpt je verschillende soorten berekeningen te
   begrijpen en uit te voeren."
 url: "terug-naar-de-basis/berekeningen"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-02T10:47:19+00:00"
 aliases:
   - "/back-to-basics/calculations/"
 icon: "foundation"

@@ -3,7 +3,7 @@ title: "Markdown 101"
 description:
   "Begin moeiteloos met Markdown met deze handleiding voor beginners."
 url: "terug-naar-de-basis/markdown"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-02T10:47:19+00:00"
 aliases:
   - "/back-to-basics/markdown/"
 icon: "foundation"

@@ -4,7 +4,7 @@ description:
   "Surf veiliger met AdGuard Home, dé oplossing voor een schone en veilige
   browseromgeving."
 url: "adguard-home"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-02T10:47:19+00:00"
 icon: "dns"
 color: "green"
 

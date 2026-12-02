@@ -5,7 +5,7 @@ description:
   how to run it, and its full source code."
 
 url: "openssl/script-info"
-lastmod: "2026-12-01T16:55:06+01:00"
+lastmod: "2026-12-02T10:47:19+00:00"
 icon: "foundation"
 
 weight: 9100
