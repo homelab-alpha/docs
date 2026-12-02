@@ -5,6 +5,7 @@ description:
   "Maak de mappen, databasebestanden en OpenSSL-configuratiebestanden die de
   certificaatscripts onder ~/tls nodig hebben."
 url: "openssl/script-info/tls-directory-setup"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases:
   - "openssl/script-info/ssl-directory-setup"
 icon: "code"

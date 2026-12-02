@@ -5,6 +5,7 @@ description:
   "Maak de vertrouwde identiteit, het zelfondertekende ECDSA-certificaat
   bovenaan je eigen certificaatketen."
 url: "openssl/script-info/trusted-id"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

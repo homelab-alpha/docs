@@ -4,6 +4,7 @@ description:
   "Explore the features and functionalities of AdGuard Home in this
   comprehensive overview."
 url: "adguard-home/overview"
+lastmod: "2026-12-01T15:37:02+01:00"
 aliases: ""
 icon: "overview"
 

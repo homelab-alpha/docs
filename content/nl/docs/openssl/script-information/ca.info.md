@@ -6,6 +6,7 @@ description:
   (CA) te beheren: sleutel maken, CSR maken, certificaat uitgeven en
   controleren."
 url: "openssl/script-info/ca"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

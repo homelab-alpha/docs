@@ -7,6 +7,7 @@ description:
   internetverbinding bewaakt, met een MariaDB-database voor blijvende opslag van
   gegevens."
 url: "docker/compose-info/speedtest-tracker"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

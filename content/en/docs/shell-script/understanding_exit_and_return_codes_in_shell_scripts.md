@@ -5,6 +5,7 @@ description:
   these codes mean, their common values, and how to use them effectively in your
   scripts."
 url: "shell-script/understanding-exit-and-return-codes-in-shell-scripts"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases: ""
 icon: "overview"
 

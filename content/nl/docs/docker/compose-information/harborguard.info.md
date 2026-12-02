@@ -7,6 +7,7 @@ description:
   Docker-images te beheren en in beeld te brengen. Het gebruikt een interne
   PostgreSQL-database en bewaart geen gegevens."
 url: "docker/compose-info/harborguard"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

@@ -5,6 +5,7 @@ description:
   "Dit bestand rolt een PostgreSQL-database uit met een eigen
   configuratiebestand, een blijvende gegevensmap en een health check."
 url: "docker/compose-info/postgresql"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

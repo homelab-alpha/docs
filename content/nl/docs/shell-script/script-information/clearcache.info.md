@@ -5,6 +5,7 @@ description:
   "Schrijf openstaande gegevens naar de schijf en leeg de page cache van Linux,
   met een logbestand. Draait als root."
 url: "shell-script/script-info/clearcache"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

@@ -4,6 +4,7 @@ description:
   "Ga snel aan de slag met AdGuard Home met deze beknopte snelstarthandleiding,
   en verbeter de veiligheid en privacy van je internet."
 url: "adguard-home/snelstart"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/adguard-home/quickstart/"
 icon: "rocket_launch"

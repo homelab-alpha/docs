@@ -3,6 +3,7 @@ title: "Docker 101"
 description:
   "Ga snel aan de slag met Docker met deze handleiding voor beginners."
 url: "terug-naar-de-basis/docker"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/back-to-basics/docker/"
 icon: "foundation"

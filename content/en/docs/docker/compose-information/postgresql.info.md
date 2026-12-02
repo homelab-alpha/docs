@@ -5,6 +5,7 @@ description:
   "This file deploys a PostgreSQL database with a custom configuration file, a
   persistent data directory, and a health check."
 url: "docker/compose-info/postgresql"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

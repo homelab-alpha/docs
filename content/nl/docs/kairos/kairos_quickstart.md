@@ -2,6 +2,7 @@
 title: "Snelstart Kairos"
 description: "Bereid Home Assistant voor en installeer de Kairos-kaart"
 url: "kairos/snelstart"
+lastmod: "2026-12-01T15:37:02+01:00"
 aliases:
   - "/kairos/quickstart/"
 icon: "rocket_launch"

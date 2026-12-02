@@ -2,6 +2,7 @@
 title: "About Us"
 description: "Discover Homelab-Alpha's Open Source Documentation Hub"
 url: "about-us"
+lastmod: "2026-12-01T15:37:02+01:00"
 aliases: ""
 icon: "info_i"
 

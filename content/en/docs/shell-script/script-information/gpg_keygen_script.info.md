@@ -6,6 +6,7 @@ description:
   checks, logging, verbose output options, and GPG directory specification.
   Ideal for secure communication setup."
 url: "shell-script/script-info/gpg-keygen-script"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

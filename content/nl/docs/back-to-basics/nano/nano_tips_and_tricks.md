@@ -2,6 +2,7 @@
 title: "Tips en trucs voor Nano"
 description: "Bewerk tekst prettiger met handige tips en trucs voor Nano."
 url: "terug-naar-de-basis/nano/tips-en-trucs"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/back-to-basics/nano/tips-and-tricks/"
 icon: "description"

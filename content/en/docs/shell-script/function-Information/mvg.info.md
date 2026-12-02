@@ -8,6 +8,7 @@ description:
   location. It includes validation checks for the source and destination and can
   add metadata to itself if it's missing."
 url: "shell-script/function-info/mvg"
+lastmod: "2026-12-01T14:58:35+01:00"
 aliases: ""
 icon: "code"
 

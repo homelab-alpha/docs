@@ -2,6 +2,7 @@
 title: "Docker Quickstart Guide"
 description: "Start Your Docker Journey with This Quickstart Guide"
 url: "docker/quickstart"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases: ""
 icon: "rocket_launch"
 

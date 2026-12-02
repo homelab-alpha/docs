@@ -6,6 +6,7 @@ description:
   This guide covers the custom Docker network settings, Pi-hole service
   configurations, and security measures for efficient operation."
 url: "docker/compose-info/pi-hole"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

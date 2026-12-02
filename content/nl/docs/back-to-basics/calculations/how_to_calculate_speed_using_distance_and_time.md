@@ -6,6 +6,7 @@ description:
   eenvoudige eenheden omrekenen en geeft een voorbeeld, stap voor stap, om een
   snelheid in kilometer per uur (km/h) te berekenen."
 url: "terug-naar-de-basis/berekeningen/snelheid-berekenen-met-afstand-en-tijd"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/back-to-basics/calculations/how-to-calculate-speed-using-distance-and-time/"
 icon: "description"

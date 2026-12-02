@@ -4,6 +4,7 @@ description:
   "Lees de voorwaarden van Homelab-Alpha, voor transparantie, privacy en
   veiligheid."
 url: "voorwaarden-van-homelab-alpha"
+lastmod: "2026-12-01T15:37:02+01:00"
 aliases:
   - "/terms-of-homelab-alpha/"
 icon: "gavel"

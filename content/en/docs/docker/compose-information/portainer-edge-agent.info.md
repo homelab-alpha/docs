@@ -5,6 +5,7 @@ description:
   "Deploy the Portainer Edge Agent with Docker Compose to manage a remote Docker
   host from a central Portainer server, including network and security settings."
 url: "docker/compose-info/portainer-edge-agent"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

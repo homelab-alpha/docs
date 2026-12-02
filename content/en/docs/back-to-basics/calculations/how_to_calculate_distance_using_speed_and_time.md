@@ -5,6 +5,7 @@ description:
   the formula: distance = speed × time. This guide covers basic unit conversions
   and provides a step-by-step example for calculating distance in meters."
 url: "back-to-basics/calculations/how-to-calculate-distance-using-speed-and-time"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases: ""
 icon: "description"
 

@@ -5,6 +5,7 @@ description:
   systems. Learn the meaning behind each rating, including associated emojis, to
   better interpret and apply evaluations."
 url: "back-to-basics/understanding-star-rating-scales"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases: ""
 icon: "description"
 

@@ -47,6 +47,13 @@ title                  = "Homelab-Alpha | Your gateway to Homelab-Alpha's open s
     path    = "github.com/gohugoio/hugo-mod-bootstrap-scss/v5"
     disable = false
 
+# lastmod comes from the front matter first, and from Git only for a page
+# without it. Git alone gives a page a new date when it is moved or
+# reformatted. .github/scripts/content_lastmod.py writes the dates, and
+# npm run lint checks that a changed page got a new one.
+[frontmatter]
+  lastmod = ["lastmod", ":git", ":default"]
+
 [taxonomies]
   category = "categories"
   series   = "series"

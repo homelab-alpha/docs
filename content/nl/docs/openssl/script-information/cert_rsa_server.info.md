@@ -5,6 +5,7 @@ description:
   "Automatiseer het maken en beheren van RSA-servercertificaten: sleutel maken,
   CSR maken, certificaat uitgeven, controleren en omzetten naar andere formaten."
 url: "openssl/script-info/cert-rsa-server"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

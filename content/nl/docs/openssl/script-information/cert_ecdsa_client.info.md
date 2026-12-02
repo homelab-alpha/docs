@@ -8,6 +8,7 @@ description:
   controleren. Het zet het certificaat ook om naar verschillende formaten voor
   allerlei toepassingen."
 url: "openssl/script-info/cert-ecdsa-client"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

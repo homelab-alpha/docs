@@ -5,6 +5,7 @@ description:
   "The shared functions of the OpenSSL scripts: messages, the base directory,
   input checks, passphrases, the lock, and the archive."
 url: "openssl/script-info/common"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

@@ -8,6 +8,7 @@ description:
   generation, and certificate format conversion for compatibility with various
   applications."
 url: "openssl/script-info/cert-ecdsa-server"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

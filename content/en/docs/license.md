@@ -2,6 +2,7 @@
 title: "License"
 description: "Understand the Licensing and Copyright Terms for Homelab-Alpha"
 url: "license"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases: ""
 icon: "copyright"
 

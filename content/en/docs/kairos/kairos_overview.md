@@ -4,6 +4,7 @@ description:
   "Get Acquainted with Kairos, a Home Assistant Lovelace Card for Day-Ahead
   Electricity Prices"
 url: "kairos/overview"
+lastmod: "2026-12-01T15:37:02+01:00"
 aliases: ""
 icon: "overview"
 

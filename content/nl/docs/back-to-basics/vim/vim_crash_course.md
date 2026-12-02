@@ -4,6 +4,7 @@ description:
   "Begin goed met Vim met deze spoedcursus over de belangrijkste commando's en
   modi voor efficiënt tekst bewerken."
 url: "terug-naar-de-basis/vim/spoedcursus"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/back-to-basics/vim/crash-course/"
 icon: "description"

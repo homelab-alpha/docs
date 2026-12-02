@@ -2,6 +2,7 @@
 title: "Over ons"
 description: "Ontdek de opensourcedocumentatie van Homelab-Alpha"
 url: "over-ons"
+lastmod: "2026-12-01T15:37:02+01:00"
 aliases:
   - "/about-us/"
 icon: "info_i"

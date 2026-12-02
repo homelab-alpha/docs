@@ -6,6 +6,7 @@ description:
   includes custom Docker network settings, service configurations, and security
   measures for efficient and secure operation."
 url: "docker/compose-info/dozzle"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

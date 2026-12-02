@@ -4,6 +4,7 @@ description:
   "Discover how to leverage KaTeX for LaTeX mathematical expressions and Mermaid
   for a variety of diagrams within Markdown documents."
 url: "back-to-basics/markdown/katex-plus-mermaid"
+lastmod: "2026-11-28T09:18:29+01:00"
 aliases: ""
 icon: "function"
 

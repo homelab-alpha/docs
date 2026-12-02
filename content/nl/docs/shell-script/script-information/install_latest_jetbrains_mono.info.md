@@ -9,6 +9,7 @@ description:
   voor het hele systeem en ruimt op. Uitgebreide foutafhandeling zorgt voor een
   betrouwbare uitvoering."
 url: "shell-script/script-info/install-latest-jetbrains-mono"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

@@ -12,6 +12,7 @@ description:
   directories, and generates `.env` and `compose.yml` files with template
   content."
 url: "shell-script/script-info/new-docker-compose-file"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

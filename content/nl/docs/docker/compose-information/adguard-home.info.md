@@ -7,6 +7,7 @@ description:
   netwerkinstellingen, de configuratie van de service en beveiligingsmaatregelen
   voor een efficiënte werking."
 url: "docker/compose-info/adguard-home"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

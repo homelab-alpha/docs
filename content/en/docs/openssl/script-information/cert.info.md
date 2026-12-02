@@ -5,6 +5,7 @@ description:
   "The script that issues every server and client certificate, with an ECDSA or
   RSA key, signed by the intermediate certificate authority."
 url: "openssl/script-info/cert"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

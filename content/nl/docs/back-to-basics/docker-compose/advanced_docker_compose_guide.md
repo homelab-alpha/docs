@@ -4,6 +4,7 @@ description:
   "Haal alles uit Docker Compose met gevorderde technieken om toepassingen met
   meerdere containers efficiënt te orkestreren."
 url: "terug-naar-de-basis/docker-compose/gevorderde-gids"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/back-to-basics/docker-compose/advanced-guide/"
 icon: "description"

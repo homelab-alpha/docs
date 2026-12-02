@@ -2,6 +2,7 @@
 title: "Veelgestelde vragen"
 description: "Antwoorden op veelgestelde vragen over Homelab-Alpha"
 url: "veelgestelde-vragen"
+lastmod: "2026-12-01T15:37:02+01:00"
 aliases:
   - "/faq/"
 icon: "quiz"

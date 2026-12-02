@@ -3,6 +3,7 @@ title: "Problemen oplossen"
 description:
   "Vind oplossingen voor veelvoorkomende problemen met deze handleiding"
 url: "hulp/problemen-oplossen"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/help/troubleshooting/"
   - /troubleshooting

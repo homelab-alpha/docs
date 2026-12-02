@@ -4,6 +4,7 @@ description:
   "Ontdek hoe je KaTeX gebruikt voor wiskundige formules in LaTeX en Mermaid
   voor allerlei diagrammen in Markdown-documenten."
 url: "terug-naar-de-basis/markdown/katex-en-mermaid"
+lastmod: "2026-11-28T09:18:29+01:00"
 aliases:
   - "/back-to-basics/markdown/katex-plus-mermaid/"
 icon: "function"

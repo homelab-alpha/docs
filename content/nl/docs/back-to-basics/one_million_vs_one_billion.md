@@ -6,6 +6,7 @@ description:
   van de verrassende omvang van een miljard seconden vergeleken met een miljoen
   seconden."
 url: "terug-naar-de-basis/miljoen-of-miljard"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/back-to-basics/one-million-vs-one-billion/"
 icon: "description"

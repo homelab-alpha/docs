@@ -4,6 +4,7 @@ description:
   "Discover the essential elements and strategies for effective note-taking that
   enhance learning, retention, and productivity."
 url: "back-to-basics/mastering-effective-note-taking-techniques"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases: []
 icon: "description"
 

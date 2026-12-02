@@ -6,6 +6,7 @@ description:
   op te lossen. Met de configuratie van een eigen Docker-netwerk en de service
   Netdata, voor een goede en veilige monitoring."
 url: "docker/compose-info/netdata"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

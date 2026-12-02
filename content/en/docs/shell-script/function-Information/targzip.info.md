@@ -7,6 +7,7 @@ description:
   file, compresses it using gzip, and verifies the integrity of the compressed
   file, ensuring reliability and efficiency."
 url: "shell-script/function-info/targzip"
+lastmod: "2026-12-01T14:58:35+01:00"
 aliases: ""
 icon: "code"
 

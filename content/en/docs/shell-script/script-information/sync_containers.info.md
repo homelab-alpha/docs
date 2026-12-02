@@ -7,6 +7,7 @@ description:
   With interactive options, users can easily update containers and view system
   information."
 url: "shell-script/script-info/sync-containers"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

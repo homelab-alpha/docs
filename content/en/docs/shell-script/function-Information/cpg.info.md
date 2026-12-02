@@ -7,6 +7,7 @@ description:
   and directories, including recursive copying. Discover its detailed
   functionality and how it streamlines file management tasks."
 url: "shell-script/function-info/cpg"
+lastmod: "2026-12-01T14:58:35+01:00"
 aliases: ""
 icon: "code"
 

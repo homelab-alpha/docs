@@ -5,6 +5,7 @@ description:
   crash course designed to supercharge your Markdown skills and unleash your
   document formatting potential!"
 url: "back-to-basics/markdown/crash-course"
+lastmod: "2026-12-01T11:50:39+01:00"
 aliases: ""
 icon: "description"
 

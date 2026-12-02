@@ -7,6 +7,7 @@ description:
   for existing directories, and handles errors gracefully. Additionally, it
   verifies and updates script metadata comments for better documentation."
 url: "shell-script/function-info/mkdirg"
+lastmod: "2026-12-01T14:58:35+01:00"
 aliases: ""
 icon: "code"
 

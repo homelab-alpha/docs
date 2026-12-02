@@ -6,6 +6,7 @@ description:
   the latest version of Go from the official Go download page with this shell
   script."
 url: "shell-script/script-info/install-latest-go"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

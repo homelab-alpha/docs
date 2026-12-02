@@ -5,6 +5,7 @@ description:
   "Template script for setting up a cron job to send system health check pings
   to a monitoring server."
 url: "shell-script/script-info/cronjob-template"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

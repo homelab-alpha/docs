@@ -7,6 +7,7 @@ description:
   troubleshooting network issues. Dive into its detailed functionality and learn
   how it aids in diagnosing potential network-related problems."
 url: "shell-script/function-info/dns-check"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

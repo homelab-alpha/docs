@@ -6,6 +6,7 @@ description:
   de voordelen van verschillende soorten netwerken, van persoonlijk tot
   wereldwijd."
 url: "terug-naar-de-basis/netwerken/soorten-netwerken"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/back-to-basics/network/understanding-the-different-types-of-networks/"
 icon: "description"

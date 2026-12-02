@@ -4,6 +4,7 @@ description:
   "Verken de leesmethode SQ3R, een gestructureerde aanpak om teksten beter te
   begrijpen en te onthouden door er actief mee bezig te zijn."
 url: "terug-naar-de-basis/leesmethode-sq3r"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/back-to-basics/mastering-the-sq3r-reading-method/"
 icon: "description"

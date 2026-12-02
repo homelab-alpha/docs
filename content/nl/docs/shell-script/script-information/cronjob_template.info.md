@@ -5,6 +5,7 @@ description:
   "Een sjabloonscript voor een cronjob die pings voor de controle van de
   systeemgezondheid naar een monitoringserver stuurt."
 url: "shell-script/script-info/cronjob-template"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

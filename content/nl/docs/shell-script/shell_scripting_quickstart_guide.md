@@ -2,6 +2,7 @@
 title: "Snelstartgids voor shellscripts"
 description: "Begin aan je reis met shellscripts met deze snelstartgids"
 url: "shell-script/snelstart"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/shell-script/quickstart/"
 icon: "rocket_launch"

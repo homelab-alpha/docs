@@ -5,6 +5,7 @@ description:
   "Shell functions that encrypt and decrypt single files with a password, using
   OpenSSL and AES-256."
 url: "shell-script/function-info/encrypt-and-decrypt"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

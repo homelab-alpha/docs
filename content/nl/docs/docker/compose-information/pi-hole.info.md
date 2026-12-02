@@ -7,6 +7,7 @@ description:
   configuratie van de service Pi-hole en beveiligingsmaatregelen voor een
   efficiënte werking."
 url: "docker/compose-info/pi-hole"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

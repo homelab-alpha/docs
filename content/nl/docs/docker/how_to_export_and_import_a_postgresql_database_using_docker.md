@@ -5,6 +5,7 @@ description:
   een Docker-container te exporteren en veilig in een nieuwe serveromgeving te
   importeren."
 url: "docker/postgresql-database-exporteren-en-importeren"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/docker/how-to-export-and-import-a-postgresql-database-using-docker/"
 icon: "tools_wrench"

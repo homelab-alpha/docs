@@ -6,6 +6,7 @@ description:
   werkt, welke soorten tags er zijn en hoe ze in modern netwerkbeheer worden
   gebruikt."
 url: "terug-naar-de-basis/netwerken/vlan-tagging"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/back-to-basics/network/vlan-tagging/"
 icon: "description"

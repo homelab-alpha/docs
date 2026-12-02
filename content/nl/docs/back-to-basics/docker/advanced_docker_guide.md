@@ -7,6 +7,7 @@ description:
   met CI/CD, Kubernetes, microservices, Infrastructure as Code en monitoring en
   logging."
 url: "terug-naar-de-basis/docker/gevorderde-gids"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/back-to-basics/docker/advanced-guide/"
 icon: "description"

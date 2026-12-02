@@ -6,6 +6,7 @@ description:
   configuratiestappen, soorten berichten, veelgebruikte opties, tips voor het
   oplossen van problemen en gevorderde onderwerpen als relay en failover."
 url: "terug-naar-de-basis/netwerken/dhcp-spiekbriefje"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/back-to-basics/network/comprehensive-dhcp-cheat-sheet/"
 icon: "description"

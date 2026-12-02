@@ -6,6 +6,7 @@ description:
   to MP3 format with specified bitrate, sampling rate, and channel
   configuration."
 url: "shell-script/script-info/audio-converter"
+lastmod: "2026-12-01T14:58:35+01:00"
 aliases: ""
 icon: "code"
 

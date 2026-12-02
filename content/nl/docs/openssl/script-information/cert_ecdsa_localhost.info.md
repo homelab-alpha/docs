@@ -5,6 +5,7 @@ description:
   "Maak een ECDSA-servercertificaat voor localhost vanuit je eigen
   certificaatautoriteit."
 url: "openssl/script-info/cert-ecdsa-localhost"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

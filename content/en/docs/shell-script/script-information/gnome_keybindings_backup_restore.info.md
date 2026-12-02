@@ -10,6 +10,7 @@ description:
   recovered, facilitating seamless transitions between different system states
   or after fresh installations."
 url: "shell-script/script-info/gnome-keybindings-backup-restore"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

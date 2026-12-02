@@ -6,6 +6,7 @@ description:
   host om de beschikbaarheid, de status en meldingen van verschillende diensten
   en domeinen te bewaken."
 url: "docker/compose-info/uptime-kuma-beta"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

@@ -4,6 +4,7 @@ description:
   "Leer hoe je code bijdraagt, de documentatie verbetert en de community van
   Homelab-Alpha steunt."
 url: "bijdragen/hoe-je-bijdraagt"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/contributing/contribute/"
 icon: "volunteer_activism"

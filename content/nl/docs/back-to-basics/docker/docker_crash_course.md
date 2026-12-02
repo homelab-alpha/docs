@@ -5,6 +5,7 @@ description:
   begrippen, basiscommando's, het maken van Dockerfiles, het bouwen van images,
   het draaien van containers en het publiceren op Docker Hub."
 url: "terug-naar-de-basis/docker/spoedcursus"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/back-to-basics/docker/crash-course/"
 icon: "description"

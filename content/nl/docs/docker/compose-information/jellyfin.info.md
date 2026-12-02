@@ -6,6 +6,7 @@ description:
   Docker-netwerk en de service Jellyfin in te stellen, voor een soepel en veilig
   beheer en streamen van media."
 url: "docker/compose-info/jellyfin"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

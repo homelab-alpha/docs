@@ -7,6 +7,7 @@ description:
   Docker-netwerk, de databaseservice, de service Uptime Kuma en de omgevings- en
   configuratiebestanden van MariaDB."
 url: "docker/compose-info/uptime-kuma"
+lastmod: "2026-12-01T15:37:02+01:00"
 aliases: ""
 icon: "code"
 

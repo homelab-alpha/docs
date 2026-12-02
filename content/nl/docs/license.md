@@ -2,6 +2,7 @@
 title: "Licentie"
 description: "Uitleg over de licentie en het auteursrecht van Homelab-Alpha"
 url: "licentie"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/license/"
 icon: "copyright"

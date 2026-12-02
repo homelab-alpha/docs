@@ -6,6 +6,7 @@ description:
   provides a step-by-step example for calculating speed in kilometers per hour
   (km/h)."
 url: "back-to-basics/calculations/how-to-calculate-speed-using-distance-and-time"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases: ""
 icon: "description"
 

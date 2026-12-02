@@ -6,6 +6,7 @@ description:
   de software, logging, uitgebreide uitvoer en een eigen GPG-map. Ideaal om
   veilige communicatie op te zetten."
 url: "shell-script/script-info/gpg-keygen-script"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

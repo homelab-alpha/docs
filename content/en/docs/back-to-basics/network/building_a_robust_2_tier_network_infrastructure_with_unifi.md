@@ -6,6 +6,7 @@ description:
   and Distribution layers while maintaining a separate Access layer for small to
   medium-sized networks."
 url: "back-to-basics/network/building-a-robust-2-tier-network-infrastructure-with-unifi"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases:
   - "/back-to-basics/network/building-a-robust-2-tier-network-infrastructure
     with-unifi/"

@@ -9,6 +9,7 @@ description:
   Zo bewaar en herstel je eigen sneltoetsen eenvoudig, bijvoorbeeld na een
   nieuwe installatie."
 url: "shell-script/script-info/gnome-keybindings-backup-restore"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

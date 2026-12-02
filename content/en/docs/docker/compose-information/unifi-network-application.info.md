@@ -7,6 +7,7 @@ description:
   the database and application services, the environment file, and the MongoDB
   init script."
 url: "docker/compose-info/unifi-network-application"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases:
   - "docker/compose-info/unifi-controller"
 icon: "code"

@@ -5,6 +5,7 @@ description:
   "Revoke a server or client certificate and generate a Certificate Revocation
   List (CRL), with a copy of the database and a check of the CRL."
 url: "openssl/script-info/revoke-tls-certificates"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases:
   - "openssl/script-info/revoke-ssl-certificates"
 icon: "code"
