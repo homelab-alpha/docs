@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-02
+
 ### Changed
 
 - docs(scripts): sync the sync_containers page [d58f653](https://github.com/homelab-alpha/docs/commit/d58f653567ce99104c7a2dfe4a4fd74fc51a352d) by [@homelab-alpha](https://github.com/homelab-alpha)
