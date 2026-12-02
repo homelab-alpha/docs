@@ -29,6 +29,10 @@
 {{- with .Description -}}
   {{- $article = merge $article (dict "description" .) -}}
 {{- end -}}
+{{- /* The same image as og:image (docs/head/get-featured-image.html). */ -}}
+{{- with partial "docs/head/get-featured-image.html" . -}}
+  {{- $article = merge $article (dict "image" .Permalink) -}}
+{{- end -}}
 {{- if not .PublishDate.IsZero -}}
   {{- $article = merge $article (dict "datePublished" (.PublishDate.Format $iso8601)) -}}
 {{- end -}}
