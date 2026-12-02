@@ -4,7 +4,7 @@ description:
   "Hoe groot is het verschil tussen een miljoen en een miljard? Vergelijk ze in
   seconden om de omvang te zien."
 url: "terug-naar-de-basis/miljoen-of-miljard"
-lastmod: "2026-12-02T12:09:58+00:00"
+lastmod: "2026-12-02T15:18:51+00:00"
 aliases:
   - "/back-to-basics/one-million-vs-one-billion/"
 icon: "description"
@@ -105,10 +105,10 @@ herkenbare voorbeelden:
 - **Een generatie**: een generatie, de tijd die een kind nodig heeft om op te
   groeien en zelf kinderen te krijgen, duurt meestal zo'n 30 jaar, ongeveer
   gelijk aan 1 miljard seconden.
-- **Historische gebeurtenissen**: de maanlanding van Apollo 11 in 1969 was
-  ongeveer 57 jaar geleden (in 2026), minder dan 2 miljard seconden! Zo zie je
-  hoe de tijdsduur van een miljard seconden zich verhoudt tot belangrijke
-  historische gebeurtenissen.
+- **Historische gebeurtenissen**: een miljard seconden na de maanlanding van
+  Apollo 11 (juli 1969) kom je uit in maart 2001. Twee miljard seconden erna is
+  december 2032. Zo zie je hoe de tijdsduur van een miljard seconden zich
+  verhoudt tot belangrijke historische gebeurtenissen.
 
 ## Een beeld van het tijdsverschil {#visualization-the-time-difference}
 
