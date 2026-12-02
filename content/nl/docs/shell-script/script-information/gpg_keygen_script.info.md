@@ -5,7 +5,7 @@ description:
   "Een shellscript dat een GPG-sleutelpaar maakt, met een controle van de
   software, logging, uitgebreide uitvoer en een eigen GPG-map."
 url: "shell-script/script-info/gpg-keygen-script"
-lastmod: "2026-12-02T12:10:00+00:00"
+lastmod: "2026-12-02T15:38:42+00:00"
 aliases: ""
 icon: "code"
 
@@ -76,11 +76,16 @@ overzicht van het doel, de opties en voorbeelden van gebruik.
 ### Kleur en kopjes tonen {#color-and-header-printing}
 
 - **print_cyan()**: deze functie toont tekst in cyaan, voor een betere
-  leesbaarheid.
+  leesbaarheid. Geef `NO_COLOR` een waarde om de tekst zonder kleur te tonen
+  (zie [no-color.org](https://no-color.org)).
 
 ```bash
 print_cyan() {
-  echo -e "\e[36m$1\e[0m"
+  if [[ -n "${NO_COLOR:-}" ]]; then
+    echo -e "$1"
+  else
+    echo -e "\e[36m$1\e[0m"
+  fi
 }
 ```
 

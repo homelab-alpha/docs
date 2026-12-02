@@ -5,7 +5,7 @@ description:
   "The dns_check shell function tests network connectivity and DNS server
   availability, to find the cause of network problems."
 url: "shell-script/function-info/dns-check"
-lastmod: "2026-12-02T12:09:56+00:00"
+lastmod: "2026-12-02T15:38:42+00:00"
 aliases: ""
 icon: "code"
 
@@ -72,13 +72,22 @@ checks. Let's dissect its components:
 ## ANSI Color Codes
 
 ```bash
-green="\e[32m"   # Green color code
-red="\e[31m"     # Red color code
-end="\e[0m"      # Reset text formatting
+green="\e[32m" # ANSI color code for green
+red="\e[31m"   # ANSI color code for red
+end="\e[0m"    # ANSI color code to reset text formatting
+
+# Respect NO_COLOR (https://no-color.org)
+if [[ -n "${NO_COLOR:-}" ]]; then
+  green=""
+  red=""
+  end=""
+fi
 ```
 
 These variables store ANSI color codes for green, red, and resetting text
-formatting, enhancing the readability of log messages.
+formatting, enhancing the readability of log messages. When `NO_COLOR` is set to
+any value, the codes are empty and the output has no color (see
+[no-color.org](https://no-color.org)).
 
 ## Timestamp
 

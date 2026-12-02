@@ -5,7 +5,7 @@ description:
   "A script that makes .patch and .diff links for GitHub pull requests, to
   review their changes in the terminal, with an interactive menu."
 url: "shell-script/script-info/github-pr-inspector"
-lastmod: "2026-12-02T12:09:57+00:00"
+lastmod: "2026-12-02T15:38:42+00:00"
 aliases: ""
 icon: "code"
 
@@ -97,6 +97,8 @@ The script can be executed directly with the following command structure:
   - `-h` or `--help`: Display the help menu.
   - `-r` or `--reset`: Reset the session and start fresh.
   - `-q` or `--quit`: Exit the script.
+- **No color**: set `NO_COLOR` to any value to print the menu and messages
+  without color (see [no-color.org](https://no-color.org)).
 
 ### Examples
 

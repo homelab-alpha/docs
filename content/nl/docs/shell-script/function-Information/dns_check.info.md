@@ -5,7 +5,7 @@ description:
   "De shellfunctie dns_check test de netwerkverbinding en de bereikbaarheid van
   DNS-servers, om de oorzaak van netwerkproblemen te vinden."
 url: "shell-script/functie-info/dns-check"
-lastmod: "2026-12-02T12:09:59+00:00"
+lastmod: "2026-12-02T15:38:42+00:00"
 aliases:
   - "/shell-script/function-info/dns-check/"
 icon: "code"
@@ -77,13 +77,22 @@ we de onderdelen bekijken:
 ## ANSI-kleurcodes {#ansi-color-codes}
 
 ```bash
-green="\e[32m"   # Green color code
-red="\e[31m"     # Red color code
-end="\e[0m"      # Reset text formatting
+green="\e[32m" # ANSI color code for green
+red="\e[31m"   # ANSI color code for red
+end="\e[0m"    # ANSI color code to reset text formatting
+
+# Respect NO_COLOR (https://no-color.org)
+if [[ -n "${NO_COLOR:-}" ]]; then
+  green=""
+  red=""
+  end=""
+fi
 ```
 
 Deze variabelen bevatten ANSI-kleurcodes voor groen, rood en het herstellen van
-de tekstopmaak, zodat de logmeldingen beter leesbaar zijn.
+de tekstopmaak, zodat de logmeldingen beter leesbaar zijn. Als `NO_COLOR` een
+waarde heeft, zijn de codes leeg en heeft de uitvoer geen kleur (zie
+[no-color.org](https://no-color.org)).
 
 ## Tijdstempel {#timestamp}
 

@@ -5,7 +5,7 @@ description:
   "A shell script that generates a GPG key pair, with software checks, logging,
   verbose output, and a choice of GPG directory."
 url: "shell-script/script-info/gpg-keygen-script"
-lastmod: "2026-12-02T12:09:57+00:00"
+lastmod: "2026-12-02T15:38:42+00:00"
 aliases: ""
 icon: "code"
 
@@ -73,11 +73,16 @@ overview of its purpose, options, and examples of how to use it.
 ### Color and Header Printing
 
 - **print_cyan()**: This function prints text in cyan color, enhancing
-  readability.
+  readability. Set `NO_COLOR` to any value to print it without color (see
+  [no-color.org](https://no-color.org)).
 
 ```bash
 print_cyan() {
-  echo -e "\e[36m$1\e[0m"
+  if [[ -n "${NO_COLOR:-}" ]]; then
+    echo -e "$1"
+  else
+    echo -e "\e[36m$1\e[0m"
+  fi
 }
 ```
 
