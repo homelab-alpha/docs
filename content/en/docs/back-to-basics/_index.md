@@ -1,11 +1,11 @@
 ---
 title: "Back to Basics"
 description:
-  "Discover essential guides and tutorials for Docker, Docker-Compose, MarkDown,
+  "Discover essential guides and tutorials for Docker, Docker-Compose, Markdown,
   and more. Whether you're a beginner or need a refresher, Back to Basics has
   you covered."
 url: "back-to-basics"
-lastmod: "2026-12-02T10:47:19+00:00"
+lastmod: "2026-12-02T11:29:46+00:00"
 icon: "design_services"
 color: "yellow"
 
