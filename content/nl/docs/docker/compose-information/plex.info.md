@@ -2,12 +2,10 @@
 title: "Plex Media Server met Docker Compose"
 linkTitle: "plex.info"
 description:
-  "Rol Plex Media Server uit met Docker Compose en eigen netwerkinstellingen,
-  voor een efficiënt beheer en streamen van media. Deze opzet heeft uitgebreide
-  configuraties voor blijvende opslag, omgevingsvariabelen en
-  beveiligingsmaatregelen, voor de beste prestaties en toegankelijkheid."
+  "Rol Plex Media Server uit met Docker Compose: eigen netwerkinstellingen,
+  blijvende opslag, omgevingsvariabelen en beveiliging."
 url: "docker/compose-info/plex"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:58+00:00"
 aliases: ""
 icon: "code"
 

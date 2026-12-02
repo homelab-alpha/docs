@@ -1,11 +1,10 @@
 ---
 title: "How to Calculate Distance Using Speed and Time"
 description:
-  "Learn how to calculate distance by converting time into hours and applying
-  the formula: distance = speed × time. This guide covers basic unit conversions
-  and provides a step-by-step example for calculating distance in meters."
+  "Calculate distance with distance = speed × time: convert the time to hours,
+  then follow a step-by-step example in meters."
 url: "back-to-basics/calculations/how-to-calculate-distance-using-speed-and-time"
-lastmod: "2026-11-25T16:29:56+01:00"
+lastmod: "2026-12-02T12:09:55+00:00"
 aliases: ""
 icon: "description"
 

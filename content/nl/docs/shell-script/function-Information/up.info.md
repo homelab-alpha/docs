@@ -2,11 +2,10 @@
 title: "In één keer meerdere mappen omhoog (up.sh)"
 linkTitle: "up.info"
 description:
-  "Maakt het eenvoudiger om meerdere mapniveaus omhoog te gaan in het
-  bestandssysteem. In plaats van meerdere keren `cd ../` te typen, geef je met
-  één commando het aantal niveaus op"
+  "De shellfunctie up gaat in één keer meerdere mapniveaus omhoog: geef het
+  aantal niveaus op in plaats van steeds cd ../ te typen."
 url: "shell-script/functie-info/up"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:59+00:00"
 aliases:
   - "/shell-script/function-info/up/"
 icon: "code"

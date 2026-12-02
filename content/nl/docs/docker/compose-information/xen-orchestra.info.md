@@ -2,12 +2,10 @@
 title: "Xen Orchestra met Docker Compose"
 linkTitle: "xen-orchestra.info"
 description:
-  "Rol Xen Orchestra uit met Docker Compose, voor een efficiënt beheer van een
-  infrastructuur met XCP-ng of XenServer. Met de netwerkconfiguratie, de
-  instellingen van de service en beveiligingsopties voor een soepele en veilige
-  werking."
+  "Rol Xen Orchestra uit om XCP-ng of XenServer te beheren, met Docker Compose:
+  netwerkconfiguratie, instellingen van de service en beveiliging."
 url: "docker/compose-info/xen-orchestra"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:59+00:00"
 aliases: ""
 icon: "code"
 

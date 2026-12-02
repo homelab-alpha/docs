@@ -1,11 +1,10 @@
 ---
 title: "Spiekbriefje voor IP-subnetten"
 description:
-  "Je ultieme gids om subnetten met IP onder de knie te krijgen, met klassen van
-  IP-adressen, subnetmaskers, de CIDR-notatie en praktische berekeningen van
-  subnetten."
+  "Een spiekbriefje voor IP-subnetten: klassen van IP-adressen, subnetmaskers,
+  de CIDR-notatie en subnetten berekenen."
 url: "terug-naar-de-basis/netwerken/ip-subnet-spiekbriefje"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-02T12:09:58+00:00"
 aliases:
   - "/back-to-basics/network/ip-subnet-cheat-sheet/"
 icon: "description"

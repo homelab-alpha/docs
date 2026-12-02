@@ -1,11 +1,10 @@
 ---
 title: "Percentages berekenen"
 description:
-  "Leer met deze uitgebreide gids hoe je percentages berekent. Begrijp de
-  formules en stappen om percentages te bepalen, waarden met een percentage te
-  verhogen of te verlagen en het procentuele verschil te vinden."
+  "Bereken een percentage, verhoog of verlaag een waarde met een percentage en
+  vind het procentuele verschil, met formules en voorbeelden."
 url: "terug-naar-de-basis/berekeningen/percentage-berekenen"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-02T12:09:57+00:00"
 aliases:
   - "/back-to-basics/calculations/how-to-calculate-a-percentage/"
 icon: "description"

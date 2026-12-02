@@ -1,11 +1,10 @@
 ---
 title: "Advanced Nano Guide"
 description:
-  "Elevate your Nano proficiency with this comprehensive guide, exploring
-  advanced techniques such as multiple buffer editing, syntax highlighting,
-  regex search and replace, and more."
+  "Advanced Nano: edit several buffers, use syntax highlighting, search and
+  replace with regular expressions, and more."
 url: "back-to-basics/nano/advanced-guide"
-lastmod: "2026-11-25T16:29:56+01:00"
+lastmod: "2026-12-02T12:09:55+00:00"
 aliases: ""
 icon: "description"
 

@@ -2,12 +2,10 @@
 title: "IT-Tools met Docker Compose"
 linkTitle: "it-tools.info"
 description:
-  "Rol IT-Tools uit met Docker Compose, een verzameling handige online
-  hulpmiddelen voor ontwikkelaars. Deze gids behandelt een eigen netwerk, de
-  configuratie van de service, beveiligingsopties en het koppelen van poorten
-  voor eenvoudige toegang en een betrouwbare werking."
+  "Rol IT-Tools uit, handige online hulpmiddelen voor ontwikkelaars, met Docker
+  Compose: netwerk, configuratie, beveiliging en poorten."
 url: "docker/compose-info/it-tools"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:58+00:00"
 aliases: ""
 icon: "code"
 

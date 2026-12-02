@@ -2,11 +2,10 @@
 title: "Go Up Several Directory Levels at Once (up.sh)"
 linkTitle: "up.info"
 description:
-  "Simplifies navigating up multiple directory levels in the file system.
-  Instead of typing multiple `cd ../` commands, users can specify the number of
-  levels to move up with a single command"
+  "The up shell function moves up several directory levels at once: give the
+  number of levels instead of typing cd ../ again and again."
 url: "shell-script/function-info/up"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:57+00:00"
 aliases: ""
 icon: "code"
 

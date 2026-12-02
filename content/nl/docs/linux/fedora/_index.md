@@ -1,12 +1,10 @@
 ---
 title: "Fedora"
 description:
-  "Fedora is een vooruitstrevende Linux-distributie die bekendstaat om
-  innovatie, stabiliteit en ontwikkeling door de gemeenschap. Fedora levert de
-  nieuwste opensourcetechnologie en software en is daarom populair bij
-  ontwikkelaars, systeembeheerders en techliefhebbers."
+  "Fedora is een Linux-distributie met de nieuwste opensourcesoftware. Deze
+  handleidingen gaan over pakketten installeren en bijwerken met DNF."
 url: "linux/fedora"
-lastmod: "2026-12-02T10:47:19+00:00"
+lastmod: "2026-12-02T12:09:59+00:00"
 icon: "code"
 
 weight: 8100

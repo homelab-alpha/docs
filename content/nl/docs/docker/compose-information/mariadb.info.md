@@ -2,11 +2,10 @@
 title: "MariaDB met Docker Compose"
 linkTitle: "mariadb.info"
 description:
-  "Rol een MariaDB-instantie uit met Docker Compose, met de netwerkconfiguratie,
-  de instellingen van de service en beveiligingsmaatregelen voor een optimale
-  werking."
+  "Rol een MariaDB-database uit met Docker Compose: de netwerkconfiguratie, de
+  instellingen van de service en beveiligingsmaatregelen."
 url: "docker/compose-info/mariadb"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:58+00:00"
 aliases: ""
 icon: "code"
 

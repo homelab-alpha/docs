@@ -4,13 +4,10 @@ title:
   (gnome_keybindings_backup_restore.sh)"
 linkTitle: "gnome_keybindings_backup_restore.info"
 description:
-  "This script simplifies the management of GNOME keybindings by enabling users
-  to back up their current keybinding configurations and restore them as needed.
-  It ensures that personalized keybinding setups can be easily saved and
-  recovered, facilitating seamless transitions between different system states
-  or after fresh installations."
+  "A script that backs up your GNOME keyboard shortcuts and restores them later,
+  for example after a fresh install."
 url: "shell-script/script-info/gnome-keybindings-backup-restore"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:57+00:00"
 aliases: ""
 icon: "code"
 

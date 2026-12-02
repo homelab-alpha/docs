@@ -4,14 +4,10 @@ title:
   (new_docker_compose_file.sh)"
 linkTitle: "new_docker_compose_file.info"
 description:
-  "Deze gids legt het shellscript `new_docker_compose_file.sh` uitgebreid uit.
-  Het script maakt op basis van je invoer automatisch Docker Compose-bestanden
-  en configuratiebestanden. Zo richt je Docker-containers snel en steeds op
-  dezelfde manier in. Het script van GJS (Homelab-Alpha) controleert de
-  benodigde commando's, vraagt om de naam van de container, maakt mappen en
-  maakt de bestanden `.env` en `compose.yml` met een sjablooninhoud."
+  "Een script dat een Docker Compose-bestand en de configuratiebestanden maakt
+  uit een sjabloon, op basis van je antwoorden op een paar vragen."
 url: "shell-script/script-info/new-docker-compose-file"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:10:00+00:00"
 aliases: ""
 icon: "code"
 

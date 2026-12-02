@@ -2,11 +2,10 @@
 title: "Watchtower with Docker Compose (Automatic Updates)"
 linkTitle: "watchtower.info"
 description:
-  "Deploy Watchtower for automated Docker container updates. It covers the
-  configuration of a custom Docker network and the Watchtower service, ensuring
-  effective and secure operation."
+  "Deploy Watchtower for automatic Docker container updates, with Docker
+  Compose: a custom Docker network and the Watchtower service."
 url: "docker/compose-info/watchtower"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:56+00:00"
 aliases: ""
 icon: "code"
 

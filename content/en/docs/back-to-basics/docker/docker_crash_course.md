@@ -1,11 +1,10 @@
 ---
 title: "Docker Crash Course"
 description:
-  "Get started with Docker through this crash course covering key concepts,
-  basic commands, creating Dockerfiles, building images, running containers, and
-  publishing to Docker Hub."
+  "A Docker crash course: key concepts, basic commands, Dockerfiles, building
+  images, running containers, and publishing to Docker Hub."
 url: "back-to-basics/docker/crash-course"
-lastmod: "2026-11-25T16:29:56+01:00"
+lastmod: "2026-12-02T12:09:55+00:00"
 aliases: ""
 icon: "description"
 

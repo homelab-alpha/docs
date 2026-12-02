@@ -2,11 +2,10 @@
 title: "Portainer Business Edition with Docker Compose"
 linkTitle: "portainer.info"
 description:
-  "Deploy Portainer for managing Docker environments. It covers the
-  configuration of a custom Docker network and the Portainer service, ensuring
-  effective and secure operation."
+  "Deploy Portainer to manage Docker environments, with Docker Compose: a custom
+  Docker network and the Portainer service."
 url: "docker/compose-info/portainer"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:56+00:00"
 aliases: ""
 icon: "code"
 

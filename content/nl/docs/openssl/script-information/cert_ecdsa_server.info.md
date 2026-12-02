@@ -2,12 +2,10 @@
 title: "Een ECDSA-servercertificaat maken (cert_ecdsa_server.sh)"
 linkTitle: "cert_ecdsa_server.info"
 description:
-  "Dit script automatiseert het maken van een ECDSA-servercertificaat: sleutel
-  maken, CSR maken, certificaat uitgeven en controleren. Het bepaalt ook de
-  mappaden, maakt willekeurige hexadecimale waarden en zet het certificaat om
-  naar formaten voor allerlei toepassingen."
+  "Een script dat een ECDSA-servercertificaat maakt: sleutel, CSR, uitgifte,
+  controle en omzetting naar formaten voor andere toepassingen."
 url: "openssl/script-info/cert-ecdsa-server"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:59+00:00"
 aliases: ""
 icon: "code"
 

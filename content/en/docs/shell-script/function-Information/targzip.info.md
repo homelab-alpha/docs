@@ -2,12 +2,10 @@
 title: "Create a Verified tar.gz Archive (targzip.sh)"
 linkTitle: "targzip.info"
 description:
-  "Automate the process of creating and compressing tar archives with
-  `targzip.sh`. This script generates a tar archive of a specified directory or
-  file, compresses it using gzip, and verifies the integrity of the compressed
-  file, ensuring reliability and efficiency."
+  "The targzip.sh shell function creates a tar archive of a file or directory,
+  compresses it with gzip, and verifies the result."
 url: "shell-script/function-info/targzip"
-lastmod: "2026-12-01T14:58:35+01:00"
+lastmod: "2026-12-02T12:09:57+00:00"
 aliases: ""
 icon: "code"
 

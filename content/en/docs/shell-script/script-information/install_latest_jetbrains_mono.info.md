@@ -3,12 +3,10 @@ title:
   "Install the JetBrains Mono Font on Linux (install_latest_jetbrains_mono.sh)"
 linkTitle: "install_latest_jetbrains_mono.info"
 description:
-  "Automate the installation of the latest JetBrains Mono font. This script
-  fetches the latest release from GitHub, downloads it, installs it system-wide,
-  and performs clean-up. Comprehensive error handling ensures reliable
-  execution."
+  "A script that installs the latest JetBrains Mono font from GitHub for the
+  whole system and cleans up, with error handling."
 url: "shell-script/script-info/install-latest-jetbrains-mono"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:57+00:00"
 aliases: ""
 icon: "code"
 

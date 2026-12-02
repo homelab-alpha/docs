@@ -2,11 +2,10 @@
 title: "Extract Any Archive with One Command (ex.sh)"
 linkTitle: "ex.info"
 description:
-  "A versatile shell script designed to simplify the extraction of various
-  archive formats by automatically detecting the file type and applying the
-  appropriate extraction method."
+  "The ex shell function extracts any common archive format: it detects the file
+  type and runs the right extraction command."
 url: "shell-script/function-info/ex"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:56+00:00"
 aliases: ""
 icon: "code"
 

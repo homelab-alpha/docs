@@ -1,11 +1,10 @@
 ---
 title: "Gevorderde gids voor Git"
 description:
-  "Verbeter je vaardigheden met Git met gevorderde technieken en werkwijzen.
-  Leer goed werken met branches, mergen, rebasen, stashen en de geschiedenis
-  herschrijven."
+  "Gevorderde Git-technieken: werken met branches, mergen, rebasen, stashen en
+  de geschiedenis herschrijven."
 url: "terug-naar-de-basis/git/gevorderde-gids"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-02T12:09:57+00:00"
 aliases:
   - "/back-to-basics/git/advanced-guide/"
 icon: "description"

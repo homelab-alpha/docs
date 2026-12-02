@@ -2,11 +2,10 @@
 title: "Create an RSA Server Certificate (cert_rsa_server.sh)"
 linkTitle: "cert_rsa_server.info"
 description:
-  "Automate the process of creating and managing RSA server certificates,
-  including key generation, CSR creation, certificate issuance, verification,
-  and format conversion."
+  "A script that creates RSA server certificates: key generation, CSR creation,
+  issuance, verification, and format conversion."
 url: "openssl/script-info/cert-rsa-server"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:56+00:00"
 aliases: ""
 icon: "code"
 

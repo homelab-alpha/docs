@@ -1,11 +1,10 @@
 ---
 title: "Een IPvlan-netwerk opzetten"
 description:
-  "Deze gids legt uit hoe je een Docker-netwerk van het type `ipvlan` opzet in
-  de L2- en L3-modus, met VLAN's en IPv6, en hoe de host de containers bereikt
-  via een shim-interface."
+  "Zet een Docker-ipvlan-netwerk op in L2- en L3-modus, met VLAN's en IPv6, en
+  bereik de containers vanaf de host via een shim-interface."
 url: "docker/netwerk-info/ipvlan-netwerk-opzetten"
-lastmod: "2026-12-01T15:37:02+01:00"
+lastmod: "2026-12-02T12:09:59+00:00"
 aliases:
   - "/docker/network-info/ipvlan-network-setup/"
 icon: "code"

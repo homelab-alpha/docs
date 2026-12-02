@@ -2,11 +2,10 @@
 title: "Speedtest Tracker with Docker Compose and MariaDB"
 linkTitle: "speedtest-tracker.info"
 description:
-  "Deploy and manage Speedtest Tracker using Docker Compose. A self-hosted
-  application that monitors your internet speed and uptime, backed by a MariaDB
-  database for persistent data storage."
+  "Deploy Speedtest Tracker with Docker Compose to monitor your internet speed
+  and uptime, with a MariaDB database for persistent data."
 url: "docker/compose-info/speedtest-tracker"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:56+00:00"
 aliases: ""
 icon: "code"
 

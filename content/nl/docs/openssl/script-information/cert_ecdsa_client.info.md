@@ -2,13 +2,10 @@
 title: "Een ECDSA-clientcertificaat maken (cert_ecdsa_client.sh)"
 linkTitle: "cert_ecdsa_client.info"
 description:
-  "Dit script automatiseert het maken van een ECDSA-clientcertificaat: sleutel
-  maken, CSR maken, certificaat uitgeven, extensiebestand maken, bundelen met de
-  keten van de tussenliggende CA, en het certificaat en de ketenbundel
-  controleren. Het zet het certificaat ook om naar verschillende formaten voor
-  allerlei toepassingen."
+  "Een script dat een ECDSA-clientcertificaat maakt: sleutel, CSR, uitgifte,
+  ketenbundel, controle en omzetting naar andere formaten."
 url: "openssl/script-info/cert-ecdsa-client"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:59+00:00"
 aliases: ""
 icon: "code"
 

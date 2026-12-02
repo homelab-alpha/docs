@@ -2,11 +2,10 @@
 title: "Install the Latest Dart Sass on Linux (install_latest_dart_sass.sh)"
 linkTitle: "install_latest_dart_sass.info"
 description:
-  "Automate the process of fetching, downloading, installing, and cleaning up
-  the latest version of Dart Sass from the official GitHub repository with this
-  shell script."
+  "A shell script that fetches, installs, and cleans up the latest Dart Sass
+  release from its official GitHub repository."
 url: "shell-script/script-info/install-latest-dart-sass"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:57+00:00"
 aliases: ""
 icon: "code"
 

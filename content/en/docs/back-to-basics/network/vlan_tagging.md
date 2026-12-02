@@ -1,12 +1,10 @@
 ---
 title: "VLAN Tagging: A Deeper Dive"
 description:
-  "VLAN Tagging is an essential technique for identifying and segregating
-  network traffic within a VLAN. This detailed guide explores how VLAN tagging
-  works, the types of tags used, and their practical applications in modern
-  network management."
+  "How VLAN tagging identifies and separates network traffic: how it works, the
+  types of tags, and how they are used in practice."
 url: "back-to-basics/network/vlan-tagging"
-lastmod: "2026-11-25T16:29:56+01:00"
+lastmod: "2026-12-02T12:09:55+00:00"
 aliases: ""
 icon: "description"
 

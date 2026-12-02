@@ -2,11 +2,10 @@
 title: "Dockge with Docker Compose"
 linkTitle: "dockge.info"
 description:
-  "Deploy Dockge, a self-hosted, user-friendly Docker Compose stack management
-  interface. It includes details on custom Docker network settings, service
-  configurations, and security measures for efficient and secure operation."
+  "Deploy Dockge, a self-hosted manager for Docker Compose stacks, with Docker
+  Compose: network settings, service configuration, and security."
 url: "docker/compose-info/dockge"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:55+00:00"
 aliases: ""
 icon: "code"
 

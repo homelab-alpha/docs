@@ -1,11 +1,10 @@
 ---
 title: "Understanding the Different Types of Networks"
 description:
-  "Explore the essential network types with this detailed cheat sheet, perfect
-  for both beginners and professionals. Understand the features, uses, and
-  advantages of various network types, from personal to global."
+  "A cheat sheet of network types, from personal to global area networks: their
+  features, uses, and advantages."
 url: "back-to-basics/network/understanding-the-different-types-of-networks"
-lastmod: "2026-11-25T16:29:56+01:00"
+lastmod: "2026-12-02T12:09:55+00:00"
 aliases: ""
 icon: "description"
 

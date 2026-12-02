@@ -2,11 +2,10 @@
 title: "OpenSpeedTest with Docker Compose"
 linkTitle: "openspeedtest.info"
 description:
-  "Deploy OpenSpeedTest, a network speed test server. It includes custom Docker
-  network settings, service configurations, and security measures to ensure
-  reliable and secure operation."
+  "Deploy OpenSpeedTest, a network speed test server, with Docker Compose:
+  network settings, service configuration, and security."
 url: "docker/compose-info/openspeedtest"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:56+00:00"
 aliases: ""
 icon: "code"
 

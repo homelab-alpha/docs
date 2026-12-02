@@ -1,11 +1,10 @@
 ---
 title: "How to write hosts blocklists for AdGuard Home"
 description:
-  "Learn how to write hosts blocklists for AdGuard Home using Adblock-style
-  syntax for /etc/hosts, or domains-only syntax. Create effective blocklists
-  compatible with browser ad blockers and AdGuard Home."
+  "Write hosts blocklists for AdGuard Home in Adblock-style, /etc/hosts, or
+  domains-only syntax, and make lists that also work with browser ad blockers."
 url: "adguard-home/how-to-write-hosts-blocklists"
-lastmod: "2026-11-25T16:29:56+01:00"
+lastmod: "2026-12-02T12:09:55+00:00"
 aliases: ""
 icon: "description"
 

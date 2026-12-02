@@ -1,5 +1,6 @@
 ---
 title: "De leesmethode SQ3R beheersen: een complete gids voor effectief lezen"
+seoTitle: "De leesmethode SQ3R: een gids voor effectief lezen"
 description:
   "Verken de leesmethode SQ3R, een gestructureerde aanpak om teksten beter te
   begrijpen en te onthouden door er actief mee bezig te zijn."

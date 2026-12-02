@@ -2,11 +2,10 @@
 title: "Een TLS-certificaatketen controleren (verify_tls_certificates.sh)"
 linkTitle: "verify_tls_certificates.info"
 description:
-  "Een uitgebreide uitleg en een script om TLS-certificaten met OpenSSL te
-  controleren, met een controle van de vertrouwensketen van de root tot de
-  afzonderlijke certificaten."
+  "Een script dat TLS-certificaten controleert met OpenSSL, met de hele
+  vertrouwensketen van de root tot elk certificaat."
 url: "openssl/script-info/verify-tls-certificates"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:59+00:00"
 aliases:
   - "openssl/script-info/verify-ssl-certificates"
 icon: "code"

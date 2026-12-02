@@ -1,13 +1,10 @@
 ---
 title: "Gevorderde gids voor Docker"
 description:
-  "Ontdek de kracht van Docker met gevorderde begrippen en technieken:
-  orkestratie van containers, netwerken, volumes, beveiliging, aanbevolen
-  werkwijzen voor Dockerfiles, private registries, service discovery, integratie
-  met CI/CD, Kubernetes, microservices, Infrastructure as Code en monitoring en
-  logging."
+  "Gevorderd Docker: orkestratie, netwerken, volumes, beveiliging, goede
+  Dockerfiles, private registries, CI/CD, Kubernetes en monitoring."
 url: "terug-naar-de-basis/docker/gevorderde-gids"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-02T12:09:57+00:00"
 aliases:
   - "/back-to-basics/docker/advanced-guide/"
 icon: "description"

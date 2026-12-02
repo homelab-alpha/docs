@@ -4,11 +4,10 @@ title:
   (dotfiles_installer.sh)"
 linkTitle: "dotfiles_installer.info"
 description:
-  "Een script dat dotfiles installeert en verwijdert. Het maakt een back-up van
-  bestaande dotfiles, installeert nieuwe en zet bij het verwijderen de back-up
-  terug. Het controleert ook of Git is geïnstalleerd."
+  "Een script dat de dotfiles van Homelab-Alpha installeert en verwijdert: het
+  maakt een back-up, zet die bij het verwijderen terug en controleert Git."
 url: "dotfiles/installatie"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:59+00:00"
 aliases:
   - "/dotfiles/installer/"
 icon: "code"

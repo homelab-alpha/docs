@@ -1,12 +1,10 @@
 ---
 title: "De verschillende soorten netwerken begrijpen"
 description:
-  "Verken de belangrijkste soorten netwerken met dit uitgebreide spiekbriefje,
-  ideaal voor beginners en professionals. Begrijp de kenmerken, het gebruik en
-  de voordelen van verschillende soorten netwerken, van persoonlijk tot
-  wereldwijd."
+  "Een spiekbriefje van soorten netwerken, van persoonlijk tot wereldwijd: hun
+  kenmerken, gebruik en voordelen."
 url: "terug-naar-de-basis/netwerken/soorten-netwerken"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-02T12:09:58+00:00"
 aliases:
   - "/back-to-basics/network/understanding-the-different-types-of-networks/"
 icon: "description"

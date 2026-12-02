@@ -2,13 +2,10 @@
 title: "Check Linux System Health at a Glance (check_system_info.sh)"
 linkTitle: "check_system_info.info"
 description:
-  "This script provides comprehensive system information, including system
-  uptime, hardware details, temperature readings, systemctl status, memory (RAM
-  and SWAP) usage, disk space and inode usage, and recent reboot/shutdown
-  events. It's a valuable tool for system administrators and users who need to
-  quickly gather and review essential system metrics on Linux."
+  "A script that shows Linux system health at a glance: uptime, hardware,
+  temperatures, services, memory, disk and inode use, and recent reboots."
 url: "shell-script/script-info/check-system-info"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:57+00:00"
 aliases: ""
 icon: "code"
 

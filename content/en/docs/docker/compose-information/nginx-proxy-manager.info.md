@@ -2,12 +2,10 @@
 title: "Nginx Proxy Manager with Docker Compose"
 linkTitle: "nginx-proxy-manager.info"
 description:
-  "Deploy Nginx Proxy Manager, a user-friendly reverse proxy management tool,
-  using Docker Compose. This guide covers custom network setup, MariaDB
-  integration, service configuration, and security best practices for reliable
-  and secure operation."
+  "Deploy Nginx Proxy Manager, a reverse proxy manager, with Docker Compose and
+  MariaDB: network setup, service configuration, and security."
 url: "docker/compose-info/nginx-proxy-manager"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:56+00:00"
 aliases: ""
 icon: "code"
 

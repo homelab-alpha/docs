@@ -2,11 +2,10 @@
 title: "Watchtower met Docker Compose (automatische updates)"
 linkTitle: "watchtower.info"
 description:
-  "Rol Watchtower uit om Docker-containers automatisch bij te werken. Met de
-  configuratie van een eigen Docker-netwerk en de service Watchtower, voor een
-  goede en veilige werking."
+  "Rol Watchtower uit om Docker-containers automatisch bij te werken, met Docker
+  Compose: een eigen Docker-netwerk en de service Watchtower."
 url: "docker/compose-info/watchtower"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:59+00:00"
 aliases: ""
 icon: "code"
 

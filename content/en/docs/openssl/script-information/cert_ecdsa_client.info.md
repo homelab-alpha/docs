@@ -2,14 +2,10 @@
 title: "Create an ECDSA Client Certificate (cert_ecdsa_client.sh)"
 linkTitle: "cert_ecdsa_client.info"
 description:
-  "This script is designed to automate the creation of an ECDSA client
-  certificate. It covers key generation, CSR creation, certificate issuance,
-  extension file creation, bundling with an intermediate CA chain, and
-  verification of the certificate and its chain bundle. Additionally, it
-  converts the certificate into different formats for use in various
-  applications."
+  "A script that creates an ECDSA client certificate: key, CSR, issuance, chain
+  bundle, verification, and conversion to other formats."
 url: "openssl/script-info/cert-ecdsa-client"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:56+00:00"
 aliases: ""
 icon: "code"
 

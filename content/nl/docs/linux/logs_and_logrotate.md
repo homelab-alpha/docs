@@ -1,11 +1,10 @@
 ---
 title: "Logs en logrotate"
 description:
-  "Leer waar Ubuntu en Fedora hun logs bewaren, hoe je ze leest met journalctl,
-  en hoe je logbestanden in de hand houdt met limieten voor journald en met
-  logrotate."
+  "Waar Ubuntu en Fedora hun logs bewaren, hoe je ze leest met journalctl, en
+  hoe je ze beperkt met journald en logrotate."
 url: "linux/logs-en-logrotate"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-02T12:09:59+00:00"
 aliases:
   - "/linux/logs-and-logrotate/"
 icon: "description"

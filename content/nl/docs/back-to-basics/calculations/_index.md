@@ -1,12 +1,10 @@
 ---
 title: "Berekeningen"
 description:
-  "Ontdek de wereld van berekeningen met deze uitgebreide handleiding. Of je nu
-  werkt met eenvoudige rekensommen, het omrekenen van eenheden of ingewikkeldere
-  formules, deze handleiding helpt je verschillende soorten berekeningen te
-  begrijpen en uit te voeren."
+  "Alledaagse berekeningen stap voor stap: percentages, snelheid, afstand en
+  tijd, met de formules, eenheden omrekenen en uitgewerkte voorbeelden."
 url: "terug-naar-de-basis/berekeningen"
-lastmod: "2026-12-02T10:47:19+00:00"
+lastmod: "2026-12-02T12:09:57+00:00"
 aliases:
   - "/back-to-basics/calculations/"
 icon: "foundation"

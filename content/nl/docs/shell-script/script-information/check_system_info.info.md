@@ -4,13 +4,10 @@ title:
   (check_system_info.sh)"
 linkTitle: "check_system_info.info"
 description:
-  "Dit script geeft uitgebreide systeeminformatie: uptime, hardware,
-  temperatuur, de status van systemctl, het geheugengebruik (RAM en SWAP),
-  schijfruimte en inodes, en de laatste herstarts en afsluitingen. Een handig
-  hulpmiddel voor systeembeheerders en gebruikers die snel de belangrijkste
-  systeemgegevens van Linux willen bekijken."
+  "Een script dat de toestand van je Linux-systeem toont: uptime, hardware,
+  temperatuur, services, geheugen, schijf en inodes, en de laatste herstarts."
 url: "shell-script/script-info/check-system-info"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:10:00+00:00"
 aliases: ""
 icon: "code"
 

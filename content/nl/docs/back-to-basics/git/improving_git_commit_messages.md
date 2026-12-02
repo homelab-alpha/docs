@@ -1,11 +1,10 @@
 ---
 title: "Richtlijnen voor commitberichten"
 description:
-  "Richtlijnen om duidelijke en consistente commitberichten te schrijven,
-  ingedeeld naar soort wijziging, voor een betere samenwerking en een beter
-  beheer van code bij softwareontwikkeling."
+  "Richtlijnen voor duidelijke, consistente commitberichten, ingedeeld naar
+  soort wijziging, zodat anderen de geschiedenis van een project volgen."
 url: "terug-naar-de-basis/git/commitberichten"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-02T12:09:57+00:00"
 aliases:
   - "/back-to-basics/git/commit-messages/"
 icon: "commit"

@@ -2,12 +2,10 @@
 title: "Create a Directory and Enter It (mkdirg.sh)"
 linkTitle: "mkdirg.info"
 description:
-  "A shell script function that creates a directory if it doesn't exist and
-  navigates into it. The script ensures the correct number of arguments, checks
-  for existing directories, and handles errors gracefully. Additionally, it
-  verifies and updates script metadata comments for better documentation."
+  "The mkdirg shell function creates a directory if it does not exist and
+  changes into it, with argument checks and clear errors."
 url: "shell-script/function-info/mkdirg"
-lastmod: "2026-12-01T14:58:35+01:00"
+lastmod: "2026-12-02T12:09:56+00:00"
 aliases: ""
 icon: "code"
 

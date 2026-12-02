@@ -2,11 +2,10 @@
 title: "Immich with Docker Compose"
 linkTitle: "immich.info"
 description:
-  "Comprehensive Docker Compose setup for Immich, a self-hosted photo and video
-  management solution featuring PostgreSQL, Redis caching, and machine learning
-  services for enhanced media automation and privacy-focused control."
+  "Deploy Immich, a self-hosted photo and video manager, with Docker Compose:
+  PostgreSQL, Redis caching, and machine learning services."
 url: "docker/compose-info/immich"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:56+00:00"
 aliases: ""
 icon: "code"
 

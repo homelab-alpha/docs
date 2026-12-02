@@ -2,11 +2,10 @@
 title: "Dozzle with Docker Compose (Docker Log Viewer)"
 linkTitle: "dozzle.info"
 description:
-  "Deploy Dozzle, a web-based interface for real-time Docker log monitoring. It
-  includes custom Docker network settings, service configurations, and security
-  measures for efficient and secure operation."
+  "Deploy Dozzle, a web interface for live Docker logs, with Docker Compose:
+  network settings, service configuration, and security."
 url: "docker/compose-info/dozzle"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:55+00:00"
 aliases: ""
 icon: "code"
 

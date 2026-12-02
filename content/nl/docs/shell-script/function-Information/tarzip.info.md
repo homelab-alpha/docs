@@ -2,13 +2,10 @@
 title: "Een zip-archief met wachtwoord maken (tarzip.sh)"
 linkTitle: "tarzip.info"
 description:
-  "Een uitgebreid shellscript om gecomprimeerde archieven (.zip) van opgegeven
-  mappen te maken en te controleren. Het script `tarzip.sh` combineert de
-  commando's `tar` en `zip` voor degelijk archiveren en comprimeren, met extra
-  controles. Ideaal voor systeembeheerders en gebruikers die een efficiënte
-  back-up nodig hebben."
+  "De shellfunctie tarzip.sh combineert tar en zip tot een met een wachtwoord
+  beveiligd .zip-archief van een map, en controleert het."
 url: "shell-script/functie-info/tarzip"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:59+00:00"
 aliases:
   - "/shell-script/function-info/tarzip/"
 icon: "code"

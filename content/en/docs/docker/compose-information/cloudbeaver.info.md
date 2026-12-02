@@ -2,12 +2,10 @@
 title: "CloudBeaver with Docker Compose"
 linkTitle: "cloudbeaver.info"
 description:
-  "Deploy CloudBeaver, a self-hosted, user-friendly web application for
-  all-around data management, using Docker Compose. This guide covers custom
-  Docker network settings, service configurations, and security measures for a
-  smooth deployment."
+  "Deploy CloudBeaver, a self-hosted web app for database management, with
+  Docker Compose: network settings, service configuration, and security."
 url: "docker/compose-info/cloudbeaver"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:55+00:00"
 aliases: ""
 icon: "code"
 

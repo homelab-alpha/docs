@@ -1,12 +1,10 @@
 ---
 title: "Hosts-blokkeerlijsten schrijven voor AdGuard Home"
 description:
-  "Leer hoe je hosts-blokkeerlijsten schrijft voor AdGuard Home, met de
-  Adblock-syntaxis, de syntaxis van /etc/hosts of alleen domeinnamen. Maak
-  effectieve blokkeerlijsten die werken met adblockers in browsers en met
-  AdGuard Home."
+  "Schrijf hosts-blokkeerlijsten voor AdGuard Home in Adblock-, /etc/hosts- of
+  domeinsyntaxis, en maak lijsten die ook werken met adblockers in de browser."
 url: "adguard-home/hosts-blokkeerlijsten-schrijven"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-02T12:09:57+00:00"
 aliases:
   - "/adguard-home/how-to-write-hosts-blocklists/"
 icon: "description"

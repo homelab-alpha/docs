@@ -1,12 +1,10 @@
 ---
 title: "Building a Robust 2-Tier Network Infrastructure with UniFi"
 description:
-  "Explore how to design a scalable and efficient 2-tier network using
-  Ubiquiti's UniFi equipment. This guide covers the essentials of combining Core
-  and Distribution layers while maintaining a separate Access layer for small to
-  medium-sized networks."
+  "Design a two-tier network with UniFi: a combined core and distribution layer
+  and a separate access layer, for small to medium networks."
 url: "back-to-basics/network/building-a-robust-2-tier-network-infrastructure-with-unifi"
-lastmod: "2026-11-25T16:29:56+01:00"
+lastmod: "2026-12-02T12:09:55+00:00"
 aliases:
   - "/back-to-basics/network/building-a-robust-2-tier-network-infrastructure
     with-unifi/"

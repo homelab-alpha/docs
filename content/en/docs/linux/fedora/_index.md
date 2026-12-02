@@ -1,12 +1,10 @@
 ---
 title: "Fedora"
 description:
-  "Fedora is a cutting-edge Linux distribution known for its innovation,
-  stability, and community-driven development. It provides the latest
-  open-source technologies and software, making it a popular choice for
-  developers, system administrators, and tech enthusiasts."
+  "Fedora is a Linux distribution with the latest open source software. These
+  guides cover installing and updating packages with DNF."
 url: "linux/fedora"
-lastmod: "2026-12-02T10:47:19+00:00"
+lastmod: "2026-12-02T12:09:56+00:00"
 icon: "code"
 
 weight: 8100

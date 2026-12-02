@@ -2,12 +2,10 @@
 title: "FreshRSS with Docker Compose and MariaDB"
 linkTitle: "freshrss.info"
 description:
-  "Deploy FreshRSS, a self-hostable RSS feed aggregator, using Docker Compose.
-  This setup includes custom Docker network settings and configurations for
-  FreshRSS and its MariaDB database, ensuring reliable operation and data
-  management."
+  "Deploy FreshRSS, a self-hosted RSS feed aggregator, with a MariaDB database
+  in Docker Compose: network settings and configuration."
 url: "docker/compose-info/freshrss"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:55+00:00"
 aliases: ""
 icon: "code"
 

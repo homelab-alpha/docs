@@ -1,12 +1,10 @@
 ---
 title: "Calculations"
 description:
-  "Explore the world of calculations with this comprehensive guide. Whether
-  you're working with basic arithmetic, unit conversions, or more complex
-  formulas, this guide will help you understand and perform various types of
-  calculations."
+  "Step-by-step guides to everyday calculations: percentages, speed, distance,
+  and time, with the formulas, unit conversions, and worked examples."
 url: "back-to-basics/calculations"
-lastmod: "2026-12-02T10:47:19+00:00"
+lastmod: "2026-12-02T12:09:55+00:00"
 icon: "foundation"
 
 weight: 2100

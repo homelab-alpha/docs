@@ -1,11 +1,10 @@
 ---
 title: "DNS Cheat Sheet"
 description:
-  "A complete guide to understanding the Domain Name System (DNS) including key
-  components, record types, query methods, caching, and troubleshooting. Perfect
-  for network admins and web developers."
+  "A DNS cheat sheet: components, record types, query methods, caching, and
+  troubleshooting, for network admins and web developers."
 url: "back-to-basics/network/dns-cheat-sheet"
-lastmod: "2026-11-25T16:29:56+01:00"
+lastmod: "2026-12-02T12:09:55+00:00"
 aliases: ""
 icon: "description"
 

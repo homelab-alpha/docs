@@ -2,12 +2,10 @@
 title: "Een map maken en er direct in gaan (mkdirg.sh)"
 linkTitle: "mkdirg.info"
 description:
-  "Een shellfunctie die een map maakt als die nog niet bestaat en erin gaat. Het
-  script controleert het aantal argumenten en of de map al bestaat, en handelt
-  fouten netjes af. Daarnaast controleert en vult het de gegevens in de
-  commentaarregels van het script aan."
+  "De shellfunctie mkdirg maakt een map als die nog niet bestaat en gaat erin,
+  met controles op de argumenten en duidelijke foutmeldingen."
 url: "shell-script/functie-info/mkdirg"
-lastmod: "2026-12-01T14:58:35+01:00"
+lastmod: "2026-12-02T12:09:59+00:00"
 aliases:
   - "/shell-script/function-info/mkdirg/"
 icon: "code"

@@ -1,12 +1,10 @@
 ---
 title: "Een miljoen tegenover een miljard"
 description:
-  "Ontdek het enorme verschil tussen een miljoen en een miljard. Begrijp hoe
-  deze grote getallen zich tot tijd verhouden, en krijg een duidelijker beeld
-  van de verrassende omvang van een miljard seconden vergeleken met een miljoen
-  seconden."
+  "Hoe groot is het verschil tussen een miljoen en een miljard? Vergelijk ze in
+  seconden om de omvang te zien."
 url: "terug-naar-de-basis/miljoen-of-miljard"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-02T12:09:58+00:00"
 aliases:
   - "/back-to-basics/one-million-vs-one-billion/"
 icon: "description"

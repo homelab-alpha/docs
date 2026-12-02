@@ -1,11 +1,10 @@
 ---
 title: "Markdown beheersen: de ultieme gids"
 description:
-  "Wil je beter worden in Markdown? Duik in deze uitgebreide spoedcursus, die je
-  vaardigheden met Markdown een flinke boost geeft en alles uit de opmaak van je
-  documenten haalt!"
+  "Een spoedcursus Markdown: koppen, nadruk, lijsten, links, afbeeldingen, code,
+  tabellen en meer, met de syntaxis en het resultaat naast elkaar."
 url: "terug-naar-de-basis/markdown/spoedcursus"
-lastmod: "2026-12-01T11:50:39+01:00"
+lastmod: "2026-12-02T12:09:57+00:00"
 aliases:
   - "/back-to-basics/markdown/crash-course/"
 icon: "description"

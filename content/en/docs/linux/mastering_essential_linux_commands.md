@@ -1,11 +1,10 @@
 ---
 title: "Mastering Essential Linux Commands"
 description:
-  "Unlock the power of Linux with our comprehensive guide on essential commands.
-  Navigate directories, manage files, and optimize system administration
-  effortlessly. Perfect for both beginners and seasoned users."
+  "Essential Linux commands to navigate directories, manage files, and
+  administer the system, for beginners and experienced users."
 url: "linux/linux-commands"
-lastmod: "2026-11-25T16:29:56+01:00"
+lastmod: "2026-12-02T12:09:56+00:00"
 aliases: ""
 icon: "terminal"
 

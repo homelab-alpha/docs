@@ -1,11 +1,10 @@
 ---
 title: "Een MariaDB-database exporteren en importeren met Docker"
 description:
-  "Een uitgebreide handleiding, stap voor stap, om een MariaDB-database uit een
-  Docker-container te exporteren en veilig in een nieuwe serveromgeving te
-  importeren."
+  "Stap voor stap een MariaDB-database uit een Docker-container exporteren en
+  veilig importeren op een nieuwe server."
 url: "docker/mariadb-database-exporteren-en-importeren"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-02T12:09:59+00:00"
 aliases:
   - "/docker/how-to-export-and-import-a-mariadb-database-using-docker/"
 icon: "tools_wrench"

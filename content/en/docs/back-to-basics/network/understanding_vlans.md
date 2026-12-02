@@ -1,11 +1,10 @@
 ---
 title: "Understanding VLANs: Virtual Local Area Networks"
 description:
-  "Explore the fundamentals of VLANs (Virtual Local Area Networks), their
-  benefits in network segmentation, security, and performance optimization, and
-  learn how they work and are utilized in modern network management."
+  "What VLANs are, how they work, and how they improve network segmentation,
+  security, and performance."
 url: "back-to-basics/network/understanding-vlans"
-lastmod: "2026-11-25T16:29:56+01:00"
+lastmod: "2026-12-02T12:09:55+00:00"
 aliases: ""
 icon: "description"
 

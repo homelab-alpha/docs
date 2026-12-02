@@ -3,16 +3,10 @@ title:
   "Create a Docker Compose File from a Template (new_docker_compose_file.sh)"
 linkTitle: "new_docker_compose_file.info"
 description:
-  "This guide provides a comprehensive walkthrough for a shell script named
-  `new_docker_compose_file.sh`, which is designed to automate the creation of
-  Docker Compose files and configuration files based on user input. By utilizing
-  this script, users can streamline the setup of Docker containers, ensuring
-  consistent and efficient configuration. Authored by GJS (Homelab-Alpha), the
-  script verifies necessary commands, prompts for container names, creates
-  directories, and generates `.env` and `compose.yml` files with template
-  content."
+  "A script that creates a Docker Compose file and its configuration files from
+  a template, based on your answers to a few prompts."
 url: "shell-script/script-info/new-docker-compose-file"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:57+00:00"
 aliases: ""
 icon: "code"
 

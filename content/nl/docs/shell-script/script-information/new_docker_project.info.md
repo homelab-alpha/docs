@@ -3,11 +3,10 @@ title:
   "De structuur voor een nieuw Docker-project opzetten (new_docker_project.sh)"
 linkTitle: "new_docker_project.info"
 description:
-  "Dit script maakt op basis van je invoer automatisch de mapstructuur en de
-  configuratiebestanden voor een nieuwe Docker-container, en controleert of alle
-  benodigde hulpmiddelen en rechten aanwezig zijn."
+  "Een script dat de mapstructuur en configuratiebestanden voor een nieuwe
+  Docker-container maakt, en de hulpmiddelen en rechten controleert."
 url: "shell-script/script-info/new-docker-project"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:10:00+00:00"
 aliases: ""
 icon: "code"
 

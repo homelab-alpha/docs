@@ -4,12 +4,10 @@ title:
   (gnome_keybindings_backup_restore.sh)"
 linkTitle: "gnome_keybindings_backup_restore.info"
 description:
-  "Dit script maakt het beheer van de sneltoetsen van GNOME eenvoudiger: je
-  maakt een back-up van je huidige sneltoetsen en zet die terug wanneer nodig.
-  Zo bewaar en herstel je eigen sneltoetsen eenvoudig, bijvoorbeeld na een
-  nieuwe installatie."
+  "Een script dat een back-up maakt van je sneltoetsen in GNOME en ze later
+  terugzet, bijvoorbeeld na een nieuwe installatie."
 url: "shell-script/script-info/gnome-keybindings-backup-restore"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:10:00+00:00"
 aliases: ""
 icon: "code"
 

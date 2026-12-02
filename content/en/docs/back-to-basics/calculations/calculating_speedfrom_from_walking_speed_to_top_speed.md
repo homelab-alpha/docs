@@ -1,11 +1,10 @@
 ---
 title: "Calculating Speed: From Walking to Top Speed"
 description:
-  "Learn how to calculate your speed from walking to top cycling speeds. This
-  guide explains different terrains, slopes, and how time and distance affect
-  your pace."
+  "Calculate your speed from walking to top cycling speed, and see how terrain,
+  slopes, time, and distance affect your pace."
 url: "back-to-basics/calculations/from-walking-speed-to-top-speed"
-lastmod: "2026-11-25T16:29:56+01:00"
+lastmod: "2026-12-02T12:09:55+00:00"
 aliases: ""
 icon: "description"
 

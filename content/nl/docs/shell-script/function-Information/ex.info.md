@@ -2,11 +2,10 @@
 title: "Elk archief met één commando uitpakken (ex.sh)"
 linkTitle: "ex.info"
 description:
-  "Een veelzijdig shellscript dat het uitpakken van allerlei archiefformaten
-  eenvoudiger maakt, door het bestandstype zelf te herkennen en de juiste manier
-  van uitpakken te kiezen."
+  "De shellfunctie ex pakt elk gangbaar archiefformaat uit: ze herkent het
+  bestandstype en kiest het juiste commando."
 url: "shell-script/functie-info/ex"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:59+00:00"
 aliases:
   - "/shell-script/function-info/ex/"
 icon: "code"

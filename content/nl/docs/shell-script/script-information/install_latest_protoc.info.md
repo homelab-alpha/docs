@@ -3,11 +3,10 @@ title:
   "De nieuwste Protoc-compiler op Linux installeren (install_latest_protoc.sh)"
 linkTitle: "install_latest_protoc.info"
 description:
-  "Automatiseer met dit shellscript het ophalen, downloaden, installeren en
-  opruimen van de nieuwste versie van Protoc (Protocol Buffers) uit de officiële
-  GitHub-repository."
+  "Een shellscript dat de nieuwste Protoc (Protocol Buffers) ophaalt uit de
+  officiële GitHub-repository, installeert en opruimt."
 url: "shell-script/script-info/install-latest-protoc"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:10:00+00:00"
 aliases: ""
 icon: "code"
 

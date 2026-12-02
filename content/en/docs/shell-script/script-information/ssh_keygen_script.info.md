@@ -2,12 +2,10 @@
 title: "Generate SSH Keys for Linux and PuTTY (ssh_keygen_script.sh)"
 linkTitle: "ssh_keygen_script.info"
 description:
-  "This script, automates the creation and conversion of SSH key pairs,
-  supporting both ed25519 and RSA key types. It allows users to specify key
-  type, filename, and SSH directory, while logging all actions and errors for
-  traceability."
+  "A script that creates and converts SSH key pairs (ed25519 or RSA) for Linux
+  and PuTTY, with a choice of file name and directory and a log."
 url: "shell-script/script-info/ssh-keygen-script"
-lastmod: "2026-12-01T14:58:35+01:00"
+lastmod: "2026-12-02T12:09:57+00:00"
 aliases: ""
 icon: "code"
 

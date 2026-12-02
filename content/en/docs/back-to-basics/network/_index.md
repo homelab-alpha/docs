@@ -1,11 +1,10 @@
 ---
 title: "Network 101"
 description:
-  "Dive into the fundamentals of networking with Network 101. Learn about the
-  basic concepts, terminologies, and technologies that form the backbone of
-  modern communication systems."
+  "Networking basics: network types, IP subnets, DHCP, DNS, VLANs, and Wi-Fi
+  channels, plus a two-tier network built with UniFi."
 url: "back-to-basics/network"
-lastmod: "2026-12-02T10:47:19+00:00"
+lastmod: "2026-12-02T12:09:55+00:00"
 icon: "foundation"
 
 weight: 2700

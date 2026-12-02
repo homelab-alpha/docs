@@ -1,12 +1,10 @@
 ---
 title: "VLAN-tagging: een diepere duik"
 description:
-  "VLAN-tagging is een essentiële techniek om netwerkverkeer binnen een VLAN te
-  herkennen en te scheiden. Deze uitgebreide gids legt uit hoe VLAN-tagging
-  werkt, welke soorten tags er zijn en hoe ze in modern netwerkbeheer worden
-  gebruikt."
+  "Hoe VLAN-tagging netwerkverkeer herkent en scheidt: hoe het werkt, welke
+  soorten tags er zijn en hoe je ze in de praktijk gebruikt."
 url: "terug-naar-de-basis/netwerken/vlan-tagging"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-02T12:09:58+00:00"
 aliases:
   - "/back-to-basics/network/vlan-tagging/"
 icon: "description"

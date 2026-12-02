@@ -2,11 +2,10 @@
 title: "HarborGuard with Docker Compose"
 linkTitle: "harborguard.info"
 description:
-  "This file deploys HarborGuard, a container security scanning platform with a
-  web interface for managing and visualizing security assessments of Docker
-  images. It uses an internal PostgreSQL database and does not persist data."
+  "Deploy HarborGuard, a security scanner for Docker images with a web
+  interface, using an internal PostgreSQL database that keeps no data."
 url: "docker/compose-info/harborguard"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:55+00:00"
 aliases: ""
 icon: "code"
 

@@ -1,11 +1,10 @@
 ---
 title: "One Million vs One Billion"
-description: |
-  "Explore the vast difference between one million and one billion. Understand
-  how these large numbers relate to time, and gain a clearer perspective on the
-  surprising scale of one billion seconds compared to one million seconds."
+description:
+  "How big is the difference between one million and one billion? Compare them
+  in seconds of time to see the scale."
 url: "back-to-basics/one-million-vs-one-billion"
-lastmod: "2026-11-25T16:29:56+01:00"
+lastmod: "2026-12-02T12:09:55+00:00"
 aliases: ""
 icon: "description"
 

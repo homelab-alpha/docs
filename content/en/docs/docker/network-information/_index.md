@@ -1,11 +1,10 @@
 ---
 title: "Network Information"
 description:
-  "Docker Network Information provides detailed insights into Docker Compose
-  setups, offering easy access to configuration and status data for enhanced
-  container management and networking visibility."
+  "Docker networks for homelab stacks: choose a network driver, and set up
+  bridge, IPvlan, and Macvlan networks in Compose or with the CLI."
 url: "docker/network-info"
-lastmod: "2026-12-02T10:47:19+00:00"
+lastmod: "2026-12-02T12:09:56+00:00"
 icon: "foundation"
 weight: 4200
 ---

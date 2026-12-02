@@ -2,13 +2,10 @@
 title: "Create an ECDSA Server Certificate (cert_ecdsa_server.sh)"
 linkTitle: "cert_ecdsa_server.info"
 description:
-  "This script automates the generation of an ECDSA server certificate, handling
-  key generation, CSR creation, certificate issuance, and verification. It
-  includes steps for directory path definition, random hexadecimal value
-  generation, and certificate format conversion for compatibility with various
-  applications."
+  "A script that creates an ECDSA server certificate: key, CSR, issuance,
+  verification, and conversion to formats for other applications."
 url: "openssl/script-info/cert-ecdsa-server"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:56+00:00"
 aliases: ""
 icon: "code"
 

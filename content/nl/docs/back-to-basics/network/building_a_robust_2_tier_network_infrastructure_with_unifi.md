@@ -1,12 +1,12 @@
 ---
 title: "Een degelijke netwerkinfrastructuur in 2 lagen bouwen met UniFi"
+seoTitle: "Een netwerk in twee lagen bouwen met UniFi"
 description:
-  "Ontdek hoe je een schaalbaar en efficiënt netwerk in 2 lagen ontwerpt met
-  apparatuur van UniFi van Ubiquiti. Deze gids behandelt de basis van het
-  samenvoegen van de core- en distributielaag, met een aparte toegangslaag, voor
-  kleine tot middelgrote netwerken."
+  "Ontwerp een netwerk in twee lagen met UniFi: een gecombineerde core- en
+  distributielaag en een aparte toegangslaag, voor kleine en middelgrote
+  netwerken."
 url: "terug-naar-de-basis/netwerken/netwerkinfrastructuur-in-2-lagen-met-unifi"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-02T12:09:57+00:00"
 aliases:
   - "/back-to-basics/network/building-a-robust-2-tier-network-infrastructure
     with-unifi/"

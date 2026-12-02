@@ -2,13 +2,10 @@
 title: "Review GitHub Pull Requests in the Terminal (github_pr_inspector.sh)"
 linkTitle: "github_pr_inspector.info"
 description:
-  "This script provides an interactive interface for generating .patch and .diff
-  links for GitHub pull requests. It allows users to inspect PR changes directly
-  in their terminal by accessing these links. The script supports interactive
-  menu options, hardcoded repositories, and custom input, ensuring a flexible
-  user experience"
+  "A script that makes .patch and .diff links for GitHub pull requests, to
+  review their changes in the terminal, with an interactive menu."
 url: "shell-script/script-info/github-pr-inspector"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:57+00:00"
 aliases: ""
 icon: "code"
 

@@ -1,12 +1,10 @@
 ---
 title: "Spiekbriefje voor DNF-commando's"
 description:
-  "Leer DNF kennen, de krachtige pakketbeheerder van Fedora en andere
-  distributies op basis van RPM, met dit uitgebreide spiekbriefje. Leer de
-  belangrijkste commando's voor pakketbeheer, repository's, systeemupgrades en
-  meer."
+  "Een spiekbriefje voor DNF op Fedora en andere RPM-distributies: commando's
+  voor pakketten, repository's, systeemupgrades en meer."
 url: "linux/fedora/dnf-spiekbriefje"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-02T12:09:59+00:00"
 aliases:
   - "/linux/fedora/dnf-cheat-sheet/"
 icon: "terminal"

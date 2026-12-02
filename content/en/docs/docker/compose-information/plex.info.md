@@ -2,12 +2,10 @@
 title: "Plex Media Server with Docker Compose"
 linkTitle: "plex.info"
 description:
-  "Deploy Plex Media Server using Docker Compose with custom network settings
-  for efficient media management and streaming. This setup includes detailed
-  configurations for persistent storage, environment variables, and security
-  measures to ensure optimal performance and accessibility."
+  "Deploy Plex Media Server with Docker Compose: custom network settings,
+  persistent storage, environment variables, and security."
 url: "docker/compose-info/plex"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:56+00:00"
 aliases: ""
 icon: "code"
 

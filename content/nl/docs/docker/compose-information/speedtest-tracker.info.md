@@ -2,12 +2,10 @@
 title: "Speedtest Tracker met Docker Compose en MariaDB"
 linkTitle: "speedtest-tracker.info"
 description:
-  "Rol Speedtest Tracker uit en beheer het met Docker Compose. Een toepassing
-  die je zelf host en die de snelheid en beschikbaarheid van je
-  internetverbinding bewaakt, met een MariaDB-database voor blijvende opslag van
-  gegevens."
+  "Rol Speedtest Tracker uit met Docker Compose om de snelheid en
+  beschikbaarheid van je internet te bewaken, met MariaDB voor blijvende opslag."
 url: "docker/compose-info/speedtest-tracker"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:59+00:00"
 aliases: ""
 icon: "code"
 

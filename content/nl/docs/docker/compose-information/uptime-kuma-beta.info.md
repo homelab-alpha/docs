@@ -2,11 +2,10 @@
 title: "Uptime Kuma Beta met Docker Compose"
 linkTitle: "uptime-kuma-beta.info"
 description:
-  "Rol de bètaversie van Uptime Kuma uit, een monitoringhulpmiddel dat je zelf
-  host om de beschikbaarheid, de status en meldingen van verschillende diensten
-  en domeinen te bewaken."
+  "Rol de bètaversie van Uptime Kuma uit, een monitoringtool die je zelf host om
+  diensten en domeinen te bewaken en meldingen te sturen."
 url: "docker/compose-info/uptime-kuma-beta"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:59+00:00"
 aliases: ""
 icon: "code"
 

@@ -3,11 +3,10 @@ title:
   "Een pull request van Uptime Kuma testen in Docker (uptime_kuma_pr_test_v2.sh)"
 linkTitle: "uptime_kuma_pr_test_v2.info"
 description:
-  "Hiermee kunnen ontwikkelaars pull requests voor Uptime Kuma testen, door een
-  Docker-container met de opgegeven image van Uptime Kuma te starten op aparte
-  poorten voor de app en de API."
+  "Een script dat een pull request van Uptime Kuma test in een Docker-container,
+  met aparte poorten voor de app en de API."
 url: "shell-script/script-info/uptime-kuma-pr-test-v2"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:10:00+00:00"
 aliases: ""
 icon: "code"
 

@@ -2,11 +2,10 @@
 title: "Speedtest Tracker Beta met Docker Compose"
 linkTitle: "speedtest-tracker-beta.info"
 description:
-  "Dit bestand rolt de bètaversie van Speedtest Tracker uit met een
-  MariaDB-database. Het gebruikt de image `alexjustesen`, een eigen netwerk en
-  de poorten 80 en 443."
+  "Rol de bètaversie van Speedtest Tracker uit met MariaDB in Docker Compose,
+  met de image van alexjustesen, een eigen netwerk en de poorten 80 en 443."
 url: "docker/compose-info/speedtest-tracker-beta"
-lastmod: "2026-12-01T15:37:02+01:00"
+lastmod: "2026-12-02T12:09:58+00:00"
 aliases: ""
 icon: "code"
 

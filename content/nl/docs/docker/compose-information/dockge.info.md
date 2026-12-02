@@ -2,12 +2,10 @@
 title: "Dockge met Docker Compose"
 linkTitle: "dockge.info"
 description:
-  "Rol Dockge uit, een gebruiksvriendelijke interface die je zelf host om stacks
-  van Docker Compose te beheren. Met eigen Docker-netwerkinstellingen, de
-  configuratie van de service en beveiligingsmaatregelen voor een efficiënte en
-  veilige werking."
+  "Rol Dockge uit, een beheerder voor Docker Compose-stacks die je zelf host,
+  met Docker Compose: netwerk, configuratie en beveiliging."
 url: "docker/compose-info/dockge"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:58+00:00"
 aliases: ""
 icon: "code"
 

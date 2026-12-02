@@ -2,11 +2,10 @@
 title: "Kopiëren en meteen naar de map gaan (cpg.sh)"
 linkTitle: "cpg.info"
 description:
-  "Het script cpg.info biedt de veelzijdige functie 'cpg' om bestanden of mappen
-  van een bron naar een doel te kopiëren, losse bestanden en mappen, ook
-  recursief. Ontdek hoe het werkt en hoe het bestandsbeheer eenvoudiger maakt."
+  "De shellfunctie cpg kopieert een bestand of map, zo nodig recursief, en gaat
+  naar de kopie als het een map is."
 url: "shell-script/functie-info/cpg"
-lastmod: "2026-12-01T14:58:35+01:00"
+lastmod: "2026-12-02T12:09:59+00:00"
 aliases:
   - "/shell-script/function-info/cpg/"
 icon: "code"

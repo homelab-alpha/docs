@@ -2,11 +2,10 @@
 title: "Pi-hole with Docker Compose"
 linkTitle: "pi-hole.info"
 description:
-  "Deploy Pi-hole, a self-hosted, user-friendly DNS sinkhole and DHCP server.
-  This guide covers the custom Docker network settings, Pi-hole service
-  configurations, and security measures for efficient operation."
+  "Deploy Pi-hole, a self-hosted DNS sinkhole and DHCP server, with Docker
+  Compose: network settings, service configuration, and security."
 url: "docker/compose-info/pi-hole"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:56+00:00"
 aliases: ""
 icon: "code"
 

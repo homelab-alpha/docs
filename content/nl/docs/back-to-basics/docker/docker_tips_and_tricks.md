@@ -1,12 +1,10 @@
 ---
 title: "Tips en trucs voor Docker"
 description:
-  "Haal meer uit Docker met waardevolle tips en trucs om je werk te
-  optimaliseren: Docker Compose gebruiken, layer caching benutten, het gebruik
-  van bronnen bewaken, hosts en containers beveiligen, updates automatiseren en
-  meer."
+  "Tips en trucs voor Docker: Docker Compose, layer caching, het gebruik van
+  bronnen bewaken, hosts en containers beveiligen en updates automatiseren."
 url: "terug-naar-de-basis/docker/tips-en-trucs"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-02T12:09:57+00:00"
 aliases:
   - "/back-to-basics/docker/tips-and-tricks/"
 icon: "description"

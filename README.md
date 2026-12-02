@@ -179,6 +179,12 @@ The site is in English at `/` and in Dutch at `/nl/`
 When an English page changes, update the Dutch page as well. This includes the
 pages in `script-information/`, which show the text of the scripts.
 
+Search engines cut off a page title of more than about 60 characters and a
+description of more than about 160. The `<title>` drops a script name at the end
+of the title and adds the site name only when it fits; set `seoTitle` in the
+front matter when the title is still too long. Keep `description` within 160
+characters.
+
 When the title, description, or text of a page changes, set `lastmod` in its
 front matter to the date of the change (`lastmod: "2026-12-02"`). Hugo reads it
 before the Git date, and search engines get it through the sitemap and IndexNow.

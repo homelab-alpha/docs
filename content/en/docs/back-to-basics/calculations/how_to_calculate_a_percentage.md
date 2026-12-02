@@ -1,11 +1,10 @@
 ---
 title: "How to Calculate Percentages"
 description:
-  "Learn how to calculate percentages with this comprehensive guide. Understand
-  the formulas and steps to determine percentages, increase and decrease values
-  by a percentage, and find percentage differences."
+  "Calculate a percentage, increase or decrease a value by a percentage, and
+  find the percentage difference, with formulas and examples."
 url: "back-to-basics/calculations/how-to-calculate-a-percentage"
-lastmod: "2026-11-25T16:29:56+01:00"
+lastmod: "2026-12-02T12:09:55+00:00"
 aliases: ""
 icon: "description"
 
