@@ -86,16 +86,7 @@ Disallow: /
 User-agent: bigsur.ai
 Disallow: /
 
-User-agent: ChatGPT-User
-Disallow: /
-
-User-agent: Claude-User
-Disallow: /
-
 User-agent: Diffbot-User
-Disallow: /
-
-User-agent: DuckAssistBot
 Disallow: /
 
 User-agent: ElevenlabsBot
@@ -107,22 +98,7 @@ Disallow: /
 User-agent: GeistHaus-PageFetcher
 Disallow: /
 
-User-agent: Gemini-Deep-Research
-Disallow: /
-
-User-agent: GoogleAgent-URLContext
-Disallow: /
-
-User-agent: Google-GeminiNotebook
-Disallow: /
-
-User-agent: Google-NotebookLM
-Disallow: /
-
 User-agent: Haiku-SearchBot
-Disallow: /
-
-User-agent: kagi-fetcher
 Disallow: /
 
 User-agent: Kimi-User
@@ -135,18 +111,6 @@ User-agent: LinerBot
 Disallow: /
 
 User-agent: Liner-User
-Disallow: /
-
-User-agent: meta-externalfetcher
-Disallow: /
-
-User-agent: MistralAI-User
-Disallow: /
-
-User-agent: Perplexity-User
-Disallow: /
-
-User-agent: PhindBot
 Disallow: /
 
 User-agent: Poggio-Citations
@@ -302,9 +266,6 @@ User-agent: Terra Cotta
 Disallow: /
 
 User-agent: TerraCotta
-Disallow: /
-
-User-agent: YouBot
 Disallow: /
 
 # AI Data Scrapers
@@ -486,9 +447,6 @@ Disallow: /
 User-agent: amazon-kendra
 Disallow: /
 
-User-agent: Amzn-SearchBot
-Disallow: /
-
 User-agent: AndiAgent
 Disallow: /
 
@@ -501,13 +459,7 @@ Disallow: /
 User-agent: atlassian-bot
 Disallow: /
 
-User-agent: AzureAI-SearchBot
-Disallow: /
-
 User-agent: Channel3Bot
-Disallow: /
-
-User-agent: Claude-SearchBot
 Disallow: /
 
 User-agent: Cloudflare-AI-Search
@@ -552,22 +504,13 @@ Disallow: /
 User-agent: meta-webindexer
 Disallow: /
 
-User-agent: MistralAI-Index
-Disallow: /
-
 User-agent: NavuBot
-Disallow: /
-
-User-agent: OAI-SearchBot
 Disallow: /
 
 User-agent: OctenSearchBot
 Disallow: /
 
 User-agent: OnirocoCrawler
-Disallow: /
-
-User-agent: PerplexityBot
 Disallow: /
 
 User-agent: PetalBot
@@ -732,12 +675,6 @@ Disallow: /
 User-agent: Blogtrottr
 Disallow: /
 
-User-agent: Bluesky
-Disallow: /
-
-User-agent: Bluesky Link Preview Service
-Disallow: /
-
 User-agent: BoardGamePrices Bot
 Disallow: /
 
@@ -792,9 +729,6 @@ Disallow: /
 User-agent: EchoboxBot
 Disallow: /
 
-User-agent: Embedly
-Disallow: /
-
 User-agent: eMoneyBot
 Disallow: /
 
@@ -816,9 +750,6 @@ Disallow: /
 User-agent: FedReporterDataBot
 Disallow: /
 
-User-agent: Feedbin
-Disallow: /
-
 User-agent: feedbot
 Disallow: /
 
@@ -832,9 +763,6 @@ User-agent: feeder.co
 Disallow: /
 
 User-agent: FeedFlow
-Disallow: /
-
-User-agent: Feedly
 Disallow: /
 
 User-agent: FeedopsBot
@@ -858,9 +786,6 @@ Disallow: /
 User-agent: FlipboardRSS
 Disallow: /
 
-User-agent: FreshRSS
-Disallow: /
-
 User-agent: Friendica
 Disallow: /
 
@@ -876,9 +801,6 @@ Disallow: /
 User-agent: Google AppsViewer
 Disallow: /
 
-User-agent: GoogleDocs
-Disallow: /
-
 User-agent: Google Feed Fetcher
 Disallow: /
 
@@ -888,9 +810,6 @@ Disallow: /
 User-agent: GoogleImageProxy
 Disallow: /
 
-User-agent: GoogleMessages
-Disallow: /
-
 User-agent: Google-PageRenderer
 Disallow: /
 
@@ -898,9 +817,6 @@ User-agent: GoogleProducer
 Disallow: /
 
 User-agent: Google Publisher Center
-Disallow: /
-
-User-agent: Google-Read-Aloud
 Disallow: /
 
 User-agent: Google Web Preview
@@ -942,25 +858,13 @@ Disallow: /
 User-agent: IBM-Watson-NLU
 Disallow: /
 
-User-agent: Iframely
-Disallow: /
-
 User-agent: IFTTT
-Disallow: /
-
-User-agent: iMessage
 Disallow: /
 
 User-agent: Innguma Fetcher
 Disallow: /
 
 User-agent: Innologica
-Disallow: /
-
-User-agent: Inoreader
-Disallow: /
-
-User-agent: inoreader.com
 Disallow: /
 
 User-agent: Instapaper
@@ -996,9 +900,6 @@ Disallow: /
 User-agent: MailRUBot
 Disallow: /
 
-User-agent: Mastodon
-Disallow: /
-
 User-agent: Mediumbot-MetaTagFetcher
 Disallow: /
 
@@ -1006,9 +907,6 @@ User-agent: Microsoft Preview
 Disallow: /
 
 User-agent: MicrosoftPreview
-Disallow: /
-
-User-agent: Miniflux
 Disallow: /
 
 User-agent: MissinglettrBot
@@ -1020,9 +918,6 @@ Disallow: /
 User-agent: MuckRackFeedParser
 Disallow: /
 
-User-agent: NewsBlur
-Disallow: /
-
 User-agent: NewsBlur Feed Fetcher
 Disallow: /
 
@@ -1030,9 +925,6 @@ User-agent: NewsBlur Page Fetcher
 Disallow: /
 
 User-agent: Newslitbot
-Disallow: /
-
-User-agent: NextCloud
 Disallow: /
 
 User-agent: Nooshub
@@ -1057,9 +949,6 @@ User-agent: Ozon Web Grabber
 Disallow: /
 
 User-agent: PagePeeker
-Disallow: /
-
-User-agent: Pinterestbot
 Disallow: /
 
 User-agent: Piqo Podsync
@@ -1093,9 +982,6 @@ User-agent: Quora-Bot
 Disallow: /
 
 User-agent: rakutenusabot-image
-Disallow: /
-
-User-agent: Readwise
 Disallow: /
 
 User-agent: Readybot.io
@@ -1152,24 +1038,6 @@ Disallow: /
 User-agent: Skroutz ImageBot
 Disallow: /
 
-User-agent: Skype
-Disallow: /
-
-User-agent: SkypeUriPreview
-Disallow: /
-
-User-agent: Slack Image Proxy
-Disallow: /
-
-User-agent: Slack-ImgProxy
-Disallow: /
-
-User-agent: Snapchat
-Disallow: /
-
-User-agent: Snap URL Preview Service
-Disallow: /
-
 User-agent: SottopopNone
 Disallow: /
 
@@ -1200,28 +1068,13 @@ Disallow: /
 User-agent: Synapse
 Disallow: /
 
-User-agent: Telegram Bot
-Disallow: /
-
-User-agent: TelegramBot
-Disallow: /
-
 User-agent: TextRazor Downloader
 Disallow: /
 
 User-agent: TikTokSpider
 Disallow: /
 
-User-agent: Tiny Tiny RSS
-Disallow: /
-
-User-agent: Tumblr
-Disallow: /
-
 User-agent: upday
-Disallow: /
-
-User-agent: Viber
 Disallow: /
 
 User-agent: videootvBot
@@ -1249,9 +1102,6 @@ User-agent: YahooMailProxy
 Disallow: /
 
 User-agent: YelpBot
-Disallow: /
-
-User-agent: ZoteroTranslationServer
 Disallow: /
 
 # Intelligence Gatherers
@@ -3585,9 +3435,6 @@ Disallow: /
 User-agent: Pingdom
 Disallow: /
 
-User-agent: Pinterest
-Disallow: /
-
 User-agent: PiplBot
 Disallow: /
 
@@ -4218,9 +4065,6 @@ Disallow: /
 User-agent: Uptimebot.org
 Disallow: /
 
-User-agent: Uptime-Kuma
-Disallow: /
-
 User-agent: urlappendbot
 Disallow: /
 
@@ -4567,9 +4411,6 @@ Disallow: /
 User-agent: Aranet-SearchBot
 Disallow: /
 
-User-agent: Claude-Web
-Disallow: /
-
 User-agent: cohere-ai
 Disallow: /
 
@@ -4608,4 +4449,4 @@ Disallow: /
 # Sitemaps
 Sitemap: https://homelab-alpha.nl/sitemap.xml
 
-# Last modified: 2026-12-02T12:58:42+01:00
+# Last modified: 2026-12-02T15:51:02+01:00
