@@ -5,7 +5,7 @@ description:
   "A Bash script to check the availability of a URL using both HTTP and HTTPS
   protocols, with user-friendly color-coded output."
 url: "shell-script/function-info/health-check"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T15:38:42+00:00"
 aliases: ""
 icon: "code"
 
@@ -71,11 +71,20 @@ function health-check() {
   green="\e[32m"
   red="\e[31m"
   end="\e[0m"
+
+  # Respect NO_COLOR (https://no-color.org)
+  if [[ -n "${NO_COLOR:-}" ]]; then
+    green=""
+    red=""
+    end=""
+  fi
 ```
 
 The function `health-check` is defined here. Three variables, `green`, `red`,
 and `end`, are set to escape codes for colored output in the terminal (green for
-success, red for failure, and resetting to default color).
+success, red for failure, and resetting to default color). When `NO_COLOR` is
+set to any value, the variables are empty and the output has no color (see
+[no-color.org](https://no-color.org)).
 
 ## Checking for URL Argument
 

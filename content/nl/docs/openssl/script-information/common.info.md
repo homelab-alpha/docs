@@ -5,7 +5,7 @@ description:
   "De gedeelde functies van de OpenSSL-scripts: meldingen, de basismap,
   controles van invoer, wachtwoordzinnen, de vergrendeling en het archief."
 url: "openssl/script-info/common"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T15:38:42+00:00"
 aliases: ""
 icon: "code"
 
@@ -79,10 +79,18 @@ De secties hieronder volgen het script van boven naar beneden.
 
 ### Functie: tekst in cyaan tonen {#function-print-text-in-cyan-color}
 
+De meldingen zijn in kleur. Geef `NO_COLOR` een waarde om ze zonder kleur te
+tonen (zie [no-color.org](https://no-color.org)); dat geldt ook voor de
+waarschuwingen van `print_warning`.
+
 ```bash
 # Function to print text in cyan color
 print_cyan() {
-  echo -e "\e[36m$1\e[0m"
+  if [[ -n "${NO_COLOR:-}" ]]; then
+    echo -e "$1"
+  else
+    echo -e "\e[36m$1\e[0m"
+  fi
 }
 ```
 
@@ -100,7 +108,11 @@ print_error() {
 ```bash
 # Function to print a warning message
 print_warning() {
-  echo -e "\e[33m[WARNING] $1\e[0m" >&2
+  if [[ -n "${NO_COLOR:-}" ]]; then
+    echo -e "[WARNING] $1" >&2
+  else
+    echo -e "\e[33m[WARNING] $1\e[0m" >&2
+  fi
 }
 ```
 

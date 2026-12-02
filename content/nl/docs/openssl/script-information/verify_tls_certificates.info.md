@@ -5,7 +5,7 @@ description:
   "Een script dat TLS-certificaten controleert met OpenSSL, met de hele
   vertrouwensketen van de root tot elk certificaat."
 url: "openssl/script-info/verify-tls-certificates"
-lastmod: "2026-12-02T12:09:59+00:00"
+lastmod: "2026-12-02T15:38:42+00:00"
 aliases:
   - "openssl/script-info/verify-ssl-certificates"
 icon: "code"
@@ -134,6 +134,20 @@ De gedeelde functies, zoals de meldingen en de controles, staan in
 source "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/lib/common.sh" || exit 2
 ```
 
+### De kleuren instellen {#set-the-colors}
+
+De resultaten zijn groen voor `[PASS]` en rood voor `[FAIL]`. Geef `NO_COLOR`
+een willekeurige waarde om ze zonder kleur te tonen (zie
+[no-color.org](https://no-color.org)).
+
+```bash
+# Colors of the results, empty when NO_COLOR is set (https://no-color.org)
+red='\033[31m' green='\033[32m' reset='\033[0m'
+if [[ -n "${NO_COLOR:-}" ]]; then
+  red="" green="" reset=""
+fi
+```
+
 ### De basismap instellen {#set-the-base-directory}
 
 De basismap instellen. De oude naam `~/ssl` wordt gebruikt zolang `~/tls` niet
@@ -173,7 +187,7 @@ verify_certificate() {
   print_section_header "$title"
   for file in "$cert_path" "$chain_path"; do
     if [[ ! -f "$file" ]]; then
-      echo -e "$file: \033[31m[FAIL] - File not found\033[0m"
+      echo -e "$file: ${red}[FAIL] - File not found${reset}"
       failures=$((failures + 1))
       return
     fi
@@ -183,9 +197,9 @@ verify_certificate() {
   result=$(openssl verify ${options[@]+"${options[@]}"} -CAfile "$chain_path" "$cert_path" 2>&1) || status=$?
 
   if [[ "$status" -eq 0 ]]; then
-    echo -e "$cert_path: \033[32m[PASS]\033[0m"
+    echo -e "$cert_path: ${green}[PASS]${reset}"
   else
-    echo -e "$cert_path: \033[31m[FAIL]\033[0m"
+    echo -e "$cert_path: ${red}[FAIL]${reset}"
     failures=$((failures + 1))
   fi
 
@@ -255,7 +269,7 @@ verify_bundle() {
   print_section_header "$title"
   for file in "$cert_path" "$bundle_path" "$anchor"; do
     if [[ ! -f "$file" ]]; then
-      echo -e "$file: \033[31m[FAIL] - File not found\033[0m"
+      echo -e "$file: ${red}[FAIL] - File not found${reset}"
       failures=$((failures + 1))
       return
     fi
@@ -270,9 +284,9 @@ verify_bundle() {
   fi
 
   if [[ "$status" -eq 0 ]]; then
-    echo -e "$bundle_path: \033[32m[PASS]\033[0m"
+    echo -e "$bundle_path: ${green}[PASS]${reset}"
   else
-    echo -e "$bundle_path: \033[31m[FAIL]\033[0m"
+    echo -e "$bundle_path: ${red}[FAIL]${reset}"
     failures=$((failures + 1))
   fi
   if [[ "$verbose" == "true" || "$status" -ne 0 ]]; then
@@ -291,9 +305,9 @@ verify_bundle_key() {
 
   print_section_header "$title"
   if [[ "$(openssl pkey -in "$bundle_path" -pubout 2>/dev/null)" == "$(openssl x509 -in "$cert_path" -noout -pubkey 2>/dev/null)" ]]; then
-    echo -e "$bundle_path: \033[32m[PASS]\033[0m"
+    echo -e "$bundle_path: ${green}[PASS]${reset}"
   else
-    echo -e "$bundle_path: \033[31m[FAIL]\033[0m"
+    echo -e "$bundle_path: ${red}[FAIL]${reset}"
     echo "The private key in the bundle does not match the certificate, or the bundle cannot be read."
     failures=$((failures + 1))
   fi

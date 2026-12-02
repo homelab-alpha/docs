@@ -5,7 +5,7 @@ description:
   "Een script dat SSH-sleutelparen (ed25519 of RSA) maakt en omzet voor Linux en
   PuTTY, met een keuze van bestandsnaam en map, en een logboek."
 url: "shell-script/script-info/ssh-keygen-script"
-lastmod: "2026-12-02T12:10:00+00:00"
+lastmod: "2026-12-02T15:38:42+00:00"
 aliases: ""
 icon: "code"
 
@@ -95,11 +95,16 @@ tenzij de server alleen RSA ondersteunt.
 ### Hulpfuncties {#utility-functions}
 
 1. **In cyaan tonen**: de functie `print_cyan` toont tekst in cyaan, zodat die
-   beter leesbaar is in de terminal.
+   beter leesbaar is in de terminal. Geef `NO_COLOR` een waarde om de tekst
+   zonder kleur te tonen (zie [no-color.org](https://no-color.org)).
 
    ```sh
    print_cyan() {
-     echo -e "\e[36m$1\e[0m"
+     if [[ -n "${NO_COLOR:-}" ]]; then
+       echo -e "$1"
+     else
+       echo -e "\e[36m$1\e[0m"
+     fi
    }
    ```
 

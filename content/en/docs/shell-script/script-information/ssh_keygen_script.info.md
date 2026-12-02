@@ -5,7 +5,7 @@ description:
   "A script that creates and converts SSH key pairs (ed25519 or RSA) for Linux
   and PuTTY, with a choice of file name and directory and a log."
 url: "shell-script/script-info/ssh-keygen-script"
-lastmod: "2026-12-02T12:09:57+00:00"
+lastmod: "2026-12-02T15:38:42+00:00"
 aliases: ""
 icon: "code"
 
@@ -92,11 +92,16 @@ RSA.
 ### Utility Functions
 
 1. **Print in Cyan Color**: The `print_cyan` function prints text in cyan color
-   for better readability in the terminal.
+   for better readability in the terminal. Set `NO_COLOR` to any value to print
+   it without color (see [no-color.org](https://no-color.org)).
 
    ```sh
    print_cyan() {
-     echo -e "\e[36m$1\e[0m"
+     if [[ -n "${NO_COLOR:-}" ]]; then
+       echo -e "$1"
+     else
+       echo -e "\e[36m$1\e[0m"
+     fi
    }
    ```
 

@@ -5,7 +5,7 @@ description:
   "Report the expiry date and the days left of all certificates under the TLS
   directory, with exit codes for use in cron or a systemd timer."
 url: "openssl/script-info/tls-certificate-status"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T15:38:42+00:00"
 aliases:
   - "openssl/script-info/ssl-certificate-status"
 icon: "code"
@@ -380,12 +380,15 @@ scan_directory() {
 
 ### Function: print the results
 
+The status is in color only when the output goes to a terminal and `NO_COLOR` is
+not set (see [no-color.org](https://no-color.org)).
+
 ```bash
 # Function to print the results
 print_results() {
   local days cn type enddate state color
   local reset="" green="" yellow="" red=""
-  if [[ -t 1 ]]; then
+  if [[ -t 1 && -z "${NO_COLOR:-}" ]]; then
     reset="\e[0m"
     green="\e[32m"
     yellow="\e[33m"

@@ -6,7 +6,7 @@ description:
   "Toon de vervaldatum en het aantal resterende dagen van alle certificaten in
   de TLS-map, met afsluitcodes voor gebruik in cron of een systemd-timer."
 url: "openssl/script-info/tls-certificate-status"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T15:38:42+00:00"
 aliases:
   - "openssl/script-info/ssl-certificate-status"
 icon: "code"
@@ -385,12 +385,15 @@ scan_directory() {
 
 ### Functie: de resultaten tonen {#function-print-the-results}
 
+De status is alleen in kleur als de uitvoer naar een terminal gaat en `NO_COLOR`
+geen waarde heeft (zie [no-color.org](https://no-color.org)).
+
 ```bash
 # Function to print the results
 print_results() {
   local days cn type enddate state color
   local reset="" green="" yellow="" red=""
-  if [[ -t 1 ]]; then
+  if [[ -t 1 && -z "${NO_COLOR:-}" ]]; then
     reset="\e[0m"
     green="\e[32m"
     yellow="\e[33m"

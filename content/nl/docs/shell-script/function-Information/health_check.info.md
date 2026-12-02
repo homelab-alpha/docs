@@ -5,7 +5,7 @@ description:
   "Een Bash-script dat controleert of een URL bereikbaar is via HTTP en HTTPS,
   met duidelijke uitvoer in kleur."
 url: "shell-script/functie-info/health-check"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T15:38:42+00:00"
 aliases:
   - "/shell-script/function-info/health-check/"
 icon: "code"
@@ -76,11 +76,20 @@ function health-check() {
   green="\e[32m"
   red="\e[31m"
   end="\e[0m"
+
+  # Respect NO_COLOR (https://no-color.org)
+  if [[ -n "${NO_COLOR:-}" ]]; then
+    green=""
+    red=""
+    end=""
+  fi
 ```
 
 Hier wordt de functie `health-check` gedefinieerd. Drie variabelen, `green`,
 `red` en `end`, krijgen escapecodes voor gekleurde uitvoer in de terminal (groen
-bij succes, rood bij een fout, en terug naar de standaardkleur).
+bij succes, rood bij een fout, en terug naar de standaardkleur). Als `NO_COLOR`
+een waarde heeft, zijn de variabelen leeg en heeft de uitvoer geen kleur (zie
+[no-color.org](https://no-color.org)).
 
 ## Controle op een URL als argument {#checking-for-url-argument}
 
