@@ -1,8 +1,10 @@
 ---
 title: "Spoedcursus Nano"
-description: "Leer Nano snel kennen: navigeren, bewerken, opslaan en meer."
+description:
+  "Leer Nano snel kennen: bestanden openen, navigeren, tekst bewerken, zoeken,
+  opslaan en afsluiten in de teksteditor in je terminal."
 url: "terug-naar-de-basis/nano/spoedcursus"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-02T12:14:54+00:00"
 aliases:
   - "/back-to-basics/nano/crash-course/"
 icon: "description"

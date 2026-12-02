@@ -1,8 +1,10 @@
 ---
 title: "Shell Scripting Quickstart Guide"
-description: "Embark on Your Shell Scripting Journey with This Quickstart Guide"
+description:
+  "Start with shell scripting: set up your environment, learn basic commands,
+  write your first script, and follow backup and user examples."
 url: "shell-script/quickstart"
-lastmod: "2026-11-25T16:29:56+01:00"
+lastmod: "2026-12-02T12:14:54+00:00"
 aliases: ""
 icon: "rocket_launch"
 

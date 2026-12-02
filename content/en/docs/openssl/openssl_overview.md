@@ -1,8 +1,10 @@
 ---
 title: "OpenSSL Overview"
-description: "Explore OpenSSL with This Comprehensive Overview"
+description:
+  "What OpenSSL is, which self-signed certificates the Homelab-Alpha scripts
+  give you, example .csr, .crt, and .key files, and security tips."
 url: "openssl/overview"
-lastmod: "2026-12-01T15:37:02+01:00"
+lastmod: "2026-12-02T12:14:54+00:00"
 aliases: ""
 icon: "overview"
 

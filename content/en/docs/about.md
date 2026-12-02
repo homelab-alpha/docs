@@ -1,8 +1,10 @@
 ---
 title: "About Us"
-description: "Discover Homelab-Alpha's Open Source Documentation Hub"
+description:
+  "Who is behind Homelab-Alpha and who it is for, with the open source
+  repositories and the skills used to build this homelab documentation."
 url: "about-us"
-lastmod: "2026-12-01T15:37:02+01:00"
+lastmod: "2026-12-02T12:14:54+00:00"
 aliases: ""
 icon: "info_i"
 

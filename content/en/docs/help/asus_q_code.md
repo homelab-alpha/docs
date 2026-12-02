@@ -1,9 +1,10 @@
 ---
 title: "ASUS Q-CODE (Error CODE)"
 description:
-  "For ASUS ROG STRIX B650E-E GAMING WIFI (AMD Socket AM5 Motherboard)"
+  "The Q-Code error codes of the ASUS ROG STRIX B650E-E GAMING WIFI (AM5)
+  motherboard: what each code means and its problem type."
 url: "help/qcode"
-lastmod: "2026-11-25T16:29:56+01:00"
+lastmod: "2026-12-02T12:14:54+00:00"
 aliases:
   - /qcode
 icon: "tools_wrench"

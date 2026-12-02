@@ -1,8 +1,10 @@
 ---
 title: "Dotfiles Quickstart"
-description: "Start Managing Your Dotfiles with This Quickstart Guide"
+description:
+  "Install the Homelab-Alpha dotfiles: clone the repository, run
+  dotfiles_installer.sh, check the result, and remove them again."
 url: "dotfiles/quickstart"
-lastmod: "2026-11-25T16:29:56+01:00"
+lastmod: "2026-12-02T12:14:54+00:00"
 aliases: ""
 icon: "rocket_launch"
 

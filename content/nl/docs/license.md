@@ -1,8 +1,10 @@
 ---
 title: "Licentie"
-description: "Uitleg over de licentie en het auteursrecht van Homelab-Alpha"
+description:
+  "De inhoud van Homelab-Alpha valt onder CC BY-NC-SA 4.0: wat je mag delen en
+  aanpassen, onder welke voorwaarden, en waar de volledige tekst staat."
 url: "licentie"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-02T12:14:54+00:00"
 aliases:
   - "/license/"
 icon: "copyright"

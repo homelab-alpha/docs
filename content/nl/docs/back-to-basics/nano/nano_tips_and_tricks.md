@@ -1,8 +1,10 @@
 ---
 title: "Tips en trucs voor Nano"
-description: "Bewerk tekst prettiger met handige tips en trucs voor Nano."
+description:
+  "Tips en trucs voor Nano: blijvend ongedaan maken, automatisch inspringen,
+  syntaxmarkering en andere instellingen in je .nanorc."
 url: "terug-naar-de-basis/nano/tips-en-trucs"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-02T12:14:54+00:00"
 aliases:
   - "/back-to-basics/nano/tips-and-tricks/"
 icon: "description"

@@ -1,9 +1,10 @@
 ---
 title: "Problemen oplossen"
 description:
-  "Vind oplossingen voor veelvoorkomende problemen met deze handleiding"
+  "Los veelvoorkomende computerproblemen stap voor stap op: algemene tips, dan
+  hardware zoals voeding, warmte, geluid en beeld, en software."
 url: "hulp/problemen-oplossen"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-02T12:14:54+00:00"
 aliases:
   - "/help/troubleshooting/"
   - /troubleshooting

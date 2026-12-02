@@ -1,9 +1,10 @@
 ---
 title: "Markdown 101"
 description:
-  "Begin moeiteloos met Markdown met deze handleiding voor beginners."
+  "Markdown voor beginners: de basis, codeblokken, geavanceerde technieken en
+  formules en diagrammen met KaTeX en Mermaid."
 url: "terug-naar-de-basis/markdown"
-lastmod: "2026-12-02T10:47:19+00:00"
+lastmod: "2026-12-02T12:14:54+00:00"
 aliases:
   - "/back-to-basics/markdown/"
 icon: "foundation"

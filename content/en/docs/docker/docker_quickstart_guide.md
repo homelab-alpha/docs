@@ -1,8 +1,10 @@
 ---
 title: "Docker Quickstart Guide"
-description: "Start Your Docker Journey with This Quickstart Guide"
+description:
+  "Install, update, and remove Docker Engine on Fedora and Ubuntu from the
+  official repositories, then install Portainer CE or BE."
 url: "docker/quickstart"
-lastmod: "2026-11-25T16:29:56+01:00"
+lastmod: "2026-12-02T12:14:54+00:00"
 aliases: ""
 icon: "rocket_launch"
 

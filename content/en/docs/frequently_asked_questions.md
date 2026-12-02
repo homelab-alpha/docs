@@ -1,8 +1,10 @@
 ---
 title: "FAQ"
-description: "Explore Answers to Frequently Asked Questions with Homelab-Alpha"
+description:
+  "Answers to common questions about Homelab-Alpha: the website, using the
+  documentation, support, and more."
 url: "faq"
-lastmod: "2026-12-01T15:37:02+01:00"
+lastmod: "2026-12-02T12:14:54+00:00"
 aliases: ""
 icon: "quiz"
 

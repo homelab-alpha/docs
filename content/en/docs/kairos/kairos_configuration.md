@@ -1,8 +1,10 @@
 ---
 title: "Kairos Configuration"
-description: "Every Option of the Kairos Card, Grouped as in the Visual Editor"
+description:
+  "Every option of the Kairos card for Home Assistant, grouped as in the visual
+  editor, with the default values and a minimal example."
 url: "kairos/configuration"
-lastmod: "2026-11-25T16:29:56+01:00"
+lastmod: "2026-12-02T12:14:54+00:00"
 aliases: ""
 icon: "tune"
 

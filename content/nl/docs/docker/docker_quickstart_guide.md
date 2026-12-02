@@ -1,8 +1,10 @@
 ---
 title: "Snelstartgids voor Docker"
-description: "Begin aan je reis met Docker met deze snelstartgids"
+description:
+  "Installeer, werk bij en verwijder Docker Engine op Fedora en Ubuntu vanuit de
+  officiële repository's, en installeer daarna Portainer CE of BE."
 url: "docker/snelstart"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-02T12:14:54+00:00"
 aliases:
   - "/docker/quickstart/"
 icon: "rocket_launch"

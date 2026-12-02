@@ -1,8 +1,10 @@
 ---
 title: "Overzicht van dotfiles"
-description: "Maak kennis met dotfiles en de aanpassingen erin"
+description:
+  "Wat de dotfiles van Homelab-Alpha bevatten: instellingen voor Bash, Zsh, Vim,
+  Nano, Git en tmux, met scripts en het installatiescript."
 url: "dotfiles/overzicht"
-lastmod: "2026-12-01T15:37:02+01:00"
+lastmod: "2026-12-02T12:14:54+00:00"
 aliases:
   - "/dotfiles/overview/"
 icon: "overview"

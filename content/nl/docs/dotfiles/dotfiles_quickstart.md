@@ -1,9 +1,10 @@
 ---
 title: "Snelstart dotfiles"
 description:
-  "Begin met het beheren van je dotfiles met deze snelstarthandleiding"
+  "Installeer de dotfiles van Homelab-Alpha: kloon de repository, voer
+  dotfiles_installer.sh uit, controleer het resultaat en verwijder ze weer."
 url: "dotfiles/snelstart"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-02T12:14:54+00:00"
 aliases:
   - "/dotfiles/quickstart/"
 icon: "rocket_launch"
