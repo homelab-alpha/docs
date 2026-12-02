@@ -28,11 +28,11 @@ tags:
   - Macvlan
   - Container Networking
 keywords:
-  - Docker network drivers
-  - bridge vs macvlan
+  - Docker-netwerkstuurprogramma's
+  - bridge of macvlan
   - ipvlan vs macvlan
-  - Docker networking
-  - container networking
+  - netwerken in Docker
+  - containernetwerken
 
 weight: 4202
 

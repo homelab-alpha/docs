@@ -25,14 +25,14 @@ tags:
   - OpenSSL Script
   - Localhost Security
 keywords:
-  - ECDSA certificate
-  - localhost SSL
-  - OpenSSL automation
-  - certificate signing request
-  - SSL key generation
-  - certificate verification
-  - HAProxy SSL
-  - certificate format conversion
+  - ECDSA-certificaat
+  - SSL voor localhost
+  - OpenSSL-automatisering
+  - certificaatondertekeningsverzoek
+  - SSL-sleutels maken
+  - certificaten controleren
+  - HAProxy met SSL
+  - certificaatformaat omzetten
 
 weight: 9104
 

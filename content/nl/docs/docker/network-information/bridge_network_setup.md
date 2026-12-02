@@ -26,11 +26,11 @@ tags:
   - Container Networking
   - IPAM
 keywords:
-  - Docker bridge network
-  - Docker network setup
-  - Docker Compose networks
+  - Docker-bridgenetwerk
+  - Docker-netwerk instellen
+  - Docker Compose-netwerken
   - IPAM
-  - IP plan
+  - IP-plan
 
 weight: 4201
 

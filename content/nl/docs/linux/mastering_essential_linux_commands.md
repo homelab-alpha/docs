@@ -28,9 +28,9 @@ tags:
 keywords:
   - Linux
   - CLI commands
-  - Linux tutorial
-  - File management
-  - System administration
+  - Linux-handleiding
+  - bestandsbeheer
+  - systeembeheer
 
 weight: 8902
 

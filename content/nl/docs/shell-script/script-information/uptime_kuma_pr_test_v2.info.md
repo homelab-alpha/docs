@@ -27,10 +27,10 @@ tags:
   - GitHub
 keywords:
   - Uptime-Kuma
-  - testing
-  - PR testing
-  - Docker automation
-  - persistent storage
+  - testen
+  - PR testen
+  - Docker-automatisering
+  - persistente opslag
 
 weight: 10220
 

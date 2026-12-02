@@ -27,11 +27,11 @@ tags:
   - Installation
   - Protocol Buffers
 keywords:
-  - Protoc installation
-  - Shell script
+  - Protoc installeren
+  - shellscript
   - GitHub API
-  - Automated deployment
-  - Error handling
+  - automatische uitrol
+  - foutafhandeling
 
 weight: 10213
 

@@ -27,13 +27,13 @@ tags:
   - automation
   - linux
 keywords:
-  - shell script
-  - move files
-  - directory management
-  - bash function
-  - script metadata
-  - automation tools
-  - linux commands
+  - shellscript
+  - bestanden verplaatsen
+  - mappenbeheer
+  - Bash-functie
+  - scriptmetadata
+  - automatiseringstools
+  - Linux-commando's
 
 weight: 10107
 

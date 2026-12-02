@@ -23,18 +23,18 @@ tags:
   - system configuration
   - Unix-like systems
 keywords:
-  - shell scripting
-  - shell script overview
-  - shell script basics
-  - shell script usage
-  - shell script examples
-  - shell script repository
-  - shell script contributions
-  - log files
+  - shellscripting
+  - overzicht van shellscripts
+  - basis van shellscripts
+  - shellscripts gebruiken
+  - voorbeelden van shellscripts
+  - shellscript-repository
+  - bijdragen aan shellscripts
+  - logbestanden
   - shellcheck
-  - bash scripting guide
-  - copyright
-  - license
+  - handleiding Bash-scripting
+  - auteursrecht
+  - licentie
 
 weight: 10901
 

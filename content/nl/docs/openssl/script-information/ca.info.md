@@ -28,13 +28,13 @@ tags:
   - SSL/TLS
   - Cryptography
 keywords:
-  - Intermediate Certificate Authority
-  - OpenSSL script
-  - CSR generation
-  - Certificate issuance
-  - ECDSA keys
-  - SSL/TLS management
-  - Cryptographic verification
+  - tussenliggende certificaatautoriteit
+  - OpenSSL-script
+  - CSR maken
+  - certificaten uitgeven
+  - ECDSA-sleutels
+  - SSL/TLS-beheer
+  - cryptografische controle
 
 weight: 9101
 

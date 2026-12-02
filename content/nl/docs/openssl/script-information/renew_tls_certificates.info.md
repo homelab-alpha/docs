@@ -26,11 +26,11 @@ tags:
   - certificate automation
   - hooks
 keywords:
-  - certificate renewal
-  - renew server certificate
-  - renew client certificate
-  - OpenSSL automation
-  - homelab certificates
+  - certificaten vernieuwen
+  - servercertificaat vernieuwen
+  - clientcertificaat vernieuwen
+  - OpenSSL-automatisering
+  - homelabcertificaten
 
 weight: 9109
 

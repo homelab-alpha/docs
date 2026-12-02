@@ -27,11 +27,11 @@ tags:
   - Numbers Explained
   - Educational
 keywords:
-  - million seconds
-  - billion seconds
-  - time comparison
-  - large numbers
-  - time duration
+  - miljoen seconden
+  - miljard seconden
+  - tijdvergelijking
+  - grote getallen
+  - tijdsduur
 
 weight: 2903
 

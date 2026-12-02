@@ -26,7 +26,6 @@ tags:
 keywords:
   - veelgestelde vragen
   - documentatie
-  - tutorials
   - handleidingen
   - homelab
   - technologie

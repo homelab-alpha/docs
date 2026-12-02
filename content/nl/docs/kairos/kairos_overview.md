@@ -32,13 +32,13 @@ tags:
 keywords:
   - Kairos
   - Home Assistant
-  - Lovelace card
-  - day-ahead electricity prices
+  - Lovelace-kaart
+  - stroomprijzen voor morgen
   - Nord Pool
-  - price chart
+  - prijsgrafiek
   - heatmap
-  - electricity price breakdown
-  - custom card
+  - opbouw van de stroomprijs
+  - aangepaste kaart
 
 draft: false
 weight: 7002

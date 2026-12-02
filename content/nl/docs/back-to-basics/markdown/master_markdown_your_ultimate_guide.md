@@ -28,12 +28,12 @@ tags:
   - Documentation
   - Writing
 keywords:
-  - Markdown syntax
-  - Markdown formatting
-  - Markdown guide
-  - Markdown documentation
-  - Markdown basics
-  - Markdown crash course
+  - Markdown-syntaxis
+  - opmaak in Markdown
+  - Markdown-handleiding
+  - Markdown-documentatie
+  - basis van Markdown
+  - Markdown-spoedcursus
 
 weight: 2503
 

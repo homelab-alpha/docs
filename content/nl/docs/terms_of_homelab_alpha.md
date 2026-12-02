@@ -25,10 +25,10 @@ tags:
   - legal
 keywords:
   - Homelab-Alpha
-  - terms of use
-  - privacy policy
-  - security best practices
-  - legal documents
+  - gebruiksvoorwaarden
+  - privacybeleid
+  - best practices voor beveiliging
+  - juridische documenten
 
 weight: 900000104
 

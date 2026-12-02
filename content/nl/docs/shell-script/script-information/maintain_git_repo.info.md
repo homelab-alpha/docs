@@ -27,11 +27,11 @@ tags:
   - script
   - version control
 keywords:
-  - Git repository cleanup
-  - reset commit history
-  - automate Git maintenance
-  - shell script
-  - fresh start Git
+  - Git-repository opschonen
+  - commitgeschiedenis resetten
+  - Git-onderhoud automatiseren
+  - shellscript
+  - Git opnieuw beginnen
 
 weight: 10214
 

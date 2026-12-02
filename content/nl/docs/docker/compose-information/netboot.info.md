@@ -30,14 +30,14 @@ keywords:
   - Docker
   - NetBoot
   - Docker Compose
-  - Container Management
-  - Docker Network
-  - Docker Setup
-  - Docker Containers
-  - Docker Environment
-  - Network Boot
-  - Operating System Boot
-  - Utility Disk Boot
+  - containerbeheer
+  - Docker-netwerk
+  - Docker instellen
+  - Docker-containers
+  - Docker-omgeving
+  - opstarten via het netwerk
+  - besturingssysteem opstarten
+  - opstarten van een hulpschijf
 
 weight: 4113
 

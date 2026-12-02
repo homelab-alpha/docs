@@ -31,13 +31,13 @@ tags:
   - Linux Fonts
 keywords:
   - JetBrains Mono
-  - install script
-  - download font
+  - installatiescript
+  - lettertype downloaden
   - GitHub releases
-  - system fonts
-  - shell script
-  - Linux automation
-  - font management
+  - systeemlettertypen
+  - shellscript
+  - Linux-automatisering
+  - lettertypen beheren
 
 weight: 10212
 

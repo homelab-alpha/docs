@@ -24,11 +24,11 @@ tags:
   - Automation
   - Installation
 keywords:
-  - Go installation
-  - Shell script
-  - Official Go download
-  - Automated deployment
-  - Error handling
+  - Go installeren
+  - shellscript
+  - officiële Go-download
+  - automatische uitrol
+  - foutafhandeling
 
 weight: 10210
 

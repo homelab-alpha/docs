@@ -32,15 +32,15 @@ tags:
   - zip
 keywords:
   - tarzip.sh
-  - Bash script
-  - file compression
-  - directory archiving
-  - backup script
-  - shell function
+  - Bash-script
+  - bestanden comprimeren
+  - mappen archiveren
+  - back-upscript
+  - shellfunctie
   - Homelab-Alpha
-  - tar command
-  - zip command
-  - automated backup
+  - tar-commando
+  - zip-commando
+  - automatische back-up
 
 weight: 10109
 

@@ -26,14 +26,14 @@ tags:
   - Scalability
 keywords:
   - Docker Compose
-  - Multi-Container
-  - Environment Variables
-  - Volumes
-  - Networks
-  - Service Dependencies
-  - Scaling Services
-  - Health Checks
-  - Advanced Configuration
+  - meerdere containers
+  - omgevingsvariabelen
+  - volumes
+  - netwerken
+  - afhankelijkheden tussen services
+  - services schalen
+  - gezondheidscontroles
+  - geavanceerde configuratie
   - Dockerfile
 
 weight: 2301

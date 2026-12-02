@@ -27,16 +27,16 @@ tags:
   - archiving
   - compression
 keywords:
-  - shell script
-  - tar command
-  - gzip compression
-  - file archiving
-  - bash script
-  - file compression
-  - tar archive
-  - gzip verification
-  - linux scripting
-  - shell automation
+  - shellscript
+  - tar-commando
+  - gzip-compressie
+  - bestanden archiveren
+  - Bash-script
+  - bestanden comprimeren
+  - tar-archief
+  - gzip-controle
+  - scripten op Linux
+  - shellautomatisering
 
 weight: 10108
 

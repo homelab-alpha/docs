@@ -23,11 +23,11 @@ tags:
   - Channels
 
 keywords:
-  - Wi-Fi channels
+  - wifikanalen
   - 2.4 GHz
   - 5 GHz
   - DFS
-  - Europe
+  - Europa
 
 draft: true
 weight: 2708

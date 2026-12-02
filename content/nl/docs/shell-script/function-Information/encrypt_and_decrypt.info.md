@@ -28,13 +28,13 @@ tags:
   - shell script
   - data security
 keywords:
-  - encrypt files
-  - decrypt files
-  - shell script encryption
-  - AES-256 encryption
-  - OpenSSL encryption
-  - data protection
-  - command-line encryption
+  - bestanden versleutelen
+  - bestanden ontsleutelen
+  - versleuteling met een shellscript
+  - AES-256-versleuteling
+  - versleuteling met OpenSSL
+  - gegevensbescherming
+  - versleuteling op de opdrachtregel
 
 weight: 10103
 

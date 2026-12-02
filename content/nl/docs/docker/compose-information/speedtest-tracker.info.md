@@ -30,12 +30,12 @@ tags:
   - Network Performance
 keywords:
   - speedtest tracker
-  - internet speed monitoring
-  - self-hosted internet monitor
-  - docker compose setup
-  - mariadb docker
-  - network performance monitoring
-  - uptime monitoring
+  - internetsnelheid monitoren
+  - zelf gehoste internetmonitor
+  - opstelling met Docker Compose
+  - MariaDB in Docker
+  - netwerkprestaties monitoren
+  - uptimemonitoring
 
 weight: 4123
 

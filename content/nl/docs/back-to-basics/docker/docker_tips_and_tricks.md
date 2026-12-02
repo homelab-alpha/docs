@@ -32,16 +32,16 @@ tags:
   - Docker monitoring
   - Docker updates
 keywords:
-  - Docker tips
-  - Docker tricks
-  - Docker best practices
-  - Docker optimization techniques
-  - Docker security practices
-  - Docker Compose for local development
-  - Docker layer caching
-  - Docker container resource monitoring
-  - Docker container lifecycle management
-  - Docker container updates
+  - Docker-tips
+  - Docker-trucs
+  - best practices voor Docker
+  - technieken om Docker te optimaliseren
+  - beveiligingspraktijken voor Docker
+  - Docker Compose voor lokale ontwikkeling
+  - caching van Docker-lagen
+  - resources van Docker-containers monitoren
+  - levenscyclus van Docker-containers
+  - Docker-containers bijwerken
 
 weight: 2203
 

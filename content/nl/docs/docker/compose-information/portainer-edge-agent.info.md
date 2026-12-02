@@ -29,14 +29,14 @@ keywords:
   - Docker
   - Portainer
   - Docker Compose
-  - Container Management
-  - Docker Network
+  - containerbeheer
+  - Docker-netwerk
   - Portainer Edge Agent
-  - Docker Setup
-  - Docker Containers
-  - Docker Environment
-  - Infrastructure Monitoring
-  - Self-hosted Docker Management
+  - Docker instellen
+  - Docker-containers
+  - Docker-omgeving
+  - infrastructuurmonitoring
+  - zelf gehost Docker-beheer
 
 weight: 4119
 

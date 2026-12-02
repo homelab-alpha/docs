@@ -27,17 +27,17 @@ tags:
   - Network Types
   - Cheat Sheet
 keywords:
-  - Network types overview
-  - Personal Area Network
-  - Home Area Network
-  - Local Area Network
+  - overzicht van netwerktypen
+  - persoonlijk netwerk (PAN)
+  - thuisnetwerk (HAN)
+  - lokaal netwerk (LAN)
   - Campus Area Network
-  - Metropolitan Area Network
-  - Wide Area Network
-  - Storage Area Network
-  - Enterprise Private Network
-  - Virtual Private Network
-  - Global Area Network
+  - stedelijk netwerk (MAN)
+  - wide area network (WAN)
+  - opslagnetwerk (SAN)
+  - bedrijfsnetwerk (EPN)
+  - virtueel privénetwerk (VPN)
+  - wereldwijd netwerk (GAN)
 
 weight: 2705
 

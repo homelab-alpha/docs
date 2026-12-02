@@ -30,12 +30,12 @@ tags:
 keywords:
   - nginx proxy manager
   - docker compose
-  - mariadb container
-  - reverse proxy management
-  - custom docker network
-  - container orchestration
-  - homelab docker
-  - docker networking
+  - MariaDB-container
+  - reverse proxy beheren
+  - eigen Docker-netwerk
+  - containerorkestratie
+  - Docker in de homelab
+  - netwerken in Docker
 
 weight: 4115
 

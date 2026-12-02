@@ -25,10 +25,10 @@ tags:
   - Return Codes
   - Script Debugging
 keywords:
-  - shell script exit codes
-  - return codes in shell scripting
-  - handling errors in shell scripts
-  - script status codes
+  - exitcodes van shellscripts
+  - returncodes in shellscripts
+  - fouten afhandelen in shellscripts
+  - statuscodes van scripts
 
 weight: 10903
 

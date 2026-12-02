@@ -27,11 +27,11 @@ tags:
   - Distance and Time
   - Speed Estimation
 keywords:
-  - speed calculation
-  - walking to cycling speeds
-  - speed estimation chart
-  - time per kilometer
-  - slope impact on speed
+  - snelheid berekenen
+  - van wandel- tot fietssnelheid
+  - tabel met snelheidsschattingen
+  - tijd per kilometer
+  - invloed van hellingen op snelheid
 
 weight: 2101
 

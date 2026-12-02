@@ -24,10 +24,10 @@ tags:
   - Shell Script
   - Library
 keywords:
-  - OpenSSL script
-  - Bash library
-  - Shared functions
-  - Shell scripting
+  - OpenSSL-script
+  - Bash-bibliotheek
+  - gedeelde functies
+  - shellscripting
 
 weight: 9108
 

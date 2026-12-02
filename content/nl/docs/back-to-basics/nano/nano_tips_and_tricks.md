@@ -24,20 +24,20 @@ tags:
   - tips and tricks
 keywords:
   - Nano
-  - text editor
-  - productivity
-  - text editing
-  - Nano features
-  - Nano customization
-  - Nano commands
-  - Nano shortcuts
-  - syntax highlighting
-  - spell checking
-  - clipboard integration
-  - external commands
-  - line wrapping
-  - backup files
-  - smart Home key
+  - teksteditor
+  - productiviteit
+  - tekstbewerking
+  - functies van Nano
+  - Nano aanpassen
+  - Nano-commando's
+  - Nano-sneltoetsen
+  - syntaxismarkering
+  - spellingcontrole
+  - integratie met het klembord
+  - externe commando's
+  - regelafbreking
+  - back-upbestanden
+  - slimme Home-toets
 
 weight: 2603
 

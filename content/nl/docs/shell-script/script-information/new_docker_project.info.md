@@ -27,11 +27,11 @@ tags:
   - DevOps
   - Containerization
 keywords:
-  - Docker project setup
-  - Shell script automation
-  - Docker directory structure
+  - Docker-project opzetten
+  - automatisering met shellscripts
+  - mapstructuur voor Docker
   - DevOps tools
-  - Container configuration
+  - containerconfiguratie
   - Dockerfile
   - Docker Compose
   - Scripting

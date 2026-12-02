@@ -26,13 +26,13 @@ tags:
   - optimization
 keywords:
   - Docker Compose
-  - Docker tips
-  - Docker tricks
-  - container management
-  - container orchestration
-  - Docker best practices
-  - Docker optimization
-  - Docker security
+  - Docker-tips
+  - Docker-trucs
+  - containerbeheer
+  - containerorkestratie
+  - best practices voor Docker
+  - Docker optimaliseren
+  - Docker-beveiliging
 
 weight: 2303
 

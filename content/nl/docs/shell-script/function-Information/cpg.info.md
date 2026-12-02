@@ -31,13 +31,13 @@ tags:
   - Function
 keywords:
   - cpg.info
-  - shell script
-  - file management
-  - copy files
-  - copy directories
-  - recursive copy
-  - bash script
-  - function information
+  - shellscript
+  - bestandsbeheer
+  - bestanden kopiëren
+  - mappen kopiëren
+  - recursief kopiëren
+  - Bash-script
+  - functie-informatie
 
 weight: 10101
 

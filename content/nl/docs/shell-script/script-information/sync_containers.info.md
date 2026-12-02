@@ -27,11 +27,11 @@ tags:
   - System Maintenance
   - Synchronization
 keywords:
-  - docker containers
-  - sync containers
-  - automate docker pull
-  - system information
-  - disk space check
+  - Docker-containers
+  - containers synchroniseren
+  - docker pull automatiseren
+  - systeeminformatie
+  - schijfruimte controleren
 
 weight: 10219
 

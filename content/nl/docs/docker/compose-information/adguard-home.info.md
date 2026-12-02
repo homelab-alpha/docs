@@ -30,12 +30,12 @@ keywords:
   - Docker
   - AdGuard Home
   - Docker Compose
-  - Container Management
-  - Docker Network
-  - Docker Setup
-  - Docker Containers
-  - DNS Filtering
-  - Self-hosted Docker Management
+  - containerbeheer
+  - Docker-netwerk
+  - Docker instellen
+  - Docker-containers
+  - DNS-filtering
+  - zelf gehost Docker-beheer
 
 weight: 4101
 

@@ -27,29 +27,29 @@ tags:
   - collaboration
   - code management
 keywords:
-  - commit message guidelines
-  - commit message categories
-  - new file
-  - modified
-  - add
+  - richtlijnen voor commitberichten
+  - categorieën van commitberichten
+  - nieuw bestand
+  - gewijzigd
+  - toevoegen
   - fix
-  - update
-  - remove
+  - bijwerken
+  - verwijderen
   - refactor
-  - optimize
-  - cleanup
+  - optimaliseren
+  - opschonen
   - fix typo
   - test
-  - docs
-  - style
+  - documentatie
+  - stijl
   - chore
-  - localization
-  - internationalization
-  - accessibility
-  - security
-  - performance testing
-  - infrastructure
-  - dependencies
+  - lokalisatie
+  - internationalisering
+  - toegankelijkheid
+  - beveiliging
+  - prestatietests
+  - infrastructuur
+  - afhankelijkheden
 
 weight: 2402
 

@@ -27,11 +27,11 @@ tags:
   - Automation
   - Certificate Management
 keywords:
-  - ECDSA server certificate
-  - key generation
-  - CSR creation
-  - certificate issuance
-  - verification
+  - ECDSA-servercertificaat
+  - sleutels maken
+  - CSR maken
+  - certificaten uitgeven
+  - controle
 
 weight: 9105
 

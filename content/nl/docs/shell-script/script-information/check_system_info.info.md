@@ -30,18 +30,18 @@ tags:
   - System Administration
   - Scripting
 keywords:
-  - Shell script
-  - System info
-  - System temperature
+  - shellscript
+  - systeeminformatie
+  - systeemtemperatuur
   - Uptime
-  - Hardware details
+  - hardwaregegevens
   - systemctl status
-  - RAM usage
-  - SWAP usage
-  - Disk usage
-  - Disk usage inodes
-  - Reboot events
-  - Shutdown events
+  - RAM-gebruik
+  - swapgebruik
+  - schijfgebruik
+  - schijfgebruik en inodes
+  - herstartgebeurtenissen
+  - afsluitgebeurtenissen
 
 weight: 10203
 

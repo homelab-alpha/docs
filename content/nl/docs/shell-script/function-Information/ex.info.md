@@ -30,16 +30,16 @@ tags:
   - linux
   - unix
 keywords:
-  - shell script
-  - archive extraction
-  - file decompression
+  - shellscript
+  - archieven uitpakken
+  - bestanden uitpakken
   - tar
   - zip
   - gzip
   - bzip2
   - rar
-  - automation tools
-  - command-line utilities
+  - automatiseringstools
+  - opdrachtregeltools
 
 weight: 10104
 

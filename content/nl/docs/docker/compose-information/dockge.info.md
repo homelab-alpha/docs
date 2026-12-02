@@ -30,14 +30,14 @@ keywords:
   - Docker
   - Dockge
   - Docker Compose
-  - Container Management
-  - Docker Network
-  - Dockge Configuration
-  - Docker Setup
-  - Docker Containers
-  - Docker Environment
-  - Infrastructure Monitoring
-  - Self-hosted Docker Management
+  - containerbeheer
+  - Docker-netwerk
+  - Dockge-configuratie
+  - Docker instellen
+  - Docker-containers
+  - Docker-omgeving
+  - infrastructuurmonitoring
+  - zelf gehost Docker-beheer
 
 weight: 4103
 

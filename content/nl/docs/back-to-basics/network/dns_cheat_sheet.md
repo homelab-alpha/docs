@@ -27,16 +27,16 @@ tags:
   - Network Security
   - IT Infrastructure
 keywords:
-  - DNS basics
-  - DNS cheat sheet
+  - basis van DNS
+  - DNS-spiekbriefje
   - DNS resolver
-  - DNS server
-  - DNS records
-  - DNS query types
-  - DNS caching
-  - DNS troubleshooting
+  - DNS-server
+  - DNS-records
+  - DNS-querytypen
+  - DNS-caching
+  - DNS-problemen oplossen
   - DNSSEC
-  - Network best practices
+  - best practices voor netwerken
 
 weight: 2703
 

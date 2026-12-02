@@ -27,17 +27,17 @@ tags:
 keywords:
   - Docker
   - Docker Compose
-  - containerization
-  - development
-  - deployment
-  - container management
+  - containerisatie
+  - ontwikkeling
+  - uitrol
+  - containerbeheer
   - Dockerfile
-  - Docker Compose file
-  - Docker commands
+  - Docker Compose-bestand
+  - Docker-commando's
   - Docker Desktop
-  - Docker resources
-  - Docker documentation
-  - Docker contribution
+  - Docker-bronnen
+  - Docker-documentatie
+  - bijdragen aan Docker
   - Homelab-Alpha
 
 weight: 4901

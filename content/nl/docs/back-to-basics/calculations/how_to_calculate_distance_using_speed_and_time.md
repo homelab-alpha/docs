@@ -27,11 +27,11 @@ tags:
   - How to Calculate Distance
   - Physics Basics
 keywords:
-  - calculate distance
-  - speed and time
-  - unit conversion
-  - distance formula
-  - physics calculations
+  - afstand berekenen
+  - snelheid en tijd
+  - eenheden omrekenen
+  - formule voor afstand
+  - natuurkundige berekeningen
 
 weight: 2102
 

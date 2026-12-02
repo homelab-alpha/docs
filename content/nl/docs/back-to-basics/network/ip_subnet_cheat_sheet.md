@@ -25,10 +25,10 @@ tags:
   - CIDR
   - subnet masks
 keywords:
-  - IP address classes
+  - IP-adresklassen
   - CIDR notation
-  - subnetting calculations
-  - network administration
+  - subnetberekeningen
+  - netwerkbeheer
 
 weight: 2704
 

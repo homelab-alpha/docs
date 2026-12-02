@@ -25,11 +25,11 @@ tags:
   - Git commands
   - Git workflow
 keywords:
-  - Git crash course
-  - Git basics
-  - Git commands
+  - Git-spoedcursus
+  - basis van Git
+  - Git-commando's
   - Git workflow
-  - version control system
+  - versiebeheersysteem
 
 weight: 2403
 

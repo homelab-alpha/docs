@@ -28,12 +28,12 @@ tags:
   - Physics basics
   - Calculations tutorial
 keywords:
-  - Speed formula
-  - Calculate speed
-  - Distance time relation
-  - Convert time to hours
-  - Kilometer per hour calculation
-  - Physics calculations
+  - formule voor snelheid
+  - snelheid berekenen
+  - verband tussen afstand en tijd
+  - tijd omrekenen naar uren
+  - kilometer per uur berekenen
+  - natuurkundige berekeningen
 
 weight: 2104
 

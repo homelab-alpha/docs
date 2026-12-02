@@ -26,14 +26,14 @@ tags:
   - Bash
   - Automation
 keywords:
-  - shell script
-  - URL health check
-  - HTTP check
-  - HTTPS check
-  - web service monitoring
-  - bash scripting
-  - URL availability
-  - monitoring script
+  - shellscript
+  - gezondheidscontrole van een URL
+  - HTTP-controle
+  - HTTPS-controle
+  - webservicemonitoring
+  - Bash-scripting
+  - bereikbaarheid van een URL
+  - monitoringscript
 
 weight: 10105
 

@@ -25,13 +25,13 @@ tags:
   - Calculation Tips
   - Percentage Calculation
 keywords:
-  - percentage calculation
-  - how to calculate percentages
-  - math help
-  - increase by percentage
-  - decrease by percentage
-  - percentage difference
-  - calculator tips
+  - percentage berekenen
+  - percentages berekenen
+  - hulp bij wiskunde
+  - verhogen met een percentage
+  - verlagen met een percentage
+  - procentueel verschil
+  - rekenmachinetips
 
 weight: 2103
 

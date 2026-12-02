@@ -29,12 +29,12 @@ tags:
   - Automation
 keywords:
   - mkdirg
-  - bash script
-  - shell function
-  - directory creation
+  - Bash-script
+  - shellfunctie
+  - mappen maken
   - scripting
-  - automation
-  - metadata verification
+  - automatisering
+  - metadata controleren
 
 weight: 10106
 

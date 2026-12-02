@@ -23,12 +23,12 @@ tags:
   - certificate-authority
   - security
 keywords:
-  - openssl tutorial
-  - openssl setup guide
-  - tls certificate management
-  - tls certificates
-  - self-signed certificates
-  - openssl configuration
+  - OpenSSL-handleiding
+  - handleiding OpenSSL instellen
+  - TLS-certificaatbeheer
+  - TLS-certificaten
+  - zelfondertekende certificaten
+  - OpenSSL-configuratie
 
 weight: 9902
 

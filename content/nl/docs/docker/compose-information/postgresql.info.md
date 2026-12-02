@@ -27,11 +27,10 @@ keywords:
   - Docker
   - PostgreSQL
   - Docker Compose
-  - Container Management
-  - Docker Network
-  - Docker Setup
-  - PostgreSQL
-  - Database
+  - containerbeheer
+  - Docker-netwerk
+  - Docker instellen
+  - database
 
 weight: 4121
 

@@ -25,11 +25,11 @@ tags:
   - Automation
   - Installation
 keywords:
-  - Hugo installation
-  - Shell script
+  - Hugo installeren
+  - shellscript
   - GitHub API
-  - Automated deployment
-  - Error handling
+  - automatische uitrol
+  - foutafhandeling
 
 weight: 10211
 

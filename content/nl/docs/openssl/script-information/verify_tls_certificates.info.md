@@ -30,15 +30,14 @@ tags:
   - Homelab
   - DevOps
 keywords:
-  - TLS verification
-  - TLS verification
-  - OpenSSL script
-  - certificate chain of trust
-  - verify certificates
-  - OpenSSL tutorial
-  - TLS security
+  - TLS-controle
+  - OpenSSL-script
+  - vertrouwensketen van certificaten
+  - certificaten controleren
+  - OpenSSL-handleiding
+  - TLS-beveiliging
   - scripting with OpenSSL
-  - homelab security
+  - homelabbeveiliging
   - DevOps tools
 
 weight: 9117

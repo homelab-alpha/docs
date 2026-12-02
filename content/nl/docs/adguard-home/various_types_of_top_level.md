@@ -23,12 +23,12 @@ tags:
   - domain registration
   - internet infrastructure
 keywords:
-  - country code TLDs
-  - generic TLDs
-  - restricted TLDs
-  - infrastructure TLDs
-  - sponsored TLDs
-  - test TLDs
+  - landcode-TLD's
+  - generieke TLD's
+  - beperkte TLD's
+  - infrastructuur-TLD's
+  - gesponsorde TLD's
+  - test-TLD's
 
 weight: 1004
 

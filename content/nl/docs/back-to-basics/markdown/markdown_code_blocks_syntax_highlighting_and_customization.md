@@ -25,8 +25,8 @@ tags:
   - Chroma
 keywords:
   - Markdown
-  - Code Blocks
-  - Syntax Highlighting
+  - codeblokken
+  - syntaxismarkering
   - Chroma
 
 weight: 2501

@@ -21,11 +21,11 @@ series:
 tags:
   - troubleshooting
 keywords:
-  - problem solving
-  - troubleshooting guide
-  - technical support
-  - troubleshooting tips
-  - troubleshooting techniques
+  - problemen oplossen
+  - handleiding probleemoplossing
+  - technische ondersteuning
+  - tips voor probleemoplossing
+  - technieken voor probleemoplossing
 
 weight: 6002
 

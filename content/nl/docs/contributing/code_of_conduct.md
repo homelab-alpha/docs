@@ -23,19 +23,19 @@ tags:
   - contributor covenant
   - community guidelines
 keywords:
-  - code of conduct
+  - gedragscode
   - contributor covenant
-  - community guidelines
-  - inclusive community
-  - harassment-free environment
-  - behavior standards
-  - enforcement guidelines
-  - corrective actions
-  - community leadership
-  - reporting procedure
-  - enforcement responsibilities
-  - unacceptable behavior
-  - consequences
+  - communityrichtlijnen
+  - inclusieve community
+  - omgeving zonder intimidatie
+  - gedragsnormen
+  - richtlijnen voor handhaving
+  - corrigerende maatregelen
+  - communityleiding
+  - meldprocedure
+  - verantwoordelijkheden voor handhaving
+  - onacceptabel gedrag
+  - gevolgen
   - contributor covenant version 2.1
 
 weight: 3001

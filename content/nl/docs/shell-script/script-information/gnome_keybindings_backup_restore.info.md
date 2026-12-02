@@ -30,13 +30,13 @@ tags:
   - Linux
   - shell script
 keywords:
-  - GNOME keybindings
-  - keybinding backup
-  - keybinding restore
-  - Linux customization
-  - GNOME configuration
+  - GNOME-sneltoetsen
+  - back-up van sneltoetsen
+  - sneltoetsen terugzetten
+  - Linux aanpassen
+  - GNOME-configuratie
   - dconf
-  - shell scripting
+  - shellscripting
 
 weight: 10207
 

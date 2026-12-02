@@ -31,15 +31,15 @@ keywords:
   - Docker
   - Xen Orchestra
   - Docker Compose
-  - Container Management
-  - Docker Network
-  - Xen Orchestra Configuration
-  - Docker Setup
-  - Docker Containers
-  - Docker Environment
-  - Xen Orchestra Service
-  - XCP-ng Management
-  - XenServer Management
+  - containerbeheer
+  - Docker-netwerk
+  - Xen Orchestra-configuratie
+  - Docker instellen
+  - Docker-containers
+  - Docker-omgeving
+  - Xen Orchestra-service
+  - XCP-ng-beheer
+  - XenServer-beheer
 
 weight: 4128
 

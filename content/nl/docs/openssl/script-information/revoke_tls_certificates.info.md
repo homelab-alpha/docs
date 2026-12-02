@@ -26,11 +26,11 @@ tags:
   - certificate management
   - exit codes
 keywords:
-  - revoke certificate
-  - certificate revocation list
+  - certificaat intrekken
+  - certificaatintrekkingslijst
   - openssl ca revoke
   - openssl ca gencrl
-  - homelab certificates
+  - homelabcertificaten
 
 weight: 9110
 

@@ -33,13 +33,13 @@ tags:
 keywords:
   - haproxy
   - docker-compose
-  - load balancing
-  - tcp load balancer
-  - http load balancer
-  - container network
-  - ssl certificates
-  - docker volumes
-  - high availability
+  - loadbalancing
+  - TCP-loadbalancer
+  - HTTP-loadbalancer
+  - containernetwerk
+  - SSL-certificaten
+  - Docker-volumes
+  - hoge beschikbaarheid
   - devops
 
 weight: 4106

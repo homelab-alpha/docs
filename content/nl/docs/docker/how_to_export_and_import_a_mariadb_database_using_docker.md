@@ -28,11 +28,11 @@ tags:
   - migration
   - sql-transfer
 keywords:
-  - mariadb database export docker
-  - import mariadb docker container
-  - migrate mariadb database docker
-  - backup and restore mariadb docker
-  - transfer sql database between servers
+  - MariaDB-database exporteren in Docker
+  - MariaDB importeren in een Docker-container
+  - MariaDB-database migreren in Docker
+  - MariaDB in Docker back-uppen en terugzetten
+  - SQL-database overzetten tussen servers
 
 weight: 4903
 

@@ -29,11 +29,11 @@ keywords:
   - Docker
   - MariaDB
   - Docker Compose
-  - Container Management
-  - Docker Network
-  - Docker Database
-  - Infrastructure Monitoring
-  - Self-hosted Docker Management
+  - containerbeheer
+  - Docker-netwerk
+  - database in Docker
+  - infrastructuurmonitoring
+  - zelf gehost Docker-beheer
 
 weight: 4111
 

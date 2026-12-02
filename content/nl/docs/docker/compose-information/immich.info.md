@@ -33,15 +33,15 @@ tags:
   - Privacy
 keywords:
   - immich docker compose
-  - self-hosted photo manager
-  - video management solution
+  - zelf gehoste fotobeheerder
+  - oplossing voor videobeheer
   - docker postgres redis immich
   - immich machine learning
-  - homelab photo server
-  - media automation docker
-  - immich privacy control
-  - docker compose example
-  - immich deployment
+  - fotoserver in de homelab
+  - media-automatisering in Docker
+  - privacy in Immich
+  - voorbeeld met Docker Compose
+  - Immich uitrollen
 
 weight: 4108
 

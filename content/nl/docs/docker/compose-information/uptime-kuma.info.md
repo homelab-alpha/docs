@@ -31,12 +31,12 @@ keywords:
   - Uptime Kuma
   - MariaDB
   - Docker Compose
-  - Container Management
-  - Docker Network
-  - Docker Setup
-  - Docker Containers
-  - Docker Environment
-  - Self-hosted Monitoring
+  - containerbeheer
+  - Docker-netwerk
+  - Docker instellen
+  - Docker-containers
+  - Docker-omgeving
+  - zelf gehoste monitoring
 
 weight: 4126
 

@@ -24,10 +24,10 @@ tags:
   - root certificate
   - security
 keywords:
-  - trusted root certificate
-  - key generation
-  - certificate creation
-  - format conversion
+  - vertrouwd rootcertificaat
+  - sleutels maken
+  - certificaten maken
+  - formaat omzetten
 
 weight: 9116
 

@@ -31,13 +31,13 @@ tags:
   - Network Interface
 keywords:
   - dns_check.info
-  - shell script
-  - network diagnostics
-  - DNS server
-  - network connectivity
-  - troubleshooting
-  - ping test
-  - network interface
+  - shellscript
+  - netwerkdiagnose
+  - DNS-server
+  - netwerkverbinding
+  - probleemoplossing
+  - pingtest
+  - netwerkinterface
 
 weight: 10102
 

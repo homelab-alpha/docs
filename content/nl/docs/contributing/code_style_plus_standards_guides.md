@@ -28,19 +28,19 @@ tags:
   - maintainability
   - project development
 keywords:
-  - coding standards
-  - code style
-  - programming conventions
+  - codeerstandaarden
+  - codestijl
+  - programmeerconventies
   - best practices
-  - consistency
-  - readability
-  - maintainability
-  - project development
-  - style guides
-  - standards guides
-  - coding guidelines
-  - development conventions
-  - software engineering practices
+  - consistentie
+  - leesbaarheid
+  - onderhoudbaarheid
+  - projectontwikkeling
+  - stijlgidsen
+  - standaardgidsen
+  - codeerrichtlijnen
+  - ontwikkelconventies
+  - werkwijzen voor softwareontwikkeling
 
 weight: 3002
 

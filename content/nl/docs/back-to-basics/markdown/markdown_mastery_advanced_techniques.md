@@ -30,16 +30,15 @@ tags:
   - heading lists
 keywords:
   - Markdown
-  - custom Markdown
-  - Markdown examples
-  - notifications
-  - alerts
-  - image sizes
-  - heading lists
-  - Markdown notifications
-  - Markdown alerts
-  - Markdown image sizes
-  - Markdown heading lists
+  - aangepaste Markdown
+  - Markdown-voorbeelden
+  - meldingen
+  - afbeeldingsgroottes
+  - koppen in lijsten
+  - meldingen in Markdown
+  - Markdown-meldingen
+  - afbeeldingsgrootte in Markdown
+  - koppen in lijsten in Markdown
 
 weight: 2502
 

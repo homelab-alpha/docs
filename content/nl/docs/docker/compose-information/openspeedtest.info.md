@@ -29,14 +29,14 @@ keywords:
   - Docker
   - OpenSpeedTest
   - Docker Compose
-  - Container Management
-  - Docker Network
-  - OpenSpeedTest Configuration
-  - Docker Setup
-  - Docker Containers
-  - Docker Environment
-  - Network Speed Test
-  - Infrastructure Monitoring
+  - containerbeheer
+  - Docker-netwerk
+  - OpenSpeedTest-configuratie
+  - Docker instellen
+  - Docker-containers
+  - Docker-omgeving
+  - netwerksnelheidstest
+  - infrastructuurmonitoring
 
 weight: 4116
 

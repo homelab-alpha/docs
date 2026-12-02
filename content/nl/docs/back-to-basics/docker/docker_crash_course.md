@@ -28,15 +28,15 @@ tags:
   - virtualization
   - deployment
 keywords:
-  - Docker basics
-  - containerization
-  - Docker commands
-  - Docker images
+  - basis van Docker
+  - containerisatie
+  - Docker-commando's
+  - Docker-images
   - Docker Desktop
   - Docker CLI
   - Docker Compose
-  - Dockerizing applications
-  - Docker Hub registry
+  - applicaties in Docker draaien
+  - Docker Hub-registry
 
 weight: 2202
 

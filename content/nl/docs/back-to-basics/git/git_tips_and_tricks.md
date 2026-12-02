@@ -24,12 +24,12 @@ tags:
   - Development
   - Workflow
 keywords:
-  - Git tips
-  - Git tricks
-  - Version control tips
-  - Development workflow
-  - Git commands
-  - Advanced Git techniques
+  - Git-tips
+  - Git-trucs
+  - tips voor versiebeheer
+  - ontwikkelworkflow
+  - Git-commando's
+  - geavanceerde Git-technieken
 
 weight: 2404
 

@@ -25,10 +25,10 @@ tags:
   - study methods
   - active learning
 keywords:
-  - SQ3R Reading Method
-  - reading comprehension
-  - effective reading strategies
-  - study techniques
+  - SQ3R-leesmethode
+  - begrijpend lezen
+  - effectieve leesstrategieën
+  - studietechnieken
 
 weight: 2902
 

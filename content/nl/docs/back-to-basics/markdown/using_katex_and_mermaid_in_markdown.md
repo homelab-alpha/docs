@@ -28,13 +28,13 @@ keywords:
   - KaTeX
   - Mermaid
   - LaTeX
-  - mathematical expressions
-  - diagrams
-  - KaTeX examples
-  - Mermaid examples
-  - LaTeX examples
-  - mathematical expressions examples
-  - Markdown diagrams
+  - wiskundige formules
+  - diagrammen
+  - KaTeX-voorbeelden
+  - Mermaid-voorbeelden
+  - LaTeX-voorbeelden
+  - voorbeelden van wiskundige formules
+  - diagrammen in Markdown
 
 weight: 2505
 

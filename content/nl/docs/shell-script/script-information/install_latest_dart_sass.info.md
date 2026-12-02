@@ -27,11 +27,11 @@ tags:
   - Automation
   - Installation
 keywords:
-  - Dart Sass installation
-  - Shell script
+  - Dart Sass installeren
+  - shellscript
   - GitHub API
-  - Automated deployment
-  - Error handling
+  - automatische uitrol
+  - foutafhandeling
 
 weight: 10209
 

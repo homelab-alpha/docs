@@ -28,16 +28,16 @@ tags:
   - IT Essentials
   - Network Administration
 keywords:
-  - DHCP guide
-  - IP address management
-  - network configuration
-  - DHCP server setup
-  - troubleshooting DHCP
-  - DHCP message types
-  - DHCP options
+  - DHCP-handleiding
+  - IP-adresbeheer
+  - netwerkconfiguratie
+  - DHCP-server instellen
+  - DHCP-problemen oplossen
+  - DHCP-berichttypen
+  - DHCP-opties
   - DHCP relay
   - DHCP failover
-  - Linux DHCP configuration
+  - DHCP-configuratie op Linux
 
 weight: 2702
 

@@ -22,13 +22,13 @@ tags:
   - AdGuard Home
 keywords:
   - AdGuard Home
-  - ad blocker
-  - privacy protection
-  - internet security
-  - DNS filtering
-  - network protection
-  - home network
-  - overview
+  - advertentieblokker
+  - privacybescherming
+  - internetbeveiliging
+  - DNS-filtering
+  - netwerkbescherming
+  - thuisnetwerk
+  - overzicht
 
 weight: 1001
 

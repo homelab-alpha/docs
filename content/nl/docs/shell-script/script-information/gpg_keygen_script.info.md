@@ -26,13 +26,13 @@ tags:
   - Shell Script
   - Homelab
 keywords:
-  - GPG key pair
-  - shell script
-  - secure communication
-  - script logging
-  - verbose mode
-  - software check
-  - GPG directory
+  - GPG-sleutelpaar
+  - shellscript
+  - veilige communicatie
+  - logging in scripts
+  - uitgebreide modus
+  - softwarecontrole
+  - GPG-map
 
 weight: 10208
 

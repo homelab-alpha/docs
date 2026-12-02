@@ -21,11 +21,11 @@ tags:
   - copyright
   - legal
 keywords:
-  - licensing terms
-  - copyright terms
-  - intellectual property rights
+  - licentievoorwaarden
+  - auteursrechtvoorwaarden
+  - intellectuele-eigendomsrechten
   - Creative Commons
-  - non-commercial use
+  - niet-commercieel gebruik
 
 weight: 900000103
 

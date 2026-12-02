@@ -25,11 +25,11 @@ tags:
   - backward compatibility
   - TLS
 keywords:
-  - migrate ssl to tls
-  - OpenSSL directory migration
-  - symbolic link
-  - backward compatibility
-  - homelab certificates
+  - van ssl naar tls migreren
+  - OpenSSL-map migreren
+  - symbolische link
+  - achterwaartse compatibiliteit
+  - homelabcertificaten
 
 weight: 9113
 

@@ -21,10 +21,10 @@ tags:
   - kairos configuration
   - card options
 keywords:
-  - Kairos configuration
-  - Kairos options
-  - Home Assistant card configuration
-  - visual editor
+  - Kairos-configuratie
+  - Kairos-opties
+  - kaartconfiguratie in Home Assistant
+  - visuele editor
   - heatmap
   - kiosk mode
 

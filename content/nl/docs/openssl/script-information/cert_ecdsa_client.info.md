@@ -30,16 +30,16 @@ tags:
   - Certificate Issuance
   - Certificate Verification
 keywords:
-  - ECDSA client certificate generation
-  - OpenSSL scripting
-  - Automated certificate creation
-  - CSR generation script
-  - Certificate chain verification
-  - SSL/TLS certificates
-  - Security automation
-  - PEM to CRT conversion
-  - Key management
-  - Digital certificate script
+  - ECDSA-clientcertificaat maken
+  - scripts met OpenSSL
+  - certificaten automatisch maken
+  - script om een CSR te maken
+  - certificaatketen controleren
+  - SSL/TLS-certificaten
+  - beveiligingsautomatisering
+  - PEM omzetten naar CRT
+  - sleutelbeheer
+  - script voor digitale certificaten
 
 weight: 9103
 

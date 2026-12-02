@@ -27,18 +27,18 @@ tags:
   - customization
 keywords:
   - Vim
-  - text editor
-  - productivity
-  - text editing
-  - Vim macros
-  - Vim registers
-  - Vim marks
-  - Vim folding
-  - Vim plugins
+  - teksteditor
+  - productiviteit
+  - tekstbewerking
+  - Vim-macro's
+  - Vim-registers
+  - markeringen in Vim
+  - inklappen in Vim
+  - Vim-plug-ins
   - Vimscript
-  - Vim sessions
-  - remote editing
-  - version control integration
+  - Vim-sessies
+  - op afstand bewerken
+  - integratie met versiebeheer
 
 weight: 2801
 

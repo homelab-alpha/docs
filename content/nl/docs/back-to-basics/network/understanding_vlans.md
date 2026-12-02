@@ -27,12 +27,12 @@ tags:
   - Network Management
 keywords:
   - VLAN
-  - Virtual Local Area Network
-  - Network Segmentation
-  - Network Security
-  - VLAN Tagging
-  - Network Performance
-  - Networking Guide
+  - virtueel lokaal netwerk (VLAN)
+  - netwerksegmentatie
+  - netwerkbeveiliging
+  - VLAN-tagging
+  - netwerkprestaties
+  - netwerkhandleiding
 
 weight: 2706
 

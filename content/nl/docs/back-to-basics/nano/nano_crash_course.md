@@ -26,17 +26,17 @@ tags:
   - commands
 keywords:
   - Nano
-  - text editor
-  - crash course
-  - basic navigation
-  - editing
-  - saving
-  - Nano commands
-  - Nano shortcuts
-  - Nano customization
-  - text editing basics
-  - Nano features
-  - Nano tutorial
+  - teksteditor
+  - spoedcursus
+  - basisnavigatie
+  - bewerken
+  - opslaan
+  - Nano-commando's
+  - Nano-sneltoetsen
+  - Nano aanpassen
+  - basis van tekstbewerking
+  - functies van Nano
+  - Nano-handleiding
 
 weight: 2602
 

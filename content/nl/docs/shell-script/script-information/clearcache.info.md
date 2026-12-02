@@ -26,11 +26,11 @@ tags:
   - Performance Optimization
   - Memory Management
 keywords:
-  - clear cache
-  - Linux shell script
-  - memory optimization
-  - system performance
-  - filesystem caches
+  - cache wissen
+  - Linux-shellscript
+  - geheugenoptimalisatie
+  - systeemprestaties
+  - bestandssysteemcaches
   - slab objects
   - dentries
   - inodes

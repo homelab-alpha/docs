@@ -28,19 +28,19 @@ tags:
   - regex search and replace
 keywords:
   - Nano
-  - text editor
-  - advanced guide
-  - buffer editing
-  - syntax highlighting
-  - regex search and replace
-  - Nano features
-  - Nano commands
-  - Nano shortcuts
-  - Nano customization
-  - advanced text editing
-  - Nano syntax highlighting
-  - Nano regex
-  - Nano window splitting
+  - teksteditor
+  - uitgebreide handleiding
+  - buffers bewerken
+  - syntaxismarkering
+  - zoeken en vervangen met regex
+  - functies van Nano
+  - Nano-commando's
+  - Nano-sneltoetsen
+  - Nano aanpassen
+  - geavanceerd tekstbewerken
+  - syntaxismarkering in Nano
+  - reguliere expressies in Nano
+  - vensters splitsen in Nano
 
 weight: 2601
 

@@ -25,10 +25,10 @@ tags:
   - Security
 keywords:
   - Root CA
-  - Certificate Authority
-  - Key Generation
-  - CSR Creation
-  - Certificate Issuance
+  - certificaatautoriteit
+  - sleutels maken
+  - CSR maken
+  - certificaten uitgeven
 
 weight: 9111
 

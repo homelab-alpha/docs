@@ -26,13 +26,13 @@ tags:
   - Security
   - Automation
 keywords:
-  - TLS setup
-  - OpenSSL script
-  - Certificate management
+  - TLS instellen
+  - OpenSSL-script
+  - certificaatbeheer
   - Root CA
-  - TSA configuration
-  - Security automation
-  - OpenSSL configuration
+  - TSA-configuratie
+  - beveiligingsautomatisering
+  - OpenSSL-configuratie
 
 weight: 9114
 

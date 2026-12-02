@@ -24,10 +24,10 @@ tags:
   - learning
   - strategies
 keywords:
-  - effective note-taking
-  - learning techniques
-  - productivity tips
-  - note-taking strategies
+  - effectief aantekeningen maken
+  - leertechnieken
+  - productiviteitstips
+  - strategieën voor aantekeningen
 
 weight: 2901
 

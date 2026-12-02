@@ -28,14 +28,14 @@ tags:
   - Security
 keywords:
   - SSH keygen
-  - shell script
-  - SSH automation
-  - ed25519 key
-  - RSA key
-  - SSH key conversion
-  - SSH directory
-  - secure communication
-  - script logging
+  - shellscript
+  - SSH-automatisering
+  - ed25519-sleutel
+  - RSA-sleutel
+  - SSH-sleutels omzetten
+  - SSH-map
+  - veilige communicatie
+  - logging in scripts
 
 weight: 10217
 

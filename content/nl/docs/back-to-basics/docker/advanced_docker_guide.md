@@ -36,20 +36,20 @@ tags:
   - monitoring
   - logging
 keywords:
-  - advanced Docker concepts
-  - Docker networking
-  - Docker volumes
-  - Docker Swarm orchestration
-  - Docker security practices
-  - Dockerfile best practices
-  - private Docker registry
-  - service discovery
+  - geavanceerde Docker-concepten
+  - netwerken in Docker
+  - Docker-volumes
+  - orkestratie met Docker Swarm
+  - beveiligingspraktijken voor Docker
+  - best practices voor Dockerfiles
+  - privé-Docker-registry
+  - servicedetectie
   - CI/CD with Docker
-  - Kubernetes orchestration
-  - microservices architecture
-  - Infrastructure as Code with Docker
-  - Docker monitoring
-  - Docker logging
+  - orkestratie met Kubernetes
+  - microservicesarchitectuur
+  - infrastructuur als code met Docker
+  - Docker-monitoring
+  - logging in Docker
 
 weight: 2201
 

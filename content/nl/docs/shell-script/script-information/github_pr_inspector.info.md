@@ -32,12 +32,12 @@ tags:
   - Script
 keywords:
   - GitHub Pull Request
-  - PR Changes
+  - wijzigingen in een PR
   - GitHub PR Inspector
-  - Patch and Diff
-  - Terminal Script
-  - Shell Scripting
-  - Interactive Script
+  - patch en diff
+  - terminalscript
+  - shellscripting
+  - interactief script
 
 weight: 10206
 

@@ -28,11 +28,11 @@ tags:
   - Network Infrastructure
   - Homelab Setup
 keywords:
-  - 2-tier network design
-  - UniFi network infrastructure
-  - Core-Distribution layer
-  - Access layer design
-  - Ubiquiti UniFi equipment
+  - netwerkontwerp in twee lagen
+  - UniFi-netwerkinfrastructuur
+  - core- en distributielaag
+  - ontwerp van de accesslaag
+  - apparatuur van Ubiquiti UniFi
 
 weight: 2701
 
