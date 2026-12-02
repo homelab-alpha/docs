@@ -2,12 +2,10 @@
 title: "Copy and Change Directory in One Step (cpg.sh)"
 linkTitle: "cpg.info"
 description:
-  "The cpg.info script, provides a versatile function 'cpg' designed for copying
-  files or directories from a source to a destination, encompassing single files
-  and directories, including recursive copying. Discover its detailed
-  functionality and how it streamlines file management tasks."
+  "The cpg shell function copies a file or directory, recursively if needed, and
+  changes into the copy when it is a directory."
 url: "shell-script/function-info/cpg"
-lastmod: "2026-12-01T14:58:35+01:00"
+lastmod: "2026-12-02T12:09:56+00:00"
 aliases: ""
 icon: "code"
 

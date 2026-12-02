@@ -2,11 +2,10 @@
 title: "Check Raspberry Pi Throttling (check_pi_throttling.sh)"
 linkTitle: "check_pi_throttling.info"
 description:
-  "Monitor the throttling status of your Raspberry Pi with this shell script,
-  which checks for undervolting, frequency capping, and temperature limits using
-  the `vcgencmd` tool."
+  "A shell script that checks a Raspberry Pi for throttling with vcgencmd:
+  undervoltage, frequency capping, and temperature limits."
 url: "shell-script/script-info/check-pi-throttling"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:57+00:00"
 aliases: ""
 icon: "code"
 

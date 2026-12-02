@@ -2,12 +2,10 @@
 title: "Uptime Kuma met MariaDB in Docker Compose"
 linkTitle: "uptime-kuma.info"
 description:
-  "Rol een instantie van Uptime Kuma uit met een MariaDB-database, om de
-  beschikbaarheid van websites te bewaken en meldingen te sturen. Met het eigen
-  Docker-netwerk, de databaseservice, de service Uptime Kuma en de omgevings- en
-  configuratiebestanden van MariaDB."
+  "Rol Uptime Kuma uit met MariaDB in Docker Compose om websites te bewaken en
+  meldingen te sturen: netwerk, services en configuratiebestanden."
 url: "docker/compose-info/uptime-kuma"
-lastmod: "2026-12-01T15:37:02+01:00"
+lastmod: "2026-12-02T12:09:59+00:00"
 aliases: ""
 icon: "code"
 

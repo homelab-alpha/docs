@@ -1,11 +1,10 @@
 ---
 title: "Understanding Star Rating Scales"
 description:
-  "A concise guide to understanding common rating scales, from 3-star to 10-star
-  systems. Learn the meaning behind each rating, including associated emojis, to
-  better interpret and apply evaluations."
+  "Common rating scales from 3 to 10 stars, with the meaning and emoji of each
+  rating, to read and give reviews the same way."
 url: "back-to-basics/understanding-star-rating-scales"
-lastmod: "2026-11-25T16:29:56+01:00"
+lastmod: "2026-12-02T12:09:55+00:00"
 aliases: ""
 icon: "description"
 

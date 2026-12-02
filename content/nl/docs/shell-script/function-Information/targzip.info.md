@@ -2,11 +2,10 @@
 title: "Een gecontroleerd tar.gz-archief maken (targzip.sh)"
 linkTitle: "targzip.info"
 description:
-  "Automatiseer het maken en comprimeren van tar-archieven met `targzip.sh`. Dit
-  script maakt een tar-archief van een opgegeven map of bestand, comprimeert het
-  met gzip en controleert het gecomprimeerde bestand, betrouwbaar en efficiënt."
+  "De shellfunctie targzip.sh maakt een tar-archief van een bestand of map,
+  comprimeert het met gzip en controleert het resultaat."
 url: "shell-script/functie-info/targzip"
-lastmod: "2026-12-01T14:58:35+01:00"
+lastmod: "2026-12-02T12:09:59+00:00"
 aliases:
   - "/shell-script/function-info/targzip/"
 icon: "code"

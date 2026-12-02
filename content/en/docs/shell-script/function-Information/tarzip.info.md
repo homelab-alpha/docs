@@ -2,13 +2,10 @@
 title: "Create a Password-Protected Zip Archive (tarzip.sh)"
 linkTitle: "tarzip.info"
 description:
-  "A comprehensive shell script for creating and verifying compressed archives
-  (.zip) of specified directories. The `tarzip.sh` script, combines `tar` and
-  `zip` commands to ensure robust archiving and compression with added
-  verification steps. Ideal for system administrators and users needing
-  efficient backup solutions."
+  "The tarzip.sh shell function combines tar and zip to create a
+  password-protected .zip archive of a directory, and verifies it."
 url: "shell-script/function-info/tarzip"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:57+00:00"
 aliases: ""
 icon: "code"
 

@@ -1,11 +1,10 @@
 ---
 title: "Master Markdown: Your Ultimate Guide"
 description:
-  "Are you ready to elevate your Markdown game? Dive into this comprehensive
-  crash course designed to supercharge your Markdown skills and unleash your
-  document formatting potential!"
+  "A Markdown crash course: headings, emphasis, lists, links, images, code,
+  tables, and more, with the syntax and the rendered output side by side."
 url: "back-to-basics/markdown/crash-course"
-lastmod: "2026-12-01T11:50:39+01:00"
+lastmod: "2026-12-02T12:09:55+00:00"
 aliases: ""
 icon: "description"
 

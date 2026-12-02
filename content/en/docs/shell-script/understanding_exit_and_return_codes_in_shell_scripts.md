@@ -1,11 +1,10 @@
 ---
 title: "Understanding Exit and Return Codes in Shell Scripts"
 description:
-  "A comprehensive guide to exit and return codes in shell scripts. Learn what
-  these codes mean, their common values, and how to use them effectively in your
-  scripts."
+  "Exit and return codes in shell scripts: what they mean, the common values,
+  and how to use them to handle errors."
 url: "shell-script/understanding-exit-and-return-codes-in-shell-scripts"
-lastmod: "2026-11-25T16:29:56+01:00"
+lastmod: "2026-12-02T12:09:57+00:00"
 aliases: ""
 icon: "overview"
 

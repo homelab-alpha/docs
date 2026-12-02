@@ -2,12 +2,10 @@
 title: "AdGuard Home met Docker Compose"
 linkTitle: "adguard-home.info"
 description:
-  "Rol AdGuard Home uit met Docker Compose, software die op het hele netwerk
-  advertenties en tracking blokkeert. Deze gids behandelt eigen
-  netwerkinstellingen, de configuratie van de service en beveiligingsmaatregelen
-  voor een efficiënte werking."
+  "Rol AdGuard Home uit met Docker Compose, voor het blokkeren van advertenties
+  en trackers in je netwerk: netwerk, configuratie en beveiliging."
 url: "docker/compose-info/adguard-home"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:58+00:00"
 aliases: ""
 icon: "code"
 

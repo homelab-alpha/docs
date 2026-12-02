@@ -2,11 +2,10 @@
 title: "Jellyfin met Docker Compose"
 linkTitle: "jellyfin.info"
 description:
-  "Rol de mediaserver Jellyfin uit. Met uitgebreide instructies om een eigen
-  Docker-netwerk en de service Jellyfin in te stellen, voor een soepel en veilig
-  beheer en streamen van media."
+  "Rol de mediaserver Jellyfin uit met Docker Compose: een eigen Docker-netwerk
+  en de service Jellyfin, om media te beheren en te streamen."
 url: "docker/compose-info/jellyfin"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:58+00:00"
 aliases: ""
 icon: "code"
 

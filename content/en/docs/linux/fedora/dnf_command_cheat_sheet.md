@@ -1,11 +1,10 @@
 ---
 title: "DNF Command Cheat Sheet"
 description:
-  "Master DNF, the powerful package manager used in Fedora and other RPM-based
-  distributions, with this comprehensive cheat sheet. Learn essential commands
-  for package management, repository handling, system upgrades, and more."
+  "A DNF cheat sheet for Fedora and other RPM-based distributions: commands for
+  packages, repositories, system upgrades, and more."
 url: "linux/fedora/dnf-cheat-sheet"
-lastmod: "2026-11-25T16:29:56+01:00"
+lastmod: "2026-12-02T12:09:56+00:00"
 aliases: ""
 icon: "terminal"
 

@@ -2,11 +2,10 @@
 title: "Throttling van je Raspberry Pi controleren (check_pi_throttling.sh)"
 linkTitle: "check_pi_throttling.info"
 description:
-  "Bewaak met dit shellscript of je Raspberry Pi wordt afgeknepen. Het
-  controleert met het hulpmiddel `vcgencmd` op te lage spanning, een begrensde
-  frequentie en temperatuurgrenzen."
+  "Een shellscript dat met vcgencmd controleert of je Raspberry Pi wordt
+  afgeknepen: te lage spanning, begrensde frequentie en temperatuurgrenzen."
 url: "shell-script/script-info/check-pi-throttling"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:59+00:00"
 aliases: ""
 icon: "code"
 

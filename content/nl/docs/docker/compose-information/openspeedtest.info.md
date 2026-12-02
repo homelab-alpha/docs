@@ -2,11 +2,10 @@
 title: "OpenSpeedTest met Docker Compose"
 linkTitle: "openspeedtest.info"
 description:
-  "Rol OpenSpeedTest uit, een server om de netwerksnelheid te testen. Met eigen
-  Docker-netwerkinstellingen, de configuratie van de service en
-  beveiligingsmaatregelen voor een betrouwbare en veilige werking."
+  "Rol OpenSpeedTest uit, een server om de netwerksnelheid te testen, met Docker
+  Compose: netwerk, configuratie en beveiliging."
 url: "docker/compose-info/openspeedtest"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:58+00:00"
 aliases: ""
 icon: "code"
 

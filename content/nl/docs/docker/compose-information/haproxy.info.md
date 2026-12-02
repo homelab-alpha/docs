@@ -2,12 +2,10 @@
 title: "HAProxy met Docker Compose"
 linkTitle: "haproxy.info"
 description:
-  "Rol HAProxy uit met Docker Compose, een snelle load balancer voor TCP/HTTP.
-  Deze gids behandelt een eigen netwerk, de configuratie van de service, het
-  koppelen van volumes voor SSL-certificaten en aanbevolen
-  beveiligingswerkwijzen voor betrouwbare en efficiënte load balancing."
+  "Rol HAProxy uit, een load balancer voor TCP/HTTP, met Docker Compose:
+  netwerk, configuratie, volumes voor SSL-certificaten en beveiliging."
 url: "docker/compose-info/haproxy"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:58+00:00"
 aliases: ""
 icon: "code"
 

@@ -4,12 +4,10 @@ title:
   (install_latest_jetbrains_mono.sh)"
 linkTitle: "install_latest_jetbrains_mono.info"
 description:
-  "Automatiseer de installatie van het nieuwste lettertype JetBrains Mono. Dit
-  script haalt de nieuwste release op van GitHub, downloadt die, installeert die
-  voor het hele systeem en ruimt op. Uitgebreide foutafhandeling zorgt voor een
-  betrouwbare uitvoering."
+  "Een script dat het nieuwste lettertype JetBrains Mono van GitHub voor het
+  hele systeem installeert en opruimt, met foutafhandeling."
 url: "shell-script/script-info/install-latest-jetbrains-mono"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:10:00+00:00"
 aliases: ""
 icon: "code"
 

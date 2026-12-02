@@ -2,13 +2,10 @@
 title: "Move and Change Directory in One Step (mvg.sh)"
 linkTitle: "mvg.info"
 description:
-  "This documentation provides an in-depth explanation of the `mvg.sh` script,
-  authored by Homelab-Alpha. The script is designed to move a file or directory
-  to a specified destination and then change the working directory to the new
-  location. It includes validation checks for the source and destination and can
-  add metadata to itself if it's missing."
+  "The mvg shell function moves a file or directory and changes into the
+  destination, after checking the source and the destination."
 url: "shell-script/function-info/mvg"
-lastmod: "2026-12-01T14:58:35+01:00"
+lastmod: "2026-12-02T12:09:56+00:00"
 aliases: ""
 icon: "code"
 

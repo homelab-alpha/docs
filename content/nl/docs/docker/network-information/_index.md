@@ -1,11 +1,10 @@
 ---
 title: "Netwerkinformatie"
 description:
-  "Docker-netwerkinformatie geeft een gedetailleerd inzicht in Docker
-  Compose-opstellingen, met snel toegang tot configuratie en status voor beter
-  containerbeheer en meer zicht op het netwerk."
+  "Docker-netwerken voor de stacks in je homelab: kies een netwerkstuurprogramma
+  en zet bridge-, IPvlan- en Macvlan-netwerken op in Compose of met de CLI."
 url: "docker/netwerk-info"
-lastmod: "2026-12-02T10:47:19+00:00"
+lastmod: "2026-12-02T12:09:59+00:00"
 aliases:
   - "/docker/network-info/"
 icon: "foundation"

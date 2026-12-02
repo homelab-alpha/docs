@@ -1,11 +1,10 @@
 ---
 title: "De belangrijkste Linux-commando's"
 description:
-  "Benut de kracht van Linux met deze uitgebreide handleiding over de
-  belangrijkste commando's. Navigeer door mappen, beheer bestanden en regel
-  systeembeheer moeiteloos. Geschikt voor beginners en ervaren gebruikers."
+  "De belangrijkste Linux-commando's om door mappen te navigeren, bestanden te
+  beheren en het systeem te beheren, voor beginners en gevorderden."
 url: "linux/linux-commandos"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-02T12:09:59+00:00"
 aliases:
   - "/linux/linux-commands/"
 icon: "terminal"

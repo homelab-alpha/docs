@@ -2,12 +2,10 @@
 title: "Diagnose DNS and Network Problems (dns_check.sh)"
 linkTitle: "dns_check.info"
 description:
-  "The dns_check.info script, offers a robust network diagnostic tool aimed at
-  assessing network connectivity and DNS server availability, essential for
-  troubleshooting network issues. Dive into its detailed functionality and learn
-  how it aids in diagnosing potential network-related problems."
+  "The dns_check shell function tests network connectivity and DNS server
+  availability, to find the cause of network problems."
 url: "shell-script/function-info/dns-check"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:56+00:00"
 aliases: ""
 icon: "code"
 

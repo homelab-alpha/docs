@@ -1,11 +1,10 @@
 ---
 title: "Een bridge-netwerk opzetten"
 description:
-  "Deze gids legt uit hoe je een Docker-netwerk van het type `bridge` opzet in
-  Compose en met de CLI, behandelt de opties van het stuurprogramma en IPv6, en
-  beschrijft het IP-plan van de stacks van Homelab-Alpha."
+  "Zet een Docker-bridgenetwerk op in Compose en met de CLI: de opties van het
+  stuurprogramma, IPv6 en het IP-plan van de stacks van Homelab-Alpha."
 url: "docker/netwerk-info/bridge-netwerk-opzetten"
-lastmod: "2026-12-01T15:37:02+01:00"
+lastmod: "2026-12-02T12:09:59+00:00"
 aliases:
   - "/docker/network-info/bridge-network-setup/"
 icon: "code"

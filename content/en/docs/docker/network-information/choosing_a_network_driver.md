@@ -1,11 +1,10 @@
 ---
 title: "Choosing a Network Driver"
 description:
-  "This guide compares the Docker bridge, ipvlan, and macvlan network drivers,
-  helps you choose one, and explains when to define a network in Compose or with
-  the CLI, with common troubleshooting steps."
+  "Compare the Docker bridge, ipvlan, and macvlan drivers, choose one, and
+  decide between Compose and the CLI, with troubleshooting steps."
 url: "docker/network-info/choosing-a-network-driver"
-lastmod: "2026-12-01T15:37:02+01:00"
+lastmod: "2026-12-02T12:09:56+00:00"
 aliases: ""
 icon: "code"
 

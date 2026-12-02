@@ -2,11 +2,10 @@
 title: "Portainer Edge Agent met Docker Compose"
 linkTitle: "portainer-edge-agent.info"
 description:
-  "Rol de Portainer Edge Agent uit met Docker Compose om een externe Docker-
-  host vanaf een centrale Portainer-server te beheren, inclusief netwerk- en
-  beveiligingsinstellingen."
+  "Rol de Portainer Edge Agent uit met Docker Compose om een externe Docker-host
+  vanaf een centrale Portainer-server te beheren."
 url: "docker/compose-info/portainer-edge-agent"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:58+00:00"
 aliases: ""
 icon: "code"
 

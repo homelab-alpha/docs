@@ -2,12 +2,10 @@
 title: "Install and Remove Homelab-Alpha Dotfiles (dotfiles_installer.sh)"
 linkTitle: "dotfiles_installer.info"
 description:
-  "A script for managing the installation and uninstallation of dotfiles. This
-  script includes functionalities for backing up existing dotfiles, installing
-  new ones, and restoring backups during uninstallation, with checks for Git
-  installation."
+  "A script that installs and removes the Homelab-Alpha dotfiles: it backs up
+  existing dotfiles, restores them on removal, and checks for Git."
 url: "dotfiles/installer"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:56+00:00"
 aliases: ""
 icon: "code"
 

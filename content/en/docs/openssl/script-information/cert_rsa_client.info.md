@@ -2,11 +2,10 @@
 title: "Create an RSA Client Certificate (cert_rsa_client.sh)"
 linkTitle: "cert_rsa_client.info"
 description:
-  "Automate the creation and management of RSA client certificates, including
-  key generation, CSR creation, certificate issuance, verification, and
-  preparation of certificate chain bundles."
+  "A script that creates RSA client certificates: key generation, CSR creation,
+  issuance, verification, and certificate chain bundles."
 url: "openssl/script-info/cert-rsa-client"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:56+00:00"
 aliases: ""
 icon: "code"
 

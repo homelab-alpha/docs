@@ -1,12 +1,10 @@
 ---
 title: "Afstand berekenen met snelheid en tijd"
 description:
-  "Leer hoe je een afstand berekent door de tijd om te rekenen naar uren en de
-  formule afstand = snelheid × tijd toe te passen. Deze gids behandelt
-  eenvoudige eenheden omrekenen en geeft een voorbeeld, stap voor stap, om een
-  afstand in meters te berekenen."
+  "Bereken een afstand met afstand = snelheid × tijd: reken de tijd om naar uren
+  en volg een voorbeeld in meters, stap voor stap."
 url: "terug-naar-de-basis/berekeningen/afstand-berekenen-met-snelheid-en-tijd"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-02T12:09:57+00:00"
 aliases:
   - "/back-to-basics/calculations/how-to-calculate-distance-using-speed-and-time/"
 icon: "description"

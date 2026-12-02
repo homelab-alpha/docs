@@ -2,11 +2,10 @@
 title: "Set Up a New Docker Project Structure (new_docker_project.sh)"
 linkTitle: "new_docker_project.info"
 description:
-  "This script automates the creation of a new Docker container's directory
-  structure and configuration files based on user input, ensuring all necessary
-  tools and permissions are in place."
+  "A script that creates the directory structure and configuration files for a
+  new Docker container, and checks the tools and permissions."
 url: "shell-script/script-info/new-docker-project"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:57+00:00"
 aliases: ""
 icon: "code"
 

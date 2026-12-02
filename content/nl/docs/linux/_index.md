@@ -1,15 +1,10 @@
 ---
 title: "Linux"
 description:
-  "Linux is een opensourcebesturingssysteem dat bekendstaat om zijn stabiliteit,
-  veiligheid en flexibiliteit. Het draait op allerlei apparaten, van servers en
-  supercomputers tot smartphones en embedded systemen. Dankzij een grote
-  gemeenschap van ontwikkelaars en liefhebbers biedt Linux veel mogelijkheden om
-  aan te passen en een rijk aanbod aan software. Daarom is het een populaire
-  keuze voor zowel particulieren als bedrijven die een betrouwbare en voordelige
-  oplossing zoeken."
+  "Handleidingen voor werken op Linux: de belangrijkste commando's, logs en
+  logrotate, en pakketbeheer met DNF op Fedora."
 url: "linux"
-lastmod: "2026-12-02T10:47:19+00:00"
+lastmod: "2026-12-02T12:09:59+00:00"
 icon: "code"
 color: "indigo"
 

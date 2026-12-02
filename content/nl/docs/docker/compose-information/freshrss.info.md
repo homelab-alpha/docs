@@ -2,11 +2,10 @@
 title: "FreshRSS met Docker Compose en MariaDB"
 linkTitle: "freshrss.info"
 description:
-  "Rol FreshRSS uit met Docker Compose, een RSS-feedlezer die je zelf host. Deze
-  opzet heeft eigen Docker-netwerkinstellingen en configuraties voor FreshRSS en
-  de MariaDB-database, voor een betrouwbare werking en een goed gegevensbeheer."
+  "Rol FreshRSS uit, een RSS-feedlezer die je zelf host, met een
+  MariaDB-database in Docker Compose: netwerk en configuratie."
 url: "docker/compose-info/freshrss"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:58+00:00"
 aliases: ""
 icon: "code"
 

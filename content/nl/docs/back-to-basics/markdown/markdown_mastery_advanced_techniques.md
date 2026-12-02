@@ -1,12 +1,10 @@
 ---
 title: "Markdown beheersen: gevorderde technieken"
 description:
-  "Verdiep je in gevorderde technieken van Markdown, met eigen voorbeelden om
-  bijzondere of zeldzame opmaak te testen. Verken meldingen met shortcodes, pas
-  de grootte van afbeeldingen aan en maak genummerde en ongenummerde lijsten met
-  kopjes."
+  "Gevorderde Markdown-voorbeelden voor zeldzame opmaak: meldingen met
+  shortcodes, de grootte van afbeeldingen en lijsten met kopjes."
 url: "terug-naar-de-basis/markdown/gevorderde-technieken"
-lastmod: "2026-12-01T11:50:39+01:00"
+lastmod: "2026-12-02T12:09:57+00:00"
 aliases:
   - "/back-to-basics/markdown/unorthodox/"
 icon: "fingerprint"

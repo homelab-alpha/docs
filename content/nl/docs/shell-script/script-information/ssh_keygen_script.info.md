@@ -2,12 +2,10 @@
 title: "SSH-sleutels maken voor Linux en PuTTY (ssh_keygen_script.sh)"
 linkTitle: "ssh_keygen_script.info"
 description:
-  "Dit script automatiseert het maken en omzetten van SSH-sleutelparen, met
-  ondersteuning voor ed25519 en RSA. Je kiest het soort sleutel, de bestandsnaam
-  en de SSH-map, en alle acties en fouten worden gelogd, zodat je ze kunt
-  nalopen."
+  "Een script dat SSH-sleutelparen (ed25519 of RSA) maakt en omzet voor Linux en
+  PuTTY, met een keuze van bestandsnaam en map, en een logboek."
 url: "shell-script/script-info/ssh-keygen-script"
-lastmod: "2026-12-01T14:58:35+01:00"
+lastmod: "2026-12-02T12:10:00+00:00"
 aliases: ""
 icon: "code"
 

@@ -2,11 +2,10 @@
 title: "Test an Uptime Kuma Pull Request in Docker (uptime_kuma_pr_test_v2.sh)"
 linkTitle: "uptime_kuma_pr_test_v2.info"
 description:
-  "Enables developers to verify pull requests for Uptime-Kuma by running a
-  Docker container with the specified Uptime-Kuma image on designated ports for
-  the app and API."
+  "A script that tests an Uptime Kuma pull request in a Docker container, with
+  separate ports for the app and the API."
 url: "shell-script/script-info/uptime-kuma-pr-test-v2"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:57+00:00"
 aliases: ""
 icon: "code"
 

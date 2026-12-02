@@ -2,11 +2,10 @@
 title: "Generate a GPG Key Pair (gpg_keygen_script.sh)"
 linkTitle: "gpg_keygen_script.info"
 description:
-  "A detailed shell script for generating GPG key pairs, including software
-  checks, logging, verbose output options, and GPG directory specification.
-  Ideal for secure communication setup."
+  "A shell script that generates a GPG key pair, with software checks, logging,
+  verbose output, and a choice of GPG directory."
 url: "shell-script/script-info/gpg-keygen-script"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:57+00:00"
 aliases: ""
 icon: "code"
 

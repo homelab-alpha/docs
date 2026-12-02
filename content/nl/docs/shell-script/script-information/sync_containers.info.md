@@ -2,12 +2,10 @@
 title: "Een lijst Docker-images in één keer bijwerken (sync_containers.sh)"
 linkTitle: "sync_containers.info"
 description:
-  "Een script dat Docker-containerimages synchroniseert uit een vaste lijst. Het
-  controleert het formaat van de containers en de vrije schijfruimte, en logt de
-  acties in een bestand. Met de interactieve opties werk je containers eenvoudig
-  bij en bekijk je systeeminformatie."
+  "Een script dat de Docker-images van een lijst in één keer bijwerkt: het
+  controleert namen en schijfruimte, logt naar een bestand en heeft een menu."
 url: "shell-script/script-info/sync-containers"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:10:00+00:00"
 aliases: ""
 icon: "code"
 

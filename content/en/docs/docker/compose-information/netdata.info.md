@@ -2,11 +2,10 @@
 title: "Netdata with Docker Compose"
 linkTitle: "netdata.info"
 description:
-  "Deploy Netdata instance for infrastructure monitoring and troubleshooting. It
-  details the configuration of a custom Docker network and the Netdata service,
-  ensuring effective and secure monitoring."
+  "Deploy Netdata for infrastructure monitoring and troubleshooting, with Docker
+  Compose: a custom Docker network and the Netdata service."
 url: "docker/compose-info/netdata"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:56+00:00"
 aliases: ""
 icon: "code"
 

@@ -1,11 +1,10 @@
 ---
 title: "Afsluit- en returncodes in shellscripts begrijpen"
 description:
-  "Een uitgebreide gids over afsluit- en returncodes in shellscripts. Leer wat
-  deze codes betekenen, welke waarden veel voorkomen en hoe je ze goed gebruikt
-  in je scripts."
+  "Exit- en returncodes in shellscripts: wat ze betekenen, welke waarden veel
+  voorkomen en hoe je ze gebruikt om fouten af te handelen."
 url: "shell-script/exit-en-returncodes-in-shellscripts"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-02T12:10:00+00:00"
 aliases:
   - "/shell-script/understanding-exit-and-return-codes-in-shell-scripts/"
 icon: "overview"

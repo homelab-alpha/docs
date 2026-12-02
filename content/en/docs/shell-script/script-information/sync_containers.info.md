@@ -2,12 +2,10 @@
 title: "Update a List of Docker Images at Once (sync_containers.sh)"
 linkTitle: "sync_containers.info"
 description:
-  "A script for synchronizing Docker container images from a predefined list. It
-  validates container formats, checks disk space, and logs actions to a file.
-  With interactive options, users can easily update containers and view system
-  information."
+  "A script that pulls the Docker images on a list at once: it validates names,
+  checks disk space, logs to a file, and has an interactive menu."
 url: "shell-script/script-info/sync-containers"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:57+00:00"
 aliases: ""
 icon: "code"
 

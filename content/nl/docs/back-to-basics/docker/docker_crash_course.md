@@ -1,11 +1,10 @@
 ---
 title: "Spoedcursus Docker"
 description:
-  "Ga aan de slag met Docker met deze spoedcursus over de belangrijkste
-  begrippen, basiscommando's, het maken van Dockerfiles, het bouwen van images,
-  het draaien van containers en het publiceren op Docker Hub."
+  "Een spoedcursus Docker: de belangrijkste begrippen, basiscommando's,
+  Dockerfiles, images bouwen, containers draaien en publiceren op Docker Hub."
 url: "terug-naar-de-basis/docker/spoedcursus"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-02T12:09:57+00:00"
 aliases:
   - "/back-to-basics/docker/crash-course/"
 icon: "description"

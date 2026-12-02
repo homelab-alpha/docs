@@ -2,13 +2,10 @@
 title: "Run GitHub Super-Linter Locally with Docker (super_linter.sh)"
 linkTitle: "super_linter.info"
 description:
-  "This script streamlines the local linting process for code repositories by
-  utilizing the GitHub Super Linter tool within a Docker container. It provides
-  users with options to lint an entire local Git repository or a specific
-  directory, ensuring consistent code quality checks across different
-  environments."
+  "A script that runs GitHub Super-Linter in Docker on a local Git repository or
+  a directory, for the same code checks as in CI."
 url: "shell-script/script-info/super-linter"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:57+00:00"
 aliases: ""
 icon: "code"
 

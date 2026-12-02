@@ -2,12 +2,10 @@
 title: "Verplaatsen en meteen naar de map gaan (mvg.sh)"
 linkTitle: "mvg.info"
 description:
-  "Deze documentatie legt het script `mvg.sh` van Homelab-Alpha uitgebreid uit.
-  Het script verplaatst een bestand of map naar een opgegeven doel en maakt
-  daarna de nieuwe locatie de werkmap. Het controleert de bron en het doel, en
-  kan zijn eigen gegevens aanvullen als die ontbreken."
+  "De shellfunctie mvg verplaatst een bestand of map en gaat naar het doel,
+  nadat ze de bron en het doel heeft gecontroleerd."
 url: "shell-script/functie-info/mvg"
-lastmod: "2026-12-01T14:58:35+01:00"
+lastmod: "2026-12-02T12:09:59+00:00"
 aliases:
   - "/shell-script/function-info/mvg/"
 icon: "code"

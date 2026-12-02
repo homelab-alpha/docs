@@ -1,12 +1,12 @@
 ---
 title:
   "Uitgebreid spiekbriefje voor DHCP: basis, configuratie en problemen oplossen"
+seoTitle: "Spiekbriefje DHCP: configuratie en problemen oplossen"
 description:
-  "Een uitgebreide gids over DHCP, met de belangrijkste begrippen,
-  configuratiestappen, soorten berichten, veelgebruikte opties, tips voor het
-  oplossen van problemen en gevorderde onderwerpen als relay en failover."
+  "Een spiekbriefje voor DHCP: begrippen, configuratie, soorten berichten,
+  veelgebruikte opties, problemen oplossen, relay en failover."
 url: "terug-naar-de-basis/netwerken/dhcp-spiekbriefje"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-02T12:09:57+00:00"
 aliases:
   - "/back-to-basics/network/comprehensive-dhcp-cheat-sheet/"
 icon: "description"

@@ -2,12 +2,10 @@
 title: "netboot.xyz met Docker Compose"
 linkTitle: "netboot.info"
 description:
-  "Rol NetBoot uit, waarmee je verschillende besturingssystemen en
-  hulpprogramma's via het netwerk opstart. Met de Docker-netwerkinstellingen, de
-  configuratie van de service en beveiligingsmaatregelen voor een soepele en
-  veilige werking."
+  "Rol netboot.xyz uit om besturingssystemen en hulpprogramma's via het netwerk
+  op te starten, met Docker Compose: netwerk, configuratie en beveiliging."
 url: "docker/compose-info/netboot"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:58+00:00"
 aliases: ""
 icon: "code"
 

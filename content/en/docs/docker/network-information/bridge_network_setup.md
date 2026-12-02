@@ -1,11 +1,10 @@
 ---
 title: "Bridge Network Setup"
 description:
-  "This guide explains how to set up a Docker network of type `bridge` in
-  Compose and with the CLI, covers the driver options and IPv6, and documents
-  the IP plan of the Homelab-Alpha stacks."
+  "Set up a Docker bridge network in Compose and with the CLI: driver options,
+  IPv6, and the IP plan of the Homelab-Alpha stacks."
 url: "docker/network-info/bridge-network-setup"
-lastmod: "2026-12-01T15:37:02+01:00"
+lastmod: "2026-12-02T12:09:56+00:00"
 aliases: ""
 icon: "code"
 

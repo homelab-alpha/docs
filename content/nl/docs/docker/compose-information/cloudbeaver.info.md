@@ -2,12 +2,10 @@
 title: "CloudBeaver met Docker Compose"
 linkTitle: "cloudbeaver.info"
 description:
-  "Rol CloudBeaver uit met Docker Compose, een gebruiksvriendelijke
-  webtoepassing die je zelf host voor allerlei gegevensbeheer. Deze gids
-  behandelt eigen Docker-netwerkinstellingen, de configuratie van de service en
-  beveiligingsmaatregelen voor een soepele uitrol."
+  "Rol CloudBeaver uit, een webapp die je zelf host om databases te beheren, met
+  Docker Compose: netwerk, configuratie en beveiliging."
 url: "docker/compose-info/cloudbeaver"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:58+00:00"
 aliases: ""
 icon: "code"
 

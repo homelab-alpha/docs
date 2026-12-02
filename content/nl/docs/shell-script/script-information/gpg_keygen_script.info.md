@@ -2,11 +2,10 @@
 title: "Een GPG-sleutelpaar maken (gpg_keygen_script.sh)"
 linkTitle: "gpg_keygen_script.info"
 description:
-  "Een uitgebreid shellscript om GPG-sleutelparen te maken, met een controle van
-  de software, logging, uitgebreide uitvoer en een eigen GPG-map. Ideaal om
-  veilige communicatie op te zetten."
+  "Een shellscript dat een GPG-sleutelpaar maakt, met een controle van de
+  software, logging, uitgebreide uitvoer en een eigen GPG-map."
 url: "shell-script/script-info/gpg-keygen-script"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:10:00+00:00"
 aliases: ""
 icon: "code"
 

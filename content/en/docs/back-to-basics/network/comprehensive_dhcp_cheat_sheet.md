@@ -2,12 +2,12 @@
 title:
   "Comprehensive DHCP Cheat Sheet: Essentials, Configuration, and
   Troubleshooting"
+seoTitle: "DHCP Cheat Sheet: Configuration and Troubleshooting"
 description:
-  "A detailed guide on DHCP, covering key concepts, configuration steps, message
-  types, common options, troubleshooting tips, and advanced topics like relay
-  and failover."
+  "A DHCP cheat sheet: key concepts, configuration, message types, common
+  options, troubleshooting, relay, and failover."
 url: "back-to-basics/network/comprehensive-dhcp-cheat-sheet"
-lastmod: "2026-11-25T16:29:56+01:00"
+lastmod: "2026-12-02T12:09:55+00:00"
 aliases: ""
 icon: "description"
 

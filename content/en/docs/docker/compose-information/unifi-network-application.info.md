@@ -2,12 +2,10 @@
 title: "UniFi Network Application with Docker Compose"
 linkTitle: "unifi-network-application.info"
 description:
-  "Deploy the UniFi Network Application, a network management tool, with a
-  MongoDB database using Docker Compose. It covers the custom Docker network,
-  the database and application services, the environment file, and the MongoDB
-  init script."
+  "Deploy the UniFi Network Application with MongoDB in Docker Compose: the
+  network, both services, the environment file, and the init script."
 url: "docker/compose-info/unifi-network-application"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:56+00:00"
 aliases:
   - "docker/compose-info/unifi-controller"
 icon: "code"

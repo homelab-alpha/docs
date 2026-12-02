@@ -1,12 +1,10 @@
 ---
 title: "Snelheid berekenen met afstand en tijd"
 description:
-  "Leer hoe je een snelheid berekent door de tijd om te rekenen naar uren en de
-  formule snelheid = afstand / tijd toe te passen. Deze gids behandelt
-  eenvoudige eenheden omrekenen en geeft een voorbeeld, stap voor stap, om een
-  snelheid in kilometer per uur (km/h) te berekenen."
+  "Bereken een snelheid met snelheid = afstand / tijd: reken de tijd om naar
+  uren en volg een voorbeeld in kilometer per uur, stap voor stap."
 url: "terug-naar-de-basis/berekeningen/snelheid-berekenen-met-afstand-en-tijd"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-02T12:09:57+00:00"
 aliases:
   - "/back-to-basics/calculations/how-to-calculate-speed-using-distance-and-time/"
 icon: "description"

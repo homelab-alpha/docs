@@ -1,11 +1,10 @@
 ---
 title: "Terug naar de basis"
 description:
-  "Ontdek handleidingen en tutorials over Docker, Docker Compose, Markdown en
-  meer. Of je nu beginner bent of je kennis wilt opfrissen, Terug naar de basis
-  helpt je op weg."
+  "Handleidingen voor beginners over Docker, Docker Compose, Git, Markdown,
+  Nano, Vim en netwerken, om te beginnen of je kennis op te frissen."
 url: "terug-naar-de-basis"
-lastmod: "2026-12-02T10:47:19+00:00"
+lastmod: "2026-12-02T12:09:57+00:00"
 aliases:
   - "/back-to-basics/"
 icon: "design_services"

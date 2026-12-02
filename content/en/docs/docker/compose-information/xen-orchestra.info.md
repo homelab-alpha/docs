@@ -2,11 +2,10 @@
 title: "Xen Orchestra with Docker Compose"
 linkTitle: "xen-orchestra.info"
 description:
-  "Deploy Xen Orchestra, enabling efficient management of XCP-ng or XenServer
-  infrastructure through Docker Compose. It covers network configurations,
-  service settings, and security options to ensure smooth and secure operation."
+  "Deploy Xen Orchestra to manage XCP-ng or XenServer, with Docker Compose:
+  network configuration, service settings, and security options."
 url: "docker/compose-info/xen-orchestra"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:56+00:00"
 aliases: ""
 icon: "code"
 

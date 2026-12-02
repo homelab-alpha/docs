@@ -2,12 +2,10 @@
 title: "Nginx Proxy Manager met Docker Compose"
 linkTitle: "nginx-proxy-manager.info"
 description:
-  "Rol Nginx Proxy Manager uit met Docker Compose, een gebruiksvriendelijk
-  hulpmiddel om reverse proxy's te beheren. Deze gids behandelt een eigen
-  netwerk, de koppeling met MariaDB, de configuratie van de service en
-  aanbevolen beveiligingswerkwijzen voor een betrouwbare en veilige werking."
+  "Rol Nginx Proxy Manager uit, een beheerder voor reverse proxy's, met Docker
+  Compose en MariaDB: netwerk, configuratie en beveiliging."
 url: "docker/compose-info/nginx-proxy-manager"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:58+00:00"
 aliases: ""
 icon: "code"
 

@@ -2,12 +2,10 @@
 title: "GitHub Super-Linter lokaal draaien met Docker (super_linter.sh)"
 linkTitle: "super_linter.info"
 description:
-  "Dit script maakt lokaal linten van repository's eenvoudiger met GitHub Super
-  Linter in een Docker-container. Je lint een hele lokale Git-repository of een
-  bepaalde map, met steeds dezelfde controles op codekwaliteit in verschillende
-  omgevingen."
+  "Een script dat GitHub Super-Linter in Docker draait op een lokale
+  Git-repository of map, voor dezelfde codecontroles als in CI."
 url: "shell-script/script-info/super-linter"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:10:00+00:00"
 aliases: ""
 icon: "code"
 

@@ -1,11 +1,10 @@
 ---
 title: "Gevorderde gids voor Nano"
 description:
-  "Word beter in Nano met deze uitgebreide gids, met gevorderde technieken als
-  werken met meerdere buffers, syntaxmarkering, zoeken en vervangen met
-  reguliere expressies en meer."
+  "Gevorderd Nano: werken met meerdere buffers, syntaxmarkering, zoeken en
+  vervangen met reguliere expressies en meer."
 url: "terug-naar-de-basis/nano/gevorderde-gids"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-02T12:09:57+00:00"
 aliases:
   - "/back-to-basics/nano/advanced-guide/"
 icon: "description"

@@ -1,11 +1,11 @@
 ---
 title: "Spiekbriefje voor DNS"
 description:
-  "Een complete gids om het Domain Name System (DNS) te begrijpen, met de
-  belangrijkste onderdelen, soorten records, manieren van opvragen, caching en
-  het oplossen van problemen. Ideaal voor netwerkbeheerders en webontwikkelaars."
+  "Een spiekbriefje voor DNS: onderdelen, soorten records, manieren van
+  opvragen, caching en problemen oplossen, voor netwerkbeheerders en
+  webontwikkelaars."
 url: "terug-naar-de-basis/netwerken/dns-spiekbriefje"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-02T12:09:58+00:00"
 aliases:
   - "/back-to-basics/network/dns-cheat-sheet/"
 icon: "description"

@@ -1,11 +1,10 @@
 ---
 title: "Commit Message Guidelines"
 description:
-  "Guidelines for writing clear and consistent commit messages, categorized by
-  type of change, to enhance collaboration and code management in software
-  development."
+  "Guidelines for clear, consistent commit messages, grouped by type of change,
+  so collaborators can follow the history of a project."
 url: "back-to-basics/git/commit-messages"
-lastmod: "2026-11-25T16:29:56+01:00"
+lastmod: "2026-12-02T12:09:55+00:00"
 aliases: ""
 icon: "commit"
 

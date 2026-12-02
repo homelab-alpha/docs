@@ -2,11 +2,10 @@
 title: "IT-Tools with Docker Compose"
 linkTitle: "it-tools.info"
 description:
-  "Deploy IT-Tools, a suite of useful online tools for developers, using Docker
-  Compose. This guide includes custom network setup, service configuration,
-  security options, and port mapping for seamless access and reliable operation."
+  "Deploy IT-Tools, a set of handy online tools for developers, with Docker
+  Compose: network setup, service configuration, security, and ports."
 url: "docker/compose-info/it-tools"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:56+00:00"
 aliases: ""
 icon: "code"
 

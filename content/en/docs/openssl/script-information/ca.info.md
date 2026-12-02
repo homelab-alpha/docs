@@ -2,11 +2,10 @@
 title: "Create an Intermediate CA with OpenSSL (ca.sh)"
 linkTitle: "ca.info"
 description:
-  "A detailed script to manage an Intermediate Certificate Authority (CA) using
-  OpenSSL, including key generation, CSR creation, certificate issuance, and
-  verification."
+  "A script that runs an intermediate certificate authority with OpenSSL: key
+  generation, CSR creation, certificate issuance, and verification."
 url: "openssl/script-info/ca"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:56+00:00"
 aliases: ""
 icon: "code"
 

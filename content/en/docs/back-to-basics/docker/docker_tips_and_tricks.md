@@ -1,12 +1,10 @@
 ---
 title: "Docker Tips and Tricks"
 description:
-  "Unlock the potential of Docker with valuable tips and tricks for optimizing
-  workflows, including leveraging Docker Compose, maximizing layer caching,
-  monitoring resource usage, securing hosts and containers, automating updates,
-  and more."
+  "Docker tips and tricks: use Docker Compose, layer caching, resource
+  monitoring, host and container security, and automated updates."
 url: "back-to-basics/docker/tips-and-tricks"
-lastmod: "2026-11-25T16:29:56+01:00"
+lastmod: "2026-12-02T12:09:55+00:00"
 aliases: ""
 icon: "description"
 

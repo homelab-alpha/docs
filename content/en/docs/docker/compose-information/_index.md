@@ -1,11 +1,10 @@
 ---
 title: "Compose Information"
 description:
-  "Compose Information provides detailed insights into Docker Compose setups,
-  offering easy access to configuration and status data for better container
-  management."
+  "Docker Compose setups for homelab services, each with its network, service
+  settings, and security measures."
 url: "docker/compose-info"
-lastmod: "2026-12-02T10:47:19+00:00"
+lastmod: "2026-12-02T12:09:55+00:00"
 icon: "foundation"
 
 weight: 4100

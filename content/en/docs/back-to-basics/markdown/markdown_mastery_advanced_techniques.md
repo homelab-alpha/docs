@@ -1,11 +1,10 @@
 ---
 title: "Markdown Mastery: Advanced Techniques"
 description:
-  "Delve into advanced Markdown techniques with custom examples tailored to test
-  specific or rare styling cases. Explore shortcode notifications/alerts,
-  manipulate image sizes, and create ordered/unordered heading lists."
+  "Advanced Markdown examples for rare styling cases: shortcode alerts, image
+  sizes, and ordered and unordered lists of headings."
 url: "back-to-basics/markdown/unorthodox"
-lastmod: "2026-12-01T11:50:39+01:00"
+lastmod: "2026-12-02T12:09:55+00:00"
 aliases: ""
 icon: "fingerprint"
 

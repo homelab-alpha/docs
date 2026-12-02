@@ -2,11 +2,10 @@
 title: "netboot.xyz with Docker Compose"
 linkTitle: "netboot.info"
 description:
-  "Deploy NetBoot, enabling network booting of various operating systems and
-  utility disks. It details the Docker network settings, service configurations,
-  and security measures for seamless and secure operation."
+  "Deploy netboot.xyz to boot operating systems and utility disks over the
+  network, with Docker Compose: network, service settings, and security."
 url: "docker/compose-info/netboot"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:56+00:00"
 aliases: ""
 icon: "code"
 

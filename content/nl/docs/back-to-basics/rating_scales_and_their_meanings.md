@@ -1,11 +1,10 @@
 ---
 title: "Waarderingsschalen met sterren begrijpen"
 description:
-  "Een beknopte gids over veelgebruikte waarderingsschalen, van 3 tot 10
-  sterren. Leer wat elke waardering betekent, met de bijbehorende emoji's, om
-  beoordelingen beter te begrijpen en toe te passen."
+  "Veelgebruikte waarderingsschalen van 3 tot 10 sterren, met de betekenis en de
+  emoji van elke waardering, om beoordelingen eenduidig te lezen en te geven."
 url: "terug-naar-de-basis/sterrenschalen-begrijpen"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-02T12:09:58+00:00"
 aliases:
   - "/back-to-basics/understanding-star-rating-scales/"
 icon: "description"

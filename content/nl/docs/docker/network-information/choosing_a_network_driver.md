@@ -1,12 +1,10 @@
 ---
 title: "Een netwerkstuurprogramma kiezen"
 description:
-  "Deze gids vergelijkt de Docker-netwerkstuurprogramma's bridge, ipvlan en
-  macvlan, helpt je er een te kiezen, legt uit wanneer je een netwerk in Compose
-  of met de CLI definieert en geeft veelvoorkomende stappen om problemen op te
-  lossen."
+  "Vergelijk de Docker-stuurprogramma's bridge, ipvlan en macvlan, kies er een
+  en beslis tussen Compose en de CLI, met stappen bij problemen."
 url: "docker/netwerk-info/netwerkstuurprogramma-kiezen"
-lastmod: "2026-12-01T15:37:02+01:00"
+lastmod: "2026-12-02T12:09:59+00:00"
 aliases:
   - "/docker/network-info/choosing-a-network-driver/"
 icon: "code"

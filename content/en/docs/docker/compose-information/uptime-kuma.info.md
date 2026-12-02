@@ -2,12 +2,10 @@
 title: "Uptime Kuma with MariaDB in Docker Compose"
 linkTitle: "uptime-kuma.info"
 description:
-  "Deploy an Uptime Kuma instance with a MariaDB database for monitoring website
-  uptime and alerting. It covers the custom Docker network, the database
-  service, the Uptime Kuma service, and the environment and MariaDB
-  configuration files."
+  "Deploy Uptime Kuma with MariaDB in Docker Compose to monitor website uptime
+  and send alerts: network, services, and configuration files."
 url: "docker/compose-info/uptime-kuma"
-lastmod: "2026-12-01T15:37:02+01:00"
+lastmod: "2026-12-02T12:09:56+00:00"
 aliases: ""
 icon: "code"
 

@@ -1,11 +1,10 @@
 ---
 title: "IPvlan Network Setup"
 description:
-  "This guide explains how to set up a Docker network of type `ipvlan` in L2 and
-  L3 mode, with VLANs and IPv6, and how to let the host reach the containers
-  with a shim interface."
+  "Set up a Docker ipvlan network in L2 and L3 mode, with VLANs and IPv6, and
+  reach the containers from the host with a shim interface."
 url: "docker/network-info/ipvlan-network-setup"
-lastmod: "2026-12-01T15:37:02+01:00"
+lastmod: "2026-12-02T12:09:56+00:00"
 aliases: ""
 icon: "code"
 

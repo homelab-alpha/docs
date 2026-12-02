@@ -2,12 +2,10 @@
 title: "DNS- en netwerkproblemen onderzoeken (dns_check.sh)"
 linkTitle: "dns_check.info"
 description:
-  "Het script dns_check.info is een degelijk hulpmiddel om de netwerkverbinding
-  en de bereikbaarheid van DNS-servers te controleren, onmisbaar bij het
-  oplossen van netwerkproblemen. Ontdek hoe het werkt en hoe het helpt bij het
-  vinden van netwerkproblemen."
+  "De shellfunctie dns_check test de netwerkverbinding en de bereikbaarheid van
+  DNS-servers, om de oorzaak van netwerkproblemen te vinden."
 url: "shell-script/functie-info/dns-check"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-02T12:09:59+00:00"
 aliases:
   - "/shell-script/function-info/dns-check/"
 icon: "code"

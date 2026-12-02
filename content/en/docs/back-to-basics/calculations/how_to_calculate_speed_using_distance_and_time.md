@@ -1,12 +1,10 @@
 ---
 title: "How to Calculate Speed Using Distance and Time"
 description:
-  "Learn how to calculate speed by converting time into hours and applying the
-  formula: speed = distance / time. This guide covers basic unit conversions and
-  provides a step-by-step example for calculating speed in kilometers per hour
-  (km/h)."
+  "Calculate speed with speed = distance / time: convert the time to hours, then
+  follow a step-by-step example in kilometers per hour."
 url: "back-to-basics/calculations/how-to-calculate-speed-using-distance-and-time"
-lastmod: "2026-11-25T16:29:56+01:00"
+lastmod: "2026-12-02T12:09:55+00:00"
 aliases: ""
 icon: "description"
 
