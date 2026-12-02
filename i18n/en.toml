@@ -142,6 +142,9 @@
 [page_not_found_text]
     other = "The page you are looking for doesn't exist or has been moved."
 
+[home_title]
+    other = "Homelab-Alpha: Open Source Homelab Documentation"
+
 [go_to_docs]
     other = "Go to the documentation"
 

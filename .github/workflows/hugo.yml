@@ -35,6 +35,12 @@ defaults:
   run:
     shell: bash
 
+env:
+  # IndexNow key (https://www.indexnow.org). It is public by design: the key file static/<key>.txt holds the same
+  # value, and search engines read it to check that a report comes from this site. To change the key, rename the
+  # file, change its content, and change this value.
+  INDEXNOW_KEY: b4d6b9cc9d3452dc14ed11ac3161bd0a
+
 jobs:
   build:
     name: 🏗️ Build Hugo Site
@@ -50,6 +56,11 @@ jobs:
     permissions:
       contents: read
       pages: read # Setup Pages reads the site settings. The build job only reads.
+
+    # The URLs that the deploy job reports to IndexNow, as JSON, and how many there are.
+    outputs:
+      indexnow_urls: ${{ steps.indexnow.outputs.urls }}
+      indexnow_count: ${{ steps.indexnow.outputs.count }}
 
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -210,6 +221,34 @@ jobs:
           echo "::notice title=CSP Check::✅ Every page matches its Content Security Policy"
           echo "::endgroup::"
 
+      - name: 🔎 Find changed URLs for IndexNow
+        id: indexnow
+        run: |
+          set -Eeuo pipefail
+          echo "::group::🔎 Changed URLs for IndexNow"
+
+          # Search engines read the key file before they accept a report, so it must be in the site.
+          if [[ ! -f "public/${INDEXNOW_KEY}.txt" ]] ||
+            [[ "$(tr -d '[:space:]' <"public/${INDEXNOW_KEY}.txt")" != "${INDEXNOW_KEY}" ]]; then
+            echo "::error title=IndexNow Key Missing::❌ static/${INDEXNOW_KEY}.txt is missing or does not hold the key"
+            echo "::endgroup::"
+            exit 1
+          fi
+
+          # Compare the built sitemaps with the live ones while the old site is still live. The deploy job
+          # reports these URLs. A comparison that fails gives an empty list (a warning), not a failed build.
+          URLS_FILE="${RUNNER_TEMP}/indexnow_urls.json"
+          python3 .github/scripts/indexnow.py changes public "${URLS_FILE}"
+
+          COUNT="$(jq 'length' "${URLS_FILE}")"
+          {
+            echo "urls=$(jq -c '.' "${URLS_FILE}")"
+            echo "count=${COUNT}"
+          } >>"$GITHUB_OUTPUT"
+
+          echo "::notice title=IndexNow::🔎 ${COUNT} changed URL(s) to report after the deploy"
+          echo "::endgroup::"
+
       - name: 🟢 Setup Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -267,6 +306,8 @@ jobs:
           BUILD_STATUS: ${{ steps.hugo_build.outcome == 'success' && '✅ Success' || '❌ Failed' }}
           CSP_STATUS: ${{ steps.csp.outcome == 'success' && '✅ Passed' || '❌ Failed' }}
           A11Y_STATUS: ${{ steps.a11y.outcome == 'success' && '✅ Passed' || '❌ Failed' }}
+          INDEXNOW_COUNT: ${{ steps.indexnow.outputs.count }}
+          INDEXNOW_STATUS: ${{ steps.indexnow.outcome == 'success' && '✅ Done' || '❌ Failed' }}
           SASS_STATUS: ${{ steps.dart_sass.outcome == 'success' && '✅ Success' || '❌ Failed' }}
           UPLOAD_STATUS: ${{ steps.upload.outcome == 'success' && '✅ Uploaded' || '⏭️ Skipped' }}
           STEP_PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
@@ -281,13 +322,14 @@ jobs:
 
           ### 📈 Execution Results
 
-          | Step                 | Result         |
-          | :------------------- | :------------- |
-          | 🎨 Dart Sass Install | $SASS_STATUS   |
-          | 🔨 Hugo Compilation  | $BUILD_STATUS  |
-          | 🛡️ CSP Check         | $CSP_STATUS    |
-          | ♿ Accessibility     | $A11Y_STATUS   |
-          | 📤 Artifact Upload   | $UPLOAD_STATUS |
+          | Step                 | Result           |
+          | :------------------- | :--------------- |
+          | 🎨 Dart Sass Install | $SASS_STATUS     |
+          | 🔨 Hugo Compilation  | $BUILD_STATUS    |
+          | 🛡️ CSP Check         | $CSP_STATUS      |
+          | ♿ Accessibility     | $A11Y_STATUS     |
+          | 🔎 Changed URLs      | $INDEXNOW_STATUS |
+          | 📤 Artifact Upload   | $UPLOAD_STATUS   |
 
           ### ⚙️ Runtime Configuration
 
@@ -295,6 +337,7 @@ jobs:
           - **Dry Run:** ${DRY_RUN}
           - **Environment:** production
           - **Base URL:** ${STEP_PAGES_BASE_URL}
+          - **Changed URLs (IndexNow):** ${INDEXNOW_COUNT:-0}
           - **Timezone:** Europe/Amsterdam
 
           ### 🧩 Workflow Details
@@ -316,6 +359,7 @@ jobs:
       inputs.dry_run != true
 
     permissions:
+      contents: read
       pages: write # Deploy the built site to GitHub Pages.
       id-token: write # Prove with an OIDC token that the deployment comes from this workflow.
 
@@ -328,10 +372,40 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
+      - name: 📑 Checkout IndexNow script
+        if: needs.build.outputs.indexnow_count != '0'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts/indexnow.py
+          sparse-checkout-cone-mode: false
+
+      - name: 📣 Report changed URLs to IndexNow
+        id: indexnow
+        if: needs.build.outputs.indexnow_count != '0'
+        env:
+          INDEXNOW_URLS: ${{ needs.build.outputs.indexnow_urls }}
+        run: |
+          set -Eeuo pipefail
+          echo "::group::📣 IndexNow"
+
+          # Bing and the other IndexNow search engines learn of the changes at once. A rejected request is a
+          # warning: the site is live, and the sitemaps still list the changes.
+          if ! python3 .github/scripts/indexnow.py submit; then
+            echo "::error title=IndexNow Failed::❌ The list of changed URLs from the build is not valid"
+            echo "::endgroup::"
+            exit 1
+          fi
+
+          echo "::endgroup::"
+
       - name: 📊 Generate deployment summary
         if: always()
         env:
           DEPLOY_STATUS: ${{ steps.deployment.outcome == 'success' && '✅ Success' || '❌ Failed' }}
+          INDEXNOW_STATUS: >-
+            ${{ steps.indexnow.outcome == 'success' && format('✅ {0} URL(s)', needs.build.outputs.indexnow_count) ||
+            steps.indexnow.outcome == 'failure' && '❌ Failed' || '⏭️ Skipped' }}
           STEP_DEPLOYMENT_PAGE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
           set -Eeuo pipefail
@@ -344,9 +418,10 @@ jobs:
 
           ### 📈 Results
 
-          | Step               | Result         |
-          | :----------------- | :------------- |
-          | 🚀 Deploy to Pages | $DEPLOY_STATUS |
+          | Step               | Result           |
+          | :----------------- | :--------------- |
+          | 🚀 Deploy to Pages | $DEPLOY_STATUS   |
+          | 📣 IndexNow        | $INDEXNOW_STATUS |
 
           ### 🌐 Site Details
 

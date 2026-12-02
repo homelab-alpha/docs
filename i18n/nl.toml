@@ -145,6 +145,9 @@
 [page_not_found_text]
     other = "De pagina die je zoekt bestaat niet of is verplaatst."
 
+[home_title]
+    other = "Homelab-Alpha: opensourcedocumentatie voor je homelab"
+
 [go_to_docs]
     other = "Naar de documentatie"
 

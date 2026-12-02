@@ -75,6 +75,8 @@ the other linters. For one file, `npx prettier --write <file>` uses the same
   Release Manager updates it with every release; do not write it anywhere else.
 - `static/robots.txt` is rebuilt by the workflow `dark_visitors_agents.yml` on a
   schedule. Do not edit it by hand.
+- IndexNow: the key file `static/<key>.txt` and `INDEXNOW_KEY` in `hugo.yml`
+  must match. The key is public by design; do not delete or rename the file.
 - The pages in `script-information/` show the text of scripts from the other
   repositories. Keep them in line with the scripts.
 - Gitleaks allowlists for example credentials (a Stripe example key, an example

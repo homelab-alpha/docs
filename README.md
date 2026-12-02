@@ -84,6 +84,11 @@ basics, and how to contribute.
   automatically; add `?full=1` to a URL to open the full site instead.
 - **Automatic build and deploy** — The `hugo.yml` workflow builds the site on
   every change and publishes it to GitHub Pages from `main`.
+- **IndexNow** — After each deploy, `hugo.yml` reports the new, changed, and
+  removed URLs to Bing and the other IndexNow search engines
+  (`.github/scripts/indexnow.py`). It compares the built sitemaps with the live
+  ones. The key is `INDEXNOW_KEY` in `hugo.yml`, and the key file with the same
+  name is in `static/`; keep the two the same.
 - **Security** — A Content Security Policy on every page, Subresource Integrity
   for every script and style sheet, a strict Hugo security policy, and
   `/.well-known/security.txt`. Third-party files are checked against

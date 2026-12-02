@@ -2,9 +2,11 @@
     <meta charset="utf-8" />
     {{- partial (printf "%s/%s" ($.Scratch.Get "pathName") "csp.html") . }}
     <title>
-        {{- $url := replace .Permalink ( printf "%s" .Site.BaseURL) "" }}
-        {{- if eq $url "/" }}
-            {{- .Site.Title }}
+        {{- /* The home page of each language gets a descriptive title (i18n
+           key home_title), not only the site name: search engines show it
+           as the title link of the site. */}}
+        {{- if .IsHome }}
+            {{- i18n "home_title" | default .Site.Title }}
         {{- else }}
             {{- if .Params.heading }}
                 {{- .Params.heading }}
