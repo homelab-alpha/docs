@@ -208,6 +208,7 @@ pre-commit hooks run on your own computer:
 | Code style and formatting | Prettier                | JS, JSON, Markdown, YAML  | Pull requests, `main`   |
 | Grammar and terminology   | textlint                | `.md` and `.txt` files    | Pull requests, `main`   |
 | Merge conflict markers    | `lint.sh`, Super Linter | All files                 | Pull requests, `main`   |
+| Page lastmod              | `content_lastmod.py`    | `content/` pages          | Pull requests           |
 | Secret detection          | Gitleaks                | All files                 | `main`                  |
 | Infrastructure security   | Checkov                 | Workflow and config files | `main`                  |
 | Workflow syntax           | actionlint              | `.github/workflows/`      | `main`                  |

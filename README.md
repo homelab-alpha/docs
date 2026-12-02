@@ -138,10 +138,10 @@ npm run lint
 ```
 
 Linting has two parts. Every pull request runs `npm run lint` (Prettier,
-textlint terminology, and merge conflict markers on the changed files), which
-you can also run locally. `npm run lint:fix` repairs formatting and terminology
-for you. Every push to `main` runs the full Super Linter, which you can run
-locally with Docker:
+textlint terminology, the lastmod of changed pages, and merge conflict markers
+on the changed files), which you can also run locally. `npm run lint:fix`
+repairs formatting and terminology for you. Every push to `main` runs the full
+Super Linter, which you can run locally with Docker:
 
 ```bash
 docker run --rm -e RUN_LOCAL=true -e USE_FIND_ALGORITHM=true \
@@ -228,6 +228,7 @@ docs/
 │   │   ├── code_style_and_standards_guides.md  # Coding standards and style guidelines
 │   │   ├── conventional_commits_cheatsheet.md  # Quick reference for commit messages
 │   │   ├── conventional_commits_flowchart.svg  # Flowchart to choose the commit type
+│   │   ├── new_site_design_plan.md             # Plan and decisions of the site design
 │   │   └── .placeholder                        # Placeholder for empty folder
 │   ├── linters/                                # Configuration files for Super Linter
 │   │   ├── .checkov.yaml                       # Infrastructure-as-code security rules
@@ -236,7 +237,8 @@ docs/
 │   │   ├── .powershell-psscriptanalyzer.psd1   # PowerShell static analysis rules
 │   │   ├── .textlintrc                         # Text/grammar linting configuration
 │   │   ├── .yaml-lint.yml                      # YAML linting rules
-│   │   └── actionlint.yml                      # GitHub Actions workflow linting rules
+│   │   ├── actionlint.yml                      # GitHub Actions workflow linting rules
+│   │   └── zizmor.yml                          # GitHub Actions workflow security rules
 │   ├── policies/                               # Internal policies and documentation
 │   │   ├── ai_contribution_policy.md           # AI contribution policy (ENG-AI-001)
 │   │   ├── github_actions.md                   # Workflow standards (ENG-CI-001)
@@ -246,10 +248,15 @@ docs/
 │   │   ├── security.md                         # Security policy
 │   │   └── tests.md                            # Testing policy
 │   ├── scripts/                                # Repository tooling (not project code)
+│   │   ├── check_csp.py                        # Checks the Content Security Policy of a built site
+│   │   ├── check_vendored_assets.py            # Checks the third-party files against vendored_assets.json
+│   │   ├── content_lastmod.py                  # Writes and checks the lastmod of the content pages
 │   │   ├── generate_badges.py                  # Renders the README badges as SVG files
-│   │   ├── lint.sh                             # Local lint (Prettier, textlint, conflict markers)
+│   │   ├── indexnow.py                         # Reports changed URLs to IndexNow after a deploy
+│   │   ├── lint.sh                             # Local lint (Prettier, textlint, lastmod, conflict markers)
 │   │   ├── pull_request_body.py                # Builds a pull request description from the template
 │   │   ├── setup_signing.sh                    # Configures API or GPG signing for Git operations
+│   │   ├── update_vendored_assets.mjs          # Fetches the third-party files from npm
 │   │   └── verify_signatures.sh                # Verifies commit and tag signatures
 │   ├── workflows/                              # GitHub Actions workflows
 │   │   ├── badges.yml                          # Self-hosted README badges
@@ -258,10 +265,11 @@ docs/
 │   │   ├── contributors.yml                    # Contributors list generator
 │   │   ├── dark_visitors_agents.yml            # Rebuilds static/robots.txt from the list of known crawlers and bots
 │   │   ├── dependency_review.yml               # Dependency review
-│   │   ├── hugo.yml                            # Builds the Hugo site and deploys it to GitHub Pages
+│   │   ├── hugo.yml                            # Builds and deploys the site, reports changes to IndexNow
 │   │   ├── issues.yml                          # Issue automation
 │   │   ├── lint_pull_request.yml               # npm linting for pull requests
 │   │   ├── lint_repository.yml                 # Super Linter
+│   │   ├── manage_workflows.yml                # Switches the other workflows on or off
 │   │   ├── merge_conflicts.yml                 # Merge conflict detection
 │   │   ├── milestone_manager.yml               # Milestone automation
 │   │   ├── pull_request.yml                    # Pull request automation
@@ -276,14 +284,15 @@ docs/
 │   ├── labels.yml                              # Repository label definitions
 │   ├── pull_request_template.md                # Pull request template
 │   ├── renovate.json                           # Renovate dependency automation
-│   └── super_linter.env                        # Super Linter environment configuration
-├── archetypes/                                 # Templates for new content (1 files)
-├── assets/                                     # Images, styles, and scripts (105 files)
-├── config/                                     # Hugo configuration (6 files)
-├── content/                                    # Documentation pages (166 files)
-├── i18n/                                       # Translations (1 files)
-├── layouts/                                    # Hugo layouts, partials, and shortcodes (63 files)
-├── static/                                     # Static files such as fonts, images, and robots.txt (372 files)
+│   ├── super_linter.env                        # Super Linter environment configuration
+│   └── vendored_assets.json                    # Third-party files from npm and their versions
+├── archetypes/                                 # Templates for new content (1 file)
+├── assets/                                     # Images, styles, and scripts (151 files)
+├── config/                                     # Hugo configuration (7 files)
+├── content/                                    # Documentation pages (354 files)
+├── i18n/                                       # Translations (2 files)
+├── layouts/                                    # Hugo layouts, partials, and shortcodes (92 files)
+├── static/                                     # Static files such as fonts, images, and robots.txt (86 files)
 ├── tests/                                      # Development tests for the built site
 ├── .editorconfig                               # Editor settings (indent, line endings)
 ├── .gitignore                                  # Git ignore rules
@@ -329,10 +338,11 @@ on push, pull request, and scheduled triggers.
 | `contributors.yml`                   | Push to `main`, manual       | Auto-generates `CONTRIBUTORS.md`                              |
 | `dark_visitors_agents.yml`           | Every 8 hours, manual        | Rebuilds `static/robots.txt` from the list of known crawlers  |
 | `dependency_review.yml`              | PR, manual                   | Reviews dependency changes for known vulnerabilities          |
-| `hugo.yml`                           | Push to `main`, PR, manual   | Builds the Hugo site and deploys it to GitHub Pages           |
+| `hugo.yml`                           | Push to `main`, PR, manual   | Builds and deploys the site; reports changes to IndexNow      |
 | `issues.yml`                         | Issue events, manual         | Automates issue labeling and triage                           |
 | `lint_pull_request.yml`              | PR, manual                   | Runs `npm run lint` on the changed files                      |
 | `lint_repository.yml`                | Push to `main`, manual       | Runs Super Linter across the codebase                         |
+| `manage_workflows.yml`               | Manual                       | Switches the other workflows on or off                        |
 | `merge_conflicts.yml`                | Push, PR                     | Detects merge conflicts in open pull requests                 |
 | `milestone_manager.yml`              | Manual                       | Automates milestone creation and lifecycle                    |
 | `pull_request.yml`                   | PR events, reviews, manual   | Pull request automation and validation                        |
@@ -381,12 +391,13 @@ switch to a dark variant with the system theme.
 ### Linting
 
 Pull requests are linted with `npm run lint` (`.github/scripts/lint.sh`), which
-uses Prettier, textlint, and a merge conflict marker check with the
-configuration files below. Pushes to `main` run
+uses Prettier, textlint, the lastmod check of changed pages
+(`.github/scripts/content_lastmod.py`), and a merge conflict marker check with
+the configuration files below. Pushes to `main` run
 [Super Linter](https://github.com/super-linter/super-linter), configured through
 `.github/super_linter.env`. The following linters are enabled: Bash, Bash Exec,
-Checkov, ENV, GitHub Actions (actionlint), Gitleaks, Git merge conflict markers,
-Go, GoReleaser, JSON (Prettier), LaTeX, Markdown (Prettier), Natural Language
+Checkov, ENV, GitHub Actions (actionlint and zizmor), Gitleaks, Git merge
+conflict markers, JSON (Prettier), Markdown (Prettier), Natural Language
 (textlint), Pre-commit, Renovate, and YAML (Prettier).
 
 Super Linter reads its configuration files from `.github/linters/`: the rules

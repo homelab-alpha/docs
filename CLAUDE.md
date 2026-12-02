@@ -21,6 +21,7 @@ reviews, security, tests, and logs).
 ```bash
 npm ci                          # install the dev tooling
 npm run lint                    # Prettier, textlint, conflict markers (all files)
+                                # (with a base ref also the lastmod of changed pages)
 npm run lint -- origin/main     # the same, for the files changed since main
 npm run lint:fix                # repair formatting and terminology, then lint again
 npm test                        # links, accessibility, Lighthouse on a built site
@@ -39,11 +40,11 @@ The dev tooling needs the Node.js version in `engines` in `package.json`.
 
 Linting has two parts. Pull requests run `npm run lint` (workflow
 `lint_pull_request.yml`, script `.github/scripts/lint.sh`): Prettier, textlint
-terminology, and merge conflict markers, with the same configuration as Super
-Linter. Pushes to `main` run the full Super Linter (`.github/super_linter.env`,
-workflow `lint_repository.yml`), which adds actionlint, Gitleaks, Checkov, and
-the other linters. For one file, `npx prettier --write <file>` uses the same
-`.prettierrc`.
+terminology, the lastmod of changed pages, and merge conflict markers, with the
+same configuration as Super Linter. Pushes to `main` run the full Super Linter
+(`.github/super_linter.env`, workflow `lint_repository.yml`), which adds
+actionlint, Gitleaks, Checkov, and the other linters. For one file,
+`npx prettier --write <file>` uses the same `.prettierrc`.
 
 ## Working agreement
 
@@ -77,6 +78,9 @@ the other linters. For one file, `npx prettier --write <file>` uses the same
   schedule. Do not edit it by hand.
 - lastmod: a page whose title, description, or text changes gets a new `lastmod`
   in its front matter (see "Languages" in `README.md`); the lint checks it.
+- SEO: keep `description` within 70 to 160 characters. The `<title>` drops a
+  script name and adds the site name only within 60 characters; a title still
+  too long gets `seoTitle` in the front matter.
 - IndexNow: the key file `static/<key>.txt` and `INDEXNOW_KEY` in `hugo.yml`
   must match. The key is public by design; do not delete or rename the file.
 - The pages in `script-information/` show the text of scripts from the other

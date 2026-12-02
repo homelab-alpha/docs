@@ -148,6 +148,10 @@ Documentation improvements are always appreciated. This includes fixing typos,
 clarifying existing content, or adding missing information. Follow the same
 branch and commit conventions described below, and use the `docs` commit type.
 
+For a page of the site, see "Languages" in [README.md](./README.md): update the
+Dutch page with the English one, keep `description` within 160 characters, and
+give a page whose title, description, or text changes a new `lastmod`.
+
 ### Submitting Code Changes
 
 Code contributions are welcome! Please make sure your changes align with the
@@ -312,8 +316,8 @@ quality. The following linters are active:
 
 Run `npm ci` and `npm run lint` locally before submitting a pull request to
 catch issues early. Pull requests targeting `main` run `npm run lint` (Prettier,
-textlint terminology, and merge conflict markers) automatically. The full Super
-Linter runs on every push to `main`.
+textlint terminology, the lastmod of changed pages, and merge conflict markers)
+automatically. The full Super Linter runs on every push to `main`.
 
 ### Changelog
 
