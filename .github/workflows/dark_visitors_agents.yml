@@ -275,25 +275,81 @@ jobs:
             "Undocumented AI Agents"
           )
 
-          # Agents that stay allowed although their category is blocked: Applebot for Apple search (Siri,
-          # Spotlight; Applebot-Extended, the AI training opt-out, stays blocked), the page previews of Bing search,
-          # link previews on social media and chat, and tools that validate and test the live site.
+          # Agents that stay allowed although their category is blocked:
+          # - Applebot for Apple search (Siri, Spotlight); Applebot-Extended, the AI training opt-out, stays blocked.
+          # - AI search engines and assistants that fetch a page to answer a question and cite it (ChatGPT, Claude,
+          #   Perplexity, Mistral, Gemini, DuckDuckGo, Kagi, and others); their AI training crawlers stay blocked.
+          # - Link previews on social media and chat, feed readers, read-later apps, and Bing page previews.
+          # - Tools that validate, test, and monitor the live site.
           # The file has no Crawl-delay: Bing follows it and crawls slower; Google ignores it.
           ALLOWED_AGENTS=(
+            "Amzn-SearchBot"
             "Applebot"
+            "AzureAI-SearchBot"
             "Bing Preview"
             "BingPreview"
+            "Bluesky"
+            "Bluesky Link Preview Service"
+            "ChatGPT-User"
+            "Claude-SearchBot"
+            "Claude-User"
+            "Claude-Web"
             "Discordbot"
+            "DuckAssistBot"
+            "Embedly"
             "facebookexternalhit"
+            "Feedbin"
+            "Feedly"
+            "FreshRSS"
+            "Gemini-Deep-Research"
+            "Google-GeminiNotebook"
+            "Google-NotebookLM"
+            "Google-Read-Aloud"
+            "GoogleAgent-URLContext"
+            "GoogleDocs"
+            "GoogleMessages"
+            "Iframely"
+            "iMessage"
+            "Inoreader"
+            "inoreader.com"
+            "kagi-fetcher"
             "LighthouseBot"
             "LinkedInBot"
+            "Mastodon"
+            "meta-externalfetcher"
+            "Miniflux"
+            "MistralAI-Index"
+            "MistralAI-User"
+            "NewsBlur"
+            "NextCloud"
+            "OAI-SearchBot"
+            "Perplexity-User"
+            "PerplexityBot"
+            "PhindBot"
+            "Pinterest"
+            "Pinterestbot"
+            "Readwise"
             "redditbot"
             "Schema-Markup-Validator"
+            "Skype"
+            "SkypeUriPreview"
+            "Slack Image Proxy"
+            "Slack-ImgProxy"
             "Slackbot"
             "Slackbot-LinkExpanding"
             "SlackbotLinkExpanding"
+            "Snap URL Preview Service"
+            "Snapchat"
+            "Telegram Bot"
+            "TelegramBot"
+            "Tiny Tiny RSS"
+            "Tumblr"
             "Twitterbot"
+            "Uptime-Kuma"
+            "Viber"
             "WhatsApp"
+            "YouBot"
+            "ZoteroTranslationServer"
           )
 
           # Print the agent names found in the section of a category (the section ends at the next <h2>).
