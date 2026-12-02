@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - feat(seo): add IndexNow and a home page title [5a96465](https://github.com/homelab-alpha/docs/commit/5a96465bf3ea72f3d1602f539413e4bb6b7054ec) by [@homelab-alpha](https://github.com/homelab-alpha)
+- feat(ci): add yearly copyright year update [e600023](https://github.com/homelab-alpha/docs/commit/e60002310d21bd47744b5b5c155e0776a630c794) by [@homelab-alpha](https://github.com/homelab-alpha)
 
 ### Changed
 
@@ -18,6 +19,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs(seo): split the script information series [d318b15](https://github.com/homelab-alpha/docs/commit/d318b15accc63dc916724cfff14a51481d61d432) by [@homelab-alpha](https://github.com/homelab-alpha)
 - docs(seo): expand short descriptions [0b3d62f](https://github.com/homelab-alpha/docs/commit/0b3d62fc4d1d630b054c8bffee7214910b5040c6) by [@homelab-alpha](https://github.com/homelab-alpha)
 - docs: bring the repository docs up to date [9ec7723](https://github.com/homelab-alpha/docs/commit/9ec77232b85263a9c4f628981d80b60c2bf1325d) by [@homelab-alpha](https://github.com/homelab-alpha)
+- ci(hugo): rebuild the site on January 1 [735192d](https://github.com/homelab-alpha/docs/commit/735192d8fff1ab62ad30cabc3f042ab967866c82) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs(basics): make the Apollo 11 example timeless [55a7b66](https://github.com/homelab-alpha/docs/commit/55a7b66f0f94cbd1b26d9c235ab4fa677a365544) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs(scripts): document NO_COLOR support [d1044ad](https://github.com/homelab-alpha/docs/commit/d1044adde1a47464ff9f6f20533f6db2abeb68de) by [@homelab-alpha](https://github.com/homelab-alpha)
 
 ### Fixed
 
@@ -26,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - fix(seo): restore og:see_also and og:site_name [24a7251](https://github.com/homelab-alpha/docs/commit/24a725100df2afadb7c6b1b719f82384f05382ad) by [@homelab-alpha](https://github.com/homelab-alpha)
 - fix(ci): publish the .well-known folder [6def3a0](https://github.com/homelab-alpha/docs/commit/6def3a05eb6bec676ff46a427b7f67e3a0949384) by [@homelab-alpha](https://github.com/homelab-alpha)
 - fix(seo): shorten long titles and descriptions [c76abd6](https://github.com/homelab-alpha/docs/commit/c76abd6900f99a97d2645d7f85c259233683a0f9) by [@homelab-alpha](https://github.com/homelab-alpha)
+- fix(robots): allow AI search and preview bots [9fcb69a](https://github.com/homelab-alpha/docs/commit/9fcb69a6d17d33d075532f4cb5df5fbeeae2f1a8) by [@homelab-alpha](https://github.com/homelab-alpha)
 
 ## [1.3.0] - 2026-12-01
 
