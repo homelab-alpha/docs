@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- feat(seo): add IndexNow and a home page title [5a96465](https://github.com/homelab-alpha/docs/commit/5a96465bf3ea72f3d1602f539413e4bb6b7054ec) by [@homelab-alpha](https://github.com/homelab-alpha)
+
+### Changed
+
+- docs: add introductions to the section pages [8c7b37f](https://github.com/homelab-alpha/docs/commit/8c7b37f9b83d2d665f4c6662594833b366630e9e) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs(seo): translate the Dutch keywords and taxonomies [2966e53](https://github.com/homelab-alpha/docs/commit/2966e5392c9e730efd56875535a5082ab9dfe22d) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs(seo): split the script information series [d318b15](https://github.com/homelab-alpha/docs/commit/d318b15accc63dc916724cfff14a51481d61d432) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs(seo): expand short descriptions [0b3d62f](https://github.com/homelab-alpha/docs/commit/0b3d62fc4d1d630b054c8bffee7214910b5040c6) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs: bring the repository docs up to date [9ec7723](https://github.com/homelab-alpha/docs/commit/9ec77232b85263a9c4f628981d80b60c2bf1325d) by [@homelab-alpha](https://github.com/homelab-alpha)
+
+### Fixed
+
+- fix(seo): match H1 to title and fix lastmod [9371e5c](https://github.com/homelab-alpha/docs/commit/9371e5c2fc5cd18d5654afdb430cda8a6740ac74) by [@homelab-alpha](https://github.com/homelab-alpha)
+- fix(seo): resolve the low-priority SEO findings [166ec84](https://github.com/homelab-alpha/docs/commit/166ec84f8d2a2d76938bc1e31e32f56605ea4de5) by [@homelab-alpha](https://github.com/homelab-alpha)
+- fix(seo): restore og:see_also and og:site_name [24a7251](https://github.com/homelab-alpha/docs/commit/24a725100df2afadb7c6b1b719f82384f05382ad) by [@homelab-alpha](https://github.com/homelab-alpha)
+- fix(ci): publish the .well-known folder [6def3a0](https://github.com/homelab-alpha/docs/commit/6def3a05eb6bec676ff46a427b7f67e3a0949384) by [@homelab-alpha](https://github.com/homelab-alpha)
+- fix(seo): shorten long titles and descriptions [c76abd6](https://github.com/homelab-alpha/docs/commit/c76abd6900f99a97d2645d7f85c259233683a0f9) by [@homelab-alpha](https://github.com/homelab-alpha)
+
 ## [1.3.0] - 2026-12-01
 
 ### Added
