@@ -6,6 +6,10 @@
       accent color.
     */ -}}
     {{- $isDocsHome := eq .RelPermalink (relLangURL "docs/") -}}
+    {{- /* The introduction of the section (the text of its _index.md). */}}
+    {{- with .Content }}
+    <div class="docs-list-intro">{{ . }}</div>
+    {{- end }}
     {{- if $isDocsHome }}
     <h2 class="docs-list-heading">{{ i18n "topics" | default "Topics" }}</h2>
     {{- end }}
