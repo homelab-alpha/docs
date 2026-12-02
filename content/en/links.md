@@ -1,8 +1,10 @@
 ---
 title: "Links"
-description: "All Homelab-Alpha projects and community links in one place."
+description:
+  "All Homelab-Alpha projects in one place, from AdGuard Home and Docker to
+  OpenSSL and Kairos, with the community links on GitHub."
 url: "/links/"
-lastmod: "2026-12-01T16:55:06+01:00"
+lastmod: "2026-12-02T12:14:54+00:00"
 layout: "links"
 icon: "link"
 outputs:

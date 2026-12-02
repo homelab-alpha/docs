@@ -1,8 +1,10 @@
 ---
 title: "OpenSSL Quickstart Guide"
-description: "Jumpstart Your Journey with OpenSSL Using This Quickstart Guide"
+description:
+  "Install the Homelab-Alpha OpenSSL scripts and build your own PKI step by
+  step: root CA, intermediate CA, and certificates for your homelab."
 url: "openssl/quickstart-guide"
-lastmod: "2026-12-01T15:37:02+01:00"
+lastmod: "2026-12-02T12:14:54+00:00"
 aliases: ""
 icon: "rocket_launch"
 

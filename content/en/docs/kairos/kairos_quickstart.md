@@ -1,8 +1,10 @@
 ---
 title: "Kairos Quickstart"
-description: "Prepare Home Assistant and Install the Kairos Card"
+description:
+  "Set up Kairos in Home Assistant: install the Nord Pool integration, create
+  the template sensor, install the card, and add your first card."
 url: "kairos/quickstart"
-lastmod: "2026-12-01T15:37:02+01:00"
+lastmod: "2026-12-02T12:14:54+00:00"
 aliases: ""
 icon: "rocket_launch"
 

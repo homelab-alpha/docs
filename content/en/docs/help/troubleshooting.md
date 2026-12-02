@@ -1,8 +1,10 @@
 ---
 title: "Troubleshooting"
-description: "Find Solutions to Common Problems with This Troubleshooting Guide"
+description:
+  "Fix common computer problems step by step: general tips, then hardware issues
+  such as power, heat, sound, and display, and software issues."
 url: "help/troubleshooting"
-lastmod: "2026-11-25T16:29:56+01:00"
+lastmod: "2026-12-02T12:14:54+00:00"
 aliases:
   - /troubleshooting
 icon: "tools_wrench"

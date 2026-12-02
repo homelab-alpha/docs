@@ -1,8 +1,10 @@
 ---
 title: "Over ons"
-description: "Ontdek de opensourcedocumentatie van Homelab-Alpha"
+description:
+  "Wie er achter Homelab-Alpha zit en voor wie het is, met de
+  opensourcerepository's en de vaardigheden achter deze homelabdocumentatie."
 url: "over-ons"
-lastmod: "2026-12-01T15:37:02+01:00"
+lastmod: "2026-12-02T12:14:54+00:00"
 aliases:
   - "/about-us/"
 icon: "info_i"

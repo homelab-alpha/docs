@@ -1,8 +1,10 @@
 ---
 title: "Dotfiles Overview"
-description: "Get Acquainted with Dotfiles and Their Customizations"
+description:
+  "What the Homelab-Alpha dotfiles contain: settings for Bash, Zsh, Vim, Nano,
+  Git, and tmux, plus scripts and the installer."
 url: "dotfiles/overview"
-lastmod: "2026-12-01T15:37:02+01:00"
+lastmod: "2026-12-02T12:14:54+00:00"
 aliases: ""
 icon: "overview"
 

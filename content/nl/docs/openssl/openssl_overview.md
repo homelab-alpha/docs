@@ -1,8 +1,11 @@
 ---
 title: "Overzicht van OpenSSL"
-description: "Ontdek OpenSSL met dit uitgebreide overzicht"
+description:
+  "Wat OpenSSL is, welke zelfondertekende certificaten de scripts van
+  Homelab-Alpha geven, voorbeelden van .csr-, .crt- en .key-bestanden en
+  beveiliging."
 url: "openssl/overzicht"
-lastmod: "2026-12-01T15:37:02+01:00"
+lastmod: "2026-12-02T12:14:54+00:00"
 aliases:
   - "/openssl/overview/"
 icon: "overview"

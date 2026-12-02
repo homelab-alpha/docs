@@ -1,8 +1,10 @@
 ---
 title: "Snelstart Kairos"
-description: "Bereid Home Assistant voor en installeer de Kairos-kaart"
+description:
+  "Stel Kairos in Home Assistant in: installeer de Nord Pool-integratie, maak de
+  templatesensor, installeer de kaart en voeg je eerste kaart toe."
 url: "kairos/snelstart"
-lastmod: "2026-12-01T15:37:02+01:00"
+lastmod: "2026-12-02T12:14:54+00:00"
 aliases:
   - "/kairos/quickstart/"
 icon: "rocket_launch"

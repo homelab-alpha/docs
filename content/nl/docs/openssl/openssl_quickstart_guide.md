@@ -1,8 +1,10 @@
 ---
 title: "Snelstart OpenSSL"
-description: "Begin snel met OpenSSL met deze snelstarthandleiding"
+description:
+  "Installeer de OpenSSL-scripts van Homelab-Alpha en bouw stap voor stap je
+  eigen PKI: root-CA, tussenliggende CA en certificaten voor je homelab."
 url: "openssl/snelstart"
-lastmod: "2026-12-01T15:37:02+01:00"
+lastmod: "2026-12-02T12:14:54+00:00"
 aliases:
   - "/openssl/quickstart-guide/"
 icon: "rocket_launch"

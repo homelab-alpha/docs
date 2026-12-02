@@ -1,8 +1,10 @@
 ---
 title: "Overzicht van shellscripts"
-description: "Ontdek de basis van shellscripts met dit uitgebreide overzicht"
+description:
+  "De basis van shellscripts: wat ze zijn, waarvoor je ze gebruikt, en een
+  overzicht van de shellscripts en functies van Homelab-Alpha."
 url: "shell-script/overzicht"
-lastmod: "2026-12-01T15:37:02+01:00"
+lastmod: "2026-12-02T12:14:54+00:00"
 aliases:
   - "/shell-script/overview/"
 icon: "overview"

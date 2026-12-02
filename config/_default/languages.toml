@@ -18,7 +18,7 @@
   weight     = 20
 
   [nl.params.head]
-    description = "Jouw toegang tot de opensourcedocumentatie van Homelab-Alpha."
+    description = "Handleidingen, snelstarts en scripts voor je homelab: Docker, AdGuard Home, OpenSSL, shellscripts, dotfiles, Linux en netwerken."
     keywords = "Homelab-Alpha, homelab, homelab-documentatie, zelf hosten, Docker, Docker Compose, AdGuard Home, OpenSSL, shellscripts, dotfiles, Linux, netwerken, opensource"
 
   [nl.params.footer]

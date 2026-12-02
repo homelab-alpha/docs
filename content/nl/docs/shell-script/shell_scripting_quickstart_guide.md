@@ -1,8 +1,10 @@
 ---
 title: "Snelstartgids voor shellscripts"
-description: "Begin aan je reis met shellscripts met deze snelstartgids"
+description:
+  "Begin met shellscripts: richt je omgeving in, leer de basiscommando's,
+  schrijf je eerste script en volg voorbeelden voor back-ups en gebruikers."
 url: "shell-script/snelstart"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-02T12:14:54+00:00"
 aliases:
   - "/shell-script/quickstart/"
 icon: "rocket_launch"
