@@ -249,6 +249,7 @@ docs/
 │   │   ├── security.md                         # Security policy
 │   │   └── tests.md                            # Testing policy
 │   ├── scripts/                                # Repository tooling (not project code)
+│   │   ├── copyright_year.py                   # Sets the copyright year of the owner to this year
 │   │   ├── check_csp.py                        # Checks the Content Security Policy of a built site
 │   │   ├── check_vendored_assets.py            # Checks the third-party files against vendored_assets.json
 │   │   ├── content_lastmod.py                  # Writes and checks the lastmod of the content pages
@@ -264,6 +265,7 @@ docs/
 │   │   ├── cleanup_actions.yml                 # Cache and run cleanup
 │   │   ├── codeql.yml                          # CodeQL security analysis
 │   │   ├── contributors.yml                    # Contributors list generator
+│   │   ├── copyright_year.yml                  # Yearly copyright year update
 │   │   ├── dark_visitors_agents.yml            # Rebuilds static/robots.txt from the list of known crawlers and bots
 │   │   ├── dependency_review.yml               # Dependency review
 │   │   ├── hugo.yml                            # Builds and deploys the site, reports changes to IndexNow
@@ -337,6 +339,7 @@ on push, pull request, and scheduled triggers.
 | `cleanup_actions.yml`                | Weekly schedule, manual           | Cleans up old workflow runs and Actions caches                |
 | `codeql.yml`                         | Push, PR, weekly, manual          | CodeQL static analysis for security vulnerabilities           |
 | `contributors.yml`                   | Push to `main`, manual            | Auto-generates `CONTRIBUTORS.md`                              |
+| `copyright_year.yml`                 | Yearly (1 January), manual        | Sets the copyright year of the owner to the current year      |
 | `dark_visitors_agents.yml`           | Every 8 hours, manual             | Rebuilds `static/robots.txt` from the list of known crawlers  |
 | `dependency_review.yml`              | PR, manual                        | Reviews dependency changes for known vulnerabilities          |
 | `hugo.yml`                           | Push to `main`, PR, Jan 1, manual | Builds and deploys the site; reports changes to IndexNow      |
