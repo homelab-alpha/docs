@@ -4,7 +4,7 @@ description:
   "How big is the difference between one million and one billion? Compare them
   in seconds of time to see the scale."
 url: "back-to-basics/one-million-vs-one-billion"
-lastmod: "2026-12-02T12:09:55+00:00"
+lastmod: "2026-12-02T15:18:51+00:00"
 aliases: ""
 icon: "description"
 
@@ -101,10 +101,10 @@ relatable examples:
 - **A generation**: A generation—the time it takes for a child to grow up and
   have children of their own—typically spans about 30 years, which is roughly
   equal to 1 billion seconds.
-- **Historical events**: The Apollo 11 moon landing in 1969 occurred about 57
-  years ago (as of 2026), which is less than 2 billion seconds! This shows how
-  the time span of one billion seconds aligns with significant historical
-  events.
+- **Historical events**: One billion seconds after the Apollo 11 moon landing
+  (July 1969) brings you to March 2001. Two billion seconds after it is
+  December 2032. This shows how the time span of one billion seconds aligns with
+  significant historical events.
 
 ## Visualization: The Time Difference
 
