@@ -20,7 +20,7 @@ params:
 categories:
   - Shell Script
 series:
-  - Script Information
+  - Shell Script Information
 tags:
   - JetBrains Mono
   - Font Installation

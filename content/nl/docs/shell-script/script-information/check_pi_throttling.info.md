@@ -18,7 +18,7 @@ params:
 categories:
   - Shell Script
 series:
-  - Scriptinformatie
+  - Shellscript-informatie
 tags:
   - Raspberry Pi
   - Throttling

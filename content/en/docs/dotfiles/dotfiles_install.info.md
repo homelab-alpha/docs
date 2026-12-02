@@ -19,7 +19,7 @@ params:
 categories:
   - Dotfiles
 series:
-  - Script Information
+  - Shell Script Information
 tags:
   - dotfiles
   - script

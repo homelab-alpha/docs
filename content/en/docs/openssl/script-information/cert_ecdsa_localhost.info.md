@@ -17,7 +17,7 @@ params:
 categories:
   - OpenSSL
 series:
-  - Script Information
+  - OpenSSL Script Information
 tags:
   - ECDSA
   - SSL
