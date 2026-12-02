@@ -18,7 +18,7 @@ params:
 categories:
   - OpenSSL
 series:
-  - Script Information
+  - OpenSSL Script Information
 tags:
   - OpenSSL
   - TLS Certificates

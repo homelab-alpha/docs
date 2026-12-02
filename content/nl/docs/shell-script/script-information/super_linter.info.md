@@ -19,7 +19,7 @@ params:
 categories:
   - Shell Script
 series:
-  - Scriptinformatie
+  - Shellscript-informatie
 tags:
   - linting
   - codekwaliteit

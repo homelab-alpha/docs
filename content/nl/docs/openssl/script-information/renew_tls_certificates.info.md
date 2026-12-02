@@ -18,7 +18,7 @@ params:
 categories:
   - OpenSSL
 series:
-  - Scriptinformatie
+  - OpenSSL-scriptinformatie
 tags:
   - certificaten vernieuwen
   - OpenSSL-scripts

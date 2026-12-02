@@ -17,7 +17,7 @@ params:
 categories:
   - OpenSSL
 series:
-  - Scriptinformatie
+  - OpenSSL-scriptinformatie
 tags:
   - OpenSSL
   - Bash

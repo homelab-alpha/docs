@@ -17,7 +17,7 @@ params:
 categories:
   - OpenSSL
 series:
-  - Scriptinformatie
+  - OpenSSL-scriptinformatie
 tags:
   - RSA-certificaten
   - serverauthenticatie

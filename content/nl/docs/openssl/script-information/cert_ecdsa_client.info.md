@@ -20,7 +20,7 @@ params:
 categories:
   - OpenSSL
 series:
-  - Scriptinformatie
+  - OpenSSL-scriptinformatie
 tags:
   - ECDSA
   - clientcertificaat

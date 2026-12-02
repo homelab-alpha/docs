@@ -17,7 +17,7 @@ params:
 categories:
   - Shell Script
 series:
-  - Scriptinformatie
+  - Shellscript-informatie
 tags:
   - Shell Script
   - Hugo

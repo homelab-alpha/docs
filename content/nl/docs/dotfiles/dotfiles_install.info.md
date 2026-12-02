@@ -21,7 +21,7 @@ params:
 categories:
   - Dotfiles
 series:
-  - Scriptinformatie
+  - Shellscript-informatie
 tags:
   - dotfiles
   - script
