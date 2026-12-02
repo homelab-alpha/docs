@@ -5,6 +5,7 @@ description:
   "Automatiseer met dit shellscript het ophalen, downloaden, installeren en
   opruimen van de nieuwste versie van Go van de officiële downloadpagina van Go."
 url: "shell-script/script-info/install-latest-go"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

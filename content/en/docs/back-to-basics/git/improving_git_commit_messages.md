@@ -5,6 +5,7 @@ description:
   type of change, to enhance collaboration and code management in software
   development."
 url: "back-to-basics/git/commit-messages"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases: ""
 icon: "commit"
 

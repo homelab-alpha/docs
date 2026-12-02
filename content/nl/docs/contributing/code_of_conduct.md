@@ -4,6 +4,7 @@ description:
   "Lees de gedragscode van het Contributor Covenant, voor een gastvrije en
   inclusieve community."
 url: "bijdragen/gedragscode"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/contributing/code-of-conduct/"
 icon: "handshake"

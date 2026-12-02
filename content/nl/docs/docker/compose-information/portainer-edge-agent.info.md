@@ -6,6 +6,7 @@ description:
   host vanaf een centrale Portainer-server te beheren, inclusief netwerk- en
   beveiligingsinstellingen."
 url: "docker/compose-info/portainer-edge-agent"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

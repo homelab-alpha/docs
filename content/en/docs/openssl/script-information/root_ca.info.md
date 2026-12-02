@@ -5,6 +5,7 @@ description:
   "Create a root certificate authority with an encrypted ECDSA key, signed by
   your trusted identity."
 url: "openssl/script-info/root-ca"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

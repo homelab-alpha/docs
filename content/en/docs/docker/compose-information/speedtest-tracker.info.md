@@ -6,6 +6,7 @@ description:
   application that monitors your internet speed and uptime, backed by a MariaDB
   database for persistent data storage."
 url: "docker/compose-info/speedtest-tracker"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

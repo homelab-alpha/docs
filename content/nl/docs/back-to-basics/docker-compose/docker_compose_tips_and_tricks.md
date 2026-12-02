@@ -4,6 +4,7 @@ description:
   "Leer belangrijke tips en trucs voor Docker Compose om je werk te stroomlijnen
   en containers beter te beheren."
 url: "terug-naar-de-basis/docker-compose/tips-en-trucs"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/back-to-basics/docker-compose/tips-and-tricks/"
 icon: "description"

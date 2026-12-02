@@ -5,6 +5,7 @@ description:
   Deze gids legt uit hoe terrein, hellingen, tijd en afstand je tempo
   beïnvloeden."
 url: "terug-naar-de-basis/berekeningen/van-wandelen-tot-topsnelheid"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/back-to-basics/calculations/from-walking-speed-to-top-speed/"
 icon: "description"

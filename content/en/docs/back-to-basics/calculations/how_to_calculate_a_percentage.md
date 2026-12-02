@@ -5,6 +5,7 @@ description:
   the formulas and steps to determine percentages, increase and decrease values
   by a percentage, and find percentage differences."
 url: "back-to-basics/calculations/how-to-calculate-a-percentage"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases: ""
 icon: "description"
 

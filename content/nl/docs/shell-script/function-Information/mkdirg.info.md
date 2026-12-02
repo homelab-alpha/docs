@@ -7,6 +7,7 @@ description:
   fouten netjes af. Daarnaast controleert en vult het de gegevens in de
   commentaarregels van het script aan."
 url: "shell-script/functie-info/mkdirg"
+lastmod: "2026-12-01T14:58:35+01:00"
 aliases:
   - "/shell-script/function-info/mkdirg/"
 icon: "code"

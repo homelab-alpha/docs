@@ -7,6 +7,7 @@ description:
   Docker-container met de opgegeven image van Uptime Kuma te starten op aparte
   poorten voor de app en de API."
 url: "shell-script/script-info/uptime-kuma-pr-test-v2"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

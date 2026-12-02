@@ -5,6 +5,7 @@ description:
   distributions, with this comprehensive cheat sheet. Learn essential commands
   for package management, repository handling, system upgrades, and more."
 url: "linux/fedora/dnf-cheat-sheet"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases: ""
 icon: "terminal"
 

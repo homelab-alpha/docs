@@ -6,6 +6,7 @@ description:
   utility disks. It details the Docker network settings, service configurations,
   and security measures for seamless and secure operation."
 url: "docker/compose-info/netboot"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

@@ -7,6 +7,7 @@ description:
   configuratie van de service, beveiligingsopties en het koppelen van poorten
   voor eenvoudige toegang en een betrouwbare werking."
 url: "docker/compose-info/it-tools"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

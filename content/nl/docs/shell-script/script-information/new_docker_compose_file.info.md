@@ -11,6 +11,7 @@ description:
   benodigde commando's, vraagt om de naam van de container, maakt mappen en
   maakt de bestanden `.env` en `compose.yml` met een sjablooninhoud."
 url: "shell-script/script-info/new-docker-compose-file"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

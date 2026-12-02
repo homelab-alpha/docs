@@ -5,6 +5,7 @@ description:
   specific or rare styling cases. Explore shortcode notifications/alerts,
   manipulate image sizes, and create ordered/unordered heading lists."
 url: "back-to-basics/markdown/unorthodox"
+lastmod: "2026-12-01T11:50:39+01:00"
 aliases: ""
 icon: "fingerprint"
 

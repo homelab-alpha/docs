@@ -8,6 +8,7 @@ description:
   events. It's a valuable tool for system administrators and users who need to
   quickly gather and review essential system metrics on Linux."
 url: "shell-script/script-info/check-system-info"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

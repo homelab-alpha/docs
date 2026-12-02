@@ -4,6 +4,7 @@ description:
   "Your ultimate guide for mastering IP subnetting, including IP address
   classes, subnet masks, CIDR notation, and practical subnetting calculations."
 url: "back-to-basics/network/ip-subnet-cheat-sheet"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases: ""
 icon: "description"
 

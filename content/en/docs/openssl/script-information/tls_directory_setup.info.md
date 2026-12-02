@@ -5,6 +5,7 @@ description:
   "Create the folders, database files, and OpenSSL configuration files that the
   certificate scripts need under ~/tls."
 url: "openssl/script-info/tls-directory-setup"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases:
   - "openssl/script-info/ssl-directory-setup"
 icon: "code"

@@ -5,6 +5,7 @@ description:
   "Explore the SQ3R Reading Method, a structured approach to improve
   comprehension and retention through active engagement with texts."
 url: "back-to-basics/mastering-the-sq3r-reading-method"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases:
 icon: "description"
 

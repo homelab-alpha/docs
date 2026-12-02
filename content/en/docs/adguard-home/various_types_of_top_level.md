@@ -4,6 +4,7 @@ description:
   "Explore the diverse landscape of TLDs, from country codes to specialized
   domains."
 url: "adguard-home/various-types-of-top-level"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases: ""
 icon: "overview"
 

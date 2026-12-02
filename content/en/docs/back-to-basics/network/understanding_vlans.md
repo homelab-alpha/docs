@@ -5,6 +5,7 @@ description:
   benefits in network segmentation, security, and performance optimization, and
   learn how they work and are utilized in modern network management."
 url: "back-to-basics/network/understanding-vlans"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases: ""
 icon: "description"
 

@@ -3,6 +3,7 @@ title: "Kairos configureren"
 description:
   "Alle opties van de Kairos-kaart, gegroepeerd zoals in de visuele editor"
 url: "kairos/configuratie"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/kairos/configuration/"
 icon: "tune"

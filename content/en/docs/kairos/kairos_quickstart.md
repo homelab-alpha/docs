@@ -2,6 +2,7 @@
 title: "Kairos Quickstart"
 description: "Prepare Home Assistant and Install the Kairos Card"
 url: "kairos/quickstart"
+lastmod: "2026-12-01T15:37:02+01:00"
 aliases: ""
 icon: "rocket_launch"
 

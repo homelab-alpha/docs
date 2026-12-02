@@ -2,13 +2,15 @@
 
 # Filename:    lint.sh
 # Author:      Homelab-Alpha
-# Date:        2026-10-29
-# Version:     1.1.0
+# Date:        2026-12-02
+# Version:     1.2.0
 
 # Description: Fast, local-first lint that follows the same rules as the Super
 #              Linter run on `main`: Prettier (JS, JSON, Markdown, YAML),
 #              textlint terminology (Markdown, text), and merge conflict
-#              markers. It does not replace Super Linter: actionlint,
+#              markers. With a base ref it also checks that a content page
+#              whose title, description, or text changed got a new lastmod
+#              (.github/scripts/content_lastmod.py). It does not replace Super Linter: actionlint,
 #              gitleaks, Checkov, and the other linters run only there.
 #
 #              Every problem is printed with its file and line. In GitHub
@@ -155,6 +157,30 @@ if [ "${#prose[@]}" -gt 0 ]; then
   fi
 else
   echo "No files to check."
+fi
+endgroup
+
+group "lastmod"
+if [ -n "$base" ]; then
+  # A changed page needs a new lastmod in its front matter, or search engines keep the old date.
+  set +e
+  out=$(python3 .github/scripts/content_lastmod.py check "$base" 2>&1)
+  code=$?
+  set -e
+  if [ "$code" -ne 0 ]; then
+    while IFS= read -r line; do
+      if [[ "$line" =~ ^(content/[^:]+):([0-9]+):\ (.*)$ ]]; then
+        problem "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}" "lastmod" "${BASH_REMATCH[3]}"
+      elif [ -n "$line" ]; then
+        echo "$line"
+      fi
+    done <<<"$out"
+    [ "$failed" -eq 1 ] || problem "content" 1 "lastmod" "The lastmod check failed. See the log for the error."
+  else
+    echo "Every changed page has a current lastmod."
+  fi
+else
+  echo "Only checked against a base ref (npm run lint -- origin/main)."
 fi
 endgroup
 

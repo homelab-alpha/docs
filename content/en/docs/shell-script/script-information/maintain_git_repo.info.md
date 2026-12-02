@@ -5,6 +5,7 @@ description:
   "Replace the history of the main branch with a single commit and force-push
   it. This removes the old history."
 url: "shell-script/script-info/maintain-git-repo"
+lastmod: "2026-12-01T14:58:35+01:00"
 aliases: ""
 icon: "code"
 

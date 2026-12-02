@@ -5,6 +5,7 @@ description:
   guide explains different terrains, slopes, and how time and distance affect
   your pace."
 url: "back-to-basics/calculations/from-walking-speed-to-top-speed"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases: ""
 icon: "description"
 

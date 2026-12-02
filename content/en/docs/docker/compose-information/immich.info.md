@@ -6,6 +6,7 @@ description:
   management solution featuring PostgreSQL, Redis caching, and machine learning
   services for enhanced media automation and privacy-focused control."
 url: "docker/compose-info/immich"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

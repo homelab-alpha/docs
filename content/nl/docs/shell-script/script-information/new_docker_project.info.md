@@ -7,6 +7,7 @@ description:
   configuratiebestanden voor een nieuwe Docker-container, en controleert of alle
   benodigde hulpmiddelen en rechten aanwezig zijn."
 url: "shell-script/script-info/new-docker-project"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

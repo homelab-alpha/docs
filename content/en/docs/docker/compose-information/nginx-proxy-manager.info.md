@@ -7,6 +7,7 @@ description:
   integration, service configuration, and security best practices for reliable
   and secure operation."
 url: "docker/compose-info/nginx-proxy-manager"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

@@ -2,6 +2,7 @@
 title: "Dotfiles Overview"
 description: "Get Acquainted with Dotfiles and Their Customizations"
 url: "dotfiles/overview"
+lastmod: "2026-12-01T15:37:02+01:00"
 aliases: ""
 icon: "overview"
 

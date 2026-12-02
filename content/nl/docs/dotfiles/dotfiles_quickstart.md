@@ -3,6 +3,7 @@ title: "Snelstart dotfiles"
 description:
   "Begin met het beheren van je dotfiles met deze snelstarthandleiding"
 url: "dotfiles/snelstart"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/dotfiles/quickstart/"
 icon: "rocket_launch"

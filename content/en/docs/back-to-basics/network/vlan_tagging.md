@@ -6,6 +6,7 @@ description:
   works, the types of tags used, and their practical applications in modern
   network management."
 url: "back-to-basics/network/vlan-tagging"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases: ""
 icon: "description"
 

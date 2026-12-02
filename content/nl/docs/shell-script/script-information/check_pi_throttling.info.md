@@ -6,6 +6,7 @@ description:
   controleert met het hulpmiddel `vcgencmd` op te lage spanning, een begrensde
   frequentie en temperatuurgrenzen."
 url: "shell-script/script-info/check-pi-throttling"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

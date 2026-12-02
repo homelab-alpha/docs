@@ -6,6 +6,7 @@ description:
   "Haal uitgebreide informatie op over systeemaccounts en gewone
   gebruikersaccounts en deel ze in op basis van de waarden van UID en GID."
 url: "shell-script/script-info/user-accounts-info"
+lastmod: "2026-12-01T14:58:35+01:00"
 aliases: ""
 icon: "code"
 

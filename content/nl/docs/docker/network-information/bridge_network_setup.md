@@ -5,6 +5,7 @@ description:
   Compose en met de CLI, behandelt de opties van het stuurprogramma en IPv6, en
   beschrijft het IP-plan van de stacks van Homelab-Alpha."
 url: "docker/netwerk-info/bridge-netwerk-opzetten"
+lastmod: "2026-12-01T15:37:02+01:00"
 aliases:
   - "/docker/network-info/bridge-network-setup/"
 icon: "code"

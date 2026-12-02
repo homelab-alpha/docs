@@ -5,6 +5,7 @@ description:
   voorbeelden van het gebruik in shellscripts."
 
 url: "shell-script/functie-info"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/shell-script/function-info/"
 icon: "foundation"

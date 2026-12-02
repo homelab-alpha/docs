@@ -4,6 +4,7 @@ description:
   "Comprehensive step-by-step tutorial on exporting a PostgreSQL database from a
   Docker container and importing it securely into a new server environment."
 url: "docker/how-to-export-and-import-a-postgresql-database-using-docker"
+lastmod: "2026-11-25T16:29:56+01:00"
 icon: "tools_wrench"
 
 params:

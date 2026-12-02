@@ -6,6 +6,7 @@ description:
   bestandssysteem. In plaats van meerdere keren `cd ../` te typen, geef je met
   één commando het aantal niveaus op"
 url: "shell-script/functie-info/up"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases:
   - "/shell-script/function-info/up/"
 icon: "code"

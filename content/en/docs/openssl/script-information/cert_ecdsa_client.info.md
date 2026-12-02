@@ -9,6 +9,7 @@ description:
   converts the certificate into different formats for use in various
   applications."
 url: "openssl/script-info/cert-ecdsa-client"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

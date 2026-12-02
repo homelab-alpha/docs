@@ -6,6 +6,7 @@ description:
   the latest version of Hugo from the official GitHub repository with this shell
   script."
 url: "shell-script/script-info/install-latest-hugo"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

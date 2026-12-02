@@ -2,6 +2,7 @@
 title: "FAQ"
 description: "Explore Answers to Frequently Asked Questions with Homelab-Alpha"
 url: "faq"
+lastmod: "2026-12-01T15:37:02+01:00"
 aliases: ""
 icon: "quiz"
 

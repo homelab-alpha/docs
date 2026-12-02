@@ -7,6 +7,7 @@ description:
   FreshRSS and its MariaDB database, ensuring reliable operation and data
   management."
 url: "docker/compose-info/freshrss"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

@@ -6,6 +6,7 @@ description:
   configuration of a custom Docker network and the Portainer service, ensuring
   effective and secure operation."
 url: "docker/compose-info/portainer"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

@@ -6,6 +6,7 @@ description:
   Docker container with the specified Uptime-Kuma image on designated ports for
   the app and API."
 url: "shell-script/script-info/uptime-kuma-pr-test-v2"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

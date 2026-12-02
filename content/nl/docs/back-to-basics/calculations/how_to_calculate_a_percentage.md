@@ -5,6 +5,7 @@ description:
   formules en stappen om percentages te bepalen, waarden met een percentage te
   verhogen of te verlagen en het procentuele verschil te vinden."
 url: "terug-naar-de-basis/berekeningen/percentage-berekenen"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/back-to-basics/calculations/how-to-calculate-a-percentage/"
 icon: "description"

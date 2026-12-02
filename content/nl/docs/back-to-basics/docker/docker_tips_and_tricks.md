@@ -6,6 +6,7 @@ description:
   van bronnen bewaken, hosts en containers beveiligen, updates automatiseren en
   meer."
 url: "terug-naar-de-basis/docker/tips-en-trucs"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/back-to-basics/docker/tips-and-tricks/"
 icon: "description"

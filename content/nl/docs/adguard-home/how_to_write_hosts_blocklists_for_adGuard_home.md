@@ -6,6 +6,7 @@ description:
   effectieve blokkeerlijsten die werken met adblockers in browsers en met
   AdGuard Home."
 url: "adguard-home/hosts-blokkeerlijsten-schrijven"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/adguard-home/how-to-write-hosts-blocklists/"
 icon: "description"

@@ -5,6 +5,7 @@ description:
   syntax for /etc/hosts, or domains-only syntax. Create effective blocklists
   compatible with browser ad blockers and AdGuard Home."
 url: "adguard-home/how-to-write-hosts-blocklists"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases: ""
 icon: "description"
 

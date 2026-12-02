@@ -7,6 +7,7 @@ description:
   opruimen van de nieuwste versie van Dart Sass uit de officiële
   GitHub-repository."
 url: "shell-script/script-info/install-latest-dart-sass"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

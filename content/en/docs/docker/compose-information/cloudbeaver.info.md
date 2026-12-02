@@ -7,6 +7,7 @@ description:
   Docker network settings, service configurations, and security measures for a
   smooth deployment."
 url: "docker/compose-info/cloudbeaver"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

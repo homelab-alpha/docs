@@ -6,6 +6,7 @@ description:
   practices, private registries, service discovery, CI/CD integration,
   Kubernetes, microservices, Infrastructure as Code, and monitoring/logging."
 url: "back-to-basics/docker/advanced-guide"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases: ""
 icon: "description"
 

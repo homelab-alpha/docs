@@ -5,6 +5,7 @@ description:
   met VLAN's en IPv6, en hoe de host de containers bereikt via een
   shim-interface."
 url: "docker/netwerk-info/macvlan-netwerk-opzetten"
+lastmod: "2026-12-01T15:37:02+01:00"
 aliases:
   - "/docker/network-info/macvlan-network-setup/"
 icon: "code"

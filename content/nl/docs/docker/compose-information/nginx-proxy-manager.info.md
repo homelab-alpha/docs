@@ -7,6 +7,7 @@ description:
   netwerk, de koppeling met MariaDB, de configuratie van de service en
   aanbevolen beveiligingswerkwijzen voor een betrouwbare en veilige werking."
 url: "docker/compose-info/nginx-proxy-manager"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

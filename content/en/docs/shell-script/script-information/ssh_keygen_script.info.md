@@ -7,6 +7,7 @@ description:
   type, filename, and SSH directory, while logging all actions and errors for
   traceability."
 url: "shell-script/script-info/ssh-keygen-script"
+lastmod: "2026-12-01T14:58:35+01:00"
 aliases: ""
 icon: "code"
 

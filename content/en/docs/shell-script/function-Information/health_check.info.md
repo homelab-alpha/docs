@@ -5,6 +5,7 @@ description:
   "A Bash script to check the availability of a URL using both HTTP and HTTPS
   protocols, with user-friendly color-coded output."
 url: "shell-script/function-info/health-check"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

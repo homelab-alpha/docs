@@ -6,6 +6,7 @@ description:
   samenvoegen van de core- en distributielaag, met een aparte toegangslaag, voor
   kleine tot middelgrote netwerken."
 url: "terug-naar-de-basis/netwerken/netwerkinfrastructuur-in-2-lagen-met-unifi"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/back-to-basics/network/building-a-robust-2-tier-network-infrastructure
     with-unifi/"

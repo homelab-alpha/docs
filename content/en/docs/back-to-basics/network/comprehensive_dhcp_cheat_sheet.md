@@ -7,6 +7,7 @@ description:
   types, common options, troubleshooting tips, and advanced topics like relay
   and failover."
 url: "back-to-basics/network/comprehensive-dhcp-cheat-sheet"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases: ""
 icon: "description"
 

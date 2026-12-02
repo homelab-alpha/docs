@@ -5,6 +5,7 @@ description:
   journalctl, and how to keep log files under control with journald limits and
   logrotate."
 url: "linux/logs-and-logrotate"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases: ""
 icon: "description"
 

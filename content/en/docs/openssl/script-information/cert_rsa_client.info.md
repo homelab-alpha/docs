@@ -6,6 +6,7 @@ description:
   key generation, CSR creation, certificate issuance, verification, and
   preparation of certificate chain bundles."
 url: "openssl/script-info/cert-rsa-client"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

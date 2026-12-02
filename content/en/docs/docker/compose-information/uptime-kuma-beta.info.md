@@ -5,6 +5,7 @@ description:
   "Deploy Uptime Kuma Beta, a self-hosted monitoring tool that allows you to
   monitor uptime, status, and notifications for various services and domains."
 url: "docker/compose-info/uptime-kuma-beta"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

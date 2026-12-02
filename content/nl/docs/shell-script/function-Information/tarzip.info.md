@@ -8,6 +8,7 @@ description:
   controles. Ideaal voor systeembeheerders en gebruikers die een efficiënte
   back-up nodig hebben."
 url: "shell-script/functie-info/tarzip"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases:
   - "/shell-script/function-info/tarzip/"
 icon: "code"

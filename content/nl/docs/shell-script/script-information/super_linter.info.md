@@ -7,6 +7,7 @@ description:
   bepaalde map, met steeds dezelfde controles op codekwaliteit in verschillende
   omgevingen."
 url: "shell-script/script-info/super-linter"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

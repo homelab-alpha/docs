@@ -6,6 +6,7 @@ description:
   Docker-netwerkinstellingen, de configuratie van de service en
   beveiligingsmaatregelen voor een betrouwbare en veilige werking."
 url: "docker/compose-info/openspeedtest"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

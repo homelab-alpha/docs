@@ -5,6 +5,7 @@ description:
   vaardigheden met Markdown een flinke boost geeft en alles uit de opmaak van je
   documenten haalt!"
 url: "terug-naar-de-basis/markdown/spoedcursus"
+lastmod: "2026-12-01T11:50:39+01:00"
 aliases:
   - "/back-to-basics/markdown/crash-course/"
 icon: "description"

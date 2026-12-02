@@ -15,7 +15,7 @@
                 <span class="links-logo" aria-hidden="true">
                     {{ with resources.Get "images/logos/logo.svg" }}{{ .Content | safeHTML }}{{ end }}
                 </span>
-                <h1 class="content-title">{{ .Site.Params.docs.title | default .Site.Title }}</h1>
+                <h1 class="content-title">{{ .Title }}</h1>
                 <p class="lead">{{ .Description }}</p>
             </header>
 

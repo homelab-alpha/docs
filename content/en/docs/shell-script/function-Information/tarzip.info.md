@@ -8,6 +8,7 @@ description:
   verification steps. Ideal for system administrators and users needing
   efficient backup solutions."
 url: "shell-script/function-info/tarzip"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

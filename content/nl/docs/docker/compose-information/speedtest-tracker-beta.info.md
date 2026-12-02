@@ -6,6 +6,7 @@ description:
   MariaDB-database. Het gebruikt de image `alexjustesen`, een eigen netwerk en
   de poorten 80 en 443."
 url: "docker/compose-info/speedtest-tracker-beta"
+lastmod: "2026-12-01T15:37:02+01:00"
 aliases: ""
 icon: "code"
 

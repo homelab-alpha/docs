@@ -6,6 +6,7 @@ description:
   script maakt een tar-archief van een opgegeven map of bestand, comprimeert het
   met gzip en controleert het gecomprimeerde bestand, betrouwbaar en efficiënt."
 url: "shell-script/functie-info/targzip"
+lastmod: "2026-12-01T14:58:35+01:00"
 aliases:
   - "/shell-script/function-info/targzip/"
 icon: "code"

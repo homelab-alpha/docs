@@ -5,6 +5,7 @@ description:
   belangrijkste commando's. Navigeer door mappen, beheer bestanden en regel
   systeembeheer moeiteloos. Geschikt voor beginners en ervaren gebruikers."
 url: "linux/linux-commandos"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/linux/linux-commands/"
 icon: "terminal"

@@ -2,6 +2,7 @@
 title: "Snelstart OpenSSL"
 description: "Begin snel met OpenSSL met deze snelstarthandleiding"
 url: "openssl/snelstart"
+lastmod: "2026-12-01T15:37:02+01:00"
 aliases:
   - "/openssl/quickstart-guide/"
 icon: "rocket_launch"

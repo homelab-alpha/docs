@@ -6,6 +6,7 @@ description:
   which checks for undervolting, frequency capping, and temperature limits using
   the `vcgencmd` tool."
 url: "shell-script/script-info/check-pi-throttling"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

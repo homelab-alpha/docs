@@ -5,6 +5,7 @@ description:
   "Move the old directory ~/ssl to ~/tls, leave a symbolic link behind, and
   change the old path in the OpenSSL configuration files."
 url: "openssl/script-info/tls-directory-migrate"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

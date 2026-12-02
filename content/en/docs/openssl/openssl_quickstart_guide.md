@@ -2,6 +2,7 @@
 title: "OpenSSL Quickstart Guide"
 description: "Jumpstart Your Journey with OpenSSL Using This Quickstart Guide"
 url: "openssl/quickstart-guide"
+lastmod: "2026-12-01T15:37:02+01:00"
 aliases: ""
 icon: "rocket_launch"
 

@@ -6,6 +6,7 @@ description:
   een eigen Docker-netwerk en de service Portainer, voor een goede en veilige
   werking."
 url: "docker/compose-info/portainer"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

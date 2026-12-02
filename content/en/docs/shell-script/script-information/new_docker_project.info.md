@@ -6,6 +6,7 @@ description:
   structure and configuration files based on user input, ensuring all necessary
   tools and permissions are in place."
 url: "shell-script/script-info/new-docker-project"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

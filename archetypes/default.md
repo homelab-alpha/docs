@@ -2,6 +2,7 @@
 title: "{{ replace .Name "-" " " | title }}"
 description: ""
 url: ""
+lastmod: "{{ .Date }}"
 aliases: ""
 icon: "edit_document"
 

@@ -5,6 +5,7 @@ description: |
   how these large numbers relate to time, and gain a clearer perspective on the
   surprising scale of one billion seconds compared to one million seconds."
 url: "back-to-basics/one-million-vs-one-billion"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases: ""
 icon: "description"
 

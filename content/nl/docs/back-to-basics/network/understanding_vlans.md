@@ -5,6 +5,7 @@ description:
   netwerksegmentatie, beveiliging en prestaties, en leer hoe ze werken en worden
   gebruikt in modern netwerkbeheer."
 url: "terug-naar-de-basis/netwerken/vlans-begrijpen"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/back-to-basics/network/understanding-vlans/"
 icon: "description"

@@ -5,6 +5,7 @@ description:
   "Renew server and client certificates before they expire, with an archive of
   the old files, verification, hooks, and a restore when a step fails."
 url: "openssl/script-info/renew-tls-certificates"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases:
   - "openssl/script-info/renew-ssl-certificates"
 icon: "code"

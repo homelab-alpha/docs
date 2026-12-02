@@ -7,6 +7,7 @@ description:
   en de SSH-map, en alle acties en fouten worden gelogd, zodat je ze kunt
   nalopen."
 url: "shell-script/script-info/ssh-keygen-script"
+lastmod: "2026-12-01T14:58:35+01:00"
 aliases: ""
 icon: "code"
 

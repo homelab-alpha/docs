@@ -5,6 +5,7 @@ description:
   "Automatiseer met dit shellscript het ophalen, downloaden, installeren en
   opruimen van de nieuwste versie van Hugo uit de officiële GitHub-repository."
 url: "shell-script/script-info/install-latest-hugo"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

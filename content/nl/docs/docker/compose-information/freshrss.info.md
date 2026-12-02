@@ -6,6 +6,7 @@ description:
   opzet heeft eigen Docker-netwerkinstellingen en configuraties voor FreshRSS en
   de MariaDB-database, voor een betrouwbare werking en een goed gegevensbeheer."
 url: "docker/compose-info/freshrss"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

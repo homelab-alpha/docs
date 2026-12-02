@@ -2,6 +2,7 @@
 title: "Snelstartgids voor Docker"
 description: "Begin aan je reis met Docker met deze snelstartgids"
 url: "docker/snelstart"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/docker/quickstart/"
 icon: "rocket_launch"

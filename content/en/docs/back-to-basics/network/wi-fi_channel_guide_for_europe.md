@@ -4,6 +4,7 @@ description:
   "Comprehensive guide on selecting the optimal Wi-Fi channels in Europe for
   different frequency bands and bandwidths."
 url: "back-to-basics/network/wi-fi-channel-guide-for-europe"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases: ""
 icon: "description"
 

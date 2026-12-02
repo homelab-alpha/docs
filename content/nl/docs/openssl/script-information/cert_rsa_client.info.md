@@ -5,6 +5,7 @@ description:
   "Automatiseer het maken en beheren van RSA-clientcertificaten: sleutel maken,
   CSR maken, certificaat uitgeven, controleren en de ketenbundels voorbereiden."
 url: "openssl/script-info/cert-rsa-client"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

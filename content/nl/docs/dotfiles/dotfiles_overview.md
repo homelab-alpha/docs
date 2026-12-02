@@ -2,6 +2,7 @@
 title: "Overzicht van dotfiles"
 description: "Maak kennis met dotfiles en de aanpassingen erin"
 url: "dotfiles/overzicht"
+lastmod: "2026-12-01T15:37:02+01:00"
 aliases:
   - "/dotfiles/overview/"
 icon: "overview"

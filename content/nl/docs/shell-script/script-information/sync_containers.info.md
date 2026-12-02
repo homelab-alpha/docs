@@ -7,6 +7,7 @@ description:
   acties in een bestand. Met de interactieve opties werk je containers eenvoudig
   bij en bekijk je systeeminformatie."
 url: "shell-script/script-info/sync-containers"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

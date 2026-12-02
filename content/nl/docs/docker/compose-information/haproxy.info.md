@@ -7,6 +7,7 @@ description:
   koppelen van volumes voor SSL-certificaten en aanbevolen
   beveiligingswerkwijzen voor betrouwbare en efficiënte load balancing."
 url: "docker/compose-info/haproxy"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

@@ -4,6 +4,7 @@ description:
   "Ontdek belangrijke tips en trucs om Vim efficiënt te beheersen en
   productiever te werken."
 url: "terug-naar-de-basis/vim/tips-en-trucs"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/back-to-basics/vim/tips-and-tricks/"
 icon: "description"

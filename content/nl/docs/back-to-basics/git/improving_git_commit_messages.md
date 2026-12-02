@@ -5,6 +5,7 @@ description:
   ingedeeld naar soort wijziging, voor een betere samenwerking en een beter
   beheer van code bij softwareontwikkeling."
 url: "terug-naar-de-basis/git/commitberichten"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/back-to-basics/git/commit-messages/"
 icon: "commit"

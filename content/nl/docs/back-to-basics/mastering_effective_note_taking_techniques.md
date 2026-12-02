@@ -4,6 +4,7 @@ description:
   "Ontdek de belangrijkste onderdelen en strategieën om goed aantekeningen te
   maken, voor beter leren, onthouden en productief zijn."
 url: "terug-naar-de-basis/goed-aantekeningen-maken"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/back-to-basics/mastering-effective-note-taking-techniques/"
 icon: "description"

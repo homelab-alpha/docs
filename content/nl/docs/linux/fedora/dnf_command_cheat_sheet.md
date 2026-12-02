@@ -6,6 +6,7 @@ description:
   belangrijkste commando's voor pakketbeheer, repository's, systeemupgrades en
   meer."
 url: "linux/fedora/dnf-spiekbriefje"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/linux/fedora/dnf-cheat-sheet/"
 icon: "terminal"
