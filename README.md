@@ -83,7 +83,8 @@ basics, and how to contribute.
   web fonts, or CSS variables. Kindle and Kobo browsers are sent there
   automatically; add `?full=1` to a URL to open the full site instead.
 - **Automatic build and deploy** — The `hugo.yml` workflow builds the site on
-  every change and publishes it to GitHub Pages from `main`.
+  every change and publishes it to GitHub Pages from `main`. It also rebuilds
+  the site on January 1, so the copyright year in the footer stays current.
 - **IndexNow** — After each deploy, `hugo.yml` reports the new, changed, and
   removed URLs to Bing and the other IndexNow search engines
   (`.github/scripts/indexnow.py`). It compares the built sitemaps with the live
@@ -330,29 +331,29 @@ on push, pull request, and scheduled triggers.
 
 ### Workflows
 
-| Workflow                             | Trigger                      | Purpose                                                       |
-| :----------------------------------- | :--------------------------- | :------------------------------------------------------------ |
-| `badges.yml`                         | Workflow run, daily, manual  | Renders the README badges to the `badges` branch              |
-| `cleanup_actions.yml`                | Weekly schedule, manual      | Cleans up old workflow runs and Actions caches                |
-| `codeql.yml`                         | Push, PR, weekly, manual     | CodeQL static analysis for security vulnerabilities           |
-| `contributors.yml`                   | Push to `main`, manual       | Auto-generates `CONTRIBUTORS.md`                              |
-| `dark_visitors_agents.yml`           | Every 8 hours, manual        | Rebuilds `static/robots.txt` from the list of known crawlers  |
-| `dependency_review.yml`              | PR, manual                   | Reviews dependency changes for known vulnerabilities          |
-| `hugo.yml`                           | Push to `main`, PR, manual   | Builds and deploys the site; reports changes to IndexNow      |
-| `issues.yml`                         | Issue events, manual         | Automates issue labeling and triage                           |
-| `lint_pull_request.yml`              | PR, manual                   | Runs `npm run lint` on the changed files                      |
-| `lint_repository.yml`                | Push to `main`, manual       | Runs Super Linter across the codebase                         |
-| `manage_workflows.yml`               | Manual                       | Switches the other workflows on or off                        |
-| `merge_conflicts.yml`                | Push, PR                     | Detects merge conflicts in open pull requests                 |
-| `milestone_manager.yml`              | Manual                       | Automates milestone creation and lifecycle                    |
-| `pull_request.yml`                   | PR events, reviews, manual   | Pull request automation and validation                        |
-| `release_manager.yml`                | Manual                       | Tags and publishes releases with the new version              |
-| `signing_test.yml`                   | Manual                       | Tests API-based commit and tag signing                        |
-| `stale_issues_and_pull_requests.yml` | Daily schedule, manual       | Marks and closes stale issues and pull requests               |
-| `sync_labels.yml`                    | Push, manual                 | Synchronizes repository labels from `.github/labels.yml`      |
-| `unreproducible_issues.yml`          | Issue events, weekly, manual | Manages issues that cannot be reproduced                      |
-| `update_changelog.yml`               | Every 8 hours, manual        | Adds an entry to `CHANGELOG.md` for every merged pull request |
-| `vendor_assets.yml`                  | Manual                       | Fetches the third-party files and commits them to a PR        |
+| Workflow                             | Trigger                           | Purpose                                                       |
+| :----------------------------------- | :-------------------------------- | :------------------------------------------------------------ |
+| `badges.yml`                         | Workflow run, daily, manual       | Renders the README badges to the `badges` branch              |
+| `cleanup_actions.yml`                | Weekly schedule, manual           | Cleans up old workflow runs and Actions caches                |
+| `codeql.yml`                         | Push, PR, weekly, manual          | CodeQL static analysis for security vulnerabilities           |
+| `contributors.yml`                   | Push to `main`, manual            | Auto-generates `CONTRIBUTORS.md`                              |
+| `dark_visitors_agents.yml`           | Every 8 hours, manual             | Rebuilds `static/robots.txt` from the list of known crawlers  |
+| `dependency_review.yml`              | PR, manual                        | Reviews dependency changes for known vulnerabilities          |
+| `hugo.yml`                           | Push to `main`, PR, Jan 1, manual | Builds and deploys the site; reports changes to IndexNow      |
+| `issues.yml`                         | Issue events, manual              | Automates issue labeling and triage                           |
+| `lint_pull_request.yml`              | PR, manual                        | Runs `npm run lint` on the changed files                      |
+| `lint_repository.yml`                | Push to `main`, manual            | Runs Super Linter across the codebase                         |
+| `manage_workflows.yml`               | Manual                            | Switches the other workflows on or off                        |
+| `merge_conflicts.yml`                | Push, PR                          | Detects merge conflicts in open pull requests                 |
+| `milestone_manager.yml`              | Manual                            | Automates milestone creation and lifecycle                    |
+| `pull_request.yml`                   | PR events, reviews, manual        | Pull request automation and validation                        |
+| `release_manager.yml`                | Manual                            | Tags and publishes releases with the new version              |
+| `signing_test.yml`                   | Manual                            | Tests API-based commit and tag signing                        |
+| `stale_issues_and_pull_requests.yml` | Daily schedule, manual            | Marks and closes stale issues and pull requests               |
+| `sync_labels.yml`                    | Push, manual                      | Synchronizes repository labels from `.github/labels.yml`      |
+| `unreproducible_issues.yml`          | Issue events, weekly, manual      | Manages issues that cannot be reproduced                      |
+| `update_changelog.yml`               | Every 8 hours, manual             | Adds an entry to `CHANGELOG.md` for every merged pull request |
+| `vendor_assets.yml`                  | Manual                            | Fetches the third-party files and commits them to a PR        |
 
 All workflows follow the standards documented in
 [`.github/policies/github_actions.md`](./.github/policies/github_actions.md),
