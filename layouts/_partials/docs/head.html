@@ -30,8 +30,14 @@
     {{- with .Description | default (.Site.Params.head.description) }}
     <meta name="description" content="{{ . }}">
     {{- end }}
-    {{- with .Keywords | default (.Site.Params.head.keywords)}}
-    <meta name="keywords" content="{{.}}" />
+    {{- /* The keywords of the page (a list in the front matter), else the
+       keywords of the site (one string per language). */}}
+    {{- with .Keywords }}
+    <meta name="keywords" content="{{ delimit . ", " }}" />
+    {{- else }}
+    {{- with .Site.Params.head.keywords }}
+    <meta name="keywords" content="{{ . }}" />
+    {{- end }}
     {{- end }}
     {{- with .Params.author | default (.Site.Params.head.author)}}
     <meta name="author" content="{{.}}" />
