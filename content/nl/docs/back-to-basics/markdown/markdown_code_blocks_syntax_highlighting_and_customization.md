@@ -4,6 +4,7 @@ description:
   "Leer hoe je de codeblokken van Markdown gebruikt, met syntaxmarkering door
   Chroma en mogelijkheden om ze aan te passen."
 url: "terug-naar-de-basis/markdown/codeblokken"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/back-to-basics/markdown/code-blocks/"
 icon: "code_blocks"

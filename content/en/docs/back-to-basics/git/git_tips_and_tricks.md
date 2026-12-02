@@ -4,6 +4,7 @@ description:
   "Discover essential Git tips and tricks to enhance your version control
   workflow, from basic commands to advanced techniques."
 url: "back-to-basics/git/tips-and-tricks"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases: ""
 icon: "description"
 

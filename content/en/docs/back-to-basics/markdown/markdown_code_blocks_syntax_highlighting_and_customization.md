@@ -4,6 +4,7 @@ description:
   "Learn how to use Markdown's code block features, including syntax
   highlighting with Chroma and customization options."
 url: "back-to-basics/markdown/code-blocks"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases: ""
 icon: "code_blocks"
 

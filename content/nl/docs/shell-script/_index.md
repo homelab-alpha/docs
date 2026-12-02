@@ -4,6 +4,7 @@ description:
   "Benut de kracht van shellscripts om ingewikkelde taken te vereenvoudigen,
   processen te automatiseren en efficiënter en productiever te werken."
 url: "shell-script"
+lastmod: "2026-11-26T10:49:22+01:00"
 icon: "deployed_code"
 color: "purple"
 

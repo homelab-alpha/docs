@@ -5,6 +5,7 @@ description:
   informative quickstart guide, empowering you to enhance your internet security
   and privacy."
 url: "adguard-home/quickstart"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases: ""
 icon: "rocket_launch"
 

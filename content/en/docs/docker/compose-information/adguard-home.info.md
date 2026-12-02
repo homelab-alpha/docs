@@ -6,6 +6,7 @@ description:
   using Docker Compose. This guide covers custom network settings, service
   configurations, and security measures for efficient operation."
 url: "docker/compose-info/adguard-home"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

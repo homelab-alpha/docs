@@ -7,6 +7,7 @@ description:
   oplossen van netwerkproblemen. Ontdek hoe het werkt en hoe het helpt bij het
   vinden van netwerkproblemen."
 url: "shell-script/functie-info/dns-check"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases:
   - "/shell-script/function-info/dns-check/"
 icon: "code"

@@ -7,6 +7,7 @@ description:
   "Vervang de geschiedenis van de branch main door één commit en force-push die.
   De oude geschiedenis verdwijnt."
 url: "shell-script/script-info/maintain-git-repo"
+lastmod: "2026-12-01T14:58:35+01:00"
 aliases: ""
 icon: "code"
 

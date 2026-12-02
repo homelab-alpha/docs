@@ -4,6 +4,7 @@ description:
   "Maak kennis met Kairos, een Lovelace-kaart voor Home Assistant met de
   stroomprijzen van morgen"
 url: "kairos/overzicht"
+lastmod: "2026-12-01T15:37:02+01:00"
 aliases:
   - "/kairos/overview/"
 icon: "overview"

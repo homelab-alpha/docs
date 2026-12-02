@@ -5,6 +5,7 @@ description:
   basic commands, creating Dockerfiles, building images, running containers, and
   publishing to Docker Hub."
 url: "back-to-basics/docker/crash-course"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases: ""
 icon: "description"
 

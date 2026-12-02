@@ -6,6 +6,7 @@ description:
   web interface for managing and visualizing security assessments of Docker
   images. It uses an internal PostgreSQL database and does not persist data."
 url: "docker/compose-info/harborguard"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

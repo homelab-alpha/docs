@@ -4,6 +4,7 @@ description:
   "Leer Docker Compose vanaf de basis met deze uitgebreide spoedcursus. Verken
   het beheer en de orkestratie van Docker-containers en DevOps-werkwijzen."
 url: "terug-naar-de-basis/docker-compose/spoedcursus"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/back-to-basics/docker-compose/crash-course/"
 icon: "description"

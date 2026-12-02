@@ -2,6 +2,7 @@
 title: "Troubleshooting"
 description: "Find Solutions to Common Problems with This Troubleshooting Guide"
 url: "help/troubleshooting"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases:
   - /troubleshooting
 icon: "tools_wrench"

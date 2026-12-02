@@ -6,6 +6,7 @@ description:
   of met de CLI definieert en geeft veelvoorkomende stappen om problemen op te
   lossen."
 url: "docker/netwerk-info/netwerkstuurprogramma-kiezen"
+lastmod: "2026-12-01T15:37:02+01:00"
 aliases:
   - "/docker/network-info/choosing-a-network-driver/"
 icon: "code"

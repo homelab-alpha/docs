@@ -4,6 +4,7 @@ description:
   "Lees de afspraken over codestijl en standaarden, voor consistente en
   duidelijke ontwikkeling van het project."
 url: "bijdragen/codestijl-en-standaarden"
+lastmod: "2026-11-26T13:01:23+01:00"
 aliases:
   - "/contributing/code-style-plus-standards-guides/"
 icon: "handshake"

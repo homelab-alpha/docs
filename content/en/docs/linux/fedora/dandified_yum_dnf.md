@@ -4,6 +4,7 @@ description:
   "DNF, the powerful package manager used by Fedora, Red Hat Enterprise Linux
 (RHEL), and their derivatives."
 url: "linux/fedora/dnf"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases:
   - /dnf
 icon: "terminal"

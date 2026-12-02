@@ -8,6 +8,7 @@ description:
   menu options, hardcoded repositories, and custom input, ensuring a flexible
   user experience"
 url: "shell-script/script-info/github-pr-inspector"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

@@ -5,6 +5,7 @@ description:
   "Een Bash-script dat controleert of een URL bereikbaar is via HTTP en HTTPS,
   met duidelijke uitvoer in kleur."
 url: "shell-script/functie-info/health-check"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases:
   - "/shell-script/function-info/health-check/"
 icon: "code"

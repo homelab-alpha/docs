@@ -4,6 +4,7 @@ description:
   "Breng je vaardigheden met Markdown naar een hoger niveau met een diepgaande
   verkenning van de syntaxis, de filosofie, blokelementen en inline-elementen."
 url: "terug-naar-de-basis/markdown/verder-dan-de-basis"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/back-to-basics/markdown/vanilla/"
 icon: "icecream"

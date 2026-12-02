@@ -7,6 +7,7 @@ description:
   service, the Uptime Kuma service, and the environment and MariaDB
   configuration files."
 url: "docker/compose-info/uptime-kuma"
+lastmod: "2026-12-01T15:37:02+01:00"
 aliases: ""
 icon: "code"
 

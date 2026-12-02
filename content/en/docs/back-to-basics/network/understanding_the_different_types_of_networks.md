@@ -5,6 +5,7 @@ description:
   for both beginners and professionals. Understand the features, uses, and
   advantages of various network types, from personal to global."
 url: "back-to-basics/network/understanding-the-different-types-of-networks"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases: ""
 icon: "description"
 

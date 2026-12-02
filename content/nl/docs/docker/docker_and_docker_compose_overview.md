@@ -4,6 +4,7 @@ description:
   "Ontdek Docker en Docker Compose met dit uitgebreide overzicht van hun
   functies, werking en voordelen voor ontwikkelen en uitrollen."
 url: "docker/overzicht"
+lastmod: "2026-12-01T15:37:02+01:00"
 aliases:
   - "/docker/overview/"
 icon: "overview"

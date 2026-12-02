@@ -6,6 +6,7 @@ description:
   details the configuration of a custom Docker network and the Netdata service,
   ensuring effective and secure monitoring."
 url: "docker/compose-info/netdata"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

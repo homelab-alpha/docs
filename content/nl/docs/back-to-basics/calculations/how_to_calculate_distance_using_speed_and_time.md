@@ -6,6 +6,7 @@ description:
   eenvoudige eenheden omrekenen en geeft een voorbeeld, stap voor stap, om een
   afstand in meters te berekenen."
 url: "terug-naar-de-basis/berekeningen/afstand-berekenen-met-snelheid-en-tijd"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/back-to-basics/calculations/how-to-calculate-distance-using-speed-and-time/"
 icon: "description"

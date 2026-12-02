@@ -4,6 +4,7 @@ description:
   "Een uitgebreide gids om in Europa de beste wifikanalen te kiezen voor de
   verschillende frequentiebanden en bandbreedtes."
 url: "terug-naar-de-basis/netwerken/wifi-kanalen-gids-europa"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases: ""
 icon: "description"
 

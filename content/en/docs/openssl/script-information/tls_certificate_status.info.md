@@ -5,6 +5,7 @@ description:
   "Report the expiry date and the days left of all certificates under the TLS
   directory, with exit codes for use in cron or a systemd timer."
 url: "openssl/script-info/tls-certificate-status"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases:
   - "openssl/script-info/ssl-certificate-status"
 icon: "code"

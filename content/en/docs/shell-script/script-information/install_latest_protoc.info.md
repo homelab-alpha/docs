@@ -6,6 +6,7 @@ description:
   the latest version of Protoc (Protocol Buffers) from the official GitHub
   repository with this shell script."
 url: "shell-script/script-info/install-latest-protoc"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

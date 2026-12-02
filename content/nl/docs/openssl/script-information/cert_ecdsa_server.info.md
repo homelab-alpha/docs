@@ -7,6 +7,7 @@ description:
   mappaden, maakt willekeurige hexadecimale waarden en zet het certificaat om
   naar formaten voor allerlei toepassingen."
 url: "openssl/script-info/cert-ecdsa-server"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

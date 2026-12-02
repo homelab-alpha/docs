@@ -5,6 +5,7 @@ description:
   "Generate the trusted identity, the self-signed ECDSA certificate at the top
   of your own certificate chain."
 url: "openssl/script-info/trusted-id"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

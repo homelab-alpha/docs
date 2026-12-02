@@ -4,6 +4,7 @@ description:
   "Enhance your Git skills with advanced techniques and workflows. Learn how to
   branch, merge, rebase, stash, and rewrite history effectively."
 url: "back-to-basics/git/advanced-guide"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases: ""
 icon: "description"
 

@@ -7,6 +7,7 @@ description:
   database- en toepassingsservices, het omgevingsbestand en het
   initialisatiescript van MongoDB."
 url: "docker/compose-info/unifi-network-application"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases:
   - "docker/compose-info/unifi-controller"
 icon: "code"

@@ -7,6 +7,7 @@ description:
   configuraties voor blijvende opslag, omgevingsvariabelen en
   beveiligingsmaatregelen, voor de beste prestaties en toegankelijkheid."
 url: "docker/compose-info/plex"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

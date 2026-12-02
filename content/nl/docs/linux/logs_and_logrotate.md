@@ -5,6 +5,7 @@ description:
   en hoe je logbestanden in de hand houdt met limieten voor journald en met
   logrotate."
 url: "linux/logs-en-logrotate"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/linux/logs-and-logrotate/"
 icon: "description"

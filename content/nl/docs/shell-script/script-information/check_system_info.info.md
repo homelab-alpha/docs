@@ -10,6 +10,7 @@ description:
   hulpmiddel voor systeembeheerders en gebruikers die snel de belangrijkste
   systeemgegevens van Linux willen bekijken."
 url: "shell-script/script-info/check-system-info"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

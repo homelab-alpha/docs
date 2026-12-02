@@ -7,6 +7,7 @@ description:
   volume mounting for SSL certificates, and security best practices for reliable
   and efficient load balancing."
 url: "docker/compose-info/haproxy"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

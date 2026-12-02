@@ -4,6 +4,7 @@ description:
   "Discover essential tips and tricks to master Vim efficiently and enhance your
   productivity."
 url: "back-to-basics/vim/tips-and-tricks"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases: ""
 icon: "description"
 

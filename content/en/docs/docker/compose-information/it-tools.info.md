@@ -6,6 +6,7 @@ description:
   Compose. This guide includes custom network setup, service configuration,
   security options, and port mapping for seamless access and reliable operation."
 url: "docker/compose-info/it-tools"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

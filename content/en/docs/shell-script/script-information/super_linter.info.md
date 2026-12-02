@@ -8,6 +8,7 @@ description:
   directory, ensuring consistent code quality checks across different
   environments."
 url: "shell-script/script-info/super-linter"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

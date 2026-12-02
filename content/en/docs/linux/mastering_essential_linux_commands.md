@@ -5,6 +5,7 @@ description:
   Navigate directories, manage files, and optimize system administration
   effortlessly. Perfect for both beginners and seasoned users."
 url: "linux/linux-commands"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases: ""
 icon: "terminal"
 

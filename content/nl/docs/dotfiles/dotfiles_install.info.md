@@ -8,6 +8,7 @@ description:
   bestaande dotfiles, installeert nieuwe en zet bij het verwijderen de back-up
   terug. Het controleert ook of Git is geïnstalleerd."
 url: "dotfiles/installatie"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases:
   - "/dotfiles/installer/"
 icon: "code"

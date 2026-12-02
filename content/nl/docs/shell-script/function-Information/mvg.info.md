@@ -7,6 +7,7 @@ description:
   daarna de nieuwe locatie de werkmap. Het controleert de bron en het doel, en
   kan zijn eigen gegevens aanvullen als die ontbreken."
 url: "shell-script/functie-info/mvg"
+lastmod: "2026-12-01T14:58:35+01:00"
 aliases:
   - "/shell-script/function-info/mvg/"
 icon: "code"

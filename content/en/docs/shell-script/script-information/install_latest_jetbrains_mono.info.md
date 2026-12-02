@@ -8,6 +8,7 @@ description:
   and performs clean-up. Comprehensive error handling ensures reliable
   execution."
 url: "shell-script/script-info/install-latest-jetbrains-mono"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

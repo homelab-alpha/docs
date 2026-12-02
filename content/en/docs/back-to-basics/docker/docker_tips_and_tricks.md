@@ -6,6 +6,7 @@ description:
   monitoring resource usage, securing hosts and containers, automating updates,
   and more."
 url: "back-to-basics/docker/tips-and-tricks"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases: ""
 icon: "description"
 

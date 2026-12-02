@@ -4,6 +4,7 @@ description:
   "Learn essential Docker Compose tips and tricks to streamline your workflow
   and enhance container management."
 url: "back-to-basics/docker-compose/tips-and-tricks"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases: ""
 icon: "description"
 

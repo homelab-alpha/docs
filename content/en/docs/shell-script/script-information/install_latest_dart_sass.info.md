@@ -6,6 +6,7 @@ description:
   the latest version of Dart Sass from the official GitHub repository with this
   shell script."
 url: "shell-script/script-info/install-latest-dart-sass"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

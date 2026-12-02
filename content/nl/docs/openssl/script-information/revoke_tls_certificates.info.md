@@ -5,6 +5,7 @@ description:
   "Trek een server- of clientcertificaat in en maak een lijst met ingetrokken
   certificaten (CRL), met een kopie van de database en een controle van de CRL."
 url: "openssl/script-info/revoke-tls-certificates"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases:
   - "openssl/script-info/revoke-ssl-certificates"
 icon: "code"

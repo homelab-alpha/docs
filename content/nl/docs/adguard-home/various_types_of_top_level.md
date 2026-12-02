@@ -3,6 +3,7 @@ title: "De verschillende soorten topleveldomeinen (TLD's)"
 description:
   "Ontdek de verschillende soorten TLD's, van landcodes tot speciale domeinen."
 url: "adguard-home/soorten-topleveldomeinen"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/adguard-home/various-types-of-top-level/"
 icon: "overview"

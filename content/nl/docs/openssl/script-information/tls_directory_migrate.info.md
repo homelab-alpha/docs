@@ -5,6 +5,7 @@ description:
   "Verplaats de oude map ~/ssl naar ~/tls, laat een symbolische koppeling achter
   en wijzig het oude pad in de OpenSSL-configuratiebestanden."
 url: "openssl/script-info/tls-directory-migrate"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

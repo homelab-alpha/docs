@@ -5,6 +5,7 @@ description:
   termen en technieken die de ruggengraat vormen van moderne
   communicatiesystemen."
 url: "terug-naar-de-basis/netwerken"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/back-to-basics/network/"
 icon: "foundation"

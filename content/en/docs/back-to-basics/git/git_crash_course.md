@@ -4,6 +4,7 @@ description:
   "Learn Git from scratch with this comprehensive crash course. Master basic and
   advanced commands, manage repositories, resolve conflicts, and more."
 url: "back-to-basics/git/crash-course"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases: ""
 icon: "description"
 

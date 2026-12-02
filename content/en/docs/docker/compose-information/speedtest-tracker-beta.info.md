@@ -5,6 +5,7 @@ description:
   "This file deploys the Speedtest Tracker Beta with a MariaDB database. It uses
   the `alexjustesen` image, its own network, and ports 80 and 443."
 url: "docker/compose-info/speedtest-tracker-beta"
+lastmod: "2026-12-01T15:37:02+01:00"
 aliases: ""
 icon: "code"
 

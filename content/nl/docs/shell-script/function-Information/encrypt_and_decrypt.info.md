@@ -6,6 +6,7 @@ description:
   "Shellfuncties die losse bestanden met een wachtwoord versleutelen en
   ontsleutelen, met OpenSSL en AES-256."
 url: "shell-script/functie-info/encrypt-and-decrypt"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases:
   - "/shell-script/function-info/encrypt-and-decrypt/"
 icon: "code"

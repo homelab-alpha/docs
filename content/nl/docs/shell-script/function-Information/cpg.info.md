@@ -6,6 +6,7 @@ description:
   van een bron naar een doel te kopiëren, losse bestanden en mappen, ook
   recursief. Ontdek hoe het werkt en hoe het bestandsbeheer eenvoudiger maakt."
 url: "shell-script/functie-info/cpg"
+lastmod: "2026-12-01T14:58:35+01:00"
 aliases:
   - "/shell-script/function-info/cpg/"
 icon: "code"

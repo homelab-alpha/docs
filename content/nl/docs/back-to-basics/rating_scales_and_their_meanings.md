@@ -5,6 +5,7 @@ description:
   sterren. Leer wat elke waardering betekent, met de bijbehorende emoji's, om
   beoordelingen beter te begrijpen en toe te passen."
 url: "terug-naar-de-basis/sterrenschalen-begrijpen"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/back-to-basics/understanding-star-rating-scales/"
 icon: "description"

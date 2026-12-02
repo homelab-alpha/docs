@@ -5,6 +5,7 @@ description:
   L3 mode, with VLANs and IPv6, and how to let the host reach the containers
   with a shim interface."
 url: "docker/network-info/ipvlan-network-setup"
+lastmod: "2026-12-01T15:37:02+01:00"
 aliases: ""
 icon: "code"
 

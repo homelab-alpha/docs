@@ -9,6 +9,7 @@ description:
   keuze voor zowel particulieren als bedrijven die een betrouwbare en voordelige
   oplossing zoeken."
 url: "linux"
+lastmod: "2026-11-26T10:49:22+01:00"
 icon: "code"
 color: "indigo"
 

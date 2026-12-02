@@ -6,6 +6,7 @@ description:
   configuratie van een eigen Docker-netwerk en de service Watchtower, voor een
   goede en veilige werking."
 url: "docker/compose-info/watchtower"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

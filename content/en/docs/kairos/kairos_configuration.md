@@ -2,6 +2,7 @@
 title: "Kairos Configuration"
 description: "Every Option of the Kairos Card, Grouped as in the Visual Editor"
 url: "kairos/configuration"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases: ""
 icon: "tune"
 

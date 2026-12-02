@@ -3,6 +3,7 @@ title: "Shell Scripting Overview"
 description:
   "Discover the Fundamentals of Shell Scripting with This Comprehensive Overview"
 url: "shell-script/overview"
+lastmod: "2026-12-01T15:37:02+01:00"
 aliases: ""
 icon: "overview"
 

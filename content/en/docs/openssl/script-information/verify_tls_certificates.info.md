@@ -6,6 +6,7 @@ description:
   OpenSSL, ensuring proper chain of trust validation from root to individual
   certificates."
 url: "openssl/script-info/verify-tls-certificates"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases:
   - "openssl/script-info/verify-ssl-certificates"
 icon: "code"

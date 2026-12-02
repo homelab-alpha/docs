@@ -4,6 +4,7 @@ description:
   "Read the Terms of Homelab-Alpha services, ensuring transparency, privacy, and
   security."
 url: "terms-of-homelab-alpha"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases: ""
 icon: "gavel"
 

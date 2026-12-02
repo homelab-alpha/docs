@@ -7,6 +7,7 @@ description:
   in de terminal bekijken. Het script heeft een interactief menu, vaste
   repository's en eigen invoer, zodat je er flexibel mee werkt."
 url: "shell-script/script-info/github-pr-inspector"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

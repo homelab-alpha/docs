@@ -5,6 +5,7 @@ description:
   "Dit bestand rolt Mini QR uit, een aanpasbare QR-codegenerator, achter een
   reverse proxy met Nginx."
 url: "docker/compose-info/mini-qr"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

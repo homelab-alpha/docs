@@ -6,6 +6,7 @@ description:
   "Een script dat OpenSSL-aliassen in het bestand .bashrc installeert en
   instelt, zonder dubbele items te maken."
 url: "openssl/script-info/tls-dotfiles-installer"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases:
   - "openssl/script-info/ssl-dotfiles-installer"
 icon: "code"

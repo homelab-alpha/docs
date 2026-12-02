@@ -6,6 +6,7 @@ description:
   Instead of typing multiple `cd ../` commands, users can specify the number of
   levels to move up with a single command"
 url: "shell-script/function-info/up"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

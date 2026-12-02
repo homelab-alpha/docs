@@ -2,6 +2,7 @@
 title: "Overzicht van OpenSSL"
 description: "Ontdek OpenSSL met dit uitgebreide overzicht"
 url: "openssl/overzicht"
+lastmod: "2026-12-01T15:37:02+01:00"
 aliases:
   - "/openssl/overview/"
 icon: "overview"

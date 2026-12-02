@@ -5,6 +5,7 @@ description:
   "Maak een root-certificaatautoriteit met een versleutelde ECDSA-sleutel,
   ondertekend door je vertrouwde identiteit."
 url: "openssl/script-info/root-ca"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

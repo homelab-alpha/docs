@@ -5,6 +5,7 @@ description:
   IP-adressen, subnetmaskers, de CIDR-notatie en praktische berekeningen van
   subnetten."
 url: "terug-naar-de-basis/netwerken/ip-subnet-spiekbriefje"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/back-to-basics/network/ip-subnet-cheat-sheet/"
 icon: "description"

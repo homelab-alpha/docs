@@ -5,6 +5,7 @@ description:
   "Deploy a MariaDB instance with Docker Compose, detailing network
   configurations, service settings, and security measures for optimal operation."
 url: "docker/compose-info/mariadb"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

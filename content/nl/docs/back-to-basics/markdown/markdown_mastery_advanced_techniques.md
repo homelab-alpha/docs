@@ -6,6 +6,7 @@ description:
   de grootte van afbeeldingen aan en maak genummerde en ongenummerde lijsten met
   kopjes."
 url: "terug-naar-de-basis/markdown/gevorderde-technieken"
+lastmod: "2026-12-01T11:50:39+01:00"
 aliases:
   - "/back-to-basics/markdown/unorthodox/"
 icon: "fingerprint"

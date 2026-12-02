@@ -5,6 +5,7 @@ description:
   components, record types, query methods, caching, and troubleshooting. Perfect
   for network admins and web developers."
 url: "back-to-basics/network/dns-cheat-sheet"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases: ""
 icon: "description"
 

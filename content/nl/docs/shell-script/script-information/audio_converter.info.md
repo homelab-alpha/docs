@@ -5,6 +5,7 @@ description:
   "Een shellscript dat audiobestanden in verschillende formaten (m4a, mp3, wma)
   omzet naar MP3, met een vaste bitrate, samplefrequentie en kanaalindeling."
 url: "shell-script/script-info/audio-converter"
+lastmod: "2026-12-01T14:58:35+01:00"
 aliases: ""
 icon: "code"
 

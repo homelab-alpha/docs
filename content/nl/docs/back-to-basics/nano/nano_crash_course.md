@@ -2,6 +2,7 @@
 title: "Spoedcursus Nano"
 description: "Leer Nano snel kennen: navigeren, bewerken, opslaan en meer."
 url: "terug-naar-de-basis/nano/spoedcursus"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/back-to-basics/nano/crash-course/"
 icon: "description"

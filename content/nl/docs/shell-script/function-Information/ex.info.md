@@ -6,6 +6,7 @@ description:
   eenvoudiger maakt, door het bestandstype zelf te herkennen en de juiste manier
   van uitpakken te kiezen."
 url: "shell-script/functie-info/ex"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases:
   - "/shell-script/function-info/ex/"
 icon: "code"

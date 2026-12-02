@@ -6,6 +6,7 @@ description:
   controleren, met een controle van de vertrouwensketen van de root tot de
   afzonderlijke certificaten."
 url: "openssl/script-info/verify-tls-certificates"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases:
   - "openssl/script-info/verify-ssl-certificates"
 icon: "code"

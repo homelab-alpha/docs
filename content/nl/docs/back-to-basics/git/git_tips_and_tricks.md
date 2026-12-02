@@ -4,6 +4,7 @@ description:
   "Ontdek belangrijke tips en trucs voor Git om je werk met versiebeheer te
   verbeteren, van basiscommando's tot gevorderde technieken."
 url: "terug-naar-de-basis/git/tips-en-trucs"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/back-to-basics/git/tips-and-tricks/"
 icon: "description"

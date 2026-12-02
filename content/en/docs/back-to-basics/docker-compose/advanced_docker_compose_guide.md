@@ -4,6 +4,7 @@ description:
   "Unlock the full potential of Docker Compose with advanced techniques for
   orchestrating multi-container applications efficiently."
 url: "back-to-basics/docker-compose/advanced-guide"
+lastmod: "2026-11-25T16:29:56+01:00"
 aliases: ""
 icon: "description"
 

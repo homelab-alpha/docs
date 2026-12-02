@@ -6,6 +6,7 @@ description:
   configuring a custom Docker network and Jellyfin service, ensuring smooth and
   secure media management and streaming."
 url: "docker/compose-info/jellyfin"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

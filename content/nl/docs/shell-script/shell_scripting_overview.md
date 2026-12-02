@@ -2,6 +2,7 @@
 title: "Overzicht van shellscripts"
 description: "Ontdek de basis van shellscripts met dit uitgebreide overzicht"
 url: "shell-script/overzicht"
+lastmod: "2026-12-01T15:37:02+01:00"
 aliases:
   - "/shell-script/overview/"
 icon: "overview"

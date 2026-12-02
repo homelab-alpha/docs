@@ -6,6 +6,7 @@ description:
   archive formats by automatically detecting the file type and applying the
   appropriate extraction method."
 url: "shell-script/function-info/ex"
+lastmod: "2026-12-01T14:42:10+01:00"
 aliases: ""
 icon: "code"
 

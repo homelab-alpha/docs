@@ -5,6 +5,7 @@ description:
   helps you choose one, and explains when to define a network in Compose or with
   the CLI, with common troubleshooting steps."
 url: "docker/network-info/choosing-a-network-driver"
+lastmod: "2026-12-01T15:37:02+01:00"
 aliases: ""
 icon: "code"
 

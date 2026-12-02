@@ -5,6 +5,7 @@ description:
   "Retrieve and organize detailed information about system and normal user
   accounts, categorizing them based on UID and GID values."
 url: "shell-script/script-info/user-accounts-info"
+lastmod: "2026-12-01T14:58:35+01:00"
 aliases: ""
 icon: "code"
 

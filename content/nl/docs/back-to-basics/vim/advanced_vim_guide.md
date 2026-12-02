@@ -4,6 +4,7 @@ description:
   "Haal alles uit Vim met gevorderde technieken en mogelijkheden om het aan te
   passen, voor efficiënt tekst bewerken."
 url: "terug-naar-de-basis/vim/gevorderde-gids"
+lastmod: "2026-11-26T10:49:22+01:00"
 aliases:
   - "/back-to-basics/vim/advanced-guide/"
 icon: "description"
