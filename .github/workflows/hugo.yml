@@ -17,6 +17,10 @@ on:
       - static/**
       - go.mod
       - go.sum
+  # Rebuild on January 1 so the copyright year in the footer changes without a push. The year comes from the
+  # build date (layouts/_partials/site-footer.html).
+  schedule:
+    - cron: "7 0 1 1 *"
   workflow_dispatch:
     inputs:
       dry_run:

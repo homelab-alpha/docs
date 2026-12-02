@@ -1,9 +1,10 @@
 {{- /*
-  Site footer: the copyright with the current year, the license, links to the
+  Site footer: the copyright with the year of the build, the license, links to the
   License and Terms pages, and the version of the site, linked to its release
   (layouts/_partials/site-version.html). Used by the docs, the landing page, the links
   page, and the 404 page. The text comes from params.footer.copyright, where
-  :YEAR: (or params.copyrightYearToken) becomes the current year.
+  :YEAR: (or params.copyrightYearToken) becomes the year of the build. hugo.yml
+  rebuilds the site on January 1, so the year changes without a push.
 */ -}}
 <footer class="site-footer d-print-none">
     <div class="{{ .container | default "container" }}">
