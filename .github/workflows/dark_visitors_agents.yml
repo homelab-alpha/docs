@@ -276,10 +276,13 @@ jobs:
           )
 
           # Agents that stay allowed although their category is blocked: Applebot for Apple search (Siri,
-          # Spotlight; Applebot-Extended, the AI training opt-out, stays blocked), link previews on social media
-          # and chat, and tools that validate and test the live site.
+          # Spotlight; Applebot-Extended, the AI training opt-out, stays blocked), the page previews of Bing search,
+          # link previews on social media and chat, and tools that validate and test the live site.
+          # The file has no Crawl-delay: Bing follows it and crawls slower; Google ignores it.
           ALLOWED_AGENTS=(
             "Applebot"
+            "Bing Preview"
+            "BingPreview"
             "Discordbot"
             "facebookexternalhit"
             "LighthouseBot"
@@ -318,7 +321,6 @@ jobs:
           # General Crawl Instructions
           User-agent: *
           Allow: /
-          Crawl-delay: 2
 
           # For bots that aren't playing by the rules:
           # If you're not behaving, you'll be disallowed from crawling our site.

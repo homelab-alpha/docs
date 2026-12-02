@@ -15,8 +15,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, follow">
   <title>{{ $title }}</title>
-  {{- with .OutputFormats.Get "html" }}
-  <link rel="canonical" href="{{ .Permalink }}">
-  {{- end }}
+  {{- /* noindex keeps this copy out of search results. No canonical next to
+     it: search engines read noindex plus a canonical as mixed signals. */}}
   <style>{{ $css.Content | safeCSS }}</style>
 </head>
