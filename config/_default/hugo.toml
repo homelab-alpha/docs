@@ -6,7 +6,7 @@ enableEmoji            = true
 enableGitInfo          = true
 locale                 = "en-NL"
 timeZone               = "Europe/Amsterdam"
-title                  = "Homelab-Alpha | Your gateway to Homelab-Alpha's open source documentation."
+title                  = "Homelab-Alpha"
 
 [build]
   noJSConfigInAssets = true
