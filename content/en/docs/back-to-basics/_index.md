@@ -10,3 +10,8 @@ color: "yellow"
 
 weight: 2000
 ---
+
+Back to Basics collects beginner guides for the tools and skills behind a
+homelab: Docker, Docker Compose, Git, Markdown, Nano, Vim, and networking. It
+also has a few general guides, such as note-taking and calculations. Each tool
+has a crash course, an advanced guide, and tips and tricks.

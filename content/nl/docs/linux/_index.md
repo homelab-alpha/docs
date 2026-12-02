@@ -17,3 +17,7 @@ weight: 8000
 
 <!-- textlint-disable terminology -->
 <!-- The terminology rules are for English; this page is Dutch. -->
+
+Deze handleidingen gaan over werken op een Linux-systeem: de belangrijkste
+commando's, en logbestanden beheren met logrotate. De sectie Fedora legt
+pakketbeheer met DNF uit.

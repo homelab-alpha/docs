@@ -8,3 +8,7 @@ url: "docker/network-info"
 icon: "foundation"
 weight: 4200
 ---
+
+Docker connects containers through network drivers: bridge, IPvlan, and Macvlan.
+Start with [Choosing a Network Driver](choosing_a_network_driver.md), then
+follow the setup page of the driver you need.

@@ -15,3 +15,7 @@ weight: 2100
 
 <!-- textlint-disable terminology -->
 <!-- The terminology rules are for English; this page is Dutch. -->
+
+Deze handleidingen leggen alledaagse berekeningen stap voor stap uit:
+percentages, en snelheid, afstand en tijd. Elke handleiding geeft de formule en
+een uitgewerkt voorbeeld.

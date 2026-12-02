@@ -12,3 +12,7 @@ weight: 4100
 
 <!-- textlint-disable terminology -->
 <!-- The terminology rules are for English; this page is Dutch. -->
+
+Elke pagina hier beschrijft de Docker Compose-opstelling van één service: wat de
+service doet, de instellingen en hoe je hem start. De services lopen van
+DNS-filtering en reverse proxy's tot mediaservers, databases en monitoring.

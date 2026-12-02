@@ -12,3 +12,8 @@ weight: 10000
 
 <!-- textlint-disable terminology -->
 <!-- The terminology rules are for English; this page is Dutch. -->
+
+Shellscripts automatiseren terugkerende taken op Linux. Lees het overzicht en de
+[snelstart](shell_scripting_quickstart_guide.md), en daarna de handleiding over
+exit- en returncodes. De pagina's van Functie-informatie en Scriptinformatie
+beschrijven de functies en scripts van Homelab-Alpha.

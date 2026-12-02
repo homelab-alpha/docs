@@ -13,3 +13,7 @@ weight: 8100
 
 <!-- textlint-disable terminology -->
 <!-- The terminology rules are for English; this page is Dutch. -->
+
+Fedora installeert en werkt software bij met DNF. Lees
+[Dandified YUM (DNF)](dandified_yum_dnf.md) om te zien hoe het werkt, en houd
+het DNF-spiekbriefje bij de hand voor de dagelijkse commando's.

@@ -12,3 +12,8 @@ weight: 9100
 
 <!-- textlint-disable terminology -->
 <!-- The terminology rules are for English; this page is Dutch. -->
+
+Elke pagina hier beschrijft één script uit de OpenSSL-repository van
+Homelab-Alpha: wat het doet, hoe je het uitvoert en de volledige broncode. Begin
+met [Een root-certificaatautoriteit maken](root_ca.info.md) en werk de keten van
+certificaten af.

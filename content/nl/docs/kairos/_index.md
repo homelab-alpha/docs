@@ -13,3 +13,8 @@ weight: 7000
 
 <!-- textlint-disable terminology -->
 <!-- The terminology rules are for English; this page is Dutch. -->
+
+Kairos is een Lovelace-kaart voor Home Assistant die de stroomprijzen van de
+volgende dag toont, zodat je kunt plannen wanneer je oplaadt of apparaten laat
+draaien. Lees het overzicht, volg de [snelstart](kairos_quickstart.md) en pas de
+kaart aan met de configuratieopties.

@@ -12,3 +12,8 @@ weight: 9000
 
 <!-- textlint-disable terminology -->
 <!-- The terminology rules are for English; this page is Dutch. -->
+
+De OpenSSL-scripts van Homelab-Alpha zetten je eigen certificaatautoriteit op en
+geven TLS-certificaten uit voor de services in je homelab. Lees het overzicht,
+en volg daarna de [snelstart](openssl_quickstart_guide.md). De pagina's van
+Scriptinformatie beschrijven elk script.

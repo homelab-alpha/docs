@@ -8,3 +8,7 @@ icon: "foundation"
 
 weight: 2600
 ---
+
+Nano is a simple text editor in the terminal, often the default on Linux
+servers. Start with the [crash course](nano_crash_course.md), then read the
+advanced guide and the tips and tricks.

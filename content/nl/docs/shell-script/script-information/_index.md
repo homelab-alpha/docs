@@ -12,3 +12,7 @@ weight: 10200
 
 <!-- textlint-disable terminology -->
 <!-- The terminology rules are for English; this page is Dutch. -->
+
+Elke pagina hier beschrijft één script uit de shell-script-repository van
+Homelab-Alpha: wat het doet, hoe je het uitvoert en de volledige broncode. De
+scripts gaan over tools installeren, systeemcontroles, Docker, Git en sleutels.

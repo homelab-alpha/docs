@@ -12,3 +12,8 @@ weight: 5000
 
 <!-- textlint-disable terminology -->
 <!-- The terminology rules are for English; this page is Dutch. -->
+
+Dotfiles zijn de configuratiebestanden van je shell en tools. De dotfiles van
+Homelab-Alpha bevatten de instellingen voor Bash, Zsh, Vim, Nano, Git en tmux.
+Lees het overzicht, en volg daarna de [snelstart](dotfiles_quickstart.md) om ze
+te installeren.

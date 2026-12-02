@@ -13,3 +13,8 @@ weight: 2400
 
 <!-- textlint-disable terminology -->
 <!-- The terminology rules are for English; this page is Dutch. -->
+
+Git houdt elke wijziging in je bestanden bij en maakt samenwerken eraan
+mogelijk. Begin met de [spoedcursus](git_crash_course.md), en lees daarna de
+uitgebreide handleiding, de tips en trucs en de richtlijnen voor duidelijke
+commitberichten.

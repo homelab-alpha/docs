@@ -12,3 +12,8 @@ weight: 2300
 
 <!-- textlint-disable terminology -->
 <!-- The terminology rules are for English; this page is Dutch. -->
+
+Docker Compose beschrijft meerdere containers en hun instellingen in één
+YAML-bestand en start ze met één commando. Begin met de
+[spoedcursus](docker_compose_crash_course.md), en lees daarna de uitgebreide
+handleiding en de tips en trucs.

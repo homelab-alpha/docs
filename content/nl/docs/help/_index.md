@@ -13,3 +13,7 @@ weight: 6000
 
 <!-- textlint-disable terminology -->
 <!-- The terminology rules are for English; this page is Dutch. -->
+
+Loop je ergens op vast? Deze sectie helpt je de oorzaak te vinden: algemene
+stappen voor [probleemoplossing](troubleshooting.md), en de betekenis van de
+ASUS Q-Code-foutcodes op het moederbord.

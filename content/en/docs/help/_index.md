@@ -9,3 +9,7 @@ color: "gray"
 
 weight: 6000
 ---
+
+Stuck on something? This section helps you find the cause: general
+[troubleshooting](troubleshooting.md) steps, and the meaning of the ASUS Q-Code
+error codes on the motherboard.

@@ -13,3 +13,7 @@ color: "indigo"
 
 weight: 8000
 ---
+
+These guides cover working on a Linux system: the essential commands, and
+managing log files with logrotate. The Fedora section explains package
+management with DNF.

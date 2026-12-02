@@ -12,3 +12,10 @@ weight: 4000
 
 <!-- textlint-disable terminology -->
 <!-- The terminology rules are for English; this page is Dutch. -->
+
+Deze sectie gaat over services draaien met Docker en Docker Compose in een
+homelab. Ze begint met een overzicht en een
+[snelstart](docker_quickstart_guide.md), en legt uit hoe je databases exporteert
+en importeert. De pagina's van Compose-informatie beschrijven kant-en-klare
+opstellingen per service, en die van Netwerkinformatie de
+netwerkstuurprogramma's.

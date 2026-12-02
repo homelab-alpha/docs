@@ -14,3 +14,8 @@ weight: 2700
 
 <!-- textlint-disable terminology -->
 <!-- The terminology rules are for English; this page is Dutch. -->
+
+Deze handleidingen leggen de bouwstenen van een thuisnetwerk uit: soorten
+netwerken, IP-subnetten, DHCP, DNS, VLAN's en wifikanalen. Eén handleiding bouwt
+een netwerk in twee lagen met UniFi. De spiekbriefjes zijn handig om bij de hand
+te houden tijdens het instellen.

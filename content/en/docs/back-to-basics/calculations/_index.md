@@ -10,3 +10,6 @@ icon: "foundation"
 
 weight: 2100
 ---
+
+These guides explain everyday calculations step by step: percentages, and speed,
+distance, and time. Each one gives the formula and a worked example.

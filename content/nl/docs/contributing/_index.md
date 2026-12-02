@@ -13,3 +13,7 @@ weight: 3000
 
 <!-- textlint-disable terminology -->
 <!-- The terminology rules are for English; this page is Dutch. -->
+
+Homelab-Alpha verwelkomt bijdragen aan de documentatie en de code. Lees eerst
+[Hoe je bijdraagt](how_to_contribute.md), en daarna de gedragscode en de
+stijlgidsen voor code.

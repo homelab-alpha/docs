@@ -12,3 +12,7 @@ weight: 2800
 
 <!-- textlint-disable terminology -->
 <!-- The terminology rules are for English; this page is Dutch. -->
+
+Vim is een krachtige teksteditor in de terminal, met aparte modi voor typen en
+bewerken. Begin met de [spoedcursus](vim_crash_course.md), en lees daarna de
+uitgebreide handleiding en de tips en trucs.

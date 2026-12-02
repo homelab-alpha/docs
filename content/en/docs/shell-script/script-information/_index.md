@@ -9,3 +9,7 @@ icon: "foundation"
 
 weight: 10200
 ---
+
+Each page here describes one script of the Homelab-Alpha shell-script
+repository: what it does, how to run it, and its full source code. The scripts
+cover installing tools, system checks, Docker, Git, and keys.
