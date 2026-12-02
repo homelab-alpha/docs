@@ -5,7 +5,7 @@ description:
   "A script that pulls the Docker images on a list at once: it validates names,
   checks disk space, logs to a file, and has an interactive menu."
 url: "shell-script/script-info/sync-containers"
-lastmod: "2026-12-02T12:09:57+00:00"
+lastmod: "2026-12-02T15:57:58+00:00"
 aliases: ""
 icon: "code"
 
@@ -53,8 +53,8 @@ containers.
 
 - **Filename**: `sync_containers.sh`
 - **Author**: GJS (homelab-alpha)
-- **Date**: February 23, 2025
-- **Version**: 1.0.0
+- **Date**: December 2, 2026
+- **Version**: 1.0.1
 - **Description**: Synchronizes Docker container images from a predefined list,
   validates container formats, checks system disk space, and logs the actions.
 - **RAW Script**: [sync_containers.sh]
@@ -364,7 +364,11 @@ while true; do
     continue
     ;;
   q | --quit)
+    echo
     echo "Exiting the script. Goodbye!"
+    echo
+    echo "Thank you for using the Docker Container Sync Tool."
+    # Exiting the script
     exit 0
     ;;
   *)

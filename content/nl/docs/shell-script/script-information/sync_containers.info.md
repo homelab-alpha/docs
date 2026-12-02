@@ -5,7 +5,7 @@ description:
   "Een script dat de Docker-images van een lijst in één keer bijwerkt: het
   controleert namen en schijfruimte, logt naar een bestand en heeft een menu."
 url: "shell-script/script-info/sync-containers"
-lastmod: "2026-12-02T12:10:00+00:00"
+lastmod: "2026-12-02T15:57:58+00:00"
 aliases: ""
 icon: "code"
 
@@ -56,8 +56,8 @@ containers.
 
 - **Bestandsnaam**: `sync_containers.sh`
 - **Auteur**: GJS (homelab-alpha)
-- **Datum**: 23 februari 2025
-- **Versie**: 1.0.0
+- **Datum**: 2 december 2026
+- **Versie**: 1.0.1
 - **Beschrijving**: synchroniseert Docker-containerimages uit een vaste lijst,
   controleert het formaat van de containers en de vrije schijfruimte, en logt de
   acties.
@@ -366,7 +366,11 @@ while true; do
     continue
     ;;
   q | --quit)
+    echo
     echo "Exiting the script. Goodbye!"
+    echo
+    echo "Thank you for using the Docker Container Sync Tool."
+    # Exiting the script
     exit 0
     ;;
   *)
