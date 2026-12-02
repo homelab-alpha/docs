@@ -13,22 +13,22 @@ params:
     email: ""
 
 categories:
-  - OpenSSl
+  - OpenSSL
 series:
-  - OpenSSl
+  - OpenSSL
 tags:
   - openssl
-  - quickstart
+  - snelstart
   - tls
-  - certificate-authority
-  - security
+  - certificaatautoriteit
+  - beveiliging
 keywords:
-  - openssl tutorial
-  - openssl setup guide
-  - tls certificate management
-  - tls certificates
-  - self-signed certificates
-  - openssl configuration
+  - OpenSSL-handleiding
+  - handleiding OpenSSL instellen
+  - TLS-certificaatbeheer
+  - TLS-certificaten
+  - zelfondertekende certificaten
+  - OpenSSL-configuratie
 
 weight: 9902
 

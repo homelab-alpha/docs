@@ -18,20 +18,20 @@ params:
 categories:
   - Docker
 series:
-  - Docker Network
+  - Docker-netwerk
 tags:
   - Docker
-  - Network
+  - Netwerken
   - IPvlan
-  - Container Networking
+  - containernetwerken
   - IPAM
   - VLAN
 keywords:
-  - Docker ipvlan network
+  - Docker-ipvlan-netwerk
   - ipvlan L2
   - ipvlan L3
   - Docker VLAN
-  - host shim interface
+  - shim-interface op de host
 
 weight: 4203
 

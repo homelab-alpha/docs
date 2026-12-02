@@ -17,25 +17,25 @@ params:
 categories:
   - Shell Script
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
-  - audio conversion
-  - shell script
-  - mp3 conversion
+  - audioconversie
+  - shellscript
+  - mp3-conversie
   - ffmpeg
-  - audio tools
+  - audiotools
   - linux
-  - command line
+  - opdrachtregel
   - scripting
 keywords:
-  - audio converter
-  - convert m4a to mp3
-  - convert wma to mp3
-  - shell script audio conversion
-  - ffmpeg mp3 conversion
-  - linux audio tools
-  - command line audio converter
-  - automate audio conversion
+  - audioconverter
+  - m4a omzetten naar mp3
+  - wma omzetten naar mp3
+  - audioconversie met een shellscript
+  - mp3-conversie met ffmpeg
+  - audiotools voor Linux
+  - audioconverter voor de opdrachtregel
+  - audioconversie automatiseren
 
 weight: 10201
 

@@ -18,19 +18,19 @@ params:
 categories:
   - OpenSSL
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
-  - certificate revocation
+  - certificaten intrekken
   - CRL
-  - OpenSSL scripts
-  - certificate management
+  - OpenSSL-scripts
+  - certificaatbeheer
   - exit codes
 keywords:
-  - revoke certificate
-  - certificate revocation list
+  - certificaat intrekken
+  - certificaatintrekkingslijst
   - openssl ca revoke
   - openssl ca gencrl
-  - homelab certificates
+  - homelabcertificaten
 
 weight: 9110
 

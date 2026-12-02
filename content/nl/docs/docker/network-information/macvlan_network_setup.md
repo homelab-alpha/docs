@@ -18,20 +18,20 @@ params:
 categories:
   - Docker
 series:
-  - Docker Network
+  - Docker-netwerk
 tags:
   - Docker
-  - Network
+  - Netwerken
   - Macvlan
-  - Container Networking
+  - containernetwerken
   - IPAM
   - VLAN
 keywords:
-  - Docker macvlan network
-  - macvlan setup
+  - Docker-macvlan-netwerk
+  - macvlan instellen
   - Docker VLAN
-  - host shim interface
-  - container MAC address
+  - shim-interface op de host
+  - MAC-adres van een container
 
 weight: 4204
 

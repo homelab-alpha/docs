@@ -14,20 +14,20 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
-  - Network
+  - Netwerken
 tags:
   - Wi-Fi
-  - Networking
-  - Channels
+  - netwerken
+  - kanalen
 
 keywords:
-  - Wi-Fi channels
+  - wifikanalen
   - 2.4 GHz
   - 5 GHz
   - DFS
-  - Europe
+  - Europa
 
 draft: true
 weight: 2708

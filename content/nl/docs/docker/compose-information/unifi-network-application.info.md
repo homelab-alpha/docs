@@ -26,15 +26,15 @@ tags:
   - UniFi Network Application
   - MongoDB
   - Docker Compose
-  - Network Management
-  - Docker Networking
+  - netwerkbeheer
+  - netwerken in Docker
 keywords:
-  - Docker UniFi Network Application setup
-  - Docker Compose UniFi configuration
-  - UniFi Network Application Docker persistent storage
-  - Network management Docker container
-  - Docker network configuration
-  - MongoDB init script
+  - UniFi Network Application in Docker instellen
+  - UniFi-configuratie met Docker Compose
+  - persistente opslag voor UniFi Network Application in Docker
+  - netwerkbeheer in een Docker-container
+  - Docker-netwerkconfiguratie
+  - MongoDB-initscript
 
 weight: 4124
 

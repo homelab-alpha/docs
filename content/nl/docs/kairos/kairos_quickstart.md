@@ -17,15 +17,15 @@ categories:
 series:
   - Kairos
 tags:
-  - kairos installation
+  - Kairos installeren
   - home assistant
 keywords:
-  - Kairos quickstart
-  - Kairos installation
-  - Nord Pool integration
-  - template sensor
-  - Home Assistant dashboard resource
-  - custom:kairos-card
+  - Kairos-snelstart
+  - Kairos installeren
+  - Nord Pool-integratie
+  - templatesensor
+  - dashboardresource in Home Assistant
+  - "custom:kairos-card"
 
 draft: false
 weight: 7003

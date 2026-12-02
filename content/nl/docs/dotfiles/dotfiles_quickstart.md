@@ -18,17 +18,16 @@ categories:
 series:
   - Dotfiles
 tags:
-  - dotfiles management
+  - dotfiles beheren
 keywords:
   - dotfiles
-  - quickstart guide
-  - dotfiles installation
-  - dotfiles management
-  - dotfiles script
-  - dotfiles backup
-  - dotfiles removal
-  - dotfiles uninstallation
-  - dotfiles log files
+  - snelstartgids
+  - dotfiles installeren
+  - dotfiles beheren
+  - dotfiles-script
+  - back-up van dotfiles
+  - dotfiles verwijderen
+  - logbestanden van de dotfiles
 
 weight: 5002
 

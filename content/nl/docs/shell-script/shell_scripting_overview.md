@@ -17,24 +17,24 @@ categories:
 series:
   - Shell Script
 tags:
-  - shell scripting
-  - shell script
-  - automation
-  - system configuration
-  - Unix-like systems
+  - shellscripting
+  - shellscript
+  - automatisering
+  - systeemconfiguratie
+  - Unix-achtige systemen
 keywords:
-  - shell scripting
-  - shell script overview
-  - shell script basics
-  - shell script usage
-  - shell script examples
-  - shell script repository
-  - shell script contributions
-  - log files
+  - shellscripting
+  - overzicht van shellscripts
+  - basis van shellscripts
+  - shellscripts gebruiken
+  - voorbeelden van shellscripts
+  - shellscript-repository
+  - bijdragen aan shellscripts
+  - logbestanden
   - shellcheck
-  - bash scripting guide
-  - copyright
-  - license
+  - handleiding Bash-scripting
+  - auteursrecht
+  - licentie
 
 weight: 10901
 

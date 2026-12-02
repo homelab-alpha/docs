@@ -17,27 +17,27 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
-  - Network
+  - Netwerken
 tags:
-  - Networking
+  - netwerken
   - DHCP
-  - Network Configuration
-  - IP Management
-  - IT Essentials
-  - Network Administration
+  - netwerkconfiguratie
+  - IP-beheer
+  - IT-basiskennis
+  - netwerkbeheer
 keywords:
-  - DHCP guide
-  - IP address management
-  - network configuration
-  - DHCP server setup
-  - troubleshooting DHCP
-  - DHCP message types
-  - DHCP options
+  - DHCP-handleiding
+  - IP-adresbeheer
+  - netwerkconfiguratie
+  - DHCP-server instellen
+  - DHCP-problemen oplossen
+  - DHCP-berichttypen
+  - DHCP-opties
   - DHCP relay
   - DHCP failover
-  - Linux DHCP configuration
+  - DHCP-configuratie op Linux
 
 weight: 2702
 

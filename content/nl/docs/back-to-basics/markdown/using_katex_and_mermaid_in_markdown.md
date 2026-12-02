@@ -15,26 +15,26 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
-  - MarkDown
+  - Markdown
 tags:
   - KaTeX
   - Mermaid
   - LaTeX
-  - mathematical expressions
-  - diagrams
+  - wiskundige formules
+  - diagrammen
 keywords:
   - KaTeX
   - Mermaid
   - LaTeX
-  - mathematical expressions
-  - diagrams
-  - KaTeX examples
-  - Mermaid examples
-  - LaTeX examples
-  - mathematical expressions examples
-  - Markdown diagrams
+  - wiskundige formules
+  - diagrammen
+  - KaTeX-voorbeelden
+  - Mermaid-voorbeelden
+  - LaTeX-voorbeelden
+  - voorbeelden van wiskundige formules
+  - diagrammen in Markdown
 
 weight: 2505
 

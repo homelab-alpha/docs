@@ -22,26 +22,26 @@ params:
 categories:
   - Shell Script
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - Shell Script
-  - System Information
+  - systeeminformatie
   - Linux
-  - System Administration
-  - Scripting
+  - systeembeheer
+  - scripting
 keywords:
-  - Shell script
-  - System info
-  - System temperature
+  - shellscript
+  - systeeminformatie
+  - systeemtemperatuur
   - Uptime
-  - Hardware details
+  - hardwaregegevens
   - systemctl status
-  - RAM usage
-  - SWAP usage
-  - Disk usage
-  - Disk usage inodes
-  - Reboot events
-  - Shutdown events
+  - RAM-gebruik
+  - swapgebruik
+  - schijfgebruik
+  - schijfgebruik en inodes
+  - herstartgebeurtenissen
+  - afsluitgebeurtenissen
 
 weight: 10203
 

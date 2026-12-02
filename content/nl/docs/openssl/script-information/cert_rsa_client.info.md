@@ -17,20 +17,20 @@ params:
 categories:
   - OpenSSL
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - OpenSSL
   - RSA
-  - certificates
-  - automation
+  - certificaten
+  - automatisering
 keywords:
-  - RSA client certificates
-  - certificate automation
-  - key generation
-  - CSR creation
-  - certificate issuance
-  - certificate verification
-  - certificate chain bundles
+  - RSA-clientcertificaten
+  - certificaatautomatisering
+  - sleutels maken
+  - CSR maken
+  - certificaten uitgeven
+  - certificaten controleren
+  - bundels van certificaatketens
 
 weight: 9106
 

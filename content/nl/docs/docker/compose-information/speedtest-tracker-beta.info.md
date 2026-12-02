@@ -23,17 +23,17 @@ tags:
   - Docker
   - Speedtest Tracker Beta
   - Docker Compose
-  - Container Management
+  - containerbeheer
 keywords:
   - Docker
   - Speedtest Tracker Beta
   - Docker Compose
-  - Container Management
-  - Docker Network
-  - Docker Setup
+  - containerbeheer
+  - Docker-netwerk
+  - Docker instellen
   - Speedtest Tracker
   - MariaDB
-  - Internet Speed Monitoring
+  - internetsnelheid monitoren
 
 weight: 4122
 

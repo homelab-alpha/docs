@@ -19,23 +19,23 @@ params:
 categories:
   - Shell Script
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - SSH
-  - Key Generation
+  - sleutels maken
   - Shell Script
-  - Automation
-  - Security
+  - automatisering
+  - beveiliging
 keywords:
   - SSH keygen
-  - shell script
-  - SSH automation
-  - ed25519 key
-  - RSA key
-  - SSH key conversion
-  - SSH directory
-  - secure communication
-  - script logging
+  - shellscript
+  - SSH-automatisering
+  - ed25519-sleutel
+  - RSA-sleutel
+  - SSH-sleutels omzetten
+  - SSH-map
+  - veilige communicatie
+  - logging in scripts
 
 weight: 10217
 

@@ -17,27 +17,27 @@ params:
 categories:
   - Homelab-Alpha
 series:
-  - Contributing
+  - Bijdragen
 tags:
-  - code contribution
-  - documentation improvement
-  - community support
-  - bug reporting
-  - feature requests
+  - code bijdragen
+  - documentatie verbeteren
+  - communityondersteuning
+  - bugs melden
+  - functieverzoeken
   - GitHub flow
 keywords:
-  - code contribution
-  - documentation improvement
-  - community support
-  - bug reporting
-  - feature requests
+  - code bijdragen
+  - documentatie verbeteren
+  - communityondersteuning
+  - bugs melden
+  - functieverzoeken
   - GitHub flow
   - pull request
   - conventional commits
-  - issue reporting
-  - bug report template
-  - feature request template
-  - Homelab-Alpha discussions
+  - issues melden
+  - sjabloon voor bugmeldingen
+  - sjabloon voor functieverzoeken
+  - Homelab-Alpha-discussies
 
 weight: 3003
 

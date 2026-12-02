@@ -19,23 +19,23 @@ params:
 categories:
   - Shell Script
 series:
-  - Function Information
+  - Functie-informatie
 tags:
   - shell-script
   - bash
   - linux
-  - command-line
-  - filesystem-navigation
+  - opdrachtregel
+  - navigeren door het bestandssysteem
   - scripting
-  - utility
+  - hulpprogramma
 keywords:
-  - navigate directory levels
-  - bash function
-  - shell script navigation
-  - cd command shortcut
-  - directory traversal script
-  - linux filesystem
-  - efficient directory navigation
+  - mapniveaus omhoog navigeren
+  - Bash-functie
+  - navigeren met een shellscript
+  - snelkoppeling voor het cd-commando
+  - script om door mappen te navigeren
+  - Linux-bestandssysteem
+  - efficiënt navigeren tussen mappen
 
 weight: 10110
 

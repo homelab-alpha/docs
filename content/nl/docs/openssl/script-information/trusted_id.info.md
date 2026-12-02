@@ -17,17 +17,17 @@ params:
 categories:
   - OpenSSL
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - OpenSSL
-  - certificate
-  - root certificate
-  - security
+  - certificaat
+  - rootcertificaat
+  - beveiliging
 keywords:
-  - trusted root certificate
-  - key generation
-  - certificate creation
-  - format conversion
+  - vertrouwd rootcertificaat
+  - sleutels maken
+  - certificaten maken
+  - formaat omzetten
 
 weight: 9116
 

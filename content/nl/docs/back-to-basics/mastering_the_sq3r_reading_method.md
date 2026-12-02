@@ -17,18 +17,18 @@ params:
 categories:
   - Homelab-Alpha
 series:
-  - Back to Basics
+  - Terug naar de basis
 tags:
   - SQ3R
-  - reading techniques
-  - comprehension
-  - study methods
-  - active learning
+  - leestechnieken
+  - begrip
+  - studiemethoden
+  - actief leren
 keywords:
-  - SQ3R Reading Method
-  - reading comprehension
-  - effective reading strategies
-  - study techniques
+  - SQ3R-leesmethode
+  - begrijpend lezen
+  - effectieve leesstrategieën
+  - studietechnieken
 
 weight: 2902
 

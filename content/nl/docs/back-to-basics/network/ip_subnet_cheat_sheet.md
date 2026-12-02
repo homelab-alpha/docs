@@ -16,19 +16,19 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
-  - Network
+  - Netwerken
 tags:
-  - IP subnet
+  - IP-subnet
   - subnetting
   - CIDR
-  - subnet masks
+  - subnetmaskers
 keywords:
-  - IP address classes
+  - IP-adresklassen
   - CIDR notation
-  - subnetting calculations
-  - network administration
+  - subnetberekeningen
+  - netwerkbeheer
 
 weight: 2704
 

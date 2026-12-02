@@ -24,22 +24,22 @@ tags:
   - IT-Tools
   - Docker
   - Docker Compose
-  - Developer Tools
+  - ontwikkeltools
   - DevOps
-  - Networking
-  - Containers
-  - Productivity
+  - netwerken
+  - containers
+  - productiviteit
 keywords:
   - it-tools
   - docker-compose
-  - developer tools
-  - online tools
-  - containerized apps
-  - docker network
-  - security options
-  - devops tools
-  - productivity tools
-  - container deployment
+  - ontwikkeltools
+  - onlinetools
+  - gecontaineriseerde apps
+  - Docker-netwerk
+  - beveiligingsopties
+  - DevOps-tools
+  - productiviteitstools
+  - containers uitrollen
 
 weight: 4109
 

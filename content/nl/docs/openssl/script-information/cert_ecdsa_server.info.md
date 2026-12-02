@@ -19,19 +19,19 @@ params:
 categories:
   - OpenSSL
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - OpenSSL
   - ECDSA
-  - Server Certificate
-  - Automation
-  - Certificate Management
+  - servercertificaat
+  - automatisering
+  - certificaatbeheer
 keywords:
-  - ECDSA server certificate
-  - key generation
-  - CSR creation
-  - certificate issuance
-  - verification
+  - ECDSA-servercertificaat
+  - sleutels maken
+  - CSR maken
+  - certificaten uitgeven
+  - controle
 
 weight: 9105
 

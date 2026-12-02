@@ -20,22 +20,22 @@ series:
   - AdGuard Home
 tags:
   - AdGuard Home
-  - ad blocking
-  - DNS filtering
-  - internet security
-  - network protection
-  - privacy protection
-  - home network
-  - quickstart guide
+  - advertenties blokkeren
+  - DNS-filtering
+  - internetbeveiliging
+  - netwerkbescherming
+  - privacybescherming
+  - thuisnetwerk
+  - snelstartgids
 keywords:
   - AdGuard Home
-  - ad blocking
-  - DNS filtering
-  - internet security
-  - network protection
-  - privacy protection
-  - home network
-  - quickstart guide
+  - advertenties blokkeren
+  - DNS-filtering
+  - internetbeveiliging
+  - netwerkbescherming
+  - privacybescherming
+  - thuisnetwerk
+  - snelstartgids
 
 weight: 1002
 

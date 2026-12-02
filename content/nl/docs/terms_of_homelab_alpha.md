@@ -17,18 +17,18 @@ params:
 categories:
   - Homelab-Alpha
 series:
-  - Help
+  - Hulp
 tags:
-  - terms of use
+  - gebruiksvoorwaarden
   - privacy
-  - security
-  - legal
+  - beveiliging
+  - juridisch
 keywords:
   - Homelab-Alpha
-  - terms of use
-  - privacy policy
-  - security best practices
-  - legal documents
+  - gebruiksvoorwaarden
+  - privacybeleid
+  - best practices voor beveiliging
+  - juridische documenten
 
 weight: 900000104
 

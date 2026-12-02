@@ -17,23 +17,23 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
-  - Calculations
+  - Berekeningen
 tags:
-  - Speed calculation
-  - Distance and time
-  - Unit conversions
-  - Kilometers per hour
-  - Physics basics
-  - Calculations tutorial
+  - snelheid berekenen
+  - afstand en tijd
+  - eenheden omrekenen
+  - kilometer per uur
+  - basis van natuurkunde
+  - handleiding berekeningen
 keywords:
-  - Speed formula
-  - Calculate speed
-  - Distance time relation
-  - Convert time to hours
-  - Kilometer per hour calculation
-  - Physics calculations
+  - formule voor snelheid
+  - snelheid berekenen
+  - verband tussen afstand en tijd
+  - tijd omrekenen naar uren
+  - kilometer per uur berekenen
+  - natuurkundige berekeningen
 
 weight: 2104
 

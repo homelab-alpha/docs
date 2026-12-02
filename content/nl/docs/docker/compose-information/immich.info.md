@@ -23,25 +23,25 @@ series:
 tags:
   - Immich
   - Docker Compose
-  - Self-Hosted
-  - Photo Management
-  - Video Management
+  - zelf gehost
+  - fotobeheer
+  - videobeheer
   - PostgreSQL
   - Redis
-  - Machine Learning
-  - Media Automation
-  - Privacy
+  - machinelearning
+  - media-automatisering
+  - privacy
 keywords:
   - immich docker compose
-  - self-hosted photo manager
-  - video management solution
+  - zelf gehoste fotobeheerder
+  - oplossing voor videobeheer
   - docker postgres redis immich
   - immich machine learning
-  - homelab photo server
-  - media automation docker
-  - immich privacy control
-  - docker compose example
-  - immich deployment
+  - fotoserver in de homelab
+  - media-automatisering in Docker
+  - privacy in Immich
+  - voorbeeld met Docker Compose
+  - Immich uitrollen
 
 weight: 4108
 

@@ -24,15 +24,15 @@ tags:
   - Docker
   - Plex Media Server
   - Docker Compose
-  - Media Streaming
-  - Containerization
-  - Docker Networking
+  - mediastreaming
+  - containerisatie
+  - netwerken in Docker
 keywords:
-  - Docker Plex Media Server setup
-  - Docker Compose Plex configuration
-  - Plex Docker persistent storage
-  - Media server Docker container
-  - Docker network configuration
+  - Plex Media Server in Docker instellen
+  - Plex-configuratie met Docker Compose
+  - persistente opslag voor Plex in Docker
+  - mediaserver in een Docker-container
+  - Docker-netwerkconfiguratie
 
 weight: 4118
 

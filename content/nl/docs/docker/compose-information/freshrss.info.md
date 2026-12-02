@@ -23,15 +23,15 @@ tags:
   - Docker
   - FreshRSS
   - Docker Compose
-  - RSS Feed
-  - Self-hosted
+  - RSS-feed
+  - zelf gehost
   - MariaDB
 keywords:
-  - Docker FreshRSS setup
-  - Docker Compose FreshRSS configuration
-  - FreshRSS Docker persistent storage
-  - Self-hosted RSS aggregator Docker
-  - Docker MariaDB setup for FreshRSS
+  - FreshRSS in Docker instellen
+  - FreshRSS-configuratie met Docker Compose
+  - persistente opslag voor FreshRSS in Docker
+  - zelf gehoste RSS-lezer in Docker
+  - MariaDB in Docker voor FreshRSS
 
 weight: 4105
 

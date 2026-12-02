@@ -19,21 +19,21 @@ categories:
 series:
   - Fedora
 tags:
-  - package manager
+  - pakketbeheerder
   - RPM
-  - software management
-  - Linux administration
-  - Fedora tools
+  - softwarebeheer
+  - Linux-beheer
+  - Fedora-tools
   - DNF
   - YUM
 keywords:
   - Dandified YUM
   - DNF Fedora
-  - RPM-based distributions
-  - Fedora package manager
-  - Linux package management
+  - RPM-gebaseerde distributies
+  - Fedora-pakketbeheerder
+  - pakketbeheer op Linux
   - Red Hat Enterprise Linux
-  - DNF commands
+  - DNF-commando's
 
 weight: 8101
 

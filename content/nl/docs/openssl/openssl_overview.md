@@ -13,20 +13,20 @@ params:
     email: ""
 
 categories:
-  - OpenSSl
+  - OpenSSL
 series:
-  - OpenSSl
+  - OpenSSL
 tags:
   - openssl
 keywords:
-  - cryptographic library
-  - encryption
-  - decryption
-  - secure communication
+  - cryptografische bibliotheek
+  - versleuteling
+  - ontsleuteling
+  - veilige communicatie
   - TLS
-  - certificates
-  - cryptographic algorithms
-  - security protocols
+  - certificaten
+  - cryptografische algoritmen
+  - beveiligingsprotocollen
 
 weight: 9901
 

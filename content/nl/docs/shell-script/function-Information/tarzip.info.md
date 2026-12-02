@@ -21,26 +21,26 @@ params:
 categories:
   - Shell Script
 series:
-  - Function Information
+  - Functie-informatie
 tags:
   - Bash
-  - Archiving
-  - Compression
-  - Backup
-  - Shell Scripting
+  - archiveren
+  - compressie
+  - back-up
+  - shellscripting
   - tar
   - zip
 keywords:
   - tarzip.sh
-  - Bash script
-  - file compression
-  - directory archiving
-  - backup script
-  - shell function
+  - Bash-script
+  - bestanden comprimeren
+  - mappen archiveren
+  - back-upscript
+  - shellfunctie
   - Homelab-Alpha
-  - tar command
-  - zip command
-  - automated backup
+  - tar-commando
+  - zip-commando
+  - automatische back-up
 
 weight: 10109
 

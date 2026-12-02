@@ -24,17 +24,16 @@ tags:
   - Docker
   - HarborGuard
   - Docker Compose
-  - Container Management
+  - containerbeheer
 keywords:
   - Docker
   - HarborGuard
   - Docker Compose
-  - Container Management
-  - Docker Network
-  - Docker Setup
-  - HarborGuard
-  - Container Security
-  - Vulnerability Scanning
+  - containerbeheer
+  - Docker-netwerk
+  - Docker instellen
+  - containerbeveiliging
+  - kwetsbaarheden scannen
 
 weight: 4107
 

@@ -19,27 +19,27 @@ params:
 categories:
   - Shell Script
 series:
-  - Function Information
+  - Functie-informatie
 tags:
   - shell
   - script
-  - extraction
-  - archive
-  - automation
-  - command-line
+  - uitpakken
+  - archief
+  - automatisering
+  - opdrachtregel
   - linux
   - unix
 keywords:
-  - shell script
-  - archive extraction
-  - file decompression
+  - shellscript
+  - archieven uitpakken
+  - bestanden uitpakken
   - tar
   - zip
   - gzip
   - bzip2
   - rar
-  - automation tools
-  - command-line utilities
+  - automatiseringstools
+  - opdrachtregeltools
 
 weight: 10104
 

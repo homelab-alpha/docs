@@ -22,20 +22,20 @@ series:
   - AdGuard Home
 tags:
   - AdGuard Home
-  - blocklists
-  - hostlists
-  - Adblock syntax
-  - /etc/hosts syntax
-  - domains-only syntax
-  - DNS filtering
+  - blokkeerlijsten
+  - hostlijsten
+  - Adblock-syntaxis
+  - "/etc/hosts-syntaxis"
+  - syntaxis met alleen domeinen
+  - DNS-filtering
 keywords:
-  - AdGuard Home blocklists
-  - writing blocklists
-  - Adblock-style syntax
-  - /etc/hosts syntax
-  - domains-only syntax
-  - hosts blocklists
-  - DNS filtering
+  - AdGuard Home-blokkeerlijsten
+  - blokkeerlijsten schrijven
+  - syntaxis in Adblock-stijl
+  - "/etc/hosts-syntaxis"
+  - syntaxis met alleen domeinen
+  - hosts-blokkeerlijsten
+  - DNS-filtering
 
 weight: 1003
 

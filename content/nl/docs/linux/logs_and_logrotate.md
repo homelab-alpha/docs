@@ -26,15 +26,15 @@ tags:
   - rsyslog
   - Ubuntu
   - Fedora
-  - System Administration
+  - systeembeheer
 keywords:
-  - Linux logs
+  - Linux-logs
   - logrotate
   - journalctl
   - journald
   - var log
-  - Ubuntu logs
-  - Fedora logs
+  - Ubuntu-logs
+  - Fedora-logs
 
 weight: 8901
 

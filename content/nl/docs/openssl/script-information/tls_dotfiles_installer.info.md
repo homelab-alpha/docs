@@ -19,18 +19,18 @@ params:
 categories:
   - OpenSSL
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - OpenSSL
   - Bash
   - Shell Script
-  - Configuration
+  - configuratie
 keywords:
-  - OpenSSL installer
-  - Bash script
-  - .bashrc configuration
-  - Alias management
-  - Shell scripting
+  - OpenSSL-installatieprogramma
+  - Bash-script
+  - ".bashrc-configuratie"
+  - aliassen beheren
+  - shellscripting
 
 weight: 9115
 

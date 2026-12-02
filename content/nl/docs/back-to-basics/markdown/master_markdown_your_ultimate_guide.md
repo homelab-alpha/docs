@@ -16,24 +16,24 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
   - Markdown
 tags:
   - Markdown
-  - Crash Course
-  - Formatting
-  - Syntax
-  - Guide
-  - Documentation
-  - Writing
+  - spoedcursus
+  - opmaak
+  - syntaxis
+  - handleiding
+  - documentatie
+  - schrijven
 keywords:
-  - Markdown syntax
-  - Markdown formatting
-  - Markdown guide
-  - Markdown documentation
-  - Markdown basics
-  - Markdown crash course
+  - Markdown-syntaxis
+  - opmaak in Markdown
+  - Markdown-handleiding
+  - Markdown-documentatie
+  - basis van Markdown
+  - Markdown-spoedcursus
 
 weight: 2503
 

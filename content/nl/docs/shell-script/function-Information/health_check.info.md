@@ -18,22 +18,22 @@ params:
 categories:
   - Shell Script
 series:
-  - Function Information
+  - Functie-informatie
 tags:
-  - Shell Scripting
-  - URL Monitoring
-  - Health Check
+  - shellscripting
+  - URL-monitoring
+  - gezondheidscontrole
   - Bash
-  - Automation
+  - automatisering
 keywords:
-  - shell script
-  - URL health check
-  - HTTP check
-  - HTTPS check
-  - web service monitoring
-  - bash scripting
-  - URL availability
-  - monitoring script
+  - shellscript
+  - gezondheidscontrole van een URL
+  - HTTP-controle
+  - HTTPS-controle
+  - webservicemonitoring
+  - Bash-scripting
+  - bereikbaarheid van een URL
+  - monitoringscript
 
 weight: 10105
 

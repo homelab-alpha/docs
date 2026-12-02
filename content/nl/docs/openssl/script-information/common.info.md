@@ -17,17 +17,17 @@ params:
 categories:
   - OpenSSL
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - OpenSSL
   - Bash
   - Shell Script
-  - Library
+  - bibliotheek
 keywords:
-  - OpenSSL script
-  - Bash library
-  - Shared functions
-  - Shell scripting
+  - OpenSSL-script
+  - Bash-bibliotheek
+  - gedeelde functies
+  - shellscripting
 
 weight: 9108
 

@@ -23,22 +23,22 @@ params:
 categories:
   - Shell Script
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - Docker
   - Shell Script
-  - Automation
+  - automatisering
   - DevOps
-  - Container Management
+  - containerbeheer
 keywords:
-  - Docker Compose automation
-  - Shell script for Docker
-  - Docker container setup
-  - Configuration file generation
+  - automatisering met Docker Compose
+  - shellscript voor Docker
+  - Docker-container instellen
+  - configuratiebestanden maken
   - DevOps tools
-  - Homelab-Alpha scripts
-  - Container orchestration
-  - Environment configuration
+  - Homelab-Alpha-scripts
+  - containerorkestratie
+  - omgevingsconfiguratie
 
 weight: 10215
 

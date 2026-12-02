@@ -18,26 +18,25 @@ params:
 categories:
   - Shell Script
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
-  - user management
-  - account information
-  - system administration
-  - shell script
+  - gebruikersbeheer
+  - accountgegevens
+  - systeembeheer
+  - shellscript
   - Linux
 keywords:
-  - user
+  - gebruiker
   - accounts
-  - system users
-  - normal users
+  - systeemgebruikers
+  - normale gebruikers
   - UID
   - GID
-  - shell script
-  - Linux administration
-  - passwd file
+  - shellscript
+  - Linux-beheer
+  - passwd-bestand
   - login.defs
-  - user
-  - groups
+  - groepen
 
 weight: 10221
 

@@ -15,21 +15,21 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
   - Docker Compose
 tags:
   - Docker
-  - Containerization
-  - Orchestration
+  - containerisatie
+  - orkestratie
   - DevOps
 keywords:
   - Docker Compose
-  - Docker container management
-  - Container orchestration
-  - Docker deployment
-  - Docker development
-  - Docker Compose tutorial
+  - Docker-containers beheren
+  - containerorkestratie
+  - uitrol met Docker
+  - ontwikkelen met Docker
+  - Docker Compose-handleiding
 
 weight: 2302
 

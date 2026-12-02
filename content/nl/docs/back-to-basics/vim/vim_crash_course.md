@@ -15,29 +15,29 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
   - Vim
 tags:
   - Vim
-  - text editor
-  - productivity
-  - text editing
-  - crash course
+  - teksteditor
+  - productiviteit
+  - tekstbewerking
+  - spoedcursus
 keywords:
   - Vim
-  - text editor
-  - productivity
-  - text editing
-  - Vim modes
-  - Vim navigation
-  - Vim editing
-  - Vim commands
-  - Vim customization
-  - Vim resources
-  - Vim tutorial
-  - Vim basics
-  - Vim features
+  - teksteditor
+  - productiviteit
+  - tekstbewerking
+  - Vim-modi
+  - navigeren in Vim
+  - bewerken in Vim
+  - Vim-commando's
+  - Vim aanpassen
+  - Vim-bronnen
+  - Vim-handleiding
+  - basis van Vim
+  - functies van Vim
 
 weight: 2802
 

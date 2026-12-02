@@ -22,16 +22,15 @@ tags:
   - Docker
   - Mini QR
   - Docker Compose
-  - Container Management
+  - containerbeheer
 keywords:
   - Docker
   - Mini QR
   - Docker Compose
-  - Container Management
-  - Docker Network
-  - Docker Setup
-  - Mini QR
-  - QR Code Generator
+  - containerbeheer
+  - Docker-netwerk
+  - Docker instellen
+  - QR-codegenerator
   - Nginx
 
 weight: 4112

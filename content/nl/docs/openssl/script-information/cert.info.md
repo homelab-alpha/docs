@@ -17,20 +17,20 @@ params:
 categories:
   - OpenSSL
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - OpenSSL
-  - Certificate Management
+  - certificaatbeheer
   - ECDSA
   - RSA
   - Bash
   - SSL/TLS
 keywords:
-  - OpenSSL script
-  - Server certificate
-  - Client certificate
-  - Certificate issuance
-  - Shell scripting
+  - OpenSSL-script
+  - servercertificaat
+  - clientcertificaat
+  - certificaten uitgeven
+  - shellscripting
 
 weight: 9102
 

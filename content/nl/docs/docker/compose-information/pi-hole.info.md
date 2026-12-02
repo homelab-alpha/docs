@@ -24,20 +24,20 @@ tags:
   - Docker
   - Pi-hole
   - Docker Compose
-  - Container Management
-  - Infrastructure Management
+  - containerbeheer
+  - infrastructuurbeheer
 keywords:
   - Docker
   - Pi-hole
   - Docker Compose
-  - Container Management
-  - Docker Network
-  - Pi-hole Configuration
-  - Docker Setup
+  - containerbeheer
+  - Docker-netwerk
+  - Pi-hole-configuratie
+  - Docker instellen
   - DNS Sinkhole
-  - DHCP Server
-  - Infrastructure Monitoring
-  - Self-hosted Docker Management
+  - DHCP-server
+  - infrastructuurmonitoring
+  - zelf gehost Docker-beheer
 
 weight: 4117
 

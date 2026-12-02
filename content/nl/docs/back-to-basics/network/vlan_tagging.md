@@ -17,29 +17,29 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
-  - Network
+  - Netwerken
 tags:
   - VLAN
-  - Network Segmentation
+  - netwerksegmentatie
   - IEEE 802.1Q
-  - Network Management
-  - Trunk Ports
-  - Access Ports
+  - netwerkbeheer
+  - trunkpoorten
+  - accesspoorten
 keywords:
-  - VLAN Tagging
-  - Network Traffic Segregation
-  - Ethernet Frames
+  - VLAN-tagging
+  - netwerkverkeer scheiden
+  - Ethernet-frames
   - VLAN ID
-  - IEEE 802.1Q Tagging
+  - IEEE 802.1Q-tagging
   - Inter-Switch Link (ISL)
-  - Trunk Port Configuration
-  - Access Port Configuration
-  - Network Security
-  - Network Performance
-  - VoIP Traffic Management
-  - Network Scalability
+  - configuratie van trunkpoorten
+  - configuratie van accesspoorten
+  - netwerkbeveiliging
+  - netwerkprestaties
+  - beheer van VoIP-verkeer
+  - schaalbaarheid van het netwerk
 
 weight: 2707
 

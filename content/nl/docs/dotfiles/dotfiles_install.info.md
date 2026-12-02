@@ -21,22 +21,22 @@ params:
 categories:
   - Dotfiles
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - dotfiles
   - script
-  - installation
-  - backup
-  - uninstallation
+  - installatie
+  - back-up
+  - verwijderen
   - Git
 keywords:
-  - dotfiles installer
-  - dotfiles script
-  - backup dotfiles
-  - install dotfiles
-  - uninstall dotfiles
-  - manage dotfiles
-  - Git dotfiles
+  - installatieprogramma voor dotfiles
+  - dotfiles-script
+  - dotfiles back-uppen
+  - dotfiles installeren
+  - dotfiles verwijderen
+  - dotfiles beheren
+  - Git-dotfiles
   - Homelab-Alpha
 
 weight: 5003

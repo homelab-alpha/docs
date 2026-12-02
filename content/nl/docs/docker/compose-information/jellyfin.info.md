@@ -23,18 +23,18 @@ tags:
   - Docker
   - Portainer
   - Docker Compose
-  - Container Management
+  - containerbeheer
 keywords:
   - Docker
   - Portainer
   - Docker Compose
-  - Container Management
-  - Docker Network
-  - Portainer Configuration
-  - Docker Setup
-  - Docker Containers
-  - Docker Environment
-  - Portainer Service
+  - containerbeheer
+  - Docker-netwerk
+  - Portainer-configuratie
+  - Docker instellen
+  - Docker-containers
+  - Docker-omgeving
+  - Portainer-service
 
 weight: 4110
 

@@ -19,19 +19,19 @@ params:
 categories:
   - Shell Script
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - Shell Script
   - GitHub
-  - Automation
-  - Installation
+  - automatisering
+  - installatie
   - Protocol Buffers
 keywords:
-  - Protoc installation
-  - Shell script
+  - Protoc installeren
+  - shellscript
   - GitHub API
-  - Automated deployment
-  - Error handling
+  - automatische uitrol
+  - foutafhandeling
 
 weight: 10213
 

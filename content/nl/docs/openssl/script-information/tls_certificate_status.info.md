@@ -19,18 +19,18 @@ params:
 categories:
   - OpenSSL
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
-  - certificate expiry
+  - vervaldatum van certificaten
   - monitoring
-  - OpenSSL scripts
-  - certificate management
+  - OpenSSL-scripts
+  - certificaatbeheer
   - exit codes
 keywords:
-  - certificate expiry check
-  - OpenSSL monitoring
-  - days left
-  - cron certificate check
+  - vervaldatum van certificaten controleren
+  - OpenSSL-monitoring
+  - resterende dagen
+  - certificaatcontrole met cron
   - systemd timer
 
 weight: 9112

@@ -20,21 +20,21 @@ params:
 categories:
   - Shell Script
 series:
-  - Function Information
+  - Functie-informatie
 tags:
-  - Shell Scripting
-  - Bash Function
-  - Directory Management
-  - Script Documentation
-  - Automation
+  - shellscripting
+  - Bash-functie
+  - mappenbeheer
+  - scriptdocumentatie
+  - automatisering
 keywords:
   - mkdirg
-  - bash script
-  - shell function
-  - directory creation
+  - Bash-script
+  - shellfunctie
+  - mappen maken
   - scripting
-  - automation
-  - metadata verification
+  - automatisering
+  - metadata controleren
 
 weight: 10106
 

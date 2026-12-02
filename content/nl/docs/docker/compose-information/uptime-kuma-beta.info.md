@@ -23,20 +23,20 @@ tags:
   - Docker
   - Uptime Kuma
   - Docker Compose
-  - Container Management
-  - Infrastructure Monitoring
+  - containerbeheer
+  - infrastructuurmonitoring
 keywords:
   - Docker
   - Uptime Kuma
   - Docker Compose
-  - Container Management
-  - Docker Network
-  - Uptime Kuma Configuration
-  - Docker Setup
-  - Docker Containers
-  - Docker Environment
-  - Infrastructure Monitoring
-  - Self-hosted Monitoring
+  - containerbeheer
+  - Docker-netwerk
+  - Uptime Kuma-configuratie
+  - Docker instellen
+  - Docker-containers
+  - Docker-omgeving
+  - infrastructuurmonitoring
+  - zelf gehoste monitoring
 
 weight: 4125
 

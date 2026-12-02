@@ -14,26 +14,26 @@ author:
   email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
   - Docker Compose
 tags:
   - Docker
-  - Containerization
-  - Orchestration
-  - Deployment
+  - containerisatie
+  - orkestratie
+  - uitrol
   - DevOps
-  - Scalability
+  - schaalbaarheid
 keywords:
   - Docker Compose
-  - Multi-Container
-  - Environment Variables
-  - Volumes
-  - Networks
-  - Service Dependencies
-  - Scaling Services
-  - Health Checks
-  - Advanced Configuration
+  - meerdere containers
+  - omgevingsvariabelen
+  - volumes
+  - netwerken
+  - afhankelijkheden tussen services
+  - services schalen
+  - gezondheidscontroles
+  - geavanceerde configuratie
   - Dockerfile
 
 weight: 2301

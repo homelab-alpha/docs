@@ -17,19 +17,19 @@ params:
 categories:
   - OpenSSL
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
-  - directory migration
-  - OpenSSL scripts
-  - certificate management
-  - backward compatibility
+  - mappen migreren
+  - OpenSSL-scripts
+  - certificaatbeheer
+  - achterwaartse compatibiliteit
   - TLS
 keywords:
-  - migrate ssl to tls
-  - OpenSSL directory migration
-  - symbolic link
-  - backward compatibility
-  - homelab certificates
+  - van ssl naar tls migreren
+  - OpenSSL-map migreren
+  - symbolische link
+  - achterwaartse compatibiliteit
+  - homelabcertificaten
 
 weight: 9113
 

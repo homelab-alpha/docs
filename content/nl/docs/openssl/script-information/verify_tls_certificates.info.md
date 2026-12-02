@@ -19,26 +19,25 @@ params:
 categories:
   - OpenSSL
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - TLS
-  - Certificates
+  - certificaten
   - OpenSSL
-  - Security
-  - Verification
-  - Scripting
+  - beveiliging
+  - controle
+  - scripting
   - Homelab
   - DevOps
 keywords:
-  - TLS verification
-  - TLS verification
-  - OpenSSL script
-  - certificate chain of trust
-  - verify certificates
-  - OpenSSL tutorial
-  - TLS security
+  - TLS-controle
+  - OpenSSL-script
+  - vertrouwensketen van certificaten
+  - certificaten controleren
+  - OpenSSL-handleiding
+  - TLS-beveiliging
   - scripting with OpenSSL
-  - homelab security
+  - homelabbeveiliging
   - DevOps tools
 
 weight: 9117

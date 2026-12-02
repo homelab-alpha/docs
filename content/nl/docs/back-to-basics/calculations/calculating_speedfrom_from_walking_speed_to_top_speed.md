@@ -16,22 +16,22 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
-  - Calculations
+  - Berekeningen
 tags:
-  - Speed Calculations
-  - Walking Speed
-  - Cycling Speed
-  - Terrain Impact
-  - Distance and Time
-  - Speed Estimation
+  - snelheid berekenen
+  - wandelsnelheid
+  - fietssnelheid
+  - invloed van het terrein
+  - afstand en tijd
+  - snelheid schatten
 keywords:
-  - speed calculation
-  - walking to cycling speeds
-  - speed estimation chart
-  - time per kilometer
-  - slope impact on speed
+  - snelheid berekenen
+  - van wandel- tot fietssnelheid
+  - tabel met snelheidsschattingen
+  - tijd per kilometer
+  - invloed van hellingen op snelheid
 
 weight: 2101
 

@@ -18,13 +18,13 @@ categories:
 series:
   - Kairos
 tags:
-  - kairos configuration
-  - card options
+  - Kairos-configuratie
+  - kaartopties
 keywords:
-  - Kairos configuration
-  - Kairos options
-  - Home Assistant card configuration
-  - visual editor
+  - Kairos-configuratie
+  - Kairos-opties
+  - kaartconfiguratie in Home Assistant
+  - visuele editor
   - heatmap
   - kiosk mode
 

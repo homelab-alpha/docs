@@ -15,29 +15,29 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
-  - MarkDown
+  - Markdown
 tags:
   - Markdown
-  - syntax
-  - philosophy
-  - block elements
-  - span elements
+  - syntaxis
+  - filosofie
+  - blokelementen
+  - inline-elementen
 keywords:
   - Markdown
-  - syntax
-  - philosophy
-  - block elements
-  - span elements
-  - Markdown guide
-  - Markdown basics
-  - Markdown syntax
-  - Markdown philosophy
-  - Markdown block elements
-  - Markdown span elements
-  - Markdown formatting
-  - Markdown examples
+  - syntaxis
+  - filosofie
+  - blokelementen
+  - inline-elementen
+  - Markdown-handleiding
+  - basis van Markdown
+  - Markdown-syntaxis
+  - filosofie van Markdown
+  - blokelementen in Markdown
+  - inline-elementen in Markdown
+  - opmaak in Markdown
+  - Markdown-voorbeelden
 
 weight: 2504
 

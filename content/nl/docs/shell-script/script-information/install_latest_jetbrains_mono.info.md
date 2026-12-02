@@ -21,23 +21,23 @@ params:
 categories:
   - Shell Script
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - JetBrains Mono
-  - Font Installation
+  - lettertypen installeren
   - Shell Script
-  - Automation
+  - automatisering
   - GitHub API
-  - Linux Fonts
+  - Linux-lettertypen
 keywords:
   - JetBrains Mono
-  - install script
-  - download font
+  - installatiescript
+  - lettertype downloaden
   - GitHub releases
-  - system fonts
-  - shell script
-  - Linux automation
-  - font management
+  - systeemlettertypen
+  - shellscript
+  - Linux-automatisering
+  - lettertypen beheren
 
 weight: 10212
 

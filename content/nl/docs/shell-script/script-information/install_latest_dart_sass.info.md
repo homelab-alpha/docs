@@ -19,19 +19,19 @@ params:
 categories:
   - Shell Script
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - Shell Script
   - Dart Sass
   - GitHub
-  - Automation
-  - Installation
+  - automatisering
+  - installatie
 keywords:
-  - Dart Sass installation
-  - Shell script
+  - Dart Sass installeren
+  - shellscript
   - GitHub API
-  - Automated deployment
-  - Error handling
+  - automatische uitrol
+  - foutafhandeling
 
 weight: 10209
 

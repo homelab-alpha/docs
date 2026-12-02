@@ -15,29 +15,28 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
   - Vim
 tags:
   - Vim
-  - text editor
-  - productivity
-  - text editing
-  - tips and tricks
+  - teksteditor
+  - productiviteit
+  - tekstbewerking
+  - tips en trucs
 keywords:
   - Vim
-  - text editor
-  - productivity
-  - text editing
-  - Vim commands
-  - Vim configuration
-  - Vim plugins
-  - Vim macros
-  - regular expressions
-  - split windows
-  - tabs
-  - text manipulation
-  - editing efficiency
+  - teksteditor
+  - productiviteit
+  - tekstbewerking
+  - Vim-commando's
+  - Vim-configuratie
+  - Vim-plug-ins
+  - Vim-macro's
+  - reguliere expressies
+  - gesplitste vensters
+  - tabbladen
+  - efficiënt bewerken
 
 weight: 2803
 

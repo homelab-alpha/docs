@@ -17,22 +17,22 @@ params:
 categories:
   - OpenSSL
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - ECDSA
   - SSL
-  - Certificate Generation
-  - OpenSSL Script
-  - Localhost Security
+  - certificaten maken
+  - OpenSSL-script
+  - beveiliging van localhost
 keywords:
-  - ECDSA certificate
-  - localhost SSL
-  - OpenSSL automation
-  - certificate signing request
-  - SSL key generation
-  - certificate verification
-  - HAProxy SSL
-  - certificate format conversion
+  - ECDSA-certificaat
+  - SSL voor localhost
+  - OpenSSL-automatisering
+  - certificaatondertekeningsverzoek
+  - SSL-sleutels maken
+  - certificaten controleren
+  - HAProxy met SSL
+  - certificaatformaat omzetten
 
 weight: 9104
 

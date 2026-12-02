@@ -20,17 +20,17 @@ categories:
 series:
   - Linux
 tags:
-  - Linux Commands
-  - System Administration
+  - Linux-commando's
+  - systeembeheer
   - CLI
   - Terminal
   - Shell
 keywords:
   - Linux
   - CLI commands
-  - Linux tutorial
-  - File management
-  - System administration
+  - Linux-handleiding
+  - bestandsbeheer
+  - systeembeheer
 
 weight: 8902
 

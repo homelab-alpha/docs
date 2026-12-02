@@ -18,19 +18,19 @@ series:
   - Dotfiles
 tags:
   - dotfiles
-  - configuration files
-  - customization
+  - configuratiebestanden
+  - aanpassen
 keywords:
   - dotfiles
-  - dotfiles overview
-  - dotfiles customization
-  - dotfiles configurations
-  - dotfiles usage
-  - bash configuration
-  - vim configuration
-  - git configuration
-  - tmux configuration
-  - dotfiles repository
+  - overzicht van de dotfiles
+  - dotfiles aanpassen
+  - dotfiles-configuraties
+  - dotfiles gebruiken
+  - Bash-configuratie
+  - Vim-configuratie
+  - Git-configuratie
+  - tmux-configuratie
+  - dotfiles-repository
 
 weight: 5001
 

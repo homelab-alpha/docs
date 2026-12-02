@@ -19,23 +19,23 @@ params:
 categories:
   - Shell Script
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - linting
-  - code quality
+  - codekwaliteit
   - GitHub Super Linter
   - Docker
-  - automation
-  - shell script
+  - automatisering
+  - shellscript
 keywords:
-  - local linting
+  - lokale linting
   - GitHub Super Linter
-  - Docker container linting
-  - code quality checks
-  - shell script automation
-  - linting repositories
-  - directory linting
-  - linting tool
+  - linting in een Docker-container
+  - controles op codekwaliteit
+  - automatisering met shellscripts
+  - linting van repositories
+  - linting van mappen
+  - lintingtool
 
 weight: 10218
 

@@ -20,24 +20,24 @@ params:
 categories:
   - Shell Script
 series:
-  - Function Information
+  - Functie-informatie
 tags:
   - Shell Script
-  - Network Diagnostics
-  - DNS Server
-  - Network Connectivity
-  - Troubleshooting
-  - Ping Test
-  - Network Interface
+  - netwerkdiagnose
+  - DNS-server
+  - netwerkverbinding
+  - probleemoplossing
+  - pingtest
+  - netwerkinterface
 keywords:
   - dns_check.info
-  - shell script
-  - network diagnostics
-  - DNS server
-  - network connectivity
-  - troubleshooting
-  - ping test
-  - network interface
+  - shellscript
+  - netwerkdiagnose
+  - DNS-server
+  - netwerkverbinding
+  - probleemoplossing
+  - pingtest
+  - netwerkinterface
 
 weight: 10102
 

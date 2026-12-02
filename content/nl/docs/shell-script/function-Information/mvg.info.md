@@ -20,20 +20,20 @@ params:
 categories:
   - Shell Script
 series:
-  - Function Information
+  - Functie-informatie
 tags:
   - shell-scripting
-  - file-management
-  - automation
+  - bestandsbeheer
+  - automatisering
   - linux
 keywords:
-  - shell script
-  - move files
-  - directory management
-  - bash function
-  - script metadata
-  - automation tools
-  - linux commands
+  - shellscript
+  - bestanden verplaatsen
+  - mappenbeheer
+  - Bash-functie
+  - scriptmetadata
+  - automatiseringstools
+  - Linux-commando's
 
 weight: 10107
 

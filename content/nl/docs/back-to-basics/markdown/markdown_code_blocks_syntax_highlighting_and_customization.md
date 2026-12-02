@@ -15,18 +15,18 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
-  - MarkDown
+  - Markdown
 tags:
   - Markdown
-  - Code Blocks
-  - Syntax Highlighting
+  - codeblokken
+  - syntaxismarkering
   - Chroma
 keywords:
   - Markdown
-  - Code Blocks
-  - Syntax Highlighting
+  - codeblokken
+  - syntaxismarkering
   - Chroma
 
 weight: 2501

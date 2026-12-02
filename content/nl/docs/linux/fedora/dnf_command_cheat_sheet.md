@@ -22,21 +22,21 @@ series:
   - Fedora
 tags:
   - DNF
-  - package management
+  - pakketbeheer
   - RPM
   - Fedora
-  - Linux administration
-  - system upgrades
-  - repository management
-  - kernel management
+  - Linux-beheer
+  - systeemupgrades
+  - repositorybeheer
+  - kernelbeheer
 keywords:
-  - DNF commands cheat sheet
-  - DNF package manager
-  - RPM package management
-  - Fedora DNF tutorial
-  - Linux system upgrades
-  - manage repositories in Linux
-  - remove old kernels Fedora
+  - spiekbriefje DNF-commando's
+  - DNF-pakketbeheerder
+  - RPM-pakketbeheer
+  - Fedora DNF-handleiding
+  - Linux-systeemupgrades
+  - repositories beheren op Linux
+  - oude kernels verwijderen in Fedora
 
 weight: 8102
 

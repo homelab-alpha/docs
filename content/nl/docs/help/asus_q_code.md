@@ -17,9 +17,9 @@ params:
 categories:
   - Homelab-Alpha
 series:
-  - Help
+  - Hulp
 tags:
-  - Troubleshooting
+  - probleemoplossing
   - ASUS
   - Q-CODE
 keywords:

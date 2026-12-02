@@ -17,18 +17,18 @@ params:
 categories:
   - Shell Script
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - Shell Script
   - Go
-  - Automation
-  - Installation
+  - automatisering
+  - installatie
 keywords:
-  - Go installation
-  - Shell script
-  - Official Go download
-  - Automated deployment
-  - Error handling
+  - Go installeren
+  - shellscript
+  - officiële Go-download
+  - automatische uitrol
+  - foutafhandeling
 
 weight: 10210
 

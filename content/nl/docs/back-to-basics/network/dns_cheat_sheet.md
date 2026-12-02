@@ -16,27 +16,27 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
-  - Network
+  - Netwerken
 tags:
   - DNS
-  - Network Administration
-  - Web Development
-  - DNS Records
-  - Network Security
-  - IT Infrastructure
+  - netwerkbeheer
+  - webontwikkeling
+  - DNS-records
+  - netwerkbeveiliging
+  - IT-infrastructuur
 keywords:
-  - DNS basics
-  - DNS cheat sheet
+  - basis van DNS
+  - DNS-spiekbriefje
   - DNS resolver
-  - DNS server
-  - DNS records
-  - DNS query types
-  - DNS caching
-  - DNS troubleshooting
+  - DNS-server
+  - DNS-records
+  - DNS-querytypen
+  - DNS-caching
+  - DNS-problemen oplossen
   - DNSSEC
-  - Network best practices
+  - best practices voor netwerken
 
 weight: 2703
 

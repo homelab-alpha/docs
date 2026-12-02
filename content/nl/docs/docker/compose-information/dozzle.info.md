@@ -23,20 +23,20 @@ tags:
   - Docker
   - Dozzle
   - Docker Compose
-  - Container Management
-  - Log Monitoring
+  - containerbeheer
+  - logmonitoring
 keywords:
   - Docker
   - Dozzle
   - Docker Compose
-  - Container Management
-  - Docker Network
-  - Docker Log Monitoring
-  - Docker Setup
-  - Docker Containers
-  - Docker Environment
-  - Infrastructure Monitoring
-  - Real-time Log Viewer
+  - containerbeheer
+  - Docker-netwerk
+  - Docker-logs monitoren
+  - Docker instellen
+  - Docker-containers
+  - Docker-omgeving
+  - infrastructuurmonitoring
+  - realtime logviewer
 
 weight: 4104
 

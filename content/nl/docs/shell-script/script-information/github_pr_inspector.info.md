@@ -19,25 +19,25 @@ params:
 categories:
   - Shell Script
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - GitHub
   - Pull Request
   - PR Inspector
-  - .patch
-  - .diff
+  - ".patch"
+  - ".diff"
   - Terminal
   - Shell Script
-  - Interactive Menu
+  - interactief menu
   - Script
 keywords:
   - GitHub Pull Request
-  - PR Changes
+  - wijzigingen in een PR
   - GitHub PR Inspector
-  - Patch and Diff
-  - Terminal Script
-  - Shell Scripting
-  - Interactive Script
+  - patch en diff
+  - terminalscript
+  - shellscripting
+  - interactief script
 
 weight: 10206
 

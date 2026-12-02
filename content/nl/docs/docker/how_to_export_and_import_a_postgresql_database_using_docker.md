@@ -22,17 +22,17 @@ series:
 tags:
   - postgresql
   - docker
-  - database-backup
-  - database-restore
-  - export-import
-  - migration
-  - sql-transfer
+  - databaseback-up
+  - database terugzetten
+  - exporteren en importeren
+  - migratie
+  - SQL-overdracht
 keywords:
-  - postgresql database export docker
-  - import postgresql docker container
-  - migrate postgresql database docker
-  - backup and restore postgresql docker
-  - transfer sql database between servers
+  - PostgreSQL-database exporteren in Docker
+  - PostgreSQL importeren in een Docker-container
+  - PostgreSQL-database migreren in Docker
+  - PostgreSQL in Docker back-uppen en terugzetten
+  - SQL-database overzetten tussen servers
 
 weight: 4904
 

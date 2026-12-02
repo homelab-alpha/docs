@@ -18,21 +18,21 @@ params:
 categories:
   - OpenSSL
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - OpenSSL
-  - TLS Certificates
+  - TLS-certificaten
   - Script
-  - Security
-  - Automation
+  - beveiliging
+  - automatisering
 keywords:
-  - TLS setup
-  - OpenSSL script
-  - Certificate management
+  - TLS instellen
+  - OpenSSL-script
+  - certificaatbeheer
   - Root CA
-  - TSA configuration
-  - Security automation
-  - OpenSSL configuration
+  - TSA-configuratie
+  - beveiligingsautomatisering
+  - OpenSSL-configuratie
 
 weight: 9114
 

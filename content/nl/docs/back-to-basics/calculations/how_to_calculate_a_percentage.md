@@ -16,22 +16,22 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
-  - Calculations
+  - Berekeningen
 tags:
-  - Troubleshooting
-  - Math Guide
-  - Calculation Tips
-  - Percentage Calculation
+  - probleemoplossing
+  - rekenhandleiding
+  - rekentips
+  - percentage berekenen
 keywords:
-  - percentage calculation
-  - how to calculate percentages
-  - math help
-  - increase by percentage
-  - decrease by percentage
-  - percentage difference
-  - calculator tips
+  - percentage berekenen
+  - percentages berekenen
+  - hulp bij wiskunde
+  - verhogen met een percentage
+  - verlagen met een percentage
+  - procentueel verschil
+  - rekenmachinetips
 
 weight: 2103
 

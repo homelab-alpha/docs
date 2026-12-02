@@ -17,19 +17,19 @@ params:
 categories:
   - Shell Script
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - cron job
-  - system monitoring
-  - shell script
-  - automation
-  - server health check
+  - systeemmonitoring
+  - shellscript
+  - automatisering
+  - gezondheidscontrole van de server
 keywords:
-  - cron job template
-  - system health check script
-  - automate server monitoring
-  - ping monitoring server
-  - cron job example
+  - sjabloon voor een cronjob
+  - script voor systeemcontrole
+  - servermonitoring automatiseren
+  - pingmonitoring van een server
+  - voorbeeld van een cronjob
 
 weight: 10205
 

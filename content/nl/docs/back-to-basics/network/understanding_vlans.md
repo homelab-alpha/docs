@@ -16,23 +16,23 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
-  - Network
+  - Netwerken
 tags:
   - VLAN
-  - Network Segmentation
-  - Network Security
-  - Networking Basics
-  - Network Management
+  - netwerksegmentatie
+  - netwerkbeveiliging
+  - basis van netwerken
+  - netwerkbeheer
 keywords:
   - VLAN
-  - Virtual Local Area Network
-  - Network Segmentation
-  - Network Security
-  - VLAN Tagging
-  - Network Performance
-  - Networking Guide
+  - virtueel lokaal netwerk (VLAN)
+  - netwerksegmentatie
+  - netwerkbeveiliging
+  - VLAN-tagging
+  - netwerkprestaties
+  - netwerkhandleiding
 
 weight: 2706
 

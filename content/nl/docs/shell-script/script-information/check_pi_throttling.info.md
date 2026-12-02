@@ -18,20 +18,20 @@ params:
 categories:
   - Shell Script
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - Raspberry Pi
   - Throttling
-  - System Monitoring
+  - systeemmonitoring
   - Shell Script
 keywords:
-  - Raspberry Pi throttling
+  - throttling van de Raspberry Pi
   - vcgencmd
   - undervolting
-  - frequency capping
-  - temperature limits
-  - system health monitoring
-  - shell scripting
+  - frequentie begrenzen
+  - temperatuurgrenzen
+  - systeemgezondheid monitoren
+  - shellscripting
 
 weight: 10202
 

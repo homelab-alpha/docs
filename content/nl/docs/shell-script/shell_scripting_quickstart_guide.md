@@ -17,15 +17,15 @@ categories:
 series:
   - Shell Script
 tags:
-  - shell scripting
+  - shellscripting
 keywords:
-  - shell scripting
-  - quickstart guide
-  - shell script basics
-  - shell script introduction
-  - shell script tutorial
-  - shell script commands
-  - shell script examples
+  - shellscripting
+  - snelstartgids
+  - basis van shellscripts
+  - inleiding tot shellscripts
+  - handleiding shellscripts
+  - commando's in shellscripts
+  - voorbeelden van shellscripts
 
 weight: 10902
 

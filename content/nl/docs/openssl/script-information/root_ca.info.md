@@ -17,18 +17,18 @@ params:
 categories:
   - OpenSSL
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - OpenSSL
-  - Root Certificate Authority
-  - Certificate Management
-  - Security
+  - rootcertificaatautoriteit
+  - certificaatbeheer
+  - beveiliging
 keywords:
   - Root CA
-  - Certificate Authority
-  - Key Generation
-  - CSR Creation
-  - Certificate Issuance
+  - certificaatautoriteit
+  - sleutels maken
+  - CSR maken
+  - certificaten uitgeven
 
 weight: 9111
 

@@ -19,19 +19,19 @@ params:
 categories:
   - Homelab-Alpha
 series:
-  - Back to Basics
+  - Terug naar de basis
 tags:
-  - Time Comparison
-  - Million vs Billion
-  - Time Units
-  - Numbers Explained
-  - Educational
+  - tijdvergelijking
+  - miljoen tegenover miljard
+  - tijdseenheden
+  - getallen uitgelegd
+  - educatief
 keywords:
-  - million seconds
-  - billion seconds
-  - time comparison
-  - large numbers
-  - time duration
+  - miljoen seconden
+  - miljard seconden
+  - tijdvergelijking
+  - grote getallen
+  - tijdsduur
 
 weight: 2903
 

@@ -17,20 +17,19 @@ categories:
 series:
   - Docker
 tags:
-  - Containerization
+  - containerisatie
   - DevOps
   - Docker
   - Linux
 keywords:
-  - deployment
-  - development
+  - uitrol
+  - ontwikkeling
   - Docker Compose
   - Docker Engine
-  - Docker installation
-  - Docker installation
-  - Docker quickstart
-  - Docker setup
-  - Docker uninstallation
+  - Docker installeren
+  - Docker-snelstart
+  - Docker instellen
+  - Docker verwijderen
 
 weight: 4902
 

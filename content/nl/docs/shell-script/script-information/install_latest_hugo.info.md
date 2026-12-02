@@ -17,19 +17,19 @@ params:
 categories:
   - Shell Script
 series:
-  - Script Information
+  - Scriptinformatie
 tags:
   - Shell Script
   - Hugo
   - GitHub
-  - Automation
-  - Installation
+  - automatisering
+  - installatie
 keywords:
-  - Hugo installation
-  - Shell script
+  - Hugo installeren
+  - shellscript
   - GitHub API
-  - Automated deployment
-  - Error handling
+  - automatische uitrol
+  - foutafhandeling
 
 weight: 10211
 

@@ -17,21 +17,20 @@ params:
     email: ""
 
 categories:
-  - Back to Basics
+  - Terug naar de basis
 series:
-  - Calculations
+  - Berekeningen
 tags:
-  - Distance Calculation
-  - Speed and Time Formula
-  - Unit Conversion
-  - How to Calculate Distance
-  - Physics Basics
+  - afstand berekenen
+  - formule voor snelheid en tijd
+  - eenheden omrekenen
+  - basis van natuurkunde
 keywords:
-  - calculate distance
-  - speed and time
-  - unit conversion
-  - distance formula
-  - physics calculations
+  - afstand berekenen
+  - snelheid en tijd
+  - eenheden omrekenen
+  - formule voor afstand
+  - natuurkundige berekeningen
 
 weight: 2102
 
