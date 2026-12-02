@@ -2,21 +2,21 @@
     <meta charset="utf-8" />
     {{- partial (printf "%s/%s" ($.Scratch.Get "pathName") "csp.html") . }}
     <title>
-        {{- /* The home page of each language gets a descriptive title (i18n
-           key home_title), not only the site name: search engines show it
-           as the title link of the site. */}}
+        {{- /* The title link in search results. The home page of each language
+           gets a descriptive title (i18n key home_title). Other pages: the
+           seoTitle in the front matter, else the title without a script name
+           at its end, as "(install_latest_hugo.sh)". The site name follows
+           only when the whole stays within 60 characters, so search engines
+           do not cut the title off. */}}
+        {{- $brand := .Site.Params.docs.title | default .Site.Title }}
         {{- if .IsHome }}
             {{- i18n "home_title" | default .Site.Title }}
+        {{- else if eq .Title .Site.Title }}
+            {{- .Title }}
         {{- else }}
-            {{- if .Params.heading }}
-                {{- .Params.heading }}
-            {{- else }}
-                {{- if eq .Title .Site.Title }}
-                    {{- .Title }}
-                {{- else }}
-                    {{- .Title }} | {{ .Site.Params.docs.Title | default (.Site.Title) }}
-                {{- end }}
-            {{- end }}
+            {{- $title := .Params.seoTitle | default (replaceRE `\s*\([^()]+\.sh\)$` "" .Title) }}
+            {{- $full := printf "%s | %s" $title $brand }}
+            {{- if le (strings.RuneCount $full) 60 }}{{ $full }}{{ else }}{{ $title }}{{ end }}
         {{- end -}}
     </title>
     {{- if not hugo.IsProduction }}
