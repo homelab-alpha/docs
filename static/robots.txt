@@ -10,7 +10,6 @@
 # General Crawl Instructions
 User-agent: *
 Allow: /
-Crawl-delay: 2
 
 # For bots that aren't playing by the rules:
 # If you're not behaving, you'll be disallowed from crawling our site.
@@ -719,12 +718,6 @@ User-agent: BestChange
 Disallow: /
 
 User-agent: BestChange Bot
-Disallow: /
-
-User-agent: Bing Preview
-Disallow: /
-
-User-agent: BingPreview
 Disallow: /
 
 User-agent: bitlybot
@@ -4615,4 +4608,4 @@ Disallow: /
 # Sitemaps
 Sitemap: https://homelab-alpha.nl/sitemap.xml
 
-# Last modified: 2026-12-01T17:15:10+01:00
+# Last modified: 2026-12-02T12:58:42+01:00
