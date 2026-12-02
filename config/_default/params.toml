@@ -10,7 +10,7 @@ mono_font       = "'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Me
 [head]
   author = "Homelab-Alpha"
   description = "Your gateway to Homelab-Alpha's open source documentation."
-  keywords = "Homelab-Alpha, Homelab-Alpha Documentation, GitHub, GitHub Repositories, GitHub Projects, Documentation, Homelab, Alpha, Open Source"
+  keywords = "Homelab-Alpha, homelab, homelab documentation, self-hosting, Docker, Docker Compose, AdGuard Home, OpenSSL, shell scripts, dotfiles, Linux, networking, open source"
   # email = ""
   website = "https://homelab-alpha.nl"
 

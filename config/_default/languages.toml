@@ -19,6 +19,7 @@
 
   [nl.params.head]
     description = "Jouw toegang tot de opensourcedocumentatie van Homelab-Alpha."
+    keywords = "Homelab-Alpha, homelab, homelab-documentatie, zelf hosten, Docker, Docker Compose, AdGuard Home, OpenSSL, shellscripts, dotfiles, Linux, netwerken, opensource"
 
   [nl.params.footer]
     copyright = "&copy; Homelab-Alpha :YEAR: · Gelicentieerd onder [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)"
