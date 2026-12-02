@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-02
+
 ### Added
 
 - feat(seo): add IndexNow and a home page title [5a96465](https://github.com/homelab-alpha/docs/commit/5a96465bf3ea72f3d1602f539413e4bb6b7054ec) by [@homelab-alpha](https://github.com/homelab-alpha)
