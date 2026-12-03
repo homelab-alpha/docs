@@ -4,7 +4,7 @@ description:
   "Keep the AdGuard Home log file under control with logrotate or the built-in
   rotation, and learn how to test, disable, and remove the configuration."
 url: "adguard-home/logrotate"
-lastmod: "2026-12-03T09:30:00+00:00"
+lastmod: "2026-12-03T08:57:24+00:00"
 aliases: ""
 icon: "history"
 

@@ -4,7 +4,7 @@ description:
   "Houd het logbestand van AdGuard Home klein met logrotate of de ingebouwde
   rotatie, en lees hoe je de configuratie test, uitschakelt en verwijdert."
 url: "adguard-home/logrotate"
-lastmod: "2026-12-03T09:30:00+00:00"
+lastmod: "2026-12-03T08:57:24+00:00"
 aliases: ""
 icon: "history"
 
