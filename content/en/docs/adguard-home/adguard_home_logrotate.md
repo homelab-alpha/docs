@@ -4,7 +4,7 @@ description:
   "Keep the AdGuard Home log file under control with logrotate or the built-in
   rotation, and learn how to test, disable, and remove the configuration."
 url: "adguard-home/logrotate"
-lastmod: "2026-12-03T08:29:46+00:00"
+lastmod: "2026-12-03T09:00:00+00:00"
 aliases: ""
 icon: "history"
 
@@ -62,6 +62,8 @@ AdGuard Home logs to the system log and there is no file to rotate.
 
 ### Create the Configuration
 
+This configuration rotates the log every day and keeps 7 days.
+
 ```bash
 sudo nano /etc/logrotate.d/adguard-home
 ```
@@ -70,7 +72,6 @@ sudo nano /etc/logrotate.d/adguard-home
 /var/log/AdGuardHome.log {
     daily
     rotate 7
-    maxsize 100M
     missingok
     notifempty
     compress
@@ -89,11 +90,6 @@ version, AdGuard Home shuts down on `SIGHUP`.
 {{% /alert %}}
 
 `create`, `su`, and `sharedscripts` are not needed with this configuration.
-
-{{% alert context="info" %}}
-`maxsize` is only checked when logrotate runs. By default, that is once a day
-via `logrotate.timer`.
-{{% /alert %}}
 
 ### Test the Configuration
 
@@ -145,8 +141,10 @@ No output means the rule is gone.
 
 ## Built-in Rotation
 
-AdGuard Home can also rotate its own log. Stop the service before you edit
-`AdGuardHome.yaml`; otherwise AdGuard Home can overwrite your changes.
+AdGuard Home can also rotate its own log. It rotates by size only, not per day;
+`max_age` removes old files after the given number of days. Stop the service
+before you edit `AdGuardHome.yaml`; otherwise AdGuard Home can overwrite your
+changes.
 
 ```bash
 sudo systemctl stop AdGuardHome.service
