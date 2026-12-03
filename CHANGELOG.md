@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-03
+
 ### Added
 
 - feat(landing): use gast as NL terminal user [1ec29b4](https://github.com/homelab-alpha/docs/commit/1ec29b4e5f811cd87c6c83e3346c926336ebe86b) by [@homelab-alpha](https://github.com/homelab-alpha)
