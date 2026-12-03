@@ -4,7 +4,7 @@ description:
   "Houd het logbestand van AdGuard Home klein met logrotate of de ingebouwde
   rotatie, en lees hoe je de configuratie test, uitschakelt en verwijdert."
 url: "adguard-home/logrotate"
-lastmod: "2026-12-03T09:00:00+00:00"
+lastmod: "2026-12-03T09:30:00+00:00"
 aliases: ""
 icon: "history"
 
@@ -161,7 +161,7 @@ sudo systemctl stop AdGuardHome.service
 log:
   enabled: true
   file: /var/log/AdGuardHome.log
-  max_backups: 7
+  max_backups: 0
   max_size: 100
   max_age: 7
   compress: true
@@ -169,17 +169,30 @@ log:
   verbose: false
 ```
 
-| Instelling    | Betekenis                                               |
-| ------------- | ------------------------------------------------------- |
-| `max_backups` | Aantal oude logbestanden dat bewaard blijft             |
-| `max_size`    | Maximale grootte van het logbestand in megabyte         |
-| `max_age`     | Maximale leeftijd van oude logbestanden in dagen        |
-| `compress`    | Oude logbestanden comprimeren met gzip                  |
-| `local_time`  | De lokale tijd gebruiken in de namen van oude bestanden |
+| Instelling    | Betekenis                                                     |
+| ------------- | ------------------------------------------------------------- |
+| `max_backups` | Aantal oude logbestanden dat bewaard blijft; `0` bewaart alle |
+| `max_size`    | Maximale grootte van het logbestand in megabyte               |
+| `max_age`     | Maximale leeftijd van oude logbestanden in dagen              |
+| `compress`    | Oude logbestanden comprimeren met gzip                        |
+| `local_time`  | De lokale tijd gebruiken in de namen van oude bestanden       |
 
 ```bash
 sudo systemctl start AdGuardHome.service
 ```
+
+{{% alert context="info" %}}
+**Opmerkingen**
+
+- `max_backups: 0` stelt geen grens aan het aantal oude bestanden. Alleen
+  `max_age` bepaalt hoe lang ze blijven staan: hier 7 dagen.
+- Met `max_backups` boven `0` kunnen oude bestanden al verdwijnen voordat ze 7
+  dagen oud zijn, bijvoorbeeld als het log op een drukke dag vaker roteert.
+- Een nieuw bestand begint pas als het log `max_size` bereikt. Op een rustige
+  dag roteert er niets, en kan één bestand meerdere dagen bevatten.
+- De ingebouwde rotatie kan niet per dag roteren. Wil je elke dag een nieuw
+  bestand, gebruik dan [logrotate](#logrotate).
+{{% /alert %}}
 
 ## Conclusie
 

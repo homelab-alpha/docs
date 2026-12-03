@@ -4,7 +4,7 @@ description:
   "Keep the AdGuard Home log file under control with logrotate or the built-in
   rotation, and learn how to test, disable, and remove the configuration."
 url: "adguard-home/logrotate"
-lastmod: "2026-12-03T09:00:00+00:00"
+lastmod: "2026-12-03T09:30:00+00:00"
 aliases: ""
 icon: "history"
 
@@ -154,7 +154,7 @@ sudo systemctl stop AdGuardHome.service
 log:
   enabled: true
   file: /var/log/AdGuardHome.log
-  max_backups: 7
+  max_backups: 0
   max_size: 100
   max_age: 7
   compress: true
@@ -162,17 +162,30 @@ log:
   verbose: false
 ```
 
-| Setting       | Meaning                                      |
-| ------------- | -------------------------------------------- |
-| `max_backups` | Number of old log files to keep              |
-| `max_size`    | Maximum size of the log file in megabytes    |
-| `max_age`     | Maximum age of old log files in days         |
-| `compress`    | Compress old log files with gzip             |
-| `local_time`  | Use the local time in the names of old files |
+| Setting       | Meaning                                        |
+| ------------- | ---------------------------------------------- |
+| `max_backups` | Number of old log files to keep; `0` keeps all |
+| `max_size`    | Maximum size of the log file in megabytes      |
+| `max_age`     | Maximum age of old log files in days           |
+| `compress`    | Compress old log files with gzip               |
+| `local_time`  | Use the local time in the names of old files   |
 
 ```bash
 sudo systemctl start AdGuardHome.service
 ```
+
+{{% alert context="info" %}}
+**Notes**
+
+- `max_backups: 0` sets no limit on the number of old files. Only `max_age`
+  decides how long they are kept: here, 7 days.
+- With `max_backups` above `0`, old files can be removed before they are 7 days
+  old, for example when the log rotates several times on a busy day.
+- A new file starts only when the log reaches `max_size`. On a quiet day,
+  nothing rotates, and one file can hold several days.
+- The built-in rotation cannot rotate per day. For a new file every day, use
+  [logrotate](#logrotate).
+{{% /alert %}}
 
 ## Conclusion
 
