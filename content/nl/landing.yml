@@ -38,7 +38,7 @@ hero:
   # "[+]" is a progress line, and "✔ " is a Docker Compose result:
   # "✔ <object> <name>  <state>  <time>" (two spaces before the state).
   terminal:
-    user: "guest"
+    user: "gast"
     host: "homelab-alpha"
     lines:
       - "$ git clone https://github.com/homelab-alpha/docker.git"
