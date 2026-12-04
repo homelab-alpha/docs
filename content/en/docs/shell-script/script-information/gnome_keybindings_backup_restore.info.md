@@ -7,7 +7,7 @@ description:
   "A script that backs up your GNOME keyboard shortcuts and restores them later,
   for example after a fresh install."
 url: "shell-script/script-info/gnome-keybindings-backup-restore"
-lastmod: "2026-12-04T07:42:19+00:00"
+lastmod: "2026-12-02T12:09:57+00:00"
 aliases: ""
 icon: "code"
 
@@ -100,8 +100,9 @@ The function `perform_backup` handles the backup process:
 
 ```bash
 perform_backup() {
-  # check_create_backup_dir sets backup_dir; use that folder, not a new name.
   check_create_backup_dir
+
+  backup_dir="$HOME/Backup/Gnome/Keybindings $(date +'[%b %d, %Y %H:%M:%S]')"
 
   dconf dump / >"$backup_dir/dconf.conf"
   dconf dump /org/gnome/desktop/wm/keybindings/ >"$backup_dir/desktop_wm_keybindings"

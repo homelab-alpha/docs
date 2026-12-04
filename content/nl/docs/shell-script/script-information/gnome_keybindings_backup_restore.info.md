@@ -7,7 +7,7 @@ description:
   "Een script dat een back-up maakt van je sneltoetsen in GNOME en ze later
   terugzet, bijvoorbeeld na een nieuwe installatie."
 url: "shell-script/script-info/gnome-keybindings-backup-restore"
-lastmod: "2026-12-04T07:42:19+00:00"
+lastmod: "2026-12-02T12:10:00+00:00"
 aliases: ""
 icon: "code"
 
@@ -103,8 +103,9 @@ De functie `perform_backup` maakt de back-up:
 
 ```bash
 perform_backup() {
-  # check_create_backup_dir sets backup_dir; use that folder, not a new name.
   check_create_backup_dir
+
+  backup_dir="$HOME/Backup/Gnome/Keybindings $(date +'[%b %d, %Y %H:%M:%S]')"
 
   dconf dump / >"$backup_dir/dconf.conf"
   dconf dump /org/gnome/desktop/wm/keybindings/ >"$backup_dir/desktop_wm_keybindings"
