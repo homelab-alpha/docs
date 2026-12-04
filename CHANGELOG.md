@@ -11,6 +11,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - feat(release): add hotfix, coldfix and breaking [ed42047](https://github.com/homelab-alpha/docs/commit/ed420479794d13a062c5d817568c552677beda57) by [@homelab-alpha](https://github.com/homelab-alpha)
 
+### Changed
+
+- docs: fix spelling and grammar [2c1d083](https://github.com/homelab-alpha/docs/commit/2c1d083742b5e245a46eab1a2082c904e9dd2b9c) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs: sync script excerpts with code comments [e6a0a0a](https://github.com/homelab-alpha/docs/commit/e6a0a0a54efb43a898408ead28883cac3d1f1f4f) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs: improve code comments [2eb1817](https://github.com/homelab-alpha/docs/commit/2eb1817629052075412ed09784fbec1d65c1c8cb) by [@homelab-alpha](https://github.com/homelab-alpha)
+- chore: sync code comments from blueprint [d057855](https://github.com/homelab-alpha/docs/commit/d0578556378bccda7a6d51959a0a461a744f33f7) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs: sync script excerpts with bug fixes [2b585dc](https://github.com/homelab-alpha/docs/commit/2b585dc7917922232acf9e50d2ec540d13e13e08) by [@homelab-alpha](https://github.com/homelab-alpha)
+
 ## [1.5.0] - 2026-12-03
 
 ### Added
