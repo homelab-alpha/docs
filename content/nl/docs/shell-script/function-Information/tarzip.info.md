@@ -5,7 +5,7 @@ description:
   "De shellfunctie tarzip.sh combineert tar en zip tot een met een wachtwoord
   beveiligd .zip-archief van een map, en controleert het."
 url: "shell-script/functie-info/tarzip"
-lastmod: "2026-12-02T12:09:59+00:00"
+lastmod: "2026-12-04T07:20:20+00:00"
 aliases:
   - "/shell-script/function-info/tarzip/"
 icon: "code"
@@ -82,7 +82,6 @@ function tarzip() {
   local input_folder
   input_folder="$1"
 
-  # Input validation
   if [ $# -ne 1 ]; then
     echo "Usage: tarzip <folder>"
     return 1

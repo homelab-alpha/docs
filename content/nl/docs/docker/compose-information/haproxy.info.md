@@ -5,7 +5,7 @@ description:
   "Rol HAProxy uit, een load balancer voor TCP/HTTP, met Docker Compose:
   netwerk, configuratie, volumes voor SSL-certificaten en beveiliging."
 url: "docker/compose-info/haproxy"
-lastmod: "2026-12-02T12:09:58+00:00"
+lastmod: "2026-12-04T07:20:20+00:00"
 aliases: ""
 icon: "code"
 
@@ -171,7 +171,7 @@ services:
       # Defines custom DNS servers to set on the container network interface configuration.
       # It can be a single value or a list.
       # Recommended: Quad9 for Malware Blocking, DNSSEC Validation, and Privacy.
-      - 9.9.9.9 # Primary DNS server   (Quad9 - Security & Privacy)
+      - 9.9.9.9 # Primary DNS server (Quad9 - Security & Privacy)
       - 149.112.112.112 # Secondary DNS server (Quad9 - Redundant)
     ports:
       - "80:80/tcp" # HTTP

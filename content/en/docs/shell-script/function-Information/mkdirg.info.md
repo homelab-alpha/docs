@@ -5,7 +5,7 @@ description:
   "The mkdirg shell function creates a directory if it does not exist and
   changes into it, with argument checks and clear errors."
 url: "shell-script/function-info/mkdirg"
-lastmod: "2026-12-02T12:09:56+00:00"
+lastmod: "2026-12-04T07:20:20+00:00"
 aliases: ""
 icon: "code"
 
@@ -55,8 +55,8 @@ exists, the function reports that and does nothing.
 - **Author**: GJS (homelab-alpha)
 - **Date**: December 1, 2026
 - **Version**: 1.1
-- **Description**: This script creates a directory if it doesn't exist and
-  navigates into it.
+- **Description**: This script creates a directory, with its parent directories
+  when needed, and enters it. It stops when the directory already exists.
 - **RAW Script**: [mkdirg.sh]
 
 ## Function Definition
@@ -73,7 +73,6 @@ The function first checks if exactly one argument is provided, which should be
 the name of the directory to create:
 
 ```bash
-  # Check if the correct number of arguments is provided
   if [ $# -ne 1 ]; then
     echo "Usage: mkdirg directory_name"
     return 1
@@ -88,7 +87,6 @@ returns with a status of 1, indicating an error.
 The provided directory name is stored in a local variable:
 
 ```bash
-  # Store the directory name provided as an argument
   local directory_name="$1"
 ```
 
@@ -97,7 +95,6 @@ The provided directory name is stored in a local variable:
 The script checks if the directory already exists:
 
 ```bash
-  # Check if the directory already exists
   if [ -d "$directory_name" ]; then
     echo "Directory already exists: $directory_name"
     return 1
@@ -111,7 +108,6 @@ If the directory exists, it prints a message and returns with a status of 1.
 If the directory does not exist, it creates the directory and navigates into it:
 
 ```bash
-  # Create the directory and navigate into it
   mkdir -p "$directory_name" && cd "$directory_name" || return 1
 }
 ```

@@ -5,7 +5,7 @@ description:
   "A script that pulls the Docker images on a list at once: it validates names,
   checks disk space, logs to a file, and has an interactive menu."
 url: "shell-script/script-info/sync-containers"
-lastmod: "2026-12-02T15:57:58+00:00"
+lastmod: "2026-12-04T07:20:20+00:00"
 aliases: ""
 icon: "code"
 
@@ -368,7 +368,6 @@ while true; do
     echo "Exiting the script. Goodbye!"
     echo
     echo "Thank you for using the Docker Container Sync Tool."
-    # Exiting the script
     exit 0
     ;;
   *)

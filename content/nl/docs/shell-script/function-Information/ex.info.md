@@ -5,7 +5,7 @@ description:
   "De shellfunctie ex pakt elk gangbaar archiefformaat uit: ze herkent het
   bestandstype en kiest het juiste commando."
 url: "shell-script/functie-info/ex"
-lastmod: "2026-12-02T12:09:59+00:00"
+lastmod: "2026-12-04T07:20:20+00:00"
 aliases:
   - "/shell-script/function-info/ex/"
 icon: "code"
@@ -85,7 +85,6 @@ archiefformaten uit.
 ## Controleren of het bestand bestaat {#file-existence-check}
 
 ```bash
-  # Check if the input file exists
   if [ -f "$1" ]; then
 ```
 
@@ -95,7 +94,8 @@ argument `$1`) bestaat.
 ## Case-statement om het bestandstype te herkennen {#case-statement-for-file-type-detection}
 
 ```bash
-    # Determine the file type and perform extraction accordingly
+    # The first pattern that matches wins, so the double extensions (.tar.bz2,
+    # .tar.gz, .pax.Z) come before the single ones (.bz2, .gz, .Z).
     case "$1" in
 ```
 
@@ -127,7 +127,7 @@ Elk geval in het `case`-statement behandelt één extensie:
 - **`.dmg`**: de schijfkopie koppelen met `hdiutil`
 
   ```bash
-    *.dmg) hdiutil mount "$1" ;;
+    *.dmg) hdiutil mount "$1" ;; # macOS disk image: mounted, not extracted
   ```
 
 - **`.gz`**: uitpakken met `gunzip`
@@ -188,7 +188,7 @@ Elk geval in het `case`-statement behandelt één extensie:
 ## Niet-ondersteund formaat {#unsupported-file-format}
 
 ```bash
-    *) echo "$1 cannot be extracted/mounted via ex()" ;; # Unsupported file format
+    *) echo "$1 cannot be extracted/mounted via ex()" ;;
 ```
 
 Past de extensie bij geen van de ondersteunde formaten, dan meldt het script dat
@@ -198,7 +198,7 @@ het bestand niet kan worden uitgepakt.
 
 ```bash
   else
-    echo "$1 is not a valid file" # Print error message for non-existent files
+    echo "$1 is not a valid file"
   fi
 ```
 

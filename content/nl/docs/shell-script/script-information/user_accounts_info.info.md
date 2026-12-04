@@ -6,7 +6,7 @@ description:
   "Haal uitgebreide informatie op over systeemaccounts en gewone
   gebruikersaccounts en deel ze in op basis van de waarden van UID en GID."
 url: "shell-script/script-info/user-accounts-info"
-lastmod: "2026-12-01T14:58:35+01:00"
+lastmod: "2026-12-04T07:20:20+00:00"
 aliases: ""
 icon: "code"
 
@@ -166,7 +166,7 @@ verwerkt en toont het met `awk` de gegevens van de gebruikers binnen het
 opgegeven bereik van UID en GID.
 
 ```bash
-echo "" # Add a blank line between sections
+echo ""
 
 print_header "Normal User Accounts"
 awk -F':' -v "min_uid=$min_uid" -v "max_uid=$max_uid" -v "min_gid=$min_gid" -v "max_gid=$max_gid" '

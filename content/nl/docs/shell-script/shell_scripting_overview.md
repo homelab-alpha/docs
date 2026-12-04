@@ -4,7 +4,7 @@ description:
   "De basis van shellscripts: wat ze zijn, waarvoor je ze gebruikt, en een
   overzicht van de shellscripts en functies van Homelab-Alpha."
 url: "shell-script/overzicht"
-lastmod: "2026-12-02T12:14:54+00:00"
+lastmod: "2026-12-04T07:20:20+00:00"
 aliases:
   - "/shell-script/overview/"
 icon: "overview"
@@ -98,8 +98,8 @@ uitleg:** [check_system_info.info]\ **RAW-script:** [check_system_info.sh]
 
 ### clearcache.sh
 
-**Beschrijving:** Dit script leegt de schone caches en de vrij te maken
-slab-objecten, zoals dentries en inodes.\ **Uitgebreide uitleg:**
+**Beschrijving:** Dit script schrijft de buffers van het bestandssysteem naar de
+schijf (sync) en leegt daarna de schone paginacache.\ **Uitgebreide uitleg:**
 [clearcache.info]\ **RAW-script:** [clearcache.sh]
 
 ### cronjob_template.sh
@@ -118,11 +118,9 @@ vaste repository's en eigen invoer.\ **Uitgebreide uitleg:**
 
 ### gnome_keybindings_backup_restore.sh
 
-**Beschrijving:** Met dit script maak je eenvoudig een back-up van de
-sneltoetsen van GNOME en zet je die terug wanneer nodig. Het maakt een
-back-upmap op de opgegeven plek en bewaart de sneltoetsinstellingen van
-verschillende GNOME-onderdelen. Daarna kies je of je een back-up maakt of de
-sneltoetsen terugzet.\ **Uitgebreide uitleg:**
+**Beschrijving:** Dit script maakt een back-up van de sneltoetsen van GNOME, of
+zet er een terug. Een back-up is een map in `$HOME/Backup/Gnome/` met de datum
+en tijd in de naam.\ **Uitgebreide uitleg:**
 [gnome_keybindings_backup_restore.info]\ **RAW-script:**
 [gnome_keybindings_backup_restore.sh]
 

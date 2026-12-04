@@ -5,7 +5,7 @@ description:
   "De shellfunctie mkdirg maakt een map als die nog niet bestaat en gaat erin,
   met controles op de argumenten en duidelijke foutmeldingen."
 url: "shell-script/functie-info/mkdirg"
-lastmod: "2026-12-02T12:09:59+00:00"
+lastmod: "2026-12-04T07:20:20+00:00"
 aliases:
   - "/shell-script/function-info/mkdirg/"
 icon: "code"
@@ -59,8 +59,8 @@ de map al, dan meldt de functie dat en doet ze niets.
 - **Auteur**: GJS (homelab-alpha)
 - **Datum**: 1 december 2026
 - **Versie**: 1.1
-- **Beschrijving**: dit script maakt een map als die nog niet bestaat en gaat
-  erin.
+- **Beschrijving**: dit script maakt een map, zo nodig met de bovenliggende
+  mappen, en gaat erin. Het stopt als de map al bestaat.
 - **RAW-script**: [mkdirg.sh]
 
 ## Definitie van de functie {#function-definition}
@@ -77,7 +77,6 @@ De functie controleert eerst of er precies één argument is opgegeven, de naam
 van de map die moet worden gemaakt:
 
 ```bash
-  # Check if the correct number of arguments is provided
   if [ $# -ne 1 ]; then
     echo "Usage: mkdirg directory_name"
     return 1
@@ -92,7 +91,6 @@ geeft ze status 1 terug, wat een fout aangeeft.
 De opgegeven mapnaam wordt in een lokale variabele bewaard:
 
 ```bash
-  # Store the directory name provided as an argument
   local directory_name="$1"
 ```
 
@@ -101,7 +99,6 @@ De opgegeven mapnaam wordt in een lokale variabele bewaard:
 Het script controleert of de map al bestaat:
 
 ```bash
-  # Check if the directory already exists
   if [ -d "$directory_name" ]; then
     echo "Directory already exists: $directory_name"
     return 1
@@ -115,7 +112,6 @@ Bestaat de map al, dan toont het een melding en geeft het status 1 terug.
 Bestaat de map nog niet, dan maakt het de map en gaat het erin:
 
 ```bash
-  # Create the directory and navigate into it
   mkdir -p "$directory_name" && cd "$directory_name" || return 1
 }
 ```
