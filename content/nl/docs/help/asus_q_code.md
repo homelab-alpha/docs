@@ -3,7 +3,7 @@ title: "ASUS Q-CODE (foutcode)"
 description:
   "Voor het ASUS ROG STRIX B650E-E GAMING WIFI (moederbord voor AMD Socket AM5)"
 url: "hulp/qcode"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-04T06:50:16+00:00"
 aliases:
   - "/help/qcode/"
   - /qcode
@@ -75,7 +75,7 @@ beschrijvingen van de codes in de tabel komen van ASUS en zijn niet vertaald.
 | 37–3A  | Post-Memory System Agent initialization is started                            |      |       |                            |
 | 3B–3E  | Post-Memory PCH initialization is started                                     |      |       |                            |
 | 4F     | DXE IPL is started                                                            |      |       |                            |
-| 50–53  | Memory initialization error. Invalid memory type or incompatible memoryspeed  | JA   | 3     |                            |
+| 50–53  | Memory initialization error. Invalid memory type or incompatible memory speed | JA   | 3     |                            |
 | 54     | Unspecified memory initialization error                                       |      |       |                            |
 | 55     | Memory not installed                                                          | JA   | 3     |                            |
 | 56     | Invalid CPU type or Speed                                                     |      |       |                            |

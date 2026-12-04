@@ -4,7 +4,7 @@ description:
   "A Markdown crash course: headings, emphasis, lists, links, images, code,
   tables, and more, with the syntax and the rendered output side by side."
 url: "back-to-basics/markdown/crash-course"
-lastmod: "2026-12-02T12:09:55+00:00"
+lastmod: "2026-12-04T06:50:16+00:00"
 aliases: ""
 icon: "description"
 
@@ -91,12 +91,12 @@ Three stars gives **_bold and italic_**
 Syntax:
 
 ```plaintext
-By using \~~two tildes\~~ the text will be ~~striked through~~.
+By using \~~two tildes\~~ the text will be ~~struck through~~.
 ```
 
 Output:
 
-By using \~~two tildes\~~ the text will be ~~striked through~~.
+By using \~~two tildes\~~ the text will be ~~struck through~~.
 
 ## Blockquotes
 
@@ -160,7 +160,7 @@ Output:
 
 ### Unordered list
 
-Cant be marked with `-`, `+` or `*`
+Can be marked with `-`, `+` or `*`
 
 Syntax:
 
@@ -712,7 +712,7 @@ _   underscore
 
 **Note: The text inside the square brackets is important!**
 
-Screen reader users get informations about the image with this attribute called
+Screen reader users get information about the image with this attribute called
 `ALT`, for _alternative text_.
 
 Including **descriptive** alt text

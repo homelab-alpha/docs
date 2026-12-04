@@ -4,7 +4,7 @@ description:
   "Een spoedcursus Markdown: koppen, nadruk, lijsten, links, afbeeldingen, code,
   tabellen en meer, met de syntaxis en het resultaat naast elkaar."
 url: "terug-naar-de-basis/markdown/spoedcursus"
-lastmod: "2026-12-02T12:09:57+00:00"
+lastmod: "2026-12-04T06:50:16+00:00"
 aliases:
   - "/back-to-basics/markdown/crash-course/"
 icon: "description"
@@ -95,12 +95,12 @@ Three stars gives **_bold and italic_**
 Syntaxis:
 
 ```plaintext
-By using \~~two tildes\~~ the text will be ~~striked through~~.
+By using \~~two tildes\~~ the text will be ~~struck through~~.
 ```
 
 Uitvoer:
 
-By using \~~two tildes\~~ the text will be ~~striked through~~.
+By using \~~two tildes\~~ the text will be ~~struck through~~.
 
 ## Citaatblokken {#blockquotes}
 
