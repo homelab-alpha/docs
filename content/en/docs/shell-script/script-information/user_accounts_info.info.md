@@ -5,7 +5,7 @@ description:
   "Retrieve and organize detailed information about system and normal user
   accounts, categorizing them based on UID and GID values."
 url: "shell-script/script-info/user-accounts-info"
-lastmod: "2026-12-04T07:20:20+00:00"
+lastmod: "2026-12-04T07:42:19+00:00"
 aliases: ""
 icon: "code"
 
@@ -82,6 +82,7 @@ This function prints a formatted header for the output. It uses `echo` and
 
 ```bash
 print_header() {
+  echo "$1"
   echo "==========================================================================================================="
   printf "%-15s %-15s %-30s %-25s %-20s\n" "UID" "GID" "Shell" "Username" "Groups"
   echo "==========================================================================================================="

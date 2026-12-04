@@ -7,7 +7,7 @@ description:
   "Een script dat de dotfiles van Homelab-Alpha installeert en verwijdert: het
   maakt een back-up, zet die bij het verwijderen terug en controleert Git."
 url: "dotfiles/installatie"
-lastmod: "2026-12-02T12:09:59+00:00"
+lastmod: "2026-12-04T07:42:19+00:00"
 aliases:
   - "/dotfiles/installer/"
 icon: "code"
@@ -212,7 +212,7 @@ install() {
     create_backup &&
         install_dotfiles &&
         echo "$(date '+%Y-%m-%d %H:%M:%S') - dotfiles installation completed" >>"$HOME/dotfiles.log" &&
-        echo "Installation completed. Check dotfiles_installation.log for details."
+        echo "Installation completed. Check ~/dotfiles.log for details."
 }
 ```
 
@@ -228,10 +228,10 @@ uninstall() {
         sleep 0.5 &&
         restore_backup; then
         echo "$(date '+%Y-%m-%d %H:%M:%S') - dotfiles uninstallation completed" >>"$HOME/dotfiles.log"
-        echo "Uninstallation completed. Check dotfiles_installation.log for details."
+        echo "Uninstallation completed. Check ~/dotfiles.log for details."
     else
         echo "$(date '+%Y-%m-%d %H:%M:%S') - dotfiles uninstallation encountered errors" >>"$HOME/dotfiles.log"
-        echo "Uninstallation encountered errors. Check dotfiles_installation.log for details."
+        echo "Uninstallation encountered errors. Check ~/dotfiles.log for details."
     fi
     sleep 0.5
     rm -rf ~/dotfiles

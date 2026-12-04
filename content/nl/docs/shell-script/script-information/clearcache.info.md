@@ -5,7 +5,7 @@ description:
   "Schrijf openstaande gegevens naar de schijf en leeg de page cache van Linux,
   met een logbestand. Draait als root."
 url: "shell-script/script-info/clearcache"
-lastmod: "2026-12-04T07:20:20+00:00"
+lastmod: "2026-12-04T07:42:19+00:00"
 aliases: ""
 icon: "code"
 
@@ -123,8 +123,7 @@ maken en logt het het resultaat.
 ```bash
 if [ ! -d "$log_dir" ]; then
   mkdir -p "$log_dir" || {
-    log_message "ERROR: Unable to create log directory: $log_dir"
-    log_message "=== end of the log ==="
+    echo "ERROR: Unable to create log directory: $log_dir" >&2
     exit 1
   }
   log_message "INFO: Log directory created: $log_dir"
@@ -139,8 +138,7 @@ te maken en logt het het resultaat.
 ```bash
 if [ ! -f "$log_file" ]; then
   touch "$log_file" || {
-    log_message "ERROR: Unable to create log file: $log_file"
-    log_message "=== end of the log ==="
+    echo "ERROR: Unable to create log file: $log_file" >&2
     exit 1
   }
   log_message "INFO: Log file created: $log_file"

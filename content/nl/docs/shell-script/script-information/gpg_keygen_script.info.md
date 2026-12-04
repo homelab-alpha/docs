@@ -5,7 +5,7 @@ description:
   "Een shellscript dat een GPG-sleutelpaar maakt, met een controle van de
   software, logging, uitgebreide uitvoer en een eigen GPG-map."
 url: "shell-script/script-info/gpg-keygen-script"
-lastmod: "2026-12-04T07:20:20+00:00"
+lastmod: "2026-12-04T07:42:19+00:00"
 aliases: ""
 icon: "code"
 
@@ -126,6 +126,14 @@ log_message() {
   local message="$1"
 
   echo "${timestamp} - ${message}" | tee -a "$log_file" >&2
+}
+
+# Function to log an interrupt (Ctrl+C) and stop the script
+trap_handler() {
+  echo ""
+  log_message "Script execution interrupted."
+  echo "=== end of the log ===" >>"$log_file"
+  exit 1
 }
 ```
 

@@ -5,7 +5,7 @@ description:
   "Template script for setting up a cron job to send system health check pings
   to a monitoring server."
 url: "shell-script/script-info/cronjob-template"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-04T07:42:19+00:00"
 aliases: ""
 icon: "code"
 
@@ -198,8 +198,7 @@ log section, and exits:
 ```sh
 if [ ! -d "$log_dir" ]; then
   mkdir -p "$log_dir" || {
-    log_message "ERROR: Unable to create log directory: $log_dir"
-    log_message "=== end of the log ==="
+    echo "ERROR: Unable to create log directory: $log_dir" >&2
     exit 1
   }
   log_message "INFO: Log directory created: $log_dir"
@@ -207,8 +206,7 @@ fi
 
 if [ ! -f "$log_file" ]; then
   touch "$log_file" || {
-    log_message "ERROR: Unable to create log file: $log_file"
-    log_message "=== end of the log ==="
+    echo "ERROR: Unable to create log file: $log_file" >&2
     exit 1
   }
   log_message "INFO: Log file created: $log_file"
