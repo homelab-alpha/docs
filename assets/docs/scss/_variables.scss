@@ -199,13 +199,10 @@ $btn-link-hover-color: var(--#{$prefix}link-hover-color);
   --warning: var(--yellow);
   --danger: var(--red);
   --light: var(--gray-100);
-  // --dark: #0e1420;
   --dark: #181921;
-  // --dark: #241c2d;
   --dark-alt: #212529;
   --dark-secondary: #292a35;
 
-  // scss-docs-start gray-color-variables
   --white: #ffffff;
   --gray-50: #f7fafc;
   --gray-100: #f8f9fa;
@@ -226,7 +223,6 @@ $btn-link-hover-color: var(--#{$prefix}link-hover-color);
   --link-color: var(--primary);
   --link-decoration: underline;
   --link-shade-percentage: 20%;
-  // $link-hover-color:                        shift-color($link-color, $link-shade-percentage);
   --link-hover-decoration: null;
 
   // Buttons

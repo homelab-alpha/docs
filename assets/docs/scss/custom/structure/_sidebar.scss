@@ -4,8 +4,6 @@
 .page-wrapper {
   height: 100vh;
   .sidebar-wrapper {
-    // box-shadow: $shadow;
-    // border-right: 1px solid var(--sidebar-border-color);
     // Closing hides the sidebar after it has slid out; opening shows it at once.
     transition:
       all 0.3s ease,
@@ -55,9 +53,6 @@
 
       scrollbar-width: thin;
       scrollbar-color: var(--sidebar-bg) var(--sidebar-bg);
-      // &::-webkit-scrollbar {
-      //     display: none;
-      // }
     }
     .sidebar-content:hover {
       scrollbar-color: var(--sidebar-scrollbar-thumb-color) var(--sidebar-bg);
@@ -126,7 +121,6 @@
     display: inline-block;
     width: 100%;
     padding-left: 0px;
-    // overflow-x: hidden;
     transition: all 0.3s ease;
     .top-header {
       position: fixed;
@@ -140,7 +134,6 @@
         background: var(--top-header-bg);
         backdrop-filter: saturate(180%) blur(5px);
         height: 72px;
-        // box-shadow: $shadow;
         border-bottom: 1px solid var(--sidebar-border-color);
         position: relative;
         justify-content: space-between;
