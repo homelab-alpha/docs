@@ -75,7 +75,7 @@
         {{- $style = $style | minify | fingerprint "sha384" }}
     {{- end -}}
     <link rel="stylesheet" href="{{ $style.RelPermalink }}" {{ if hugo.IsProduction }}integrity="{{ $style.Data.Integrity }}"{{ end -}} crossorigin="anonymous">
-    <!-- Katex: only on pages with math. The page needs "katex: true", and its
+    <!-- KaTeX: only on pages with math. The page needs "katex: true", and its
          text (outside code) has a math delimiter: $, \(, or \[. Other pages do
          not load the KaTeX CSS and JavaScript. -->
     {{- $needsKatex := false -}}
@@ -113,8 +113,7 @@
     <!-- Scripts (defer): in the head, so the browser finds and downloads them
          early; they still run after the page is parsed, in this order. -->
     {{- partialCached (printf "%s/%s" ($.Scratch.Get "pathName") "footer/footer-scripts.html") . -}}
-    <!-- KaTeX after the other scripts, so code highlighting does not wait for it. -->
-    <!-- Katex JS -->
+    <!-- KaTeX JavaScript: after the other scripts, so code highlighting does not wait for it. -->
     {{- if $needsKatex -}}
     {{ $katex := resources.Get (printf "/%s/%s" ($.Scratch.Get "pathName") "js/katex.js") }}
     {{ $katexAutoRender := resources.Get (printf "/%s/%s" ($.Scratch.Get "pathName") "js/auto-render.js") }}
@@ -126,7 +125,7 @@
     <script src="{{ $katexAutoRender.RelPermalink }}" {{ if hugo.IsProduction }}integrity="{{ $katexAutoRender.Data.Integrity }}"{{ end -}} defer></script>
     {{ end -}}
 
-    <!-- Katex Config -->
+    <!-- KaTeX settings -->
     {{ if $needsKatex }}
         {{- partialCached (printf "%s/%s" ($.Scratch.Get "pathName") "footer/katex.html") . -}}
     {{ end }}

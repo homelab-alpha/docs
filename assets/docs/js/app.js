@@ -1,17 +1,9 @@
-/*********************************/
-/*         INDEX                 */
-/*================================
- *     01.  Toggle Menus         *
- *     02.  Active Menu          *
- *     03.  Clickable Menu       *
- *     04.  Back to top          *
- *     05.  DD Menu              *
- *     06.  Active Sidebar Menu  *
- *     07.  ScrollSpy            *
- ================================*/
+// Site behavior, in this order: the top menu, the sidebar (state, mobile
+// menu, keyboard use, and groups), the sticky top bar, the back-to-top button,
+// the drop-down menus, the active sidebar item, the relative date of the last
+// change, and the Bootstrap tooltips.
 
-// Menu
-// Toggle menu
+// Open and close the top menu on a narrow screen
 function toggleMenu() {
   document.getElementById("isToggle").classList.toggle("open");
   var isOpen = document.getElementById("navigation");
@@ -22,9 +14,9 @@ function toggleMenu() {
   }
 }
 
-// Menu Active
+// The closest ancestor of an element that matches a selector
 function getClosest(elem, selector) {
-  // Element.matches() polyfill
+  // Element.matches() for old browsers that only have a prefixed version
   if (!Element.prototype.matches) {
     Element.prototype.matches =
       Element.prototype.matchesSelector ||
@@ -190,7 +182,7 @@ if (!window.matchMedia("(min-width: 1024px)").matches) {
   });
 })();
 
-// Clickable Menu
+// Top menu: a link to "javascript:void(0)" opens or closes its submenu
 if (document.getElementById("navigation")) {
   var elements = document.getElementById("navigation").getElementsByTagName("a");
   for (var i = 0, len = elements.length; i < len; i++) {
@@ -216,7 +208,7 @@ if (document.getElementById("sidebar")) {
   });
 }
 
-// Menu sticky
+// Make the top bar sticky after 50 pixels of scrolling
 function windowScroll() {
   var navbar = document.getElementById("topnav");
   if (navbar === null) {
@@ -232,7 +224,7 @@ window.addEventListener("scroll", (ev) => {
   windowScroll();
 });
 
-// back-to-top
+// Back-to-top button: shown after 500 pixels of scrolling
 var mybutton = document.getElementById("back-to-top");
 window.onscroll = function () {
   scrollFunction();
@@ -259,7 +251,7 @@ if (mybutton != null) {
   mybutton.addEventListener("click", topFunction);
 }
 
-// dd-menu
+// A click inside a drop-down menu does not close it
 if (document.getElementsByClassName("dd-menu")) {
   var ddmenu = document.getElementsByClassName("dd-menu");
   for (var i = 0, len = ddmenu.length; i < len; i++) {
@@ -269,7 +261,7 @@ if (document.getElementsByClassName("dd-menu")) {
   }
 }
 
-// Active Sidebar
+// Mark the sidebar link of the current page as active
 (function () {
   var current = location.pathname.substring(location.pathname.lastIndexOf("/") + 1);
   if (current === "") return;
@@ -281,7 +273,7 @@ if (document.getElementsByClassName("dd-menu")) {
   }
 })();
 
-// Last Modified Date of current page (relative time format)
+// Date of the last change of the page, as a relative time ("3 days ago")
 if (document.getElementById("relativetime")) {
   dayjs.extend(window.dayjs_plugin_relativeTime);
   const modId = document.getElementById("relativetime");
