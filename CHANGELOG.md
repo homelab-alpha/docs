@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-04
+
 ### Added
 
 - feat(release): add hotfix, coldfix and breaking [ed42047](https://github.com/homelab-alpha/docs/commit/ed420479794d13a062c5d817568c552677beda57) by [@homelab-alpha](https://github.com/homelab-alpha)
