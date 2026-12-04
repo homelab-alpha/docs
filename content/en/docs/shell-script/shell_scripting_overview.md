@@ -3,7 +3,7 @@ title: "Shell Scripting Overview"
 description:
   "Discover the Fundamentals of Shell Scripting with This Comprehensive Overview"
 url: "shell-script/overview"
-lastmod: "2026-12-02T11:29:46+00:00"
+lastmod: "2026-12-04T06:50:16+00:00"
 aliases: ""
 icon: "overview"
 
@@ -89,15 +89,15 @@ querying the vcgencmd tool.\
 
 ### check_system_info.sh
 
-**Description:** This script checks system information It provides details about
-system uptime, hardware information, system temperature, systemctl status,
+**Description:** This script checks system information. It provides details
+about system uptime, hardware information, system temperature, systemctl status,
 RAM/SWAP usage, disk usage, disk usage inodes, and last reboot/shutdown events.\
 **Detailed Explanation:** [check_system_info.info]\
 **RAW Script:** [check_system_info.sh]
 
 ### clearcache.sh
 
-**Description:** This script drop clean caches, as well as reclaimable slab
+**Description:** This script drops clean caches, as well as reclaimable slab
 objects like dentries and inodes.\
 **Detailed Explanation:** [clearcache.info]\
 **RAW Script:** [clearcache.sh]
@@ -215,7 +215,7 @@ for traceability.\
 ### super_linter.sh
 
 **Description:** This script facilitates local linting of code repositories
-using the Github Super Linter tool. It wraps the Super Linter Docker container,
+using the GitHub Super Linter tool. It wraps the Super Linter Docker container,
 providing options for linting either a local Git repository or a specific
 folder.\
 **Detailed Explanation:** [super_linter.info]\
@@ -327,7 +327,7 @@ script in a terminal and provide the number of levels to move up.\
 ## Dotfiles Scripts
 
 Here's a brief overview of scripts that are available in Homelab-Alpha Dotfiles
-repositorie:
+repository:
 
 ### dotfiles_installer.sh
 
@@ -339,7 +339,7 @@ dotfiles, including creating backups and restoring them if necessary.\
 ## OpenSSL Scripts
 
 Here's a brief overview of scripts that are available in Homelab-Alpha OpenSSL
-repositorie:
+repository:
 
 ### tls_dotfiles_installer.sh
 

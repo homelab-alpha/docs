@@ -4,7 +4,7 @@ description:
   "Take your Markdown skills to the next level with an in-depth exploration of
   syntax, philosophy, block elements, and span elements."
 url: "back-to-basics/markdown/vanilla"
-lastmod: "2026-11-25T16:29:56+01:00"
+lastmod: "2026-12-04T06:50:16+00:00"
 aliases: ""
 icon: "icecream"
 
@@ -195,7 +195,7 @@ menu.
 
 Markdown supports ordered (numbered) and unordered (bulleted) lists.
 
-Unordered lists use asterisks, pluses, and hyphens -- interchangably -- as list
+Unordered lists use asterisks, pluses, and hyphens -- interchangeably -- as list
 markers:
 
 Syntax:
