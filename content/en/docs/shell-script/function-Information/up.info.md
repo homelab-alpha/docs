@@ -5,7 +5,7 @@ description:
   "The up shell function moves up several directory levels at once: give the
   number of levels instead of typing cd ../ again and again."
 url: "shell-script/function-info/up"
-lastmod: "2026-12-02T12:09:57+00:00"
+lastmod: "2026-12-04T07:20:20+00:00"
 aliases: ""
 icon: "code"
 
@@ -66,7 +66,7 @@ level.
 
 ```bash
 function up() {
-  local levels=${1:-1} # Set the default level to 1 if not specified
+  local levels=${1:-1}
   local target=""
 ```
 

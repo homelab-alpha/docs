@@ -5,7 +5,7 @@ description:
   "The mvg shell function moves a file or directory and changes into the
   destination, after checking the source and the destination."
 url: "shell-script/function-info/mvg"
-lastmod: "2026-12-02T12:09:56+00:00"
+lastmod: "2026-12-04T07:20:20+00:00"
 aliases: ""
 icon: "code"
 
@@ -115,7 +115,6 @@ function with a status of `1`.
 ### Move and Enter Directory
 
 ```bash
-# Move the source
 local name
 name=$(basename "$source")
 mv "$source" "$destination" || return 1

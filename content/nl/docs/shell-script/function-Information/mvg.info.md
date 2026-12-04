@@ -5,7 +5,7 @@ description:
   "De shellfunctie mvg verplaatst een bestand of map en gaat naar het doel,
   nadat ze de bron en het doel heeft gecontroleerd."
 url: "shell-script/functie-info/mvg"
-lastmod: "2026-12-02T12:09:59+00:00"
+lastmod: "2026-12-04T07:20:20+00:00"
 aliases:
   - "/shell-script/function-info/mvg/"
 icon: "code"
@@ -117,7 +117,6 @@ geen map, dan toont het een foutmelding en stopt de functie met status `1`.
 ### Verplaatsen en naar de map gaan {#move-and-enter-directory}
 
 ```bash
-# Move the source
 local name
 name=$(basename "$source")
 mv "$source" "$destination" || return 1

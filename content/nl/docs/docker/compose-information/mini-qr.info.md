@@ -5,7 +5,7 @@ description:
   "Dit bestand rolt Mini QR uit, een aanpasbare QR-codegenerator, achter een
   reverse proxy met Nginx."
 url: "docker/compose-info/mini-qr"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-04T07:20:20+00:00"
 aliases: ""
 icon: "code"
 
@@ -309,7 +309,7 @@ Het bestand `nginx-proxy.conf` wordt in de Nginx-container gekoppeld als
 `/etc/nginx/nginx.conf`.
 
 ```nginx
-# nginx.conf
+# nginx-proxy.conf: nginx in front of the Mini QR container
 worker_processes auto;
 
 events {
@@ -386,7 +386,7 @@ http {
             return 200 "healthy\n";
         }
 
-        # Static assets (aggressieve caching)
+        # Static assets (aggressive caching)
         location /assets/ {
             proxy_pass http://mini-qr-backend;
 

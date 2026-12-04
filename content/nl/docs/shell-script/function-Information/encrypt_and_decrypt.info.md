@@ -6,7 +6,7 @@ description:
   "Shellfuncties die losse bestanden met een wachtwoord versleutelen en
   ontsleutelen, met OpenSSL en AES-256."
 url: "shell-script/functie-info/encrypt-and-decrypt"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-04T07:20:20+00:00"
 aliases:
   - "/shell-script/function-info/encrypt-and-decrypt/"
 icon: "code"
@@ -63,8 +63,8 @@ dus controleer de integriteit op een andere manier als dat belangrijk is.
 - **Auteur**: GJS (homelab-alpha)
 - **Datum**: 26 mei 2024
 - **Versie**: 1.0
-- **Beschrijving**: dit script biedt functies om bestanden of mappen te
-  versleutelen en te ontsleutelen met AES-256 en OpenSSL.
+- **Beschrijving**: dit script biedt functies om een bestand te versleutelen en
+  te ontsleutelen met AES-256 en OpenSSL. Zet een map eerst in een archief.
 - **RAW-script**: [encrypt_and_decrypt.sh]
 
 ## Overzicht van het script {#script-overview}
@@ -76,7 +76,7 @@ Het script definieert twee hoofdfuncties:
 
 ## Functie: file-encrypt {#function-file-encrypt}
 
-De functie `file-encrypt` versleutelt bestanden of mappen met het
+De functie `file-encrypt` versleutelt een bestand met het
 versleutelingsalgoritme AES-256 en OpenSSL.
 
 ### Gebruik {#usage}
@@ -134,8 +134,8 @@ function file-encrypt() {
 
 ### Doel {#purpose}
 
-De functie `file-decrypt` ontsleutelt bestanden of mappen die met AES-256 en
-OpenSSL zijn versleuteld.
+De functie `file-decrypt` ontsleutelt een bestand dat met AES-256 en OpenSSL is
+versleuteld.
 
 ### Gebruik {#usage}
 

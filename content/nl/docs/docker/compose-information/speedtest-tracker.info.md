@@ -5,7 +5,7 @@ description:
   "Rol Speedtest Tracker uit met Docker Compose om de snelheid en
   beschikbaarheid van je internet te bewaken, met MariaDB voor blijvende opslag."
 url: "docker/compose-info/speedtest-tracker"
-lastmod: "2026-12-02T12:09:59+00:00"
+lastmod: "2026-12-04T07:20:20+00:00"
 aliases: ""
 icon: "code"
 
@@ -239,7 +239,7 @@ services:
       ADMIN_NAME: ${ADMIN_NAME} # Fill in the value in both the .env and stack.env files
       ADMIN_PASSWORD: ${ADMIN_PASSWORD} # Fill in the value in both the .env and stack.env files
       SPEEDTEST_INTERNET_CHECK_HOSTNAME: "google.com" # This is the hostname used to check internet connectivity.
-      SPEEDTEST_SCHEDULE: "*/10 * * * *" # Run every 10 minutes - use https://crontab.guru/ for customizing the corn syntax.
+      SPEEDTEST_SCHEDULE: "*/10 * * * *" # Run every 10 minutes - use https://crontab.guru/ for customizing the cron syntax.
       PUBLIC_DASHBOARD: "true" # Default: false. Set to true to allow public access to the dashboard.
       CHART_BEGIN_AT_ZERO: "true"
       CHART_DATETIME_FORMAT: "M jS, H:i" # Example output: Month/Day Hour:Minutes

@@ -5,7 +5,7 @@ description:
   "De shellfunctie up gaat in één keer meerdere mapniveaus omhoog: geef het
   aantal niveaus op in plaats van steeds cd ../ te typen."
 url: "shell-script/functie-info/up"
-lastmod: "2026-12-02T12:09:59+00:00"
+lastmod: "2026-12-04T07:20:20+00:00"
 aliases:
   - "/shell-script/function-info/up/"
 icon: "code"
@@ -70,7 +70,7 @@ omhoog.
 
 ```bash
 function up() {
-  local levels=${1:-1} # Set the default level to 1 if not specified
+  local levels=${1:-1}
   local target=""
 ```
 

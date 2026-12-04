@@ -3,7 +3,7 @@ title: "Shell Scripting Overview"
 description:
   "Discover the Fundamentals of Shell Scripting with This Comprehensive Overview"
 url: "shell-script/overview"
-lastmod: "2026-12-04T06:50:16+00:00"
+lastmod: "2026-12-04T07:20:20+00:00"
 aliases: ""
 icon: "overview"
 
@@ -97,8 +97,8 @@ RAM/SWAP usage, disk usage, disk usage inodes, and last reboot/shutdown events.\
 
 ### clearcache.sh
 
-**Description:** This script drops clean caches, as well as reclaimable slab
-objects like dentries and inodes.\
+**Description:** This script writes the file system buffers to disk (sync) and
+then drops the clean page cache.\
 **Detailed Explanation:** [clearcache.info]\
 **RAW Script:** [clearcache.sh]
 
@@ -121,11 +121,9 @@ flexible user experience \
 
 ### gnome_keybindings_backup_restore.sh
 
-**Description:** This script allows you to easily create backups of GNOME
-keybindings and restore them when needed. It creates a backup directory in the
-specified location and saves keybinding configurations for various GNOME
-components. You can then choose to make a backup or restore keybindings based on
-your preference. \
+**Description:** This script makes a backup of the GNOME keybindings, or
+restores one. A backup is a folder in `$HOME/Backup/Gnome/` named after the date
+and time.\
 **Detailed Explanation:** [gnome_keybindings_backup_restore.info]\
 **RAW Script:** [gnome_keybindings_backup_restore.sh]
 

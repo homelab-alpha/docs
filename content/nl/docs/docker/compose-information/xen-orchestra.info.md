@@ -5,7 +5,7 @@ description:
   "Rol Xen Orchestra uit om XCP-ng of XenServer te beheren, met Docker Compose:
   netwerkconfiguratie, instellingen van de service en beveiliging."
 url: "docker/compose-info/xen-orchestra"
-lastmod: "2026-12-04T06:50:16+00:00"
+lastmod: "2026-12-04T07:20:20+00:00"
 aliases: ""
 icon: "code"
 
@@ -176,10 +176,10 @@ services:
     ports:
       - "3006:80/tcp" # HTTP
       # - "3007:443/tcp" # HTTPS
-    # these are needed for file restore.
-    # allows one backup to be mounted at once which will be unmounted after some
-    # minutes if not used (prevents other backups to be mounted during that)
-    # add loop devices (loop1, loop2 etc) if multiple simultaneous mounts needed.
+    # These devices are needed for file restore. One loop device allows one
+    # backup to be mounted at a time; it is unmounted after some minutes without
+    # use. Add loop devices (loop1, loop2, etc.) for simultaneous mounts.
+    #
     # devices:
     #   - "/dev/fuse:/dev/fuse"
     #   - "/dev/loop-control:/dev/loop-control"

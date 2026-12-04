@@ -5,7 +5,7 @@ description:
   "Write pending data to disk and drop the Linux page cache, with logging. Runs
   as root."
 url: "shell-script/script-info/clearcache"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-04T07:20:20+00:00"
 aliases: ""
 icon: "code"
 
@@ -61,8 +61,8 @@ flush.
 - **Author**: GJS (homelab-alpha)
 - **Date**: May 18, 2024
 - **Version**: 1.0
-- **Description**: This script drops clean caches, as well as reclaimable slab
-  objects like dentries and inodes.
+- **Description**: This script writes the file system buffers to disk (sync) and
+  then drops the clean page cache.
 - **RAW Script**: [clearcache.sh]
 
 The script is designed to clear system caches, which is particularly useful for
