@@ -83,7 +83,6 @@
   --alert-dark-border-color: var(--gray-200);
 }
 .alert {
-  // font-family: $font-family-monospace;
   font-size: var(--font-size-sm);
   border-radius: 4px;
   color: var(--gray-700);
@@ -124,7 +123,6 @@
 
 .alert-primary a {
   font-weight: bold;
-  // color: $white;
 }
 
 .alert-success {
@@ -155,7 +153,6 @@
 
 .alert-info a {
   font-weight: bold;
-  // color: #04414d;
 }
 
 .alert-warning {

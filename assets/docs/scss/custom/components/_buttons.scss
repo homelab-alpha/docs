@@ -17,14 +17,11 @@
   background-color: var(--btn-soft-bg) !important;
   border: 1px solid var(--btn-soft-border) !important;
   color: var(--btn-soft-color) !important;
-  // box-shadow: 0 3px 5px 0 hsl(var(--primary-hsl), 0.1);
 
   &:hover,
-    // &:focus,
     &:active,
     &.active,
     &.focus {
-    // background-color: var(--primary) !important;
     background: var(--btn-soft-bg);
     border-color: var(--btn-soft-border) !important;
     color: var(--btn-soft-color) !important;
@@ -35,14 +32,11 @@
   background-color: var(--btn-primary-bg) !important;
   border: 1px solid var(--btn-primary-border) !important;
   color: var(--btn-primary-color) !important;
-  // box-shadow: 0 3px 5px 0 hsl(var(--primary-hsl), 0.1);
 
   &:hover,
-    // &:focus,
     &:active,
     &.active,
     &.focus {
-    // background-color: var(--primary) !important;
     background: var(--btn-primary-bg);
     border-color: var(--btn-primary-border) !important;
     color: var(--btn-primary-color) !important;
@@ -53,14 +47,11 @@
   background-color: var(--btn-default-bg) !important;
   border: 1px solid var(--btn-default-border) !important;
   color: var(--btn-default-color) !important;
-  // box-shadow: 0 3px 5px 0 hsl(var(--primary-hsl), 0.1);
 
   &:hover,
-    // &:focus,
     &:active,
     &.active,
     &.focus {
-    // background-color: var(--primary) !important;
     background: var(--btn-default-bg);
     border-color: var(--btn-default-border) !important;
     color: var(--btn-default-hover-color) !important;
@@ -122,9 +113,6 @@
     border-radius: 30px;
   }
 
-  // &.btn-light {
-  //     border: 1px solid darken($light, 2%);
-  // }
 
   &.btn-outline-light {
     border-color: var(--gray-200) !important;
