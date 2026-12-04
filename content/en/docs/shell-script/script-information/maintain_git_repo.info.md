@@ -5,7 +5,7 @@ description:
   "Replace the history of the main branch with a single commit and force-push
   it. This removes the old history."
 url: "shell-script/script-info/maintain-git-repo"
-lastmod: "2026-12-01T14:58:35+01:00"
+lastmod: "2026-12-04T07:20:20+00:00"
 aliases: ""
 icon: "code"
 
@@ -132,7 +132,7 @@ git branch -D main
 # Rename the current branch to "main"
 git branch -m main
 
-# Push the new "main" branch to the remote repository, forcing if necessary
+# Force-push the new "main", which replaces the history on the remote
 git push -f origin main
 
 exit 0

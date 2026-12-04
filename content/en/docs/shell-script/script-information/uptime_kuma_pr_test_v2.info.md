@@ -5,7 +5,7 @@ description:
   "A script that tests an Uptime Kuma pull request in a Docker container, with
   separate ports for the app and the API."
 url: "shell-script/script-info/uptime-kuma-pr-test-v2"
-lastmod: "2026-12-02T12:09:57+00:00"
+lastmod: "2026-12-04T07:20:20+00:00"
 aliases: ""
 icon: "code"
 
@@ -145,18 +145,14 @@ display_system_info() {
 
   # Check for Docker and Docker Compose, displaying versions if installed.
   if command -v docker &>/dev/null; then
-    # Get Docker version
     docker_version=$(docker --version)
   else
-    # Message if Docker is not found
     docker_version="Docker is not installed."
   fi
 
   if command -v docker compose &>/dev/null; then
-    # Get Docker Compose version
     docker_compose_version=$(docker compose version)
   else
-    # Message if Docker Compose is not found
     docker_compose_version="Docker Compose is not installed."
   fi
 
@@ -193,7 +189,6 @@ information:
 validate_repo_name() {
   if [[ ! "$1" =~ ^[a-zA-Z0-9._-]+:[a-zA-Z0-9._-]+$ ]]; then
     echo "Error: Invalid GitHub repository format. Use 'owner:repo' (e.g., 'Ionys320:master')."
-    # Exit if the command fails
     exit 1
   fi
 }
@@ -212,7 +207,6 @@ version_2() {
   # Check if the container is already running.
   if [ "$(docker ps -q -f name=uptime-kuma-pr-test-v2)" ]; then
     echo "Error: The container 'uptime-kuma-pr-test-v2' is already running."
-    # Exit if the container is already running
     exit 1
   fi
 
@@ -262,7 +256,6 @@ version_2_persistent_storage() {
   # Check if the container is already running.
   if [ "$(docker ps -q -f name=uptime-kuma-pr-test-v2)" ]; then
     echo "Error: The container 'uptime-kuma-pr-test-v2' is already running."
-    # Exit if the container is already running
     exit 1
   fi
 
@@ -303,7 +296,6 @@ cleanup_dangling_images() {
   # Prune dangling images to recover disk space.
   docker image prune --filter "dangling=true" -f || {
     echo "Error: Failed to prune Docker images. Please check your Docker setup."
-    # Exit if the command fails
     exit 1
   }
 }
@@ -341,18 +333,14 @@ while true; do
     break
     ;;
   h | --help)
-    # Show help message
     display_help
     echo
-    # Wait for user input
     read -n 1 -s -r -p "Press any key to continue..."
     continue
     ;;
   i | --info)
-    # Show system info
     display_system_info
     echo
-    # Wait for user input
     read -n 1 -s -r -p "Press any key to continue..."
     continue
     ;;
@@ -361,7 +349,6 @@ while true; do
     echo "Exiting the script Goodbye!."
     echo
     echo "Thank you for using the Uptime-Kuma Pull Request Testing Tool."
-    # Exiting the script
     exit 0
     ;;
   *)

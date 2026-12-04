@@ -5,7 +5,7 @@ description:
   "Rol de UniFi Network Application uit met MongoDB in Docker Compose: het
   netwerk, beide services, het omgevingsbestand en het initscript."
 url: "docker/compose-info/unifi-network-application"
-lastmod: "2026-12-02T12:09:59+00:00"
+lastmod: "2026-12-04T07:20:20+00:00"
 aliases:
   - "docker/compose-info/unifi-controller"
 icon: "code"
@@ -294,7 +294,7 @@ services:
       unifi-network-application_net:
         ipv4_address: 172.20.19.3
     ports:
-      - "1900:1900/udp" # Required for Make controller discoverable on L2
+      - "1900:1900/udp" # Makes the controller discoverable on L2
       - "3478:3478/udp" # Unifi STUN port
       - "5514:5514/tcp" # Remote syslog port
       - "6789:6789/tcp" # For mobile throughput test

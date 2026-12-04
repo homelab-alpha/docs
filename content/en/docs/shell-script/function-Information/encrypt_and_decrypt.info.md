@@ -5,7 +5,7 @@ description:
   "Shell functions that encrypt and decrypt single files with a password, using
   OpenSSL and AES-256."
 url: "shell-script/function-info/encrypt-and-decrypt"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-04T07:20:20+00:00"
 aliases: ""
 icon: "code"
 
@@ -59,7 +59,8 @@ in another way when that matters.
 - **Date**: May 26, 2024
 - **Version**: 1.0
 - **Description**: This script provides functions for encrypting and decrypting
-  files or directories using AES-256 encryption with OpenSSL.
+  a file using AES-256 encryption with OpenSSL. Put a directory in an archive
+  first.
 - **RAW Script**: [encrypt_and_decrypt.sh]
 
 ## Script Overview
@@ -71,8 +72,8 @@ The script defines two main functions:
 
 ## Function: file-encrypt
 
-The `file-encrypt` function encrypts files or directories using the AES-256
-encryption algorithm with OpenSSL.
+The `file-encrypt` function encrypts a file using the AES-256 encryption
+algorithm with OpenSSL.
 
 ### Usage
 
@@ -129,8 +130,8 @@ function file-encrypt() {
 
 ### Purpose
 
-The `file-decrypt` function decrypts files or directories that were encrypted
-using the AES-256 encryption algorithm with OpenSSL.
+The `file-decrypt` function decrypts a file that was encrypted using the AES-256
+encryption algorithm with OpenSSL.
 
 ### Usage
 

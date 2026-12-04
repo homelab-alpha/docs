@@ -5,7 +5,7 @@ description:
   "Deploy Plex Media Server with Docker Compose: custom network settings,
   persistent storage, environment variables, and security."
 url: "docker/compose-info/plex"
-lastmod: "2026-12-02T12:09:56+00:00"
+lastmod: "2026-12-04T07:20:20+00:00"
 aliases: ""
 icon: "code"
 
@@ -167,7 +167,7 @@ services:
         ipv4_address: 172.20.12.2
     ports:
       - 32400:32400/tcp # HTTP
-      - 5353:5353/udp # older Bonjour/Avahi network discovery (not is use anymore)
+      - 5353:5353/udp # older Bonjour/Avahi network discovery (no longer in use)
       - 8324:8324/tcp # controlling Plex for Roku via Plex Companion
       - 1900:1900/udp # Plex DLNA Server
       - 32469:32469/tcp # Plex DLNA Server

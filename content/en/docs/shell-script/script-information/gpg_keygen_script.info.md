@@ -5,7 +5,7 @@ description:
   "A shell script that generates a GPG key pair, with software checks, logging,
   verbose output, and a choice of GPG directory."
 url: "shell-script/script-info/gpg-keygen-script"
-lastmod: "2026-12-02T15:38:42+00:00"
+lastmod: "2026-12-04T07:20:20+00:00"
 aliases: ""
 icon: "code"
 
@@ -238,7 +238,7 @@ log_file="$gpg_dir/gpg_keygen_script.log"
    separator.
 
 ```bash
-echo "" >>"$log_file" # Add an empty line after the marker for separation
+echo "" >>"$log_file" # An empty line between runs in the log
 log_message "=== beginning of the log ==="
 log_message "Script execution started"
 ```

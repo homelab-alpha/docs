@@ -5,7 +5,7 @@ description:
   "The ex shell function extracts any common archive format: it detects the file
   type and runs the right extraction command."
 url: "shell-script/function-info/ex"
-lastmod: "2026-12-02T12:09:56+00:00"
+lastmod: "2026-12-04T07:20:20+00:00"
 aliases: ""
 icon: "code"
 
@@ -82,7 +82,6 @@ handling the extraction of different archive formats.
 ## File Existence Check
 
 ```bash
-  # Check if the input file exists
   if [ -f "$1" ]; then
 ```
 
@@ -92,7 +91,8 @@ The function starts by checking if the input file (passed as the first argument
 ## Case Statement for File Type Detection
 
 ```bash
-    # Determine the file type and perform extraction accordingly
+    # The first pattern that matches wins, so the double extensions (.tar.bz2,
+    # .tar.gz, .pax.Z) come before the single ones (.bz2, .gz, .Z).
     case "$1" in
 ```
 
@@ -124,7 +124,7 @@ Each case within the `case` statement handles a specific file extension:
 - **`.dmg`**: Mounts the disk image using `hdiutil`
 
   ```bash
-    *.dmg) hdiutil mount "$1" ;;
+    *.dmg) hdiutil mount "$1" ;; # macOS disk image: mounted, not extracted
   ```
 
 - **`.gz`**: Extracts using `gunzip`
@@ -184,7 +184,7 @@ Each case within the `case` statement handles a specific file extension:
 ## Unsupported File Format
 
 ```bash
-    *) echo "$1 cannot be extracted/mounted via ex()" ;; # Unsupported file format
+    *) echo "$1 cannot be extracted/mounted via ex()" ;;
 ```
 
 If the file extension does not match any of the supported formats, the script
@@ -194,7 +194,7 @@ prints a message indicating that the file cannot be extracted.
 
 ```bash
   else
-    echo "$1 is not a valid file" # Print error message for non-existent files
+    echo "$1 is not a valid file"
   fi
 ```
 

@@ -5,7 +5,7 @@ description:
   "Een shellscript dat een GPG-sleutelpaar maakt, met een controle van de
   software, logging, uitgebreide uitvoer en een eigen GPG-map."
 url: "shell-script/script-info/gpg-keygen-script"
-lastmod: "2026-12-02T15:38:42+00:00"
+lastmod: "2026-12-04T07:20:20+00:00"
 aliases: ""
 icon: "code"
 
@@ -241,7 +241,7 @@ log_file="$gpg_dir/gpg_keygen_script.log"
 2. **Logging starten**: begint de log, met een scheidingslijn als begin.
 
 ```bash
-echo "" >>"$log_file" # Add an empty line after the marker for separation
+echo "" >>"$log_file" # An empty line between runs in the log
 log_message "=== beginning of the log ==="
 log_message "Script execution started"
 ```

@@ -7,7 +7,7 @@ description:
   "Een script dat de toestand van je Linux-systeem toont: uptime, hardware,
   temperatuur, services, geheugen, schijf en inodes, en de laatste herstarts."
 url: "shell-script/script-info/check-system-info"
-lastmod: "2026-12-02T12:10:00+00:00"
+lastmod: "2026-12-04T07:20:20+00:00"
 aliases: ""
 icon: "code"
 
@@ -150,6 +150,7 @@ Toont het model van het systeem en de gegevens van de hostnaam.
 print_separator
 echo "System info:"
 echo ""
+# The board model, on a system with a device tree such as a Raspberry Pi
 if command_exists "cat"; then
     cat /proc/device-tree/model
 else

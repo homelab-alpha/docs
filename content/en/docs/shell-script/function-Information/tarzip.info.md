@@ -5,7 +5,7 @@ description:
   "The tarzip.sh shell function combines tar and zip to create a
   password-protected .zip archive of a directory, and verifies it."
 url: "shell-script/function-info/tarzip"
-lastmod: "2026-12-02T12:09:57+00:00"
+lastmod: "2026-12-04T07:20:20+00:00"
 aliases: ""
 icon: "code"
 
@@ -77,7 +77,6 @@ function tarzip() {
   local input_folder
   input_folder="$1"
 
-  # Input validation
   if [ $# -ne 1 ]; then
     echo "Usage: tarzip <folder>"
     return 1
