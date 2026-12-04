@@ -6,7 +6,7 @@ description:
   "Haal uitgebreide informatie op over systeemaccounts en gewone
   gebruikersaccounts en deel ze in op basis van de waarden van UID en GID."
 url: "shell-script/script-info/user-accounts-info"
-lastmod: "2026-12-04T07:20:20+00:00"
+lastmod: "2026-12-04T07:42:19+00:00"
 aliases: ""
 icon: "code"
 
@@ -85,6 +85,7 @@ Deze functie toont een opgemaakte kop voor de uitvoer. Ze maakt met `echo` en
 
 ```bash
 print_header() {
+  echo "$1"
   echo "==========================================================================================================="
   printf "%-15s %-15s %-30s %-25s %-20s\n" "UID" "GID" "Shell" "Username" "Groups"
   echo "==========================================================================================================="

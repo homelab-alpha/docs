@@ -5,7 +5,7 @@ description:
   "Write pending data to disk and drop the Linux page cache, with logging. Runs
   as root."
 url: "shell-script/script-info/clearcache"
-lastmod: "2026-12-04T07:20:20+00:00"
+lastmod: "2026-12-04T07:42:19+00:00"
 aliases: ""
 icon: "code"
 
@@ -119,8 +119,7 @@ and logs the result.
 ```bash
 if [ ! -d "$log_dir" ]; then
   mkdir -p "$log_dir" || {
-    log_message "ERROR: Unable to create log directory: $log_dir"
-    log_message "=== end of the log ==="
+    echo "ERROR: Unable to create log directory: $log_dir" >&2
     exit 1
   }
   log_message "INFO: Log directory created: $log_dir"
@@ -135,8 +134,7 @@ logs the result.
 ```bash
 if [ ! -f "$log_file" ]; then
   touch "$log_file" || {
-    log_message "ERROR: Unable to create log file: $log_file"
-    log_message "=== end of the log ==="
+    echo "ERROR: Unable to create log file: $log_file" >&2
     exit 1
   }
   log_message "INFO: Log file created: $log_file"
