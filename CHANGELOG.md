@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- fix(changelog): use bugfixes term for textlint [47e5dd3](https://github.com/homelab-alpha/docs/commit/47e5dd3a859034666a34fe92bd5418cb822c395c) by [@homelab-alpha](https://github.com/homelab-alpha)
+
 ## [1.5.1] - 2026-12-04
 
 ### Added
