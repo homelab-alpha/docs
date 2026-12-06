@@ -19,7 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs: sync script excerpts with code comments [e6a0a0a](https://github.com/homelab-alpha/docs/commit/e6a0a0a54efb43a898408ead28883cac3d1f1f4f) by [@homelab-alpha](https://github.com/homelab-alpha)
 - docs: improve code comments [2eb1817](https://github.com/homelab-alpha/docs/commit/2eb1817629052075412ed09784fbec1d65c1c8cb) by [@homelab-alpha](https://github.com/homelab-alpha)
 - chore: sync code comments from blueprint [d057855](https://github.com/homelab-alpha/docs/commit/d0578556378bccda7a6d51959a0a461a744f33f7) by [@homelab-alpha](https://github.com/homelab-alpha)
-- docs: sync script excerpts with bug fixes [2b585dc](https://github.com/homelab-alpha/docs/commit/2b585dc7917922232acf9e50d2ec540d13e13e08) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs: sync script excerpts with bugfixes [2b585dc](https://github.com/homelab-alpha/docs/commit/2b585dc7917922232acf9e50d2ec540d13e13e08) by [@homelab-alpha](https://github.com/homelab-alpha)
 
 ## [1.5.0] - 2026-12-03
 
