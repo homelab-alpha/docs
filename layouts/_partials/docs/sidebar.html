@@ -45,7 +45,7 @@
             {{- with .Site.Params.docs.repoURL }}
             <li class="depth-0">
                 <a class="sidebar-row sidebar-root-link" href="{{ replaceRE `/[^/]+/?$` "" . }}" rel="noopener noreferrer" target="_blank">
-                    {{- if $icons }}{{ partial "svg-icon.html" (dict "name" "code" "tag" "span" "class" "sidebar-icon") }}{{ end -}}
+                                        {{- if $icons }}{{ partial "svg-icon.html" (dict "name" "github" "tag" "span" "class" "sidebar-icon") }}{{ end -}}
                     <span class="sidebar-label">GitHub<span class="visually-hidden"> ({{ i18n "opens_new_tab" }})</span></span>
                 </a>
             </li>

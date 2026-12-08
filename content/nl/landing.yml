@@ -26,7 +26,7 @@ hero:
     btnText: "Lees de documentatie"
     url: "/docs/"
   cta2Button:
-    icon: code
+    icon: github
     btnText: "Bekijk op GitHub"
     url: "https://github.com/homelab-alpha"
 

@@ -36,5 +36,14 @@ CSS mask in `assets/docs/scss/_variables.scss` (`--chevron-right`).
    `width="1em" height="1em" fill="currentColor"` on the `<svg>` element, as in
    the other files.
 
+## Brand icons
+
+`brands/<name>.svg` holds brand marks that the site shows next to the Material
+icons, such as `github.svg` (the GitHub mark, the same drawing as
+`../images/social/github_icon.svg`). The partial `svg-icon.html` looks in
+`material/` first and then in `brands/`, so `icon: github` works in the front
+matter, in `links.yml`, and in `landing.yml`. Keep
+`width="1em" height="1em" fill="currentColor"` on the `<svg>` element.
+
 The icons in `../images/social/` (GitHub, GitLab, Bitbucket) are separate SVG
 files for the "Edit on" link of a page (`layouts/_partials/docs/gitinfo.html`).

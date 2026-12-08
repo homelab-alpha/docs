@@ -74,7 +74,7 @@ sections:
       - title: "GitHub"
         description: "Alle repository's en projecten van Homelab-Alpha."
         url: "https://github.com/homelab-alpha"
-        icon: "code"
+        icon: "github"
       - title: "GitHub Discussions"
         description: "Stel vragen, deel ideeën en krijg hulp bij de documentatie."
         url: "https://github.com/homelab-alpha/homelab-alpha/discussions"
