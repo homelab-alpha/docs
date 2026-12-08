@@ -98,8 +98,8 @@ tools:
   weight: 25
   template: card_grid
 
-  title: "Tools in your browser"
-  subtitle: "Small calculators for everyday Linux tasks. Nothing leaves your browser."
+  title: "Homelab tools"
+  subtitle: "Quick calculators for planning and running your homelab, right in your browser."
 
   # Take the items from a section of content/en/links.yml (the /links/ page).
   linksSection: "tools"

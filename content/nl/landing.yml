@@ -99,8 +99,8 @@ tools:
   weight: 25
   template: card_grid
 
-  title: "Hulpmiddelen in je browser"
-  subtitle: "Kleine rekenhulpen voor dagelijkse Linux-taken. Er verlaat niets je browser."
+  title: "Homelab-hulpmiddelen"
+  subtitle: "Snelle rekenhulpen voor het plannen en beheren van je homelab, gewoon in je browser."
 
   # Take the items from a section of content/nl/links.yml (the /links/ page).
   linksSection: "tools"
