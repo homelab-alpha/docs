@@ -59,6 +59,11 @@ sections:
         url: "/chmod-calculator/"
         topic: "/linux/"
         icon: "shield_locked"
+      - title: "IP Calculator"
+        description: "Works out the network, range, and hosts of an IPv4 or IPv6 address, and splits it into subnets."
+        url: "/ip-calculator/"
+        topic: "/linux/"
+        icon: "public"
 
   - id: "community"
     title: "Community"

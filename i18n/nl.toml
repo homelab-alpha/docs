@@ -531,3 +531,192 @@
 
 [tool_reset]
     other = "Terugzetten"
+
+[ip_label]
+    other = "IP-adres en prefix"
+
+[ip_hint]
+    other = "IPv4 of IPv6, met een prefixlengte of een netmasker, bijvoorbeeld 192.168.1.10/24, 10.0.0.1 255.0.0.0 of 2001:db8::1/64."
+
+[ip_empty]
+    other = "Typ een IP-adres."
+
+[ip_error_address]
+    other = "Geen geldig IPv4- of IPv6-adres: {0}"
+
+[ip_error_prefix]
+    other = "De prefixlengte moet een getal van 0 tot {0} zijn: {1}"
+
+[ip_error_mask]
+    other = "Geen geldig netmasker: {0}"
+
+[ip_error_leading_zero]
+    other = "Voorloopnullen mogen niet in een IPv4-adres, omdat sommige programma's ze als octaal lezen: {0}"
+
+[ip_no_bigint]
+    other = "IPv6 heeft een nieuwere browser nodig."
+
+[ip_summary]
+    other = "{0} · {1}"
+
+[ip_type_rfc]
+    other = "{0} (RFC {1})"
+
+[ip_row_address]
+    other = "Adres"
+
+[ip_row_expanded]
+    other = "Volledige vorm"
+
+[ip_row_network]
+    other = "Netwerk"
+
+[ip_row_netmask]
+    other = "Netmasker"
+
+[ip_row_wildcard]
+    other = "Wildcardmasker"
+
+[ip_row_broadcast]
+    other = "Broadcast"
+
+[ip_row_first]
+    other = "Eerste host"
+
+[ip_row_last]
+    other = "Laatste host"
+
+[ip_row_first6]
+    other = "Eerste adres"
+
+[ip_row_last6]
+    other = "Laatste adres"
+
+[ip_row_hosts]
+    other = "Bruikbare hosts"
+
+[ip_row_total]
+    other = "Adressen"
+
+[ip_row_subnets64]
+    other = "/64-netwerken"
+
+[ip_row_type]
+    other = "Soort"
+
+[ip_row_class]
+    other = "Klasse (historisch)"
+
+[ip_row_reverse]
+    other = "Reverse-DNS-zone"
+
+[ip_row_hex]
+    other = "Hexadecimaal"
+
+[ip_row_integer]
+    other = "Geheel getal"
+
+[ip_hosts_31]
+    other = "{0} (punt-tot-puntverbinding, RFC 3021)"
+
+[ip_hosts_32]
+    other = "{0} (één host)"
+
+[ip_power]
+    other = "{0} (2^{1})"
+
+[ip_reverse_zones]
+    other = "{0} zones, van {1} tot {2}"
+
+[ip_binary]
+    other = "Binair"
+
+[ip_binary_note]
+    other = "De netwerkbits zijn onderstreept."
+
+[ip_details]
+    other = "Details"
+
+[ip_split]
+    other = "Opsplitsen in subnetten"
+
+[ip_split_label]
+    other = "Prefixlengte van de subnetten"
+
+[ip_split_count]
+    other = "{0} subnetten van elk {1} adressen."
+
+[ip_split_more]
+    other = "De eerste {0} staan hieronder."
+
+[ip_split_none]
+    other = "Eén adres kun je niet opsplitsen."
+
+[ip_col_subnet]
+    other = "Subnet"
+
+[ip_col_range]
+    other = "Bereik"
+
+[ip_type_this_network]
+    other = "Dit netwerk"
+
+[ip_type_private]
+    other = "Privénetwerk"
+
+[ip_type_shared]
+    other = "Gedeelde adresruimte (carrier-grade NAT)"
+
+[ip_type_loopback]
+    other = "Loopback"
+
+[ip_type_link_local]
+    other = "Link-local"
+
+[ip_type_ietf]
+    other = "IETF-protocoltoewijzingen"
+
+[ip_type_documentation]
+    other = "Documentatie en voorbeelden"
+
+[ip_type_relay6to4]
+    other = "6to4-relay-anycast (verouderd)"
+
+[ip_type_benchmark]
+    other = "Benchmarktests"
+
+[ip_type_multicast]
+    other = "Multicast"
+
+[ip_type_reserved]
+    other = "Gereserveerd"
+
+[ip_type_broadcast]
+    other = "Beperkte broadcast"
+
+[ip_type_public]
+    other = "Publiek adres"
+
+[ip_type_unspecified]
+    other = "Niet-gespecificeerd adres"
+
+[ip_type_mapped]
+    other = "IPv4-gekoppeld adres"
+
+[ip_type_nat64]
+    other = "NAT64-vertaling"
+
+[ip_type_discard]
+    other = "Discard-prefix"
+
+[ip_type_teredo]
+    other = "Teredo-tunneling"
+
+[ip_type_sixtofour]
+    other = "6to4"
+
+[ip_type_ula]
+    other = "Unique local address (privé)"
+
+[ip_type_global]
+    other = "Global unicast"

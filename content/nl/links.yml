@@ -61,6 +61,12 @@ sections:
         url: "/chmod-calculator/"
         topic: "/linux/"
         icon: "shield_locked"
+      - title: "IP-rekenhulp"
+        description:
+          "Berekent het netwerk, het bereik en de hosts van een IPv4- of IPv6-adres, en splitst het in subnetten."
+        url: "/ip-calculator/"
+        topic: "/linux/"
+        icon: "public"
 
   - id: "community"
     title: "Community"

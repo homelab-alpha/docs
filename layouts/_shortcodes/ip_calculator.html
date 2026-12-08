@@ -1,0 +1,82 @@
+{{- /*
+  ip_calculator shortcode: an interactive IPv4 and IPv6 calculator. It shows
+  the network, the range, the number of addresses, the type of the address,
+  and the reverse DNS zone, and splits the network into subnets. The script is
+  assets/docs/js/ip_calculator.js; the styles are in
+  assets/docs/scss/custom/components/_calculators.scss. The e-reader version is
+  ip_calculator.ereader.html.
+
+  Usage: {{< ip_calculator >}} or {{< ip_calculator address="10.0.0.1/8" >}}
+
+  The texts come from i18n (keys ip_*), passed to the script as JSON in a data
+  attribute, so the page has no inline script.
+*/ -}}
+{{- $address := .Get "address" | default "192.168.1.10/24" -}}
+{{- $id := printf "ip-calc-%d" .Ordinal -}}
+{{- $keys := slice
+  "ip_empty" "ip_error_address" "ip_error_prefix" "ip_error_mask" "ip_error_leading_zero" "ip_no_bigint"
+  "ip_summary" "ip_type_rfc" "ip_hosts_31" "ip_hosts_32" "ip_power" "ip_reverse_zones"
+  "ip_split_count" "ip_split_more" "ip_split_none" "ip_col_subnet" "ip_col_range"
+-}}
+{{- range slice "address" "expanded" "network" "netmask" "wildcard" "broadcast" "first" "last" "first6" "last6" "hosts" "total" "subnets64" "type" "class" "reverse" "hex" "integer" -}}
+  {{- $keys = $keys | append (printf "ip_row_%s" .) -}}
+{{- end -}}
+{{- range slice "this_network" "private" "shared" "loopback" "link_local" "ietf" "documentation" "relay6to4" "benchmark" "multicast" "reserved" "broadcast" "public" "unspecified" "mapped" "nat64" "discard" "teredo" "sixtofour" "ula" "global" -}}
+  {{- $keys = $keys | append (printf "ip_type_%s" .) -}}
+{{- end -}}
+{{- $strings := dict -}}
+{{- range $keys }}{{ $strings = merge $strings (dict . (i18n .)) }}{{ end -}}
+{{- $examples := slice "192.168.1.10/24" "10.0.0.0/8" "172.16.5.4/20" "100.64.0.1/10" "192.168.1.1/30" "2001:db8::/32" "fd12:3456:789a:1::1/64" "fe80::1/10" -}}
+<div class="tool-calc ip-calc" data-i18n="{{ $strings | jsonify }}" hidden>
+  <label class="tool-calc-label" for="{{ $id }}-input">{{ i18n "ip_label" }}</label>
+  <input class="tool-calc-input" id="{{ $id }}-input" type="text" maxlength="100" value="{{ $address }}" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="{{ $id }}-hint {{ $id }}-result {{ $id }}-error">
+  <p class="tool-calc-note ip-calc-hint" id="{{ $id }}-hint">{{ i18n "ip_hint" }}</p>
+  <p class="tool-calc-result" id="{{ $id }}-result" aria-live="polite"></p>
+  <p class="tool-calc-error" id="{{ $id }}-error" aria-live="polite" hidden></p>
+  <div class="ip-calc-output">
+    <div class="tool-calc-group">
+      <p class="tool-calc-heading">{{ i18n "ip_details" }}</p>
+      <table class="tool-calc-table ip-calc-details">
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="tool-calc-group ip-calc-binary">
+      <p class="tool-calc-heading">{{ i18n "ip_binary" }}</p>
+      <table class="tool-calc-table">
+        <tbody>
+          <tr><th scope="row">{{ i18n "ip_row_address" }}</th><td><code data-binary="address"></code></td></tr>
+          <tr><th scope="row">{{ i18n "ip_row_netmask" }}</th><td><code data-binary="netmask"></code></td></tr>
+        </tbody>
+      </table>
+      <p class="tool-calc-note">{{ i18n "ip_binary_note" }}</p>
+    </div>
+    <div class="tool-calc-group ip-calc-split">
+      <label class="tool-calc-heading" for="{{ $id }}-split">{{ i18n "ip_split" }}</label>
+      <div class="ip-calc-split-row">
+        <span class="tool-calc-note">{{ i18n "ip_split_label" }}</span>
+        <select class="tool-calc-select" id="{{ $id }}-split"></select>
+      </div>
+      <p class="tool-calc-note ip-calc-split-count" aria-live="polite"></p>
+      <div class="ip-calc-split-scroll" tabindex="0" role="region" aria-label="{{ i18n "ip_split" }}">
+        <table class="tool-calc-table ip-calc-subnets">
+          <thead><tr><th scope="col">#</th><th scope="col">{{ i18n "ip_col_subnet" }}</th><th scope="col">{{ i18n "ip_col_range" }}</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="tool-calc-group">
+    <p class="tool-calc-heading">{{ i18n "tool_examples" }}</p>
+    <div class="tool-calc-chips">
+      {{- range $examples }}
+      <button class="tool-calc-chip" type="button" data-value="{{ . }}">{{ . }}</button>
+      {{- end }}
+    </div>
+  </div>
+</div>
+<noscript><p class="tool-calc-noscript">{{ i18n "tool_noscript" }}</p></noscript>
+{{- if not (.Page.Store.Get "ip_calculator_script") }}
+{{- .Page.Store.Set "ip_calculator_script" true }}
+{{- /* esbuild turns newer syntax into ES2017 for older browsers. */}}
+{{ partial "docs/script.html" (dict "res" (resources.Get "docs/js/ip_calculator.js" | js.Build (dict "target" "es2017"))) }}
+{{- end }}

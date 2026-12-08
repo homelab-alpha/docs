@@ -33,6 +33,7 @@ export const PAGES = [
   { name: "kairos", path: "/kairos/" },
   { name: "crontab_calculator", path: "/crontab-calculator/" },
   { name: "chmod_calculator", path: "/chmod-calculator/" },
+  { name: "ip_calculator", path: "/ip-calculator/" },
   { name: "terms", path: "/terms-of-homelab-alpha/" },
 ];
 

@@ -16,5 +16,5 @@ weight: 8000
 
 Deze handleidingen gaan over werken op een Linux-systeem: de belangrijkste
 commando's, en logbestanden beheren met logrotate. De sectie Fedora legt
-pakketbeheer met DNF uit. De sectie Hulpmiddelen heeft een crontab-rekenhulp en
-een chmod-rekenhulp.
+pakketbeheer met DNF uit. De sectie Hulpmiddelen heeft een crontab-rekenhulp,
+een chmod-rekenhulp en een IP-rekenhulp.

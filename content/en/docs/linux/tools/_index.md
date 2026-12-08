@@ -1,8 +1,8 @@
 ---
 title: "Tools"
 description:
-  "Interactive tools for Linux: a crontab calculator that explains cron
-  schedules, and a chmod calculator for file permissions."
+  "Interactive tools for Linux: a crontab calculator for cron schedules, a chmod
+  calculator for file permissions, and an IP calculator for subnets."
 url: "linux/tools"
 lastmod: "2026-12-08T12:00:00+00:00"
 icon: "tools_wrench"
@@ -18,3 +18,6 @@ These pages explain the tools that run in your browser:
 - [chmod Calculator](chmod_calculator.md): the file permissions behind the
   [chmod Calculator](../../../chmod_calculator.md), which converts between
   checkboxes, the numeric mode, and the symbolic mode.
+- [IP Calculator](ip_calculator.md): subnets and address types behind the
+  [IP Calculator](../../../ip_calculator.md), which works out the network and
+  hosts of an IPv4 or IPv6 address.

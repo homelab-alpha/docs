@@ -13,5 +13,5 @@ weight: 8000
 
 These guides cover working on a Linux system: the essential commands, and
 managing log files with logrotate. The Fedora section explains package
-management with DNF. The Tools section has a crontab calculator and a chmod
-calculator.
+management with DNF. The Tools section has a crontab calculator, a chmod
+calculator, and an IP calculator.
