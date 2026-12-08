@@ -73,28 +73,6 @@
   margin-left: auto;
 }
 
-.site-header-pages {
-  display: contents;
-}
-
-// Narrow screens: Docs, Tools, and Links do not fit next to the menus, so the
-// pages menu (layouts/_partials/pages-menu.html), a button with three lines
-// at the end of the header, takes their place, and the header still fits in
-// 320 px (WCAG 1.4.10).
-.pages-menu {
-  display: none;
-}
-
-@media (max-width: 767.98px) {
-  .site-header-pages {
-    display: none;
-  }
-
-  .pages-menu {
-    display: block;
-  }
-}
-
 // Inside the button, so this wins over the rule that hides the icons of the
 // menu buttons (_theme-menu.scss), as for the language menu.
 .theme-menu-button .pages-menu-icon {
@@ -131,36 +109,7 @@
   font-size: 18px;
 }
 
-.site-header-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 10px;
-
-  // Very narrow screens: less padding, so the header fits in 320 px (WCAG
-  // 1.4.10).
-  @media (max-width: 399.98px) {
-    padding: 0 6px;
-  }
-  border-radius: 8px;
-  color: var(--color-fg-muted);
-  font-size: 0.9375rem;
-  font-weight: 500;
-  text-decoration: none;
-
-  &:hover {
-    background: var(--color-neutral-muted);
-    color: var(--color-fg-default);
-  }
-
-  &.is-current {
-    color: var(--color-fg-default);
-    font-weight: 600;
-  }
-}
-
-.site-header-brand,
-.site-header-link {
+.site-header-brand {
   &:focus-visible {
     outline: 2px solid var(--color-accent-fg);
     outline-offset: 2px;

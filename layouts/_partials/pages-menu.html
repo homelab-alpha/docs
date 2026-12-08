@@ -1,9 +1,7 @@
 {{- /*
-  Pages menu: on narrow screens, the Docs, Tools, and Links of the site header
-  (site-header.html) in one button (three lines, the last item of the header)
-  with a panel, like the language menu. On
-  wide screens the links themselves are shown and this menu is hidden
-  (_site-pages.scss). Opened and closed by assets/docs/js/toolbar-menus.js.
+  Pages menu: the Docs, Tools, and Links of the site in one button with three
+  lines, the last item of the site header (site-header.html), with a panel
+  like the language menu. Opened and closed by assets/docs/js/toolbar-menus.js.
 
   Context: the page being rendered.
 */ -}}
@@ -17,6 +15,7 @@
     <button type="button" class="theme-menu-button" aria-expanded="false" aria-controls="pages-menu-panel" title="{{ i18n "menu" }}">
         {{- partial "svg-icon.html" (dict "name" "menu" "tag" "span" "class" "theme-menu-icon pages-menu-icon") -}}
         <span class="visually-hidden">{{ i18n "menu" }}</span>
+        {{- partial "svg-icon.html" (dict "name" "navigate_next" "tag" "span" "class" "theme-menu-chevron") -}}
     </button>
     <div class="theme-menu-panel pages-menu-panel" id="pages-menu-panel" hidden>
         <ul class="language-menu-list" aria-label="{{ i18n "site_links" | default "Site links" }}">
