@@ -25,7 +25,7 @@ hero:
     btnText: "Read the docs"
     url: "/docs/"
   cta2Button:
-    icon: code
+    icon: github
     btnText: "View on GitHub"
     url: "https://github.com/homelab-alpha"
 
@@ -92,6 +92,17 @@ docs:
       icon: deployed_code
       description: "Scripts and shell functions that automate everyday system tasks."
       url: "/shell-script/"
+
+tools:
+  enable: true
+  weight: 25
+  template: card_grid
+
+  title: "Homelab tools"
+  subtitle: "Quick calculators for planning and running your homelab, right in your browser."
+
+  # Take the items from a section of content/en/links.yml (the /links/ page).
+  linksSection: "tools"
 
 features:
   enable: true

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+{{- /*
+  Tool page, for example /crontab-calculator/ (content/<language>/crontab_calculator.md,
+  layout "tool"): the site header, an icon tile, the title and description, the tool
+  (a calculator shortcode in the content), a card to its documentation, and the site
+  footer. Like /links/, it has no docs sidebar.
+
+  Front matter:
+    icon   a Material Symbols icon name (assets/icons/material/)
+    topic  the URL of the docs topic, for the tile color (for example "/linux/")
+    docs   the path of the documentation page, for example "/docs/linux/tools/crontab_calculator"
+*/ -}}
+{{ $.Scratch.Set "pathName" (printf "%s" (.Site.Params.docs.pathName | default "docs")) }}
+<html lang="{{ .Site.Language.Lang }}" dir="{{ .Site.Language.Direction | default "ltr" }}">
+    {{- partial (printf "%s/%s" ($.Scratch.Get "pathName") "head.html") . -}}
+    <body class="site-page">
+        {{ partial "skip-link.html" . }}
+        {{ partial "site-header.html" . }}
+        <main id="main" tabindex="-1" class="site-page-main container tool-page">
+            {{- $tile := partial "docs/tile-color.html" (dict "topic" .Params.topic) }}
+            <header class="tool-page-header">
+                <span class="docs-card-tile tool-page-tile{{ with $tile }} tile-{{ . }}{{ end }}" aria-hidden="true">
+                    {{ partial "svg-icon.html" (dict "name" (.Params.icon | default "tools_wrench") "tag" "span" "class" "docs-card-icon") }}
+                </span>
+                <h1 class="content-title">{{ .Title }}</h1>
+                <p class="lead">{{ .Description }}</p>
+            </header>
+
+            {{ .Content }}
+
+            {{ with .Params.docs }}
+            {{ with $.Site.GetPage . }}
+            <section class="tool-page-docs" aria-labelledby="tool-page-docs">
+                <h2 id="tool-page-docs" class="docs-list-heading">{{ i18n "tool_documentation" }}</h2>
+                <ul class="docs-list list-unstyled">
+                    <li>
+                        <a class="docs-card" href="{{ .RelPermalink }}">
+                            <span class="docs-card-tile{{ with $tile }} tile-{{ . }}{{ end }}" aria-hidden="true">
+                                {{ partial "svg-icon.html" (dict "name" (.Params.icon | default "description") "tag" "span" "class" "docs-card-icon") }}
+                            </span>
+                            <span class="docs-card-title">{{ .Title }}</span>
+                            <span class="docs-card-text">{{ .Description }}</span>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+            {{ else }}
+            {{ errorf "tool: no page %q (docs in %s)" . $.File.Path }}
+            {{ end }}
+            {{ end }}
+        </main>
+        {{ partial "site-footer.html" (dict) }}
+        {{ if eq .Site.Params.docs.darkMode true -}}
+            {{ partial "docs/script.html" (dict "res" (resources.Get (printf "/%s/%s" ($.Scratch.Get "pathName") "js/darkmode-switch.js") | js.Build)) }}
+        {{ end -}}
+        {{ partial "docs/script.html" (dict "res" (resources.Get (printf "/%s/%s" ($.Scratch.Get "pathName") "js/toolbar-menus.js") | js.Build)) }}
+    </body>
+</html>

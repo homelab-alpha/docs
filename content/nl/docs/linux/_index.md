@@ -4,7 +4,7 @@ description:
   "Handleidingen voor werken op Linux: de belangrijkste commando's, logs en
   logrotate, en pakketbeheer met DNF op Fedora."
 url: "linux"
-lastmod: "2026-12-02T12:09:59+00:00"
+lastmod: "2026-12-08T12:00:00+00:00"
 icon: "code"
 color: "indigo"
 
@@ -16,4 +16,5 @@ weight: 8000
 
 Deze handleidingen gaan over werken op een Linux-systeem: de belangrijkste
 commando's, en logbestanden beheren met logrotate. De sectie Fedora legt
-pakketbeheer met DNF uit.
+pakketbeheer met DNF uit. De sectie Hulpmiddelen heeft een crontab-rekenhulp,
+een chmod-rekenhulp en een IP-rekenhulp.

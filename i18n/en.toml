@@ -297,3 +297,435 @@
 
 [alert_danger]
     other = "Danger"
+
+[tool_noscript]
+    other = "This calculator needs JavaScript."
+
+[tool_ereader]
+    other = "The interactive calculator is not part of the e-reader version. Open this page in a web browser to use it."
+
+[tool_copy]
+    other = "Copy"
+
+[tool_examples]
+    other = "Examples"
+
+[cron_label]
+    other = "Cron expression"
+
+[cron_field_minute]
+    other = "minute"
+
+[cron_field_hour]
+    other = "hour"
+
+[cron_field_dom]
+    other = "day (month)"
+
+[cron_field_month]
+    other = "month"
+
+[cron_field_dow]
+    other = "day (week)"
+
+[cron_next_runs]
+    other = "Next runs"
+
+[cron_time_zone]
+    other = "In the time zone of your browser ({0}). Cron uses the time zone of the server."
+
+[cron_no_runs]
+    other = "No run in the next five years."
+
+[cron_reboot]
+    other = "At system startup."
+
+[cron_same_as]
+    other = "Same as {0}."
+
+[cron_empty]
+    other = "Type a cron expression."
+
+[cron_error_count]
+    other = "A cron expression has five fields; this one has {0}."
+
+[cron_error_field]
+    other = "The {0} field has an invalid value: {1}"
+
+[cron_error_special]
+    other = "Unknown special string: {0}"
+
+[cron_desc_at_time]
+    other = "At {0}"
+
+[cron_desc_at]
+    other = "At {0}"
+
+[cron_desc_past]
+    other = "past {0}"
+
+[cron_desc_on]
+    other = "on {0}"
+
+[cron_desc_on_or]
+    other = "on {0} or on {1}"
+
+[cron_desc_on_and]
+    other = "on {0} and on {1}"
+
+[cron_desc_in]
+    other = "in {0}"
+
+[cron_step]
+    other = "{each} {n} {unit}"
+
+[cron_range]
+    other = "{each} {unit} from {a} through {b}"
+
+[cron_range_step]
+    other = "{each} {n} {unit} from {a} through {b}"
+
+[cron_ordinal_one]
+    other = "st"
+
+[cron_ordinal_two]
+    other = "nd"
+
+[cron_ordinal_few]
+    other = "rd"
+
+[cron_ordinal_other]
+    other = "th"
+
+[cron_unit_minute]
+    other = "minute"
+
+[cron_unit_hour]
+    other = "hour"
+
+[cron_unit_dom]
+    other = "day-of-month"
+
+[cron_unit_month]
+    other = "month"
+
+[cron_unit_dow]
+    other = "day-of-week"
+
+[cron_each_minute]
+    other = "every"
+
+[cron_each_hour]
+    other = "every"
+
+[cron_each_dom]
+    other = "every"
+
+[cron_each_month]
+    other = "every"
+
+[cron_each_dow]
+    other = "every"
+
+[cron_value_minute]
+    other = "minute {0}"
+
+[cron_value_hour]
+    other = "hour {0}"
+
+[cron_value_dom]
+    other = "day-of-month {0}"
+
+[cron_value_month]
+    other = "{0}"
+
+[cron_value_dow]
+    other = "{0}"
+
+[chmod_numeric]
+    other = "Numeric (octal)"
+
+[chmod_symbolic]
+    other = "Symbolic"
+
+[chmod_file]
+    other = "File or folder"
+
+[chmod_file_placeholder]
+    other = "file"
+
+[chmod_class]
+    other = "Class"
+
+[chmod_owner]
+    other = "Owner"
+
+[chmod_group]
+    other = "Group"
+
+[chmod_others]
+    other = "Others"
+
+[chmod_read]
+    other = "Read"
+
+[chmod_write]
+    other = "Write"
+
+[chmod_execute]
+    other = "Execute"
+
+[chmod_special]
+    other = "Special bits"
+
+[chmod_setuid]
+    other = "Set user ID"
+
+[chmod_setgid]
+    other = "Set group ID"
+
+[chmod_sticky]
+    other = "Sticky bit"
+
+[chmod_commands]
+    other = "Commands"
+
+[chmod_meaning]
+    other = "Meaning"
+
+[chmod_error_numeric]
+    other = "Use three or four digits from 0 to 7, for example 755."
+
+[chmod_error_symbolic]
+    other = "Use nine characters, for example rwxr-xr-x."
+
+[chmod_verb_read]
+    other = "read"
+
+[chmod_verb_write]
+    other = "write"
+
+[chmod_verb_execute]
+    other = "execute"
+
+[chmod_can]
+    other = "{0} can {1}."
+
+[chmod_none]
+    other = "{0} has no access."
+
+[chmod_desc_setuid]
+    other = "The file runs with the rights of its owner (setuid)."
+
+[chmod_desc_setgid]
+    other = "The file runs with the rights of its group; new files in a folder get the group of the folder (setgid)."
+
+[chmod_desc_sticky]
+    other = "In a folder, only the owner of a file can delete or rename it (sticky bit)."
+
+[tool_documentation]
+    other = "Documentation"
+
+[tool_reset]
+    other = "Reset"
+
+[ip_label]
+    other = "IP address and prefix"
+
+[ip_hint]
+    other = "IPv4 or IPv6, with a prefix length or a netmask, for example 192.168.1.10/24, 10.0.0.1 255.0.0.0, or 2001:db8::1/64."
+
+[ip_empty]
+    other = "Type an IP address."
+
+[ip_error_address]
+    other = "Not a valid IPv4 or IPv6 address: {0}"
+
+[ip_error_prefix]
+    other = "The prefix length must be a number from 0 to {0}: {1}"
+
+[ip_error_mask]
+    other = "Not a valid netmask: {0}"
+
+[ip_error_leading_zero]
+    other = "Leading zeros are not allowed in an IPv4 address, because some tools read them as octal: {0}"
+
+[ip_no_bigint]
+    other = "IPv6 needs a newer browser."
+
+[ip_summary]
+    other = "{0} · {1}"
+
+[ip_type_rfc]
+    other = "{0} (RFC {1})"
+
+[ip_row_address]
+    other = "Address"
+
+[ip_row_expanded]
+    other = "Full form"
+
+[ip_row_network]
+    other = "Network"
+
+[ip_row_netmask]
+    other = "Netmask"
+
+[ip_row_wildcard]
+    other = "Wildcard mask"
+
+[ip_row_broadcast]
+    other = "Broadcast"
+
+[ip_row_first]
+    other = "First host"
+
+[ip_row_last]
+    other = "Last host"
+
+[ip_row_first6]
+    other = "First address"
+
+[ip_row_last6]
+    other = "Last address"
+
+[ip_row_hosts]
+    other = "Usable hosts"
+
+[ip_row_total]
+    other = "Addresses"
+
+[ip_row_subnets64]
+    other = "/64 networks"
+
+[ip_row_type]
+    other = "Type"
+
+[ip_row_class]
+    other = "Class (historical)"
+
+[ip_row_reverse]
+    other = "Reverse DNS zone"
+
+[ip_row_hex]
+    other = "Hexadecimal"
+
+[ip_row_integer]
+    other = "Integer"
+
+[ip_hosts_31]
+    other = "{0} (point-to-point link, RFC 3021)"
+
+[ip_hosts_32]
+    other = "{0} (a single host)"
+
+[ip_power]
+    other = "{0} (2^{1})"
+
+[ip_reverse_zones]
+    other = "{0} zones, from {1} to {2}"
+
+[ip_binary]
+    other = "Binary"
+
+[ip_binary_note]
+    other = "The network bits are underlined."
+
+[ip_details]
+    other = "Details"
+
+[ip_split]
+    other = "Split into subnets"
+
+[ip_split_label]
+    other = "Prefix length of the subnets"
+
+[ip_split_count]
+    other = "{0} subnets of {1} addresses each."
+
+[ip_split_more]
+    other = "The first {0} are shown."
+
+[ip_split_none]
+    other = "A single address cannot be split."
+
+[ip_col_subnet]
+    other = "Subnet"
+
+[ip_col_range]
+    other = "Range"
+
+[ip_type_this_network]
+    other = "This network"
+
+[ip_type_private]
+    other = "Private network"
+
+[ip_type_shared]
+    other = "Shared address space (carrier-grade NAT)"
+
+[ip_type_loopback]
+    other = "Loopback"
+
+[ip_type_link_local]
+    other = "Link-local"
+
+[ip_type_ietf]
+    other = "IETF protocol assignments"
+
+[ip_type_documentation]
+    other = "Documentation and examples"
+
+[ip_type_relay6to4]
+    other = "6to4 relay anycast (deprecated)"
+
+[ip_type_benchmark]
+    other = "Benchmark testing"
+
+[ip_type_multicast]
+    other = "Multicast"
+
+[ip_type_reserved]
+    other = "Reserved"
+
+[ip_type_broadcast]
+    other = "Limited broadcast"
+
+[ip_type_public]
+    other = "Public address"
+
+[ip_type_unspecified]
+    other = "Unspecified address"
+
+[ip_type_mapped]
+    other = "IPv4-mapped address"
+
+[ip_type_nat64]
+    other = "NAT64 translation"
+
+[ip_type_discard]
+    other = "Discard prefix"
+
+[ip_type_teredo]
+    other = "Teredo tunneling"
+
+[ip_type_sixtofour]
+    other = "6to4"
+
+[ip_type_ula]
+    other = "Unique local address (private)"
+
+[ip_type_global]
+    other = "Global unicast"
+
+[tool_clear]
+    other = "Clear"
+
+[tools]
+    other = "Tools"
+
+[opens_new_tab]
+    other = "opens in a new tab"
+
+[menu]
+    other = "Menu"

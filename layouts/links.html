@@ -2,7 +2,7 @@
 {{- /*
   Link page at /links/ (content/<language>/links.md), in the new design: the site header,
   the logo and title, a section of cards per group from content/<language>/links.yml, and
-  the site footer. It uses the docs head and the card style of the docs lists.
+  the site footer. External links open in a new tab; links to this site do not. It uses the docs head and the card style of the docs lists.
 */ -}}
 {{ $.Scratch.Set "pathName" (printf "%s" (.Site.Params.docs.pathName | default "docs")) }}
 <html lang="{{ .Site.Language.Lang }}" dir="{{ .Site.Language.Direction | default "ltr" }}">
@@ -25,14 +25,17 @@
                 <ul class="docs-list list-unstyled">
                     {{ range .links }}
                     <li>
-                        <a class="docs-card" href="{{ .url }}" rel="noopener noreferrer" target="_blank">
+                        {{- /* A site link such as /crontab-calculator/ stays in this tab and gets the language prefix. */}}
+                        {{- $external := strings.HasPrefix .url "http" }}
+                        {{- $href := cond $external .url (relLangURL .url) }}
+                        <a class="docs-card" href="{{ $href }}"{{ if $external }} rel="noopener noreferrer" target="_blank"{{ end }}>
                             {{- $tile := partial "docs/tile-color.html" (dict "color" .color "topic" .topic) }}
                             <span class="docs-card-tile{{ with $tile }} tile-{{ . }}{{ end }}" aria-hidden="true">
                                 {{ partial "svg-icon.html" (dict "name" (.icon | default "link") "tag" "span" "class" "docs-card-icon") }}
                             </span>
                             <span class="docs-card-title">{{ .title }}</span>
                             <span class="docs-card-text">{{ .description }}</span>
-                            <span class="docs-card-meta">{{ replaceRE "^https?://(www\\.)?" "" .url | strings.TrimSuffix "/" }}</span>
+                            <span class="docs-card-meta">{{ replaceRE "^https?://(www\\.)?" "" (cond $external .url (absLangURL .url)) | strings.TrimSuffix "/" }}</span>
                         </a>
                     </li>
                     {{ end }}

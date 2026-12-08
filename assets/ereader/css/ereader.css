@@ -325,3 +325,243 @@ main > br {
 .skills-dark {
   display: none;
 }
+
+/*
+ * chmod calculator (layouts/_shortcodes/chmod_calculator.ereader.html), without
+ * a script: counters add up the digits of the checked boxes, and sibling
+ * selectors write the symbolic mode and the commands. Each checkbox comes
+ * before the output, so "~" reaches it.
+ */
+.chmod-er {
+  counter-reset: s u g o;
+  margin: 1em 0;
+  padding: 0.75em;
+  border: 1px solid #000;
+}
+
+.chmod-er-row {
+  display: block;
+  margin-top: 0.75em;
+}
+
+.chmod-er input {
+  width: 1.25em;
+  height: 1.25em;
+  margin: 0.25em 0.25em 0.25em 0;
+  vertical-align: middle;
+}
+
+.chmod-er-label {
+  margin-right: 1em;
+  vertical-align: middle;
+}
+
+.chmod-er-out {
+  margin-top: 1em;
+  padding-top: 0.5em;
+  border-top: 1px solid #000;
+}
+
+.chmod-er button {
+  padding: 0.4em 1em;
+  border: 1px solid #000;
+  background: #fff;
+  color: #000;
+  font: inherit;
+}
+
+/* Digits */
+.chmod-er-ur:checked + label {
+  counter-increment: u 4;
+}
+
+.chmod-er-uw:checked + label {
+  counter-increment: u 2;
+}
+
+.chmod-er-ux:checked + label {
+  counter-increment: u 1;
+}
+
+.chmod-er-gr:checked + label {
+  counter-increment: g 4;
+}
+
+.chmod-er-gw:checked + label {
+  counter-increment: g 2;
+}
+
+.chmod-er-gx:checked + label {
+  counter-increment: g 1;
+}
+
+.chmod-er-or:checked + label {
+  counter-increment: o 4;
+}
+
+.chmod-er-ow:checked + label {
+  counter-increment: o 2;
+}
+
+.chmod-er-ox:checked + label {
+  counter-increment: o 1;
+}
+
+.chmod-er-suid:checked + label {
+  counter-increment: s 4;
+}
+
+.chmod-er-sgid:checked + label {
+  counter-increment: s 2;
+}
+
+.chmod-er-sticky:checked + label {
+  counter-increment: s 1;
+}
+.chmod-er-du:after {
+  content: counter(u);
+}
+.chmod-er-dg:after {
+  content: counter(g);
+}
+.chmod-er-do:after {
+  content: counter(o);
+}
+/* The special digit only when a special bit is set. */
+.chmod-er-suid:checked ~ .chmod-er-out .chmod-er-ds:after,
+.chmod-er-sgid:checked ~ .chmod-er-out .chmod-er-ds:after,
+.chmod-er-sticky:checked ~ .chmod-er-out .chmod-er-ds:after {
+  content: counter(s);
+}
+
+/* Symbolic mode: a letter or "-"; s, S, t, and T for the special bits. */
+
+.chmod-er-sur:after,
+.chmod-er-suw:after,
+.chmod-er-sux:after,
+.chmod-er-sgr:after,
+.chmod-er-sgw:after,
+.chmod-er-sgx:after,
+.chmod-er-sor:after,
+.chmod-er-sow:after,
+.chmod-er-sox:after {
+  content: "-";
+}
+
+.chmod-er-ur:checked ~ .chmod-er-out .chmod-er-sur:after {
+  content: "r";
+}
+
+.chmod-er-uw:checked ~ .chmod-er-out .chmod-er-suw:after {
+  content: "w";
+}
+
+.chmod-er-ux:checked ~ .chmod-er-out .chmod-er-sux:after {
+  content: "x";
+}
+
+.chmod-er-gr:checked ~ .chmod-er-out .chmod-er-sgr:after {
+  content: "r";
+}
+
+.chmod-er-gw:checked ~ .chmod-er-out .chmod-er-sgw:after {
+  content: "w";
+}
+
+.chmod-er-gx:checked ~ .chmod-er-out .chmod-er-sgx:after {
+  content: "x";
+}
+
+.chmod-er-or:checked ~ .chmod-er-out .chmod-er-sor:after {
+  content: "r";
+}
+
+.chmod-er-ow:checked ~ .chmod-er-out .chmod-er-sow:after {
+  content: "w";
+}
+
+.chmod-er-ox:checked ~ .chmod-er-out .chmod-er-sox:after {
+  content: "x";
+}
+
+.chmod-er-suid:checked ~ .chmod-er-out .chmod-er-sux:after {
+  content: "S";
+}
+
+.chmod-er-suid:checked
+  ~ .chmod-er-ux:checked
+  ~ .chmod-er-out
+  .chmod-er-sux:after {
+  content: "s";
+}
+
+.chmod-er-sgid:checked ~ .chmod-er-out .chmod-er-sgx:after {
+  content: "S";
+}
+
+.chmod-er-sgid:checked
+  ~ .chmod-er-gx:checked
+  ~ .chmod-er-out
+  .chmod-er-sgx:after {
+  content: "s";
+}
+
+.chmod-er-sticky:checked ~ .chmod-er-out .chmod-er-sox:after {
+  content: "T";
+}
+
+.chmod-er-sticky:checked
+  ~ .chmod-er-ox:checked
+  ~ .chmod-er-out
+  .chmod-er-sox:after {
+  content: "t";
+}
+/* Symbolic command: u=rwx,g=rx,o=rx, with s and t for the special bits. */
+
+.chmod-er-ur:checked ~ .chmod-er-out .chmod-er-cur:after {
+  content: "r";
+}
+
+.chmod-er-uw:checked ~ .chmod-er-out .chmod-er-cuw:after {
+  content: "w";
+}
+
+.chmod-er-ux:checked ~ .chmod-er-out .chmod-er-cux:after {
+  content: "x";
+}
+
+.chmod-er-gr:checked ~ .chmod-er-out .chmod-er-cgr:after {
+  content: "r";
+}
+
+.chmod-er-gw:checked ~ .chmod-er-out .chmod-er-cgw:after {
+  content: "w";
+}
+
+.chmod-er-gx:checked ~ .chmod-er-out .chmod-er-cgx:after {
+  content: "x";
+}
+
+.chmod-er-or:checked ~ .chmod-er-out .chmod-er-cor:after {
+  content: "r";
+}
+
+.chmod-er-ow:checked ~ .chmod-er-out .chmod-er-cow:after {
+  content: "w";
+}
+
+.chmod-er-ox:checked ~ .chmod-er-out .chmod-er-cox:after {
+  content: "x";
+}
+
+.chmod-er-suid:checked ~ .chmod-er-out .chmod-er-cus:after {
+  content: "s";
+}
+
+.chmod-er-sgid:checked ~ .chmod-er-out .chmod-er-cgs:after {
+  content: "s";
+}
+
+.chmod-er-sticky:checked ~ .chmod-er-out .chmod-er-cos:after {
+  content: "t";
+}

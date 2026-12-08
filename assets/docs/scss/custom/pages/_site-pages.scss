@@ -73,36 +73,43 @@
   margin-left: auto;
 }
 
-.site-header-link {
+// Inside the button, so this wins over the rule that hides the icons of the
+// menu buttons (_theme-menu.scss), as for the language menu.
+.theme-menu-button .pages-menu-icon {
   display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 10px;
+}
 
-  // Very narrow screens: less padding, so the header fits in 320 px (WCAG
-  // 1.4.10).
-  @media (max-width: 399.98px) {
-    padding: 0 6px;
-  }
-  border-radius: 8px;
-  color: var(--color-fg-muted);
-  font-size: 0.9375rem;
-  font-weight: 500;
-  text-decoration: none;
+// The panel lines up with the right edge of the header, not with the button,
+// so it stays on screen next to the other menus.
+.site-header-row {
+  position: relative;
+}
 
-  &:hover {
-    background: var(--color-neutral-muted);
-    color: var(--color-fg-default);
-  }
+.pages-menu.theme-menu {
+  position: static;
+}
 
-  &.is-current {
-    color: var(--color-fg-default);
-    font-weight: 600;
+.pages-menu-panel {
+  width: 240px;
+}
+
+.pages-menu-icon,
+.pages-menu-item-icon {
+  display: inline-flex;
+
+  svg {
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
   }
 }
 
-.site-header-brand,
-.site-header-link {
+.pages-menu-item-icon {
+  color: var(--color-accent-fg);
+  font-size: 18px;
+}
+
+.site-header-brand {
   &:focus-visible {
     outline: 2px solid var(--color-accent-fg);
     outline-offset: 2px;

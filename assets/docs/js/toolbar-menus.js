@@ -1,7 +1,9 @@
 // Toolbar menus next to the theme menu (darkmode-switch.js):
 // - the reading menu (layouts/_partials/reading-menu.html);
 // - the language menu (layouts/_partials/language-menu.html), when the site has
-//   more than one language.
+//   more than one language;
+// - the pages menu (layouts/_partials/pages-menu.html): Docs, Tools, and Links
+//   on narrow screens.
 // Each opens a panel under its button; Escape, a click outside, or moving the
 // focus out of the menu closes it.
 //
@@ -77,6 +79,15 @@
   const languages = document.getElementById("language-menu-panel");
   wire(languages, () => {
     const current = languages.querySelector('[aria-current="true"]') || languages.querySelector("a");
+    if (current) {
+      current.focus();
+    }
+  });
+
+  // Pages menu (narrow screens): move the focus to the current page.
+  const pages = document.getElementById("pages-menu-panel");
+  wire(pages, () => {
+    const current = pages.querySelector('[aria-current="true"]') || pages.querySelector("a");
     if (current) {
       current.focus();
     }

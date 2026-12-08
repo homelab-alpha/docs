@@ -30,11 +30,26 @@
         {{- /* Pages outside the docs, below a separator line. */}}
         <ul class="sidebar-menu sidebar-extra">
             <li class="depth-0">
+                <a class="sidebar-row sidebar-root-link" href="{{ relLangURL "tools/" }}">
+                    {{- if $icons }}{{ partial "svg-icon.html" (dict "name" "tools_wrench" "tag" "span" "class" "sidebar-icon") }}{{ end -}}
+                    <span class="sidebar-label">{{ i18n "tools" | default "Tools" }}</span>
+                </a>
+            </li>
+            <li class="depth-0">
                 <a class="sidebar-row sidebar-root-link" href="{{ relLangURL "links/" }}">
                     {{- if $icons }}{{ partial "svg-icon.html" (dict "name" "link" "tag" "span" "class" "sidebar-icon") }}{{ end -}}
                     <span class="sidebar-label">{{ i18n "links" | default "Links" }}</span>
                 </a>
             </li>
+            {{- /* The GitHub account: repoURL in params.toml without the repository name. */}}
+            {{- with .Site.Params.docs.repoURL }}
+            <li class="depth-0">
+                <a class="sidebar-row sidebar-root-link" href="{{ replaceRE `/[^/]+/?$` "" . }}" rel="noopener noreferrer" target="_blank">
+                                        {{- if $icons }}{{ partial "svg-icon.html" (dict "name" "github" "tag" "span" "class" "sidebar-icon") }}{{ end -}}
+                    <span class="sidebar-label">GitHub<span class="visually-hidden"> ({{ i18n "opens_new_tab" }})</span></span>
+                </a>
+            </li>
+            {{- end }}
         </ul>
     </div>
 </nav>

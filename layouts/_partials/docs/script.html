@@ -6,10 +6,13 @@
   Context: dict
     res     the script resource (already built or templated)
     module  true for <script type="module">
+    sync    true for a script without defer: it runs where it stands in the
+            page, before the browser lays out what comes after it (the
+            calculators fill themselves in this way, without a layout shift)
 */ -}}
 {{- $res := .res -}}
 {{- if not hugo.IsServer -}}
   {{- $res = $res | minify | fingerprint "sha384" -}}
 {{- end -}}
 <script{{ if .module }} type="module"{{ end }} src="{{ $res.RelPermalink }}"
-  {{- if not hugo.IsServer }} integrity="{{ $res.Data.Integrity }}" crossorigin="anonymous"{{ end }}{{ if not .module }} defer{{ end }}></script>
+  {{- if not hugo.IsServer }} integrity="{{ $res.Data.Integrity }}" crossorigin="anonymous"{{ end }}{{ if not (or .module .sync) }} defer{{ end }}></script>

@@ -1,0 +1,33 @@
+{{- /*
+  Pages menu: the Docs, Tools, and Links of the site in one button with three
+  lines, the last item of the site header (site-header.html), with a panel
+  like the language menu. Opened and closed by assets/docs/js/toolbar-menus.js.
+
+  Context: the page being rendered.
+*/ -}}
+{{- $page := . -}}
+{{- $items := slice
+  (dict "url" "docs/" "icon" "menu_book" "label" (i18n "docs" | default "Docs") "current" (hasPrefix $page.RelPermalink (relLangURL "docs/")))
+  (dict "url" "tools/" "icon" "tools_wrench" "label" (i18n "tools" | default "Tools") "current" (or (eq $page.RelPermalink (relLangURL "tools/")) (eq $page.Layout "tool")))
+  (dict "url" "links/" "icon" "link" "label" (i18n "links" | default "Links") "current" (eq $page.RelPermalink (relLangURL "links/")))
+-}}
+<div class="pages-menu theme-menu">
+    <button type="button" class="theme-menu-button" aria-expanded="false" aria-controls="pages-menu-panel" title="{{ i18n "menu" }}">
+        {{- partial "svg-icon.html" (dict "name" "menu" "tag" "span" "class" "theme-menu-icon pages-menu-icon") -}}
+        <span class="visually-hidden">{{ i18n "menu" }}</span>
+        {{- partial "svg-icon.html" (dict "name" "navigate_next" "tag" "span" "class" "theme-menu-chevron") -}}
+    </button>
+    <div class="theme-menu-panel pages-menu-panel" id="pages-menu-panel" hidden>
+        <ul class="language-menu-list" aria-label="{{ i18n "site_links" | default "Site links" }}">
+            {{- range $items }}
+            <li>
+                <a class="theme-menu-option" href="{{ relLangURL .url }}"{{ if .current }} aria-current="true"{{ end }}>
+                    {{- partial "svg-icon.html" (dict "name" .icon "tag" "span" "class" "pages-menu-item-icon") -}}
+                    <span class="theme-menu-label">{{ .label }}</span>
+                    {{- partial "svg-icon.html" (dict "name" "check" "tag" "span" "class" "theme-menu-check") -}}
+                </a>
+            </li>
+            {{- end }}
+        </ul>
+    </div>
+</div>

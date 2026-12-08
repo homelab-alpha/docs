@@ -1,0 +1,42 @@
+{{- /*
+  chmod_calculator shortcode for the e-reader version: the same calculator
+  without a script. It is a form of native checkboxes; CSS counters add up the
+  digits, and sibling selectors (~) write the symbolic mode and the commands
+  (assets/ereader/css/ereader.css, section "chmod calculator"). The checkboxes
+  and their labels are siblings of the output, which comes after them, so the
+  selectors work in old WebKit. The reset button restores the start mode.
+
+  Usage: the same as chmod_calculator.html ({{< chmod_calculator mode="644" >}}).
+*/ -}}
+{{- $mode := .Get "mode" | default "755" -}}
+{{- if not (findRE `^[0-7]{3,4}$` $mode) }}{{ errorf "chmod_calculator: mode %q is not 3 or 4 octal digits (%s)" $mode .Position }}{{ end -}}
+{{- $digits := split (printf "%04s" $mode | replaceRE " " "0") "" -}}
+{{- $id := printf "chmod-er-%d" .Ordinal -}}
+{{- /* Bits per digit: 4 = read or setuid, 2 = write or setgid, 1 = execute or sticky. */ -}}
+<form class="chmod-er" action="#" aria-label="{{ i18n "chmod_numeric" }}">
+  {{- define "chmod-er-box" -}}
+  {{- $digit := int (index .digits .pos) -}}
+  {{- $on := ne (mod (div $digit .bit) 2) 0 -}}
+  <input type="checkbox" class="chmod-er-{{ .key }}" id="{{ .id }}-{{ .key }}"{{ if $on }} checked{{ end }}><label for="{{ .id }}-{{ .key }}" class="chmod-er-label">{{ .label }}</label>
+  {{- end }}
+  <strong class="chmod-er-row">{{ i18n "chmod_special" }}</strong>
+  {{- template "chmod-er-box" (dict "id" $id "digits" $digits "pos" 0 "bit" 4 "key" "suid" "label" (i18n "chmod_setuid")) }}
+  {{- template "chmod-er-box" (dict "id" $id "digits" $digits "pos" 0 "bit" 2 "key" "sgid" "label" (i18n "chmod_setgid")) }}
+  {{- template "chmod-er-box" (dict "id" $id "digits" $digits "pos" 0 "bit" 1 "key" "sticky" "label" (i18n "chmod_sticky")) }}
+  {{- range $i, $class := slice (slice "u" "chmod_owner") (slice "g" "chmod_group") (slice "o" "chmod_others") }}
+  <strong class="chmod-er-row">{{ i18n (index $class 1) }}</strong>
+  {{- range slice (slice "r" 4 "chmod_read") (slice "w" 2 "chmod_write") (slice "x" 1 "chmod_execute") }}
+  {{- template "chmod-er-box" (dict "id" $id "digits" $digits "pos" (add $i 1) "bit" (index . 1) "key" (printf "%s%s" (index $class 0) (index . 0)) "label" (i18n (index . 2))) }}
+  {{- end }}
+  {{- end }}
+  <div class="chmod-er-out">
+    <p><strong>{{ i18n "chmod_numeric" }}:</strong> <code><span class="chmod-er-ds"></span><span class="chmod-er-du"></span><span class="chmod-er-dg"></span><span class="chmod-er-do"></span></code></p>
+    <p><strong>{{ i18n "chmod_symbolic" }}:</strong> <code>
+      {{- range slice "u" "g" "o" }}<span class="chmod-er-s{{ . }}r"></span><span class="chmod-er-s{{ . }}w"></span><span class="chmod-er-s{{ . }}x"></span>{{ end -}}
+    </code></p>
+    <p><strong>{{ i18n "chmod_commands" }}:</strong></p>
+    <pre><code>chmod <span class="chmod-er-ds"></span><span class="chmod-er-du"></span><span class="chmod-er-dg"></span><span class="chmod-er-do"></span> {{ i18n "chmod_file_placeholder" }}
+chmod {{ range $i, $c := slice "u" "g" "o" }}{{ if $i }},{{ end }}{{ $c }}=<span class="chmod-er-c{{ $c }}r"></span><span class="chmod-er-c{{ $c }}w"></span><span class="chmod-er-c{{ $c }}x"></span><span class="chmod-er-c{{ $c }}s"></span>{{ end }} {{ i18n "chmod_file_placeholder" }}</code></pre>
+    <p><button type="reset">{{ i18n "tool_reset" }}</button></p>
+  </div>
+</form>
