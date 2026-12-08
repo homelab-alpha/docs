@@ -94,6 +94,17 @@ docs:
       description: "Scripts en shellfuncties die dagelijkse systeemtaken automatiseren."
       url: "/shell-script/"
 
+tools:
+  enable: true
+  weight: 25
+  template: card_grid
+
+  title: "Hulpmiddelen in je browser"
+  subtitle: "Kleine rekenhulpen voor dagelijkse Linux-taken. Er verlaat niets je browser."
+
+  # Take the items from a section of content/nl/links.yml (the /links/ page).
+  linksSection: "tools"
+
 features:
   enable: true
   weight: 30

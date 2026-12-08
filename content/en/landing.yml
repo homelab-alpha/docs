@@ -93,6 +93,17 @@ docs:
       description: "Scripts and shell functions that automate everyday system tasks."
       url: "/shell-script/"
 
+tools:
+  enable: true
+  weight: 25
+  template: card_grid
+
+  title: "Tools in your browser"
+  subtitle: "Small calculators for everyday Linux tasks. Nothing leaves your browser."
+
+  # Take the items from a section of content/en/links.yml (the /links/ page).
+  linksSection: "tools"
+
 features:
   enable: true
   weight: 30
