@@ -106,5 +106,7 @@
 {{- if not (.Page.Store.Get "chmod_calculator_script") }}
 {{- .Page.Store.Set "chmod_calculator_script" true }}
 {{- /* esbuild turns newer syntax (such as ??) into ES2017 for older browsers. */}}
-{{ partial "docs/script.html" (dict "res" (resources.Get "docs/js/chmod_calculator.js" | js.Build (dict "target" "es2017"))) }}
+{{- /* Without defer, right after the calculator: it fills the calculator before
+  the browser lays out the content below it, so nothing shifts (CLS). */}}
+{{ partial "docs/script.html" (dict "res" (resources.Get "docs/js/chmod_calculator.js" | js.Build (dict "target" "es2017")) "sync" true) }}
 {{- end }}
