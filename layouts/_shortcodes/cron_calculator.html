@@ -1,0 +1,57 @@
+{{- /*
+  cron_calculator shortcode: an interactive crontab calculator. It explains a
+  cron expression in words and lists its next runs. The script is
+  assets/docs/js/cron_calculator.js; the styles are in
+  assets/docs/scss/custom/components/_calculators.scss. The e-reader version is
+  cron_calculator.ereader.html.
+
+  Usage: {{< cron_calculator >}} or {{< cron_calculator expression="0 4 * * 1" >}}
+
+  The texts come from i18n (keys cron_*), passed to the script as JSON in a
+  data attribute, so the page has no inline script.
+*/ -}}
+{{- $expression := .Get "expression" | default "5 4 * * *" -}}
+{{- $id := printf "cron-calc-%d" .Ordinal -}}
+{{- $keys := slice
+  "cron_next_runs" "cron_time_zone" "cron_no_runs" "cron_reboot" "cron_same_as" "cron_empty"
+  "cron_error_count" "cron_error_field" "cron_error_special"
+  "cron_desc_at_time" "cron_desc_at" "cron_desc_past" "cron_desc_on" "cron_desc_on_or" "cron_desc_on_and" "cron_desc_in"
+  "cron_step" "cron_range" "cron_range_step"
+  "cron_ordinal_one" "cron_ordinal_two" "cron_ordinal_few" "cron_ordinal_other"
+-}}
+{{- range slice "minute" "hour" "dom" "month" "dow" -}}
+  {{- $keys = $keys | append (printf "cron_field_%s" .) (printf "cron_unit_%s" .) (printf "cron_each_%s" .) (printf "cron_value_%s" .) -}}
+{{- end -}}
+{{- $strings := dict -}}
+{{- range $keys }}{{ $strings = merge $strings (dict . (i18n .)) }}{{ end -}}
+{{- $examples := slice "* * * * *" "*/5 * * * *" "0 * * * *" "0 0 * * *" "0 4 * * 1-5" "30 2 1 * *" "0 0 1 1 *" "@reboot" -}}
+<div class="tool-calc cron-calc" data-i18n="{{ $strings | jsonify }}" hidden>
+  <label class="tool-calc-label" for="{{ $id }}-input">{{ i18n "cron_label" }}</label>
+  <input class="tool-calc-input" id="{{ $id }}-input" type="text" maxlength="256" value="{{ $expression }}" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="{{ $id }}-result {{ $id }}-error">
+  <ol class="cron-calc-fields" aria-hidden="true">
+    {{- range slice "minute" "hour" "dom" "month" "dow" }}
+    <li data-field="{{ . }}">{{ i18n (printf "cron_field_%s" .) }}</li>
+    {{- end }}
+  </ol>
+  <p class="tool-calc-result" id="{{ $id }}-result" aria-live="polite"></p>
+  <p class="tool-calc-error" id="{{ $id }}-error" aria-live="polite" hidden></p>
+  <div class="tool-calc-group cron-calc-next">
+    <p class="tool-calc-heading">{{ i18n "cron_next_runs" }}</p>
+    <ol class="cron-calc-runs"></ol>
+    <p class="tool-calc-note cron-calc-zone"></p>
+  </div>
+  <div class="tool-calc-group">
+    <p class="tool-calc-heading">{{ i18n "tool_examples" }}</p>
+    <div class="tool-calc-chips">
+      {{- range $examples }}
+      <button class="tool-calc-chip" type="button" data-value="{{ . }}">{{ . }}</button>
+      {{- end }}
+    </div>
+  </div>
+</div>
+<noscript><p class="tool-calc-noscript">{{ i18n "tool_noscript" }}</p></noscript>
+{{- if not (.Page.Store.Get "cron_calculator_script") }}
+{{- .Page.Store.Set "cron_calculator_script" true }}
+{{- /* esbuild turns newer syntax (such as ??) into ES2017 for older browsers. */}}
+{{ partial "docs/script.html" (dict "res" (resources.Get "docs/js/cron_calculator.js" | js.Build (dict "target" "es2017"))) }}
+{{- end }}

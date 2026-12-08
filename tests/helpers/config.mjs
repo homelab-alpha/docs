@@ -31,6 +31,8 @@ export const PAGES = [
   { name: "alerts", path: "/back-to-basics/markdown/unorthodox/" },
   { name: "katex_mermaid", path: "/back-to-basics/markdown/katex-plus-mermaid/" },
   { name: "kairos", path: "/kairos/" },
+  { name: "crontab_calculator", path: "/crontab-calculator/" },
+  { name: "chmod_calculator", path: "/chmod-calculator/" },
   { name: "terms", path: "/terms-of-homelab-alpha/" },
 ];
 

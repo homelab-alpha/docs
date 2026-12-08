@@ -43,6 +43,7 @@ $font-family-monospace:  {{ .Site.Params.mono_font | default "SFMono-Regular, Me
 @import "custom/components/toolbar";
 @import "custom/components/mobile-bar";
 @import "custom/components/faq";
+@import "custom/components/calculators";
 
 // Pages
 @import "custom/pages/helper";

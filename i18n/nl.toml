@@ -300,3 +300,231 @@
 
 [alert_danger]
     other = "Gevaar"
+
+[tool_noscript]
+    other = "Deze rekenhulp heeft JavaScript nodig."
+
+[tool_ereader]
+    other = "De interactieve rekenhulp staat niet in de e-readerversie. Open deze pagina in een webbrowser om hem te gebruiken."
+
+[tool_copy]
+    other = "Kopiëren"
+
+[tool_examples]
+    other = "Voorbeelden"
+
+[cron_label]
+    other = "Cron-expressie"
+
+[cron_field_minute]
+    other = "minuut"
+
+[cron_field_hour]
+    other = "uur"
+
+[cron_field_dom]
+    other = "dag (maand)"
+
+[cron_field_month]
+    other = "maand"
+
+[cron_field_dow]
+    other = "dag (week)"
+
+[cron_next_runs]
+    other = "Volgende keren"
+
+[cron_time_zone]
+    other = "In de tijdzone van je browser ({0}). Cron gebruikt de tijdzone van de server."
+
+[cron_no_runs]
+    other = "Geen uitvoering in de komende vijf jaar."
+
+[cron_reboot]
+    other = "Bij het opstarten van het systeem."
+
+[cron_same_as]
+    other = "Hetzelfde als {0}."
+
+[cron_empty]
+    other = "Typ een cron-expressie."
+
+[cron_error_count]
+    other = "Een cron-expressie heeft vijf velden; deze heeft er {0}."
+
+[cron_error_field]
+    other = "Het veld {0} heeft een ongeldige waarde: {1}"
+
+[cron_error_special]
+    other = "Onbekende speciale string: {0}"
+
+[cron_desc_at_time]
+    other = "Om {0}"
+
+[cron_desc_at]
+    other = "Op {0}"
+
+[cron_desc_past]
+    other = "van {0}"
+
+[cron_desc_on]
+    other = "op {0}"
+
+[cron_desc_on_or]
+    other = "op {0} of op {1}"
+
+[cron_desc_on_and]
+    other = "op {0} en op {1}"
+
+[cron_desc_in]
+    other = "in {0}"
+
+[cron_step]
+    other = "{each} {n} {unit}"
+
+[cron_range]
+    other = "{each} {unit} van {a} tot en met {b}"
+
+[cron_range_step]
+    other = "{each} {n} {unit} van {a} tot en met {b}"
+
+[cron_ordinal_one]
+    other = "e"
+
+[cron_ordinal_two]
+    other = "e"
+
+[cron_ordinal_few]
+    other = "e"
+
+[cron_ordinal_other]
+    other = "e"
+
+[cron_unit_minute]
+    other = "minuut"
+
+[cron_unit_hour]
+    other = "uur"
+
+[cron_unit_dom]
+    other = "dag van de maand"
+
+[cron_unit_month]
+    other = "maand"
+
+[cron_unit_dow]
+    other = "dag van de week"
+
+[cron_each_minute]
+    other = "elke"
+
+[cron_each_hour]
+    other = "elk"
+
+[cron_each_dom]
+    other = "elke"
+
+[cron_each_month]
+    other = "elke"
+
+[cron_each_dow]
+    other = "elke"
+
+[cron_value_minute]
+    other = "minuut {0}"
+
+[cron_value_hour]
+    other = "uur {0}"
+
+[cron_value_dom]
+    other = "dag {0} van de maand"
+
+[cron_value_month]
+    other = "{0}"
+
+[cron_value_dow]
+    other = "{0}"
+
+[chmod_numeric]
+    other = "Numeriek (octaal)"
+
+[chmod_symbolic]
+    other = "Symbolisch"
+
+[chmod_file]
+    other = "Bestand of map"
+
+[chmod_file_placeholder]
+    other = "bestand"
+
+[chmod_class]
+    other = "Klasse"
+
+[chmod_owner]
+    other = "Eigenaar"
+
+[chmod_group]
+    other = "Groep"
+
+[chmod_others]
+    other = "Anderen"
+
+[chmod_read]
+    other = "Lezen"
+
+[chmod_write]
+    other = "Schrijven"
+
+[chmod_execute]
+    other = "Uitvoeren"
+
+[chmod_special]
+    other = "Speciale bits"
+
+[chmod_setuid]
+    other = "Set user ID"
+
+[chmod_setgid]
+    other = "Set group ID"
+
+[chmod_sticky]
+    other = "Sticky bit"
+
+[chmod_commands]
+    other = "Commando's"
+
+[chmod_meaning]
+    other = "Betekenis"
+
+[chmod_error_numeric]
+    other = "Gebruik drie of vier cijfers van 0 tot 7, bijvoorbeeld 755."
+
+[chmod_error_symbolic]
+    other = "Gebruik negen tekens, bijvoorbeeld rwxr-xr-x."
+
+[chmod_verb_read]
+    other = "lezen"
+
+[chmod_verb_write]
+    other = "schrijven"
+
+[chmod_verb_execute]
+    other = "uitvoeren"
+
+[chmod_can]
+    other = "{0} mag {1}."
+
+[chmod_none]
+    other = "{0} heeft geen toegang."
+
+[chmod_desc_setuid]
+    other = "Het bestand draait met de rechten van de eigenaar (setuid)."
+
+[chmod_desc_setgid]
+    other = "Het bestand draait met de rechten van de groep; nieuwe bestanden in een map krijgen de groep van de map (setgid)."
+
+[chmod_desc_sticky]
+    other = "In een map kan alleen de eigenaar van een bestand het verwijderen of hernoemen (sticky bit)."
+
+[tool_documentation]
+    other = "Documentatie"

@@ -297,3 +297,231 @@
 
 [alert_danger]
     other = "Danger"
+
+[tool_noscript]
+    other = "This calculator needs JavaScript."
+
+[tool_ereader]
+    other = "The interactive calculator is not part of the e-reader version. Open this page in a web browser to use it."
+
+[tool_copy]
+    other = "Copy"
+
+[tool_examples]
+    other = "Examples"
+
+[cron_label]
+    other = "Cron expression"
+
+[cron_field_minute]
+    other = "minute"
+
+[cron_field_hour]
+    other = "hour"
+
+[cron_field_dom]
+    other = "day (month)"
+
+[cron_field_month]
+    other = "month"
+
+[cron_field_dow]
+    other = "day (week)"
+
+[cron_next_runs]
+    other = "Next runs"
+
+[cron_time_zone]
+    other = "In the time zone of your browser ({0}). Cron uses the time zone of the server."
+
+[cron_no_runs]
+    other = "No run in the next five years."
+
+[cron_reboot]
+    other = "At system startup."
+
+[cron_same_as]
+    other = "Same as {0}."
+
+[cron_empty]
+    other = "Type a cron expression."
+
+[cron_error_count]
+    other = "A cron expression has five fields; this one has {0}."
+
+[cron_error_field]
+    other = "The {0} field has an invalid value: {1}"
+
+[cron_error_special]
+    other = "Unknown special string: {0}"
+
+[cron_desc_at_time]
+    other = "At {0}"
+
+[cron_desc_at]
+    other = "At {0}"
+
+[cron_desc_past]
+    other = "past {0}"
+
+[cron_desc_on]
+    other = "on {0}"
+
+[cron_desc_on_or]
+    other = "on {0} or on {1}"
+
+[cron_desc_on_and]
+    other = "on {0} and on {1}"
+
+[cron_desc_in]
+    other = "in {0}"
+
+[cron_step]
+    other = "{each} {n} {unit}"
+
+[cron_range]
+    other = "{each} {unit} from {a} through {b}"
+
+[cron_range_step]
+    other = "{each} {n} {unit} from {a} through {b}"
+
+[cron_ordinal_one]
+    other = "st"
+
+[cron_ordinal_two]
+    other = "nd"
+
+[cron_ordinal_few]
+    other = "rd"
+
+[cron_ordinal_other]
+    other = "th"
+
+[cron_unit_minute]
+    other = "minute"
+
+[cron_unit_hour]
+    other = "hour"
+
+[cron_unit_dom]
+    other = "day-of-month"
+
+[cron_unit_month]
+    other = "month"
+
+[cron_unit_dow]
+    other = "day-of-week"
+
+[cron_each_minute]
+    other = "every"
+
+[cron_each_hour]
+    other = "every"
+
+[cron_each_dom]
+    other = "every"
+
+[cron_each_month]
+    other = "every"
+
+[cron_each_dow]
+    other = "every"
+
+[cron_value_minute]
+    other = "minute {0}"
+
+[cron_value_hour]
+    other = "hour {0}"
+
+[cron_value_dom]
+    other = "day-of-month {0}"
+
+[cron_value_month]
+    other = "{0}"
+
+[cron_value_dow]
+    other = "{0}"
+
+[chmod_numeric]
+    other = "Numeric (octal)"
+
+[chmod_symbolic]
+    other = "Symbolic"
+
+[chmod_file]
+    other = "File or folder"
+
+[chmod_file_placeholder]
+    other = "file"
+
+[chmod_class]
+    other = "Class"
+
+[chmod_owner]
+    other = "Owner"
+
+[chmod_group]
+    other = "Group"
+
+[chmod_others]
+    other = "Others"
+
+[chmod_read]
+    other = "Read"
+
+[chmod_write]
+    other = "Write"
+
+[chmod_execute]
+    other = "Execute"
+
+[chmod_special]
+    other = "Special bits"
+
+[chmod_setuid]
+    other = "Set user ID"
+
+[chmod_setgid]
+    other = "Set group ID"
+
+[chmod_sticky]
+    other = "Sticky bit"
+
+[chmod_commands]
+    other = "Commands"
+
+[chmod_meaning]
+    other = "Meaning"
+
+[chmod_error_numeric]
+    other = "Use three or four digits from 0 to 7, for example 755."
+
+[chmod_error_symbolic]
+    other = "Use nine characters, for example rwxr-xr-x."
+
+[chmod_verb_read]
+    other = "read"
+
+[chmod_verb_write]
+    other = "write"
+
+[chmod_verb_execute]
+    other = "execute"
+
+[chmod_can]
+    other = "{0} can {1}."
+
+[chmod_none]
+    other = "{0} has no access."
+
+[chmod_desc_setuid]
+    other = "The file runs with the rights of its owner (setuid)."
+
+[chmod_desc_setgid]
+    other = "The file runs with the rights of its group; new files in a folder get the group of the folder (setgid)."
+
+[chmod_desc_sticky]
+    other = "In a folder, only the owner of a file can delete or rename it (sticky bit)."
+
+[tool_documentation]
+    other = "Documentation"
