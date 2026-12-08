@@ -4,7 +4,7 @@ description:
   "Antwoorden op veelgestelde vragen over Homelab-Alpha: de website, het gebruik
   van de documentatie, ondersteuning en meer."
 url: "veelgestelde-vragen"
-lastmod: "2026-12-02T12:14:54+00:00"
+lastmod: "2026-12-08T12:00:00+00:00"
 aliases:
   - "/faq/"
 icon: "quiz"
@@ -64,9 +64,27 @@ nieuwe technologie en helpt anderen het beste uit hun homelab te halen.
 ## De website gebruiken
 
 {{< faq question="Hoe navigeer ik door de website?" >}}
-Met het menu aan de linkerkant van elke pagina navigeer je eenvoudig door de
-website. Klik op de categorie of sectie die je interesseert om de inhoud te
-bekijken. De site is gemaakt om gebruiksvriendelijk en intuïtief te zijn.
+Op de documentatiepagina's staat links een menu met alle onderwerpen; op een
+telefoon open je dat met de menuknop (☰) linksboven. Onder de onderwerpen staan
+links naar de hulpmiddelen, de linkspagina en GitHub. Op de andere pagina's,
+zoals de startpagina en de hulpmiddelen, opent de menuknop (☰) rechtsboven
+Docs, Hulpmiddelen en Links. Zoek je snel een pagina, gebruik dan het zoekveld
+of druk op Ctrl + /.
+{{< /faq >}}
+
+{{< faq question="Welke hulpmiddelen staan er op de site?" >}}
+Op de [pagina met hulpmiddelen](../tools.md) staan rekenhulpen die in je browser
+werken: een crontab-rekenhulp die een cron-schema uitlegt en de volgende keren
+toont, een chmod-rekenhulp voor Linux-bestandsrechten en een IP-rekenhulp voor
+IPv4- en IPv6-netwerken en subnetten. Elk hulpmiddel heeft een pagina met uitleg
+onder Linux, Hulpmiddelen.
+{{< /faq >}}
+
+{{< faq question="Sturen de hulpmiddelen door wat ik typ?" >}}
+Nee. De hulpmiddelen werken alleen in je browser: wat je typt, gaat niet naar
+een server en wordt niet bewaard. Om een resultaat te delen, zet een hulpmiddel
+het in de adresbalk na de `#`; browsers sturen dat deel van een link niet naar
+de server.
 {{< /faq >}}
 
 {{< faq question="Werkt de website goed op een mobiel apparaat?" >}}
