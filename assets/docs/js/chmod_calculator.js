@@ -185,7 +185,14 @@
       }),
     );
     file.addEventListener("input", () => render(file));
-    root.querySelectorAll(".tool-calc-chip").forEach((chip) =>
+    // Clear: every permission off (000) and no file name.
+    root.querySelector(".tool-calc-clear-all").addEventListener("click", () => {
+      mode = 0;
+      file.value = "";
+      setError(null);
+      render(file);
+    });
+    root.querySelectorAll(".tool-calc-chip[data-value]").forEach((chip) =>
       chip.addEventListener("click", () => {
         mode = parseNumeric(chip.dataset.value);
         setError(null);

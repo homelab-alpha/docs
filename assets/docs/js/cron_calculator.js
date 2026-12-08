@@ -248,8 +248,16 @@
       labels.forEach((label) => label.classList.toggle("is-invalid", label.dataset.field === field));
     }
 
+    // An empty input is not an error: a muted hint, no red text.
+    function showEmpty() {
+      result.textContent = t.cron_empty;
+      result.classList.add("is-empty");
+      next.hidden = true;
+    }
+
     function update() {
       error.hidden = true;
+      result.classList.remove("is-empty");
       input.removeAttribute("aria-invalid");
       labels.forEach((label) => label.classList.remove("is-invalid"));
       let parsed;
@@ -267,7 +275,7 @@
         return;
       }
       if (!parsed.fields) {
-        if (parsed.count === 0) showError(t.cron_empty);
+        if (parsed.count === 0) showEmpty();
         else showError(fill(t.cron_error_count, { 0: parsed.count }));
         return;
       }
@@ -327,22 +335,42 @@
       if (/^[\w*/,@-]*$/.test(value)) history.replaceState(null, "", value ? `#${value}` : location.pathname);
     }
 
+    // The clear button (and Escape) empties the input.
+    const clear = root.querySelector(".tool-calc-clear");
+    const syncClear = () => (clear.hidden = input.value === "");
+    clear.addEventListener("click", () => {
+      input.value = "";
+      update();
+      syncClear();
+      if (roots.length === 1) writeHash();
+      input.focus();
+    });
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && input.value !== "") {
+        event.preventDefault();
+        clear.click();
+      }
+    });
+
     input.addEventListener("input", () => {
       update();
       markField();
+      syncClear();
       if (roots.length === 1) writeHash();
     });
     ["keyup", "click", "focus", "blur", "select"].forEach((type) => input.addEventListener(type, markField));
-    root.querySelectorAll(".tool-calc-chip").forEach((chip) =>
+    root.querySelectorAll(".tool-calc-chip[data-value]").forEach((chip) =>
       chip.addEventListener("click", () => {
         input.value = chip.dataset.value;
         update();
+        syncClear();
         if (roots.length === 1) writeHash();
       }),
     );
 
     if (roots.length === 1) readHash();
     update();
+    syncClear();
     root.hidden = false;
   });
 })();

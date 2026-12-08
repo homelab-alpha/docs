@@ -27,7 +27,13 @@
 {{- $examples := slice "* * * * *" "*/5 * * * *" "0 * * * *" "0 0 * * *" "0 4 * * 1-5" "30 2 1 * *" "0 0 1 1 *" "@reboot" -}}
 <div class="tool-calc cron-calc" data-i18n="{{ $strings | jsonify }}" hidden>
   <label class="tool-calc-label" for="{{ $id }}-input">{{ i18n "cron_label" }}</label>
-  <input class="tool-calc-input" id="{{ $id }}-input" type="text" maxlength="256" value="{{ $expression }}" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="{{ $id }}-result {{ $id }}-error">
+  {{- /* The clear button empties the input (Escape does the same). */}}
+  <div class="tool-calc-field">
+    <input class="tool-calc-input" id="{{ $id }}-input" type="text" maxlength="256" value="{{ $expression }}" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="{{ $id }}-result {{ $id }}-error">
+    <button class="tool-calc-clear" type="button" aria-label="{{ i18n "tool_clear" }}" aria-controls="{{ $id }}-input" hidden>
+      {{- partial "svg-icon.html" (dict "name" "close" "tag" "span") -}}
+    </button>
+  </div>
   <ol class="cron-calc-fields" aria-hidden="true">
     {{- range slice "minute" "hour" "dom" "month" "dow" }}
     <li data-field="{{ . }}">{{ i18n (printf "cron_field_%s" .) }}</li>

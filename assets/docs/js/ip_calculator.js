@@ -352,15 +352,25 @@
       setChildren(subnets, ...rows);
     }
 
+    // An empty input is not an error: a muted hint, no red text.
+    function showEmpty() {
+      result.textContent = t.ip_empty;
+      result.classList.add("is-empty");
+      output.hidden = true;
+      current = null;
+    }
+
     function update() {
       error.hidden = true;
+      result.classList.remove("is-empty");
       input.removeAttribute("aria-invalid");
       let parsed;
       try {
         parsed = parse(input.value);
       } catch (e) {
         if (!(e instanceof IpError)) throw e;
-        showError(e);
+        if (e.key === "ip_empty") showEmpty();
+        else showError(e);
         return;
       }
       const { family, number, prefix, zone } = parsed;
@@ -460,21 +470,41 @@
       if (/^[0-9a-fA-F.:/_]*$/.test(value)) history.replaceState(null, "", value ? `#${value}` : location.pathname);
     }
 
+    // The clear button (and Escape) empties the input.
+    const clear = root.querySelector(".tool-calc-clear");
+    const syncClear = () => (clear.hidden = input.value === "");
+    clear.addEventListener("click", () => {
+      input.value = "";
+      update();
+      syncClear();
+      if (roots.length === 1) writeHash();
+      input.focus();
+    });
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && input.value !== "") {
+        event.preventDefault();
+        clear.click();
+      }
+    });
+
     input.addEventListener("input", () => {
       update();
+      syncClear();
       if (roots.length === 1) writeHash();
     });
     split.addEventListener("change", renderSubnets);
-    root.querySelectorAll(".tool-calc-chip").forEach((chip) =>
+    root.querySelectorAll(".tool-calc-chip[data-value]").forEach((chip) =>
       chip.addEventListener("click", () => {
         input.value = chip.dataset.value;
         update();
+        syncClear();
         if (roots.length === 1) writeHash();
       }),
     );
 
     if (roots.length === 1) readHash();
     update();
+    syncClear();
     root.hidden = false;
   });
 })();

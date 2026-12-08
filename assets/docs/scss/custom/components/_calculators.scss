@@ -504,3 +504,86 @@
     width: 3rem;
   }
 }
+
+// Clear button inside the input (crontab and IP), like a search field. The
+// input gets the same padding on both sides, so centered text stays centered.
+.tool-calc-field {
+  position: relative;
+
+  .tool-calc-input {
+    padding-inline: 52px;
+  }
+}
+
+.tool-calc-clear {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-fg-muted);
+  font-size: 20px;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+
+  &:hover {
+    background: var(--color-neutral-muted);
+    color: var(--color-fg-default);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent-emphasis);
+    outline-offset: 1px;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+
+  svg {
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
+  }
+
+  @media (pointer: coarse) {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+// The hint for an empty input: muted, not an error.
+.tool-calc .tool-calc-result.is-empty {
+  color: var(--color-fg-muted);
+  font-weight: 400;
+}
+
+// chmod: the clear button below the grid, on the right.
+.chmod-calc-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.tool-calc-clear-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: inherit;
+
+  svg {
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
+  }
+}

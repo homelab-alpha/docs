@@ -46,6 +46,13 @@
       {{- end }}
     </tbody>
   </table>
+  {{- /* Clear: every permission off (000) and no file name. */}}
+  <div class="chmod-calc-actions">
+    <button class="tool-calc-chip tool-calc-clear-all" type="button">
+      {{- partial "svg-icon.html" (dict "name" "close" "tag" "span") -}}
+      <span>{{ i18n "tool_clear" }}</span>
+    </button>
+  </div>
   <fieldset class="chmod-calc-special">
     <legend class="tool-calc-heading">{{ i18n "chmod_special" }}</legend>
     {{- range slice (slice "setuid" 2048) (slice "setgid" 1024) (slice "sticky" 512) }}

@@ -717,3 +717,6 @@
 
 [ip_type_global]
     other = "Global unicast"
+
+[tool_clear]
+    other = "Clear"

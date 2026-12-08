@@ -29,7 +29,13 @@
 {{- $examples := slice "192.168.1.10/24" "10.0.0.0/8" "172.16.5.4/20" "100.64.0.1/10" "192.168.1.1/30" "2001:db8::/32" "fd12:3456:789a:1::1/64" "fe80::1/10" -}}
 <div class="tool-calc ip-calc" data-i18n="{{ $strings | jsonify }}" hidden>
   <label class="tool-calc-label" for="{{ $id }}-input">{{ i18n "ip_label" }}</label>
-  <input class="tool-calc-input" id="{{ $id }}-input" type="text" maxlength="100" value="{{ $address }}" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="{{ $id }}-hint {{ $id }}-result {{ $id }}-error">
+  {{- /* The clear button empties the input (Escape does the same). */}}
+  <div class="tool-calc-field">
+    <input class="tool-calc-input" id="{{ $id }}-input" type="text" maxlength="100" value="{{ $address }}" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="{{ $id }}-hint {{ $id }}-result {{ $id }}-error">
+    <button class="tool-calc-clear" type="button" aria-label="{{ i18n "tool_clear" }}" aria-controls="{{ $id }}-input" hidden>
+      {{- partial "svg-icon.html" (dict "name" "close" "tag" "span") -}}
+    </button>
+  </div>
   <p class="tool-calc-note ip-calc-hint" id="{{ $id }}-hint">{{ i18n "ip_hint" }}</p>
   <p class="tool-calc-result" id="{{ $id }}-result" aria-live="polite"></p>
   <p class="tool-calc-error" id="{{ $id }}-error" aria-live="polite" hidden></p>
