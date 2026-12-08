@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- feat(tools): add cron, chmod, and IP calculators [4bcf236](https://github.com/homelab-alpha/docs/commit/4bcf2364666cd9a328371bfad9a3340b597dbe20) by [@homelab-alpha](https://github.com/homelab-alpha)
+
+### Changed
+
+- docs: update the documentation for the tools [516f656](https://github.com/homelab-alpha/docs/commit/516f6569e4fe82434329ea78457e05acfed99ca1) by [@homelab-alpha](https://github.com/homelab-alpha)
+
 ### Fixed
 
 - fix(changelog): use bugfixes term for textlint [47e5dd3](https://github.com/homelab-alpha/docs/commit/47e5dd3a859034666a34fe92bd5418cb822c395c) by [@homelab-alpha](https://github.com/homelab-alpha)
