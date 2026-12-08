@@ -39,6 +39,10 @@ toc: true
 <!-- textlint-disable terminology -->
 <!-- The terminology rules are for English; this page is Dutch. -->
 
+{{% alert context="primary" %}}
+Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
+informatie hier en controleer die zo nodig. {{% /alert %}}
+
 ## Rekenhulp
 
 De [chmod-rekenhulp](../../../chmod_calculator.md) zet rechten om tussen

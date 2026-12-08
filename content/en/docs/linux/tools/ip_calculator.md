@@ -34,6 +34,10 @@ weight: 8203
 toc: true
 ---
 
+{{% alert context="primary" %}}
+Claude has contributed to this document. Therefore, it's advisable to treat the
+information here with caution and verify it if necessary. {{% /alert %}}
+
 ## Calculator
 
 The [IP Calculator](../../../ip_calculator.md) takes an IPv4 or IPv6 address

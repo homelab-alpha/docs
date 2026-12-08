@@ -34,6 +34,10 @@ weight: 8202
 toc: true
 ---
 
+{{% alert context="primary" %}}
+Claude has contributed to this document. Therefore, it's advisable to treat the
+information here with caution and verify it if necessary. {{% /alert %}}
+
 ## Calculator
 
 The [chmod Calculator](../../../chmod_calculator.md) converts permissions

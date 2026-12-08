@@ -34,6 +34,10 @@ weight: 8201
 toc: true
 ---
 
+{{% alert context="primary" %}}
+Claude has contributed to this document. Therefore, it's advisable to treat the
+information here with caution and verify it if necessary. {{% /alert %}}
+
 ## Calculator
 
 The [Crontab Calculator](../../../crontab_calculator.md) explains a cron
