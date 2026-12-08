@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+{{- /*
+  Tools overview at /tools/ (content/<language>/tools.md, layout "tools"): the
+  site header, an icon tile, the title and description, a card per tool from
+  the "tools" section of content/<language>/links.yml, a card to the
+  documentation of the tools, and the site footer. Like /links/, it has no
+  docs sidebar. A new tool needs only a link in links.yml.
+
+  Front matter:
+    icon   a Material Symbols icon name (assets/icons/material/)
+    topic  the URL of the docs topic, for the tile color (for example "/linux/")
+    docs   the path of the documentation section, for example "/docs/linux/tools"
+*/ -}}
+{{ $.Scratch.Set "pathName" (printf "%s" (.Site.Params.docs.pathName | default "docs")) }}
+<html lang="{{ .Site.Language.Lang }}" dir="{{ .Site.Language.Direction | default "ltr" }}">
+    {{- partial (printf "%s/%s" ($.Scratch.Get "pathName") "head.html") . -}}
+    <body class="site-page">
+        {{ partial "skip-link.html" . }}
+        {{ partial "site-header.html" . }}
+        <main id="main" tabindex="-1" class="site-page-main container">
+            {{- $tile := partial "docs/tile-color.html" (dict "topic" .Params.topic) }}
+            <header class="tool-page-header">
+                <span class="docs-card-tile tool-page-tile{{ with $tile }} tile-{{ . }}{{ end }}" aria-hidden="true">
+                    {{ partial "svg-icon.html" (dict "name" (.Params.icon | default "tools_wrench") "tag" "span" "class" "docs-card-icon") }}
+                </span>
+                <h1 class="content-title">{{ .Title }}</h1>
+                <p class="lead">{{ .Description }}</p>
+            </header>
+
+            {{- $tools := slice -}}
+            {{- range (partial "data.html" "links").sections -}}
+                {{- if eq .id "tools" }}{{ $tools = .links }}{{ end -}}
+            {{- end -}}
+            {{- if not $tools }}{{ errorf "tools: no section with id \"tools\" in links.yml (%s)" .File.Path }}{{ end }}
+            <ul class="docs-list list-unstyled tools-list">
+                {{- range $tools }}
+                <li>
+                    <a class="docs-card" href="{{ relLangURL .url }}">
+                        {{- $color := partial "docs/tile-color.html" (dict "color" .color "topic" .topic) }}
+                        <span class="docs-card-tile{{ with $color }} tile-{{ . }}{{ end }}" aria-hidden="true">
+                            {{ partial "svg-icon.html" (dict "name" (.icon | default "tools_wrench") "tag" "span" "class" "docs-card-icon") }}
+                        </span>
+                        <h2 class="docs-card-title">{{ .title }}</h2>
+                        <span class="docs-card-text">{{ .description }}</span>
+                    </a>
+                </li>
+                {{- end }}
+            </ul>
+
+            {{ with .Params.docs }}
+            {{ with $.Site.GetPage . }}
+            <section class="tools-page-docs" aria-labelledby="tools-docs">
+                <h2 id="tools-docs" class="docs-list-heading">{{ i18n "tool_documentation" }}</h2>
+                <ul class="docs-list list-unstyled">
+                    <li>
+                        <a class="docs-card" href="{{ .RelPermalink }}">
+                            <span class="docs-card-tile{{ with $tile }} tile-{{ . }}{{ end }}" aria-hidden="true">
+                                {{ partial "svg-icon.html" (dict "name" "description" "tag" "span" "class" "docs-card-icon") }}
+                            </span>
+                            <span class="docs-card-title">{{ .Title }}</span>
+                            <span class="docs-card-text">{{ .Description }}</span>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+            {{ else }}
+            {{ errorf "tools: no page %q (docs in %s)" . $.File.Path }}
+            {{ end }}
+            {{ end }}
+        </main>
+        {{ partial "site-footer.html" (dict) }}
+        {{ if eq .Site.Params.docs.darkMode true -}}
+            {{ partial "docs/script.html" (dict "res" (resources.Get (printf "/%s/%s" ($.Scratch.Get "pathName") "js/darkmode-switch.js") | js.Build)) }}
+        {{ end -}}
+        {{ partial "docs/script.html" (dict "res" (resources.Get (printf "/%s/%s" ($.Scratch.Get "pathName") "js/toolbar-menus.js") | js.Build)) }}
+    </body>
+</html>
