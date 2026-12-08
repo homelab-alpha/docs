@@ -5,4 +5,4 @@ require (
 	github.com/twbs/bootstrap v5.3.8+incompatible // indirect
 )
 
-go 1.27.4
+go 1.27.5
