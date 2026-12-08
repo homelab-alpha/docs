@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-08
+
 ### Added
 
 - feat(tools): add cron, chmod, and IP calculators [4bcf236](https://github.com/homelab-alpha/docs/commit/4bcf2364666cd9a328371bfad9a3340b597dbe20) by [@homelab-alpha](https://github.com/homelab-alpha)
