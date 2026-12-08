@@ -73,6 +73,79 @@
   margin-left: auto;
 }
 
+.site-header-pages {
+  display: contents;
+}
+
+// Narrow screens: Docs, Tools, and Links do not fit next to the menus, so the
+// pages menu (layouts/_partials/pages-menu.html) takes their place, and the
+// header still fits in 320 px (WCAG 1.4.10).
+.pages-menu {
+  display: none;
+}
+
+@media (max-width: 767.98px) {
+  .site-header-pages {
+    display: none;
+  }
+
+  .pages-menu {
+    display: block;
+  }
+}
+
+.pages-menu-label {
+  margin-inline-start: 4px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+
+  // Very narrow screens: the icon only (the title and panel name it).
+  @media (max-width: 359.98px) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+// Inside the button, so this wins over the rule that hides the icons of the
+// menu buttons (_theme-menu.scss), as for the language menu.
+.theme-menu-button .pages-menu-icon {
+  display: inline-flex;
+}
+
+// The panel lines up with the right edge of the header, not with the button,
+// so it stays on screen next to the other menus.
+.site-header-row {
+  position: relative;
+}
+
+.pages-menu.theme-menu {
+  position: static;
+}
+
+.pages-menu-panel {
+  width: 240px;
+}
+
+.pages-menu-icon,
+.pages-menu-item-icon {
+  display: inline-flex;
+
+  svg {
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
+  }
+}
+
+.pages-menu-item-icon {
+  color: var(--color-accent-fg);
+  font-size: 18px;
+}
+
 .site-header-link {
   display: inline-flex;
   align-items: center;

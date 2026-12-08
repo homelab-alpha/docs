@@ -726,3 +726,6 @@
 
 [opens_new_tab]
     other = "opens in a new tab"
+
+[menu]
+    other = "Menu"

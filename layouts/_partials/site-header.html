@@ -1,6 +1,7 @@
 {{- /*
   Site header for the pages without the docs sidebar (landing page, links page,
-  404 page): a translucent toolbar with the logo, Docs, Links, and the appearance
+  404 page, tools): a translucent toolbar with the logo, Docs, Tools, Links (a menu on narrow
+  screens), and the appearance
   switch. Styles: assets/docs/scss/custom/pages/_site-pages.scss.
 */ -}}
 <header class="site-header">
@@ -10,8 +11,15 @@
             <span class="site-header-name">{{ site.Params.docs.title | default site.Title }}</span>
         </a>
         <nav class="site-header-nav" aria-label="{{ i18n "site_links" | default "Site links" }}">
-            <a class="site-header-link{{ if hasPrefix .RelPermalink (relLangURL "docs/") }} is-current{{ end }}" href="{{ relLangURL "docs/" }}">{{ i18n "docs" | default "Docs" }}</a>
-            <a class="site-header-link{{ if eq .RelPermalink (relLangURL "links/") }} is-current{{ end }}" href="{{ relLangURL "links/" }}"{{ if eq .RelPermalink (relLangURL "links/") }} aria-current="page"{{ end }}>{{ i18n "links" | default "Links" }}</a>
+            {{- /* The page links; on narrow screens the pages menu below takes their place (_site-pages.scss). */}}
+            <span class="site-header-pages">
+                <a class="site-header-link{{ if hasPrefix .RelPermalink (relLangURL "docs/") }} is-current{{ end }}" href="{{ relLangURL "docs/" }}">{{ i18n "docs" | default "Docs" }}</a>
+                {{- /* Tools: the overview and every tool page (layout "tool"). */}}
+                {{- $tools := or (eq .RelPermalink (relLangURL "tools/")) (eq .Layout "tool") }}
+                <a class="site-header-link{{ if $tools }} is-current{{ end }}" href="{{ relLangURL "tools/" }}"{{ if eq .RelPermalink (relLangURL "tools/") }} aria-current="page"{{ end }}>{{ i18n "tools" | default "Tools" }}</a>
+                <a class="site-header-link{{ if eq .RelPermalink (relLangURL "links/") }} is-current{{ end }}" href="{{ relLangURL "links/" }}"{{ if eq .RelPermalink (relLangURL "links/") }} aria-current="page"{{ end }}>{{ i18n "links" | default "Links" }}</a>
+            </span>
+            {{ partial "pages-menu.html" . }}
             {{ partial "language-menu.html" . }}
             {{ partial "reading-menu.html" . }}
             {{ if eq site.Params.docs.darkMode true -}}

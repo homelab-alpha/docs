@@ -729,3 +729,6 @@
 
 [opens_new_tab]
     other = "opent in een nieuw tabblad"
+
+[menu]
+    other = "Menu"
