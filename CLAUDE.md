@@ -118,8 +118,21 @@ actionlint, Gitleaks, Checkov, and the other linters. For one file,
 - The code style guide is in `.github/docs/`, not in the site content under
   `content/<language>/docs/`.
 - Icons are inline SVG, not a font: `assets/icons/material/<name>.svg`, put in a
-  page with the partial `svg-icon.html`. A missing icon stops the build. See
+  page with the partial `svg-icon.html`, which also finds brand marks in
+  `assets/icons/brands/` (such as `github`). A missing icon stops the build. See
   `assets/icons/README.md` to add one.
+- Tools (calculators) are shortcodes (`layouts/_shortcodes/*_calculator.html`)
+  with a script in `assets/docs/js/` and styles in `_calculators.scss`, on a
+  page of their own (`content/<language>/*_calculator.md`, layout `tool`) with
+  docs in `content/<language>/docs/linux/tools/`. The `tools` section of
+  `links.yml` lists them on `/tools/`, `/links/`, and the landing page. Their
+  scripts load with `sync` (no defer) right after the calculator, so nothing
+  shifts; every value goes into the page as text, never as HTML. See "Tools" in
+  `README.md`.
+- The site header (pages outside the docs) has the language, reading, and theme
+  menus and, last, the pages menu (☰) with Docs, Tools, and Links
+  (`layouts/_partials/pages-menu.html`). The docs sidebar links to Tools, Links,
+  and GitHub below the topics.
 
 ## Repository conventions
 

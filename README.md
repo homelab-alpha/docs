@@ -66,9 +66,18 @@ basics, and how to contribute.
 - **Documentation** — Pages in `content/en/docs/` about AdGuard Home, back to
   basics, contributing, Docker, dotfiles, help, Kairos, Linux, OpenSSL, and
   shell-script.
+- **Tools** — Calculators that run in the browser, each on its own page, with
+  their documentation in `content/<language>/docs/linux/tools/`: a crontab
+  calculator (`/crontab-calculator/`), a chmod calculator
+  (`/chmod-calculator/`), and an IPv4 and IPv6 calculator (`/ip-calculator/`).
+  `/tools/` lists them all. A result can be shared with a link, such as
+  `/ip-calculator/#192.168.1.0/24`. The chmod calculator also works in the
+  e-reader version, without a script.
 - **Hugo site** — Layouts, shortcodes, styles, and configuration for the site.
   The design follows the Apple Human Interface Guidelines in the GitHub Primer
-  colors. Code is highlighted at build time.
+  colors. Code is highlighted at build time. The docs pages have a sidebar with
+  the topics and links to the tools, the links page, and GitHub; the other pages
+  have a header with a menu (☰) for Docs, Tools, and Links.
 - **Themes** — The appearance follows the system, or Light or Dark when chosen,
   with the GitHub themes, including high contrast, colorblind, and tritanopia
   variants.
@@ -193,6 +202,29 @@ before the Git date, and search engines get it through the sitemap and IndexNow.
 `python3 .github/scripts/content_lastmod.py set <file>` writes the date of the
 last commit that changed the page.
 
+### Tools
+
+A tool is a shortcode with a plain JavaScript file and a page of its own:
+
+- The calculator: `layouts/_shortcodes/<name>_calculator.html`, its script
+  `assets/docs/js/<name>_calculator.js`, and the shared styles in
+  `assets/docs/scss/custom/components/_calculators.scss`. The texts are i18n
+  keys, passed to the script as JSON in a data attribute.
+- The script loads without `defer`, right after the calculator
+  (`layouts/_partials/docs/script.html`, option `sync`), so the calculator is
+  filled before the content below it is laid out and nothing shifts.
+- The tool page: `content/<language>/<name>_calculator.md` with `layout: "tool"`
+  (`layouts/tool.html`). Its URL is the same in both languages, such as
+  `/crontab-calculator/` and `/nl/crontab-calculator/`.
+- The documentation: a page in `content/<language>/docs/linux/tools/`, named in
+  the `docs` front matter of the tool page.
+- The list: a link in the `tools` section of `links.yml`. It shows the tool on
+  `/tools/` (`layouts/tools.html`), on `/links/`, and on the landing page.
+- The e-reader version: a `<name>_calculator.ereader.html` template. A tool that
+  works without a script gets `ereader` in the `outputs` of its page
+  (`layouts/tool.ereader.html`); links from e-reader pages to the others go to
+  the full page.
+
 ## Project Structure
 
 ```treeview
@@ -290,11 +322,11 @@ docs/
 │   ├── super_linter.env                        # Super Linter environment configuration
 │   └── vendored_assets.json                    # Third-party files from npm and their versions
 ├── archetypes/                                 # Templates for new content (1 file)
-├── assets/                                     # Images, styles, and scripts (151 files)
+├── assets/                                     # Images, styles, and scripts (156 files)
 ├── config/                                     # Hugo configuration (7 files)
-├── content/                                    # Documentation pages (354 files)
+├── content/                                    # Documentation and tool pages (372 files)
 ├── i18n/                                       # Translations (2 files)
-├── layouts/                                    # Hugo layouts, partials, and shortcodes (92 files)
+├── layouts/                                    # Hugo layouts, partials, and shortcodes (102 files)
 ├── static/                                     # Static files such as fonts, images, and robots.txt (86 files)
 ├── tests/                                      # Development tests for the built site
 ├── .editorconfig                               # Editor settings (indent, line endings)
