@@ -720,3 +720,6 @@
 
 [tool_clear]
     other = "Clear"
+
+[tools]
+    other = "Tools"

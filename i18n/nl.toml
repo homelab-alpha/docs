@@ -723,3 +723,6 @@
 
 [tool_clear]
     other = "Wissen"
+
+[tools]
+    other = "Hulpmiddelen"
