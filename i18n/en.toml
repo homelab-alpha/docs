@@ -525,3 +525,6 @@
 
 [tool_documentation]
     other = "Documentation"
+
+[tool_reset]
+    other = "Reset"

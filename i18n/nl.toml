@@ -528,3 +528,6 @@
 
 [tool_documentation]
     other = "Documentatie"
+
+[tool_reset]
+    other = "Terugzetten"

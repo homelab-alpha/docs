@@ -1,6 +1,7 @@
 {{- /*
   Link render hook for the e-reader version. Internal pages point to their
-  e-reader version; everything else keeps its destination. There are no
+  e-reader version, or to their full version when they have none; everything
+  else keeps its destination. There are no
   tooltips, no target="_blank", and no icons.
 */ -}}
 {{- $page := .Page -}}
@@ -20,11 +21,16 @@
       {{- $href = $byURL -}}
       {{- with $u.Fragment }}{{ $href = printf "%s#%s" $href . }}{{ end -}}
     {{- else -}}
-      {{- with or ($page.GetPage $path) ($page.GetPage (strings.TrimRight "/" $path)) -}}
+      {{- with $target := or ($page.GetPage $path) ($page.GetPage (strings.TrimRight "/" $path)) -}}
+        {{- /* A page without an e-reader version (such as a tool page that
+           needs JavaScript) gets a link to its full version: "?full=1" keeps
+           Kindle and Kobo browsers there (head/ereader.html). */ -}}
         {{- with .OutputFormats.Get "ereader" -}}
           {{- $href = .RelPermalink -}}
-          {{- with $u.Fragment }}{{ $href = printf "%s#%s" $href . }}{{ end -}}
+        {{- else -}}
+          {{- $href = printf "%s?full=1" $target.RelPermalink -}}
         {{- end -}}
+        {{- with $u.Fragment }}{{ $href = printf "%s#%s" $href . }}{{ end -}}
       {{- else -}}
         {{- with $page.Resources.Get $path -}}
           {{- $href = .RelPermalink -}}

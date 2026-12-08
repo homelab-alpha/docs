@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+{{- /*
+  E-reader version of a tool page (layouts/tool.html): the title, the
+  description, the tool (the .ereader version of its shortcode), and a link to
+  its documentation. Only tools that work without a script have this version
+  (outputs: ereader in the front matter); links to the others go to the full
+  page (docs/_markup/render-link.ereader.html).
+*/ -}}
+<html lang="{{ site.Language.Lang }}">
+{{ partial "ereader/head.html" . }}
+<body>
+<div id="page">
+{{ partial "ereader/header.html" . }}
+<main>
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}
+  <p class="lead">{{ . | markdownify | plainify }}</p>
+  {{- end }}
+  {{ .Content }}
+  {{- with .Params.docs }}{{ with site.GetPage . }}
+  <h2>{{ i18n "tool_documentation" }}</h2>
+  <p><a href="{{ with .OutputFormats.Get "ereader" }}{{ .RelPermalink }}{{ else }}{{ $.RelPermalink }}{{ end }}">{{ .Title }}</a>: {{ .Description }}</p>
+  {{- end }}{{ end }}
+</main>
+{{ partial "ereader/footer.html" . }}
+</div>
+</body>
+</html>
