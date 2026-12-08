@@ -4,7 +4,7 @@ description:
   "How the Crontab Calculator works, with the crontab syntax, the special
   strings such as @daily, examples, and tips for jobs that run with cron."
 url: "linux/tools/crontab-calculator"
-lastmod: "2026-12-08T12:00:00+00:00"
+lastmod: "2026-12-08T14:41:49+00:00"
 aliases: ""
 icon: "history"
 
@@ -33,6 +33,10 @@ weight: 8201
 
 toc: true
 ---
+
+{{% alert context="primary" %}}
+Claude has contributed to this document. Therefore, it's advisable to treat the
+information here with caution and verify it if necessary. {{% /alert %}}
 
 ## Calculator
 

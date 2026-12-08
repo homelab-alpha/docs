@@ -132,6 +132,10 @@ a push, and screenshots.
 | `/back-to-basics/markdown/unorthodox/`         | GitHub alerts and shortcodes                |
 | `/back-to-basics/markdown/katex-plus-mermaid/` | KaTeX and Mermaid                           |
 | `/kairos/`                                     | Section with images                         |
+| `/tools/`                                      | Tools overview                              |
+| `/crontab-calculator/`                         | Tool page: text input, live result          |
+| `/chmod-calculator/`                           | Tool page: checkboxes and copy buttons      |
+| `/ip-calculator/`                              | Tool page: tables and a select              |
 | `/terms-of-homelab-alpha/`                     | Long text, many headings                    |
 
 ### Manual, by Claude, every phase
@@ -356,11 +360,35 @@ menus is in `i18n/`, and the panels use logical CSS properties, so they also
 work in right-to-left languages. The images on About Us have descriptive alt
 texts.
 
+Tools (v1.6.0, at the maintainer's request): three calculators run in the
+browser, each on a page of its own in the style of `/links/`
+(`layouts/tool.html`), with the tool in a grouped panel (`_calculators.scss`),
+its documentation in `docs/linux/tools/`, and an overview at `/tools/`
+(`layouts/tools.html`). The crontab calculator explains an expression and lists
+the next runs; the chmod calculator keeps the checkboxes, the numeric mode, and
+the symbolic mode in sync; the IP calculator handles IPv4 and IPv6 and splits
+networks. Every tool has a clear button, starts from its default after a reload,
+and shares a result in the URL fragment. A security review hardened the input (a
+checked fragment, a limited length, text output only, shell quoting of file
+names). The scripts load without `defer` right after the tool, so the page does
+not shift (Lighthouse CLS was up to 0.39 with `hidden` and a deferred script).
+The e-reader version has the chmod calculator without a script, with CSS
+counters; a link to a page without an e-reader version goes to the full page.
+
+Header and sidebar (v1.6.0): the site header had Docs and Links; with Tools the
+three no longer fit in 320 px. They are now in a pages menu (☰,
+`partials/pages-menu.html`), the last item of the header on every screen, with
+the same button design as the language and reading menus. The docs sidebar has
+Tools, Links, and GitHub below the topics; GitHub links use the GitHub mark
+(`assets/icons/brands/github.svg`).
+
 ## Open questions for the end
 
 - Which items go in the toolbar? First answered: keep GitHub, GitHub Community,
   and Links. Later changed by the maintainer: GitHub and GitHub Community are
-  gone, and Links is a row at the bottom of the sidebar.
+  gone, and Links is a row at the bottom of the sidebar. In v1.6.0, Tools,
+  Links, and GitHub are the rows at the bottom of the sidebar, and the site
+  header has Docs, Tools, and Links in the pages menu.
 - Is the footer without "Developed by GJS" right? Answered: yes, keep it as it
   is.
 

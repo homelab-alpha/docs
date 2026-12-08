@@ -5,7 +5,7 @@ description:
   Linux-bestandsrechten betekenen, de speciale bits, veelgebruikte rechten en
   tips."
 url: "linux/hulpmiddelen/chmod-rekenhulp"
-lastmod: "2026-12-08T12:00:00+00:00"
+lastmod: "2026-12-08T14:41:49+00:00"
 aliases:
   - "/linux/tools/chmod-calculator/"
 icon: "shield_locked"
@@ -38,6 +38,10 @@ toc: true
 
 <!-- textlint-disable terminology -->
 <!-- The terminology rules are for English; this page is Dutch. -->
+
+{{% alert context="primary" %}}
+Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
+informatie hier en controleer die zo nodig. {{% /alert %}}
 
 ## Rekenhulp
 

@@ -4,7 +4,7 @@ description:
   "Hoe de crontab-rekenhulp werkt, met de crontab-syntaxis, speciale strings
   zoals @daily, voorbeelden en tips voor taken die met cron draaien."
 url: "linux/hulpmiddelen/crontab-rekenhulp"
-lastmod: "2026-12-08T12:00:00+00:00"
+lastmod: "2026-12-08T14:41:49+00:00"
 aliases:
   - "/linux/tools/crontab-calculator/"
 icon: "history"
@@ -37,6 +37,10 @@ toc: true
 
 <!-- textlint-disable terminology -->
 <!-- The terminology rules are for English; this page is Dutch. -->
+
+{{% alert context="primary" %}}
+Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
+informatie hier en controleer die zo nodig. {{% /alert %}}
 
 ## Rekenhulp
 

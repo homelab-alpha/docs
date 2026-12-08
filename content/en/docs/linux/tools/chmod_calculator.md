@@ -4,7 +4,7 @@ description:
   "How the chmod Calculator works: what the numbers and letters of Linux file
   permissions mean, the special bits, common modes, and tips."
 url: "linux/tools/chmod-calculator"
-lastmod: "2026-12-08T12:00:00+00:00"
+lastmod: "2026-12-08T14:41:49+00:00"
 aliases: ""
 icon: "shield_locked"
 
@@ -33,6 +33,10 @@ weight: 8202
 
 toc: true
 ---
+
+{{% alert context="primary" %}}
+Claude has contributed to this document. Therefore, it's advisable to treat the
+information here with caution and verify it if necessary. {{% /alert %}}
 
 ## Calculator
 
