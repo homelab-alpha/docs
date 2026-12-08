@@ -502,6 +502,10 @@
       }),
     );
 
+    // Start from the default of the page: a browser can restore what was in
+    // the input before a reload, such as an empty input after "clear". Only a
+    // link in the address bar wins over the default.
+    input.value = input.defaultValue;
     if (roots.length === 1) readHash();
     update();
     syncClear();

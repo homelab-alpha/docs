@@ -117,7 +117,10 @@
       numeric: root.querySelector('[data-command="numeric"]'),
       symbolic: root.querySelector('[data-command="symbolic"]'),
     };
-    let mode = parseNumeric(numeric.value) ?? 0o755;
+    // Start from the default of the page, not from what a browser restores
+    // after a reload; only a link in the address bar wins over it.
+    let mode = parseNumeric(numeric.defaultValue) ?? 0o755;
+    file.value = file.defaultValue;
 
     // Show the mode everywhere, except in the input the user is typing in.
     function render(source) {
@@ -190,7 +193,9 @@
       mode = 0;
       file.value = "";
       setError(null);
-      render(file);
+      render();
+      // No #000 in the address bar, so a reload shows the default again.
+      if (roots.length === 1) history.replaceState(null, "", location.pathname);
     });
     root.querySelectorAll(".tool-calc-chip[data-value]").forEach((chip) =>
       chip.addEventListener("click", () => {
