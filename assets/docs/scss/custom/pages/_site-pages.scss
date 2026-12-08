@@ -78,8 +78,9 @@
 }
 
 // Narrow screens: Docs, Tools, and Links do not fit next to the menus, so the
-// pages menu (layouts/_partials/pages-menu.html) takes their place, and the
-// header still fits in 320 px (WCAG 1.4.10).
+// pages menu (layouts/_partials/pages-menu.html), a button with three lines
+// at the end of the header, takes their place, and the header still fits in
+// 320 px (WCAG 1.4.10).
 .pages-menu {
   display: none;
 }
@@ -91,22 +92,6 @@
 
   .pages-menu {
     display: block;
-  }
-}
-
-.pages-menu-label {
-  margin-inline-start: 4px;
-  font-size: 0.8125rem;
-  font-weight: 600;
-
-  // Very narrow screens: the icon only (the title and panel name it).
-  @media (max-width: 359.98px) {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
   }
 }
 

@@ -19,12 +19,13 @@
                 <a class="site-header-link{{ if $tools }} is-current{{ end }}" href="{{ relLangURL "tools/" }}"{{ if eq .RelPermalink (relLangURL "tools/") }} aria-current="page"{{ end }}>{{ i18n "tools" | default "Tools" }}</a>
                 <a class="site-header-link{{ if eq .RelPermalink (relLangURL "links/") }} is-current{{ end }}" href="{{ relLangURL "links/" }}"{{ if eq .RelPermalink (relLangURL "links/") }} aria-current="page"{{ end }}>{{ i18n "links" | default "Links" }}</a>
             </span>
-            {{ partial "pages-menu.html" . }}
             {{ partial "language-menu.html" . }}
             {{ partial "reading-menu.html" . }}
             {{ if eq site.Params.docs.darkMode true -}}
             {{ partial "mode-switch.html" . }}
             {{- end }}
+            {{- /* Last: the pages menu, shown on narrow screens only. */}}
+            {{ partial "pages-menu.html" . }}
         </nav>
     </div>
 </header>
