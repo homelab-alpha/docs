@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-09
+
 ### Changed
 
 - refactor(ts): migrate site scripts to TypeScript [65485dc](https://github.com/homelab-alpha/docs/commit/65485dcb36ec2187e57a6eb00c30ec1cfb27fbd4) by [@homelab-alpha](https://github.com/homelab-alpha)
