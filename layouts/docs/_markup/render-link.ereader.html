@@ -23,12 +23,11 @@
     {{- else -}}
       {{- with $target := or ($page.GetPage $path) ($page.GetPage (strings.TrimRight "/" $path)) -}}
         {{- /* A page without an e-reader version (such as a tool page that
-           needs JavaScript) gets a link to its full version: "?full=1" keeps
-           Kindle and Kobo browsers there (head/ereader.html). */ -}}
+           needs JavaScript) gets a link to its full version. */ -}}
         {{- with .OutputFormats.Get "ereader" -}}
           {{- $href = .RelPermalink -}}
         {{- else -}}
-          {{- $href = printf "%s?full=1" $target.RelPermalink -}}
+          {{- $href = $target.RelPermalink -}}
         {{- end -}}
         {{- with $u.Fragment }}{{ $href = printf "%s#%s" $href . }}{{ end -}}
       {{- else -}}

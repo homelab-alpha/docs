@@ -256,6 +256,9 @@
 [terminal_example]
     other = "Example terminal session"
 
+[ereader]
+    other = "E-reader"
+
 [ereader_version]
     other = "E-reader version"
 

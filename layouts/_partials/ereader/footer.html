@@ -9,9 +9,8 @@
   {{- if and .IsPage .Lastmod }}
   <p>{{ i18n "last_updated" | default "Last updated:" }} {{ .Lastmod | time.Format ":date_long" }}.</p>
   {{- end }}
-  {{- /* "?full=1" keeps Kindle and Kobo browsers on the full site (head/ereader.html). */}}
   {{- with .OutputFormats.Get "html" }}
-  <p><a href="{{ .RelPermalink }}?full=1">{{ i18n "full_version" | default "Full version of this page" }}</a></p>
+  <p><a href="{{ .RelPermalink }}">{{ i18n "full_version" | default "Full version of this page" }}</a></p>
   {{- end }}
   {{- $yearToken := cond (isset site.Params (lower "copyrightYearToken")) site.Params.copyrightYearToken ":YEAR:" }}
   <p>{{ replace site.Params.footer.copyright $yearToken (string (now.Format "2006")) | markdownify }}</p>

@@ -21,7 +21,7 @@
 */ -}}
 {{- if not hugo.IsServer -}}
   {{- $scripts := slice "'self'" -}}
-  {{- range slice "darkmode-init" "sidebar-state" "ereader-redirect" -}}
+  {{- range slice "darkmode-init" "sidebar-state" -}}
     {{- $scripts = $scripts | append (printf "'%s'" (partial "docs/inline-script.html" .).Data.Integrity) -}}
   {{- end -}}
   {{- $connect := slice "'self'" -}}

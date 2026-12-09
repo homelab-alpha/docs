@@ -1,10 +1,8 @@
 {{- /*
-  Link to the e-reader version of this page, and a redirect for Kindle and Kobo
-  browsers (assets/docs/js/ereader-redirect.js, which reads this link).
-  Opt out: open any page with "?full=1".
+  Link to the e-reader version of this page, for browsers and other programs
+  that look for an alternate version. People reach the e-reader version through
+  the link on every docs page, the pages menu, and the docs sidebar.
 */ -}}
 {{- with .OutputFormats.Get "ereader" }}
 <link rel="alternate" type="text/html" title="{{ i18n "ereader_version" | default "E-reader version" }}" href="{{ .Permalink }}">
-{{- /* The script is in assets/docs/js/ereader-redirect.js; its hash is in the CSP. */}}
-<script>{{ (partial "docs/inline-script.html" "ereader-redirect").Content | safeJS }}</script>
 {{- end }}

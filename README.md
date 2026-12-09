@@ -89,8 +89,8 @@ basics, and how to contribute.
 - **English and Dutch** — Every page is in English (`/`) and Dutch (`/nl/`).
 - **E-reader version** — Every page is also built as a light HTML page under
   `/ereader/` for the browsers of Kindle and Kobo e-readers. It has no scripts,
-  web fonts, or CSS variables. Kindle and Kobo browsers are sent there
-  automatically; add `?full=1` to a URL to open the full site instead.
+  web fonts, or CSS variables. It starts at `/ereader/` (`/nl/ereader/` in
+  Dutch), linked from the pages menu, the docs sidebar, and every docs page.
 - **Automatic build and deploy** — The `hugo.yml` workflow builds the site on
   every change and publishes it to GitHub Pages from `main`. It also rebuilds
   the site on January 1, so the copyright year in the footer stays current.
