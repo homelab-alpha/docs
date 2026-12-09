@@ -9,7 +9,7 @@
     sidebar_state   the collapsed sidebar before the first paint (body)
   Returns: resource
 */ -}}
-{{- $res := partial "docs/ts.html" (dict "name" (printf "inline/%s" .)) -}}
+{{- $res := partial "docs/ts.html" (dict "name" (printf "inline/%s" .) "minify" false) -}}
 {{- /*
   js.Build only removes the types (no minify); Hugo's own minifier, the same
   one that minifies the HTML, does the rest. It leaves its own output as it is,
