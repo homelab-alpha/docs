@@ -2,7 +2,7 @@
   chmod_calculator shortcode: an interactive chmod calculator. The permission
   grid, the numeric mode, and the symbolic mode stay in sync, and the page shows
   the chmod commands and what the mode means. The script is
-  assets/docs/js/chmod_calculator.js; the styles are in
+  assets/docs/ts/tools/chmod-calculator/; the styles are in
   assets/docs/scss/custom/components/_calculators.scss. The e-reader version is
   chmod_calculator.ereader.html.
 
@@ -108,5 +108,5 @@
 {{- /* esbuild turns newer syntax (such as ??) into ES2017 for older browsers. */}}
 {{- /* Without defer, right after the calculator: it fills the calculator before
   the browser lays out the content below it, so nothing shifts (CLS). */}}
-{{ partial "docs/script.html" (dict "res" (resources.Get "docs/js/chmod_calculator.js" | js.Build (dict "target" "es2017")) "sync" true) }}
+{{ partial "docs/script.html" (dict "res" (partial "docs/ts.html" (dict "name" "tools/chmod-calculator/chmod_calculator")) "sync" true) }}
 {{- end }}

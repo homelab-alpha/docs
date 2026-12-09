@@ -2,7 +2,7 @@
   ip_calculator shortcode: an interactive IPv4 and IPv6 calculator. It shows
   the network, the range, the number of addresses, the type of the address,
   and the reverse DNS zone, and splits the network into subnets. The script is
-  assets/docs/js/ip_calculator.js; the styles are in
+  assets/docs/ts/tools/ip-calculator/; the styles are in
   assets/docs/scss/custom/components/_calculators.scss. The e-reader version is
   ip_calculator.ereader.html.
 
@@ -86,5 +86,5 @@
 {{- /* esbuild turns newer syntax into ES2017 for older browsers. */}}
 {{- /* Without defer, right after the calculator: it fills the calculator before
   the browser lays out the content below it, so nothing shifts (CLS). */}}
-{{ partial "docs/script.html" (dict "res" (resources.Get "docs/js/ip_calculator.js" | js.Build (dict "target" "es2017")) "sync" true) }}
+{{ partial "docs/script.html" (dict "res" (partial "docs/ts.html" (dict "name" "tools/ip-calculator/ip_calculator")) "sync" true) }}
 {{- end }}

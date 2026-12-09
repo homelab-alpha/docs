@@ -1,7 +1,7 @@
 {{- /*
   cron_calculator shortcode: an interactive crontab calculator. It explains a
   cron expression in words and lists its next runs. The script is
-  assets/docs/js/cron_calculator.js; the styles are in
+  assets/docs/ts/tools/cron-calculator/; the styles are in
   assets/docs/scss/custom/components/_calculators.scss. The e-reader version is
   cron_calculator.ereader.html.
 
@@ -61,5 +61,5 @@
 {{- /* esbuild turns newer syntax (such as ??) into ES2017 for older browsers. */}}
 {{- /* Without defer, right after the calculator: it fills the calculator before
   the browser lays out the content below it, so nothing shifts (CLS). */}}
-{{ partial "docs/script.html" (dict "res" (resources.Get "docs/js/cron_calculator.js" | js.Build (dict "target" "es2017")) "sync" true) }}
+{{ partial "docs/script.html" (dict "res" (partial "docs/ts.html" (dict "name" "tools/cron-calculator/cron_calculator")) "sync" true) }}
 {{- end }}
