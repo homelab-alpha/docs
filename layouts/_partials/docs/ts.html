@@ -2,8 +2,11 @@
   Build a script of this site from its TypeScript source in assets/docs/ts/.
   Hugo's js.Build (esbuild) removes the types and bundles the imports
   (assets/docs/ts/lib/); it does not check the types: npm run typecheck does.
-  The result is not minified here: layouts/_partials/docs/script.html and
-  layouts/_partials/docs/inline-script.html minify it.
+  Outside "hugo server", esbuild also minifies the script (shorter names,
+  less code than Hugo's minifier alone); layouts/_partials/docs/script.html
+  minifies the result again. An inline script sets minify to false: Hugo's
+  minifier alone makes it, so its CSP hash stays stable
+  (layouts/_partials/docs/inline-script.html).
 
   Context: dict
     name        the path in assets/docs/ts/ without ".ts", such as "site/app"
@@ -12,14 +15,20 @@
     target      optional: the JavaScript version (default es2017)
     targetPath  optional: the output path (default docs/js/<file name>.js);
                 needed when the params differ per language
+    minify      optional: false to leave the minifying to Hugo (default: true
+                outside "hugo server")
   Returns: resource
 */ -}}
 {{- $res := resources.Get (printf "docs/ts/%s.ts" .name) -}}
 {{- if not $res }}{{ errorf "ts.html: no file assets/docs/ts/%s.ts" .name }}{{ end -}}
+{{- /* "default" would turn an explicit false into true, so read minify with isset. */ -}}
+{{- $minify := not hugo.IsServer -}}
+{{- if isset . "minify" }}{{ $minify = .minify }}{{ end -}}
 {{- $opts := dict
   "targetPath" (.targetPath | default (printf "docs/js/%s.js" (path.Base .name)))
   "target" (.target | default "es2017")
   "params" (.params | default dict)
+  "minify" $minify
 -}}
 {{- $res = $res | js.Build $opts -}}
 {{- return $res -}}
