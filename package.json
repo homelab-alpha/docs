@@ -2,6 +2,7 @@
   "name": "docs",
   "version": "1.8.0",
   "private": true,
+  "type": "module",
   "description": "Source repository for the Homelab-Alpha documentation site, built with Hugo.",
   "license": "CC-BY-NC-SA-4.0",
   "repository": {
@@ -11,16 +12,19 @@
   "scripts": {
     "lint": "bash .github/scripts/lint.sh",
     "lint:fix": "bash .github/scripts/lint.sh --fix",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json",
+    "test:unit": "node --test \"tests/unit/**/*.test.ts\"",
     "test": "npm run test:csp && npm run test:links && npm run test:a11y && npm run test:lighthouse",
-    "test:links": "node tests/links.mjs",
-    "test:a11y": "node tests/a11y.mjs",
-    "test:screenshots": "node tests/screenshots.mjs",
-    "test:lighthouse": "node tests/lighthouse.mjs",
+    "test:links": "node tests/links.ts",
+    "test:a11y": "node tests/a11y.ts",
+    "test:screenshots": "node tests/screenshots.ts",
+    "test:lighthouse": "node tests/lighthouse.ts",
     "test:csp": "python3 .github/scripts/check_csp.py",
-    "vendor:update": "node .github/scripts/update_vendored_assets.mjs",
+    "vendor:update": "node .github/scripts/update_vendored_assets.ts",
     "vendor:check": "python3 .github/scripts/check_vendored_assets.py"
   },
   "devDependencies": {
+    "@types/node": "24.19.4",
     "axe-core": "4.14.1",
     "lighthouse": "13.7.0",
     "playwright-core": "1.65.2",
@@ -28,7 +32,8 @@
     "textlint": "16.1.4",
     "textlint-filter-rule-allowlist": "4.0.0",
     "textlint-filter-rule-comments": "1.3.0",
-    "textlint-rule-terminology": "5.2.16"
+    "textlint-rule-terminology": "5.2.16",
+    "typescript": "7.0.2"
   },
   "overrides": {
     "glob": "15.0.3",

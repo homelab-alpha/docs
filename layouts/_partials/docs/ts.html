@@ -1,0 +1,25 @@
+{{- /*
+  Build a script of this site from its TypeScript source in assets/docs/ts/.
+  Hugo's js.Build (esbuild) removes the types and bundles the imports
+  (assets/docs/ts/lib/); it does not check the types: npm run typecheck does.
+  The result is not minified here: layouts/_partials/docs/script.html and
+  layouts/_partials/docs/inline-script.html minify it.
+
+  Context: dict
+    name        the path in assets/docs/ts/ without ".ts", such as "site/app"
+    params      optional: values the script imports from "@params"
+                (assets/docs/ts/types/params.d.ts)
+    target      optional: the JavaScript version (default es2017)
+    targetPath  optional: the output path (default docs/js/<file name>.js);
+                needed when the params differ per language
+  Returns: resource
+*/ -}}
+{{- $res := resources.Get (printf "docs/ts/%s.ts" .name) -}}
+{{- if not $res }}{{ errorf "ts.html: no file assets/docs/ts/%s.ts" .name }}{{ end -}}
+{{- $opts := dict
+  "targetPath" (.targetPath | default (printf "docs/js/%s.js" (path.Base .name)))
+  "target" (.target | default "es2017")
+  "params" (.params | default dict)
+-}}
+{{- $res = $res | js.Build $opts -}}
+{{- return $res -}}

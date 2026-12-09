@@ -1,0 +1,23 @@
+{
+  "$comment": "Type check of the browser code in assets/docs/ts/ (npm run typecheck). Hugo's js.Build (esbuild) removes the types when it builds the site; tsc only checks them. The unit tests (tests/unit/) and the Node.js scripts use tsconfig.node.json.",
+  "compilerOptions": {
+    "target": "es2022",
+    "lib": ["dom", "dom.iterable", "es2022"],
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "types": [],
+    "noEmit": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "exactOptionalPropertyTypes": false,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "allowImportingTsExtensions": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true
+  },
+  "include": ["assets/docs/ts/**/*.ts"]
+}
