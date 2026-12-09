@@ -51,8 +51,8 @@
         </main>
         {{ partial "site-footer.html" (dict) }}
         {{ if eq .Site.Params.docs.darkMode true -}}
-            {{ partial "docs/script.html" (dict "res" (resources.Get (printf "/%s/%s" ($.Scratch.Get "pathName") "js/darkmode-switch.js") | js.Build)) }}
+            {{ partial "docs/script.html" (dict "res" (partial "docs/ts.html" (dict "name" "site/darkmode_switch"))) }}
         {{ end -}}
-        {{ partial "docs/script.html" (dict "res" (resources.Get (printf "/%s/%s" ($.Scratch.Get "pathName") "js/toolbar-menus.js") | js.Build)) }}
+        {{ partial "docs/script.html" (dict "res" (partial "docs/ts.html" (dict "name" "site/toolbar_menus"))) }}
     </body>
 </html>

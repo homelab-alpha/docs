@@ -7,7 +7,7 @@
         <div class="content">
             <div class="page-wrapper toggled">
                 <!-- Keep the sidebar collapsed on desktop when the visitor collapsed it (inline; its hash is in the CSP) -->
-                <script>{{ (partial (printf "%s/%s" ($.Scratch.Get "pathName") "inline-script.html") "sidebar-state").Content | safeJS }}</script>
+                <script>{{ (partial (printf "%s/%s" ($.Scratch.Get "pathName") "inline-script.html") "sidebar_state").Content | safeJS }}</script>
                 {{- partial (printf "%s/%s" ($.Scratch.Get "pathName") "sidebar.html") . -}}
                     <!-- Start Page Content -->
                     <main class="page-content bg-transparent">
@@ -70,9 +70,9 @@
 
         <!-- Dark Mode Switch JS -->
         {{ if eq .Site.Params.docs.darkMode true -}}
-            {{ partial "docs/script.html" (dict "res" (resources.Get (printf "/%s/%s" ($.Scratch.Get "pathName") "js/darkmode-switch.js") | js.Build)) }}
+            {{ partial "docs/script.html" (dict "res" (partial "docs/ts.html" (dict "name" "site/darkmode_switch"))) }}
         {{ end -}}
-        {{ partial "docs/script.html" (dict "res" (resources.Get (printf "/%s/%s" ($.Scratch.Get "pathName") "js/toolbar-menus.js") | js.Build)) }}
+        {{ partial "docs/script.html" (dict "res" (partial "docs/ts.html" (dict "name" "site/toolbar_menus"))) }}
 
         <!-- FlexSearch Config -->
         {{ if or (not (isset .Site.Params.flexsearch "enabled")) (eq .Site.Params.flexsearch.enabled true) -}}

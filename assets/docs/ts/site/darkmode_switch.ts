@@ -5,54 +5,38 @@
 //   "tritanopia", and for dark "dimmed"); absent means the default.
 // - "contrast-light", "contrast-dark": "more" or "normal"; absent means follow
 //   the system setting (prefers-contrast: more).
-// darkmode-init.js applies them before the first paint; this script applies a
-// change and keeps the menu in step.
-(() => {
-  const panel = document.getElementById("theme-menu-panel");
-  if (!panel) {
-    return;
-  }
-  const menu = panel.closest(".theme-menu");
-  const button = menu.querySelector(".theme-menu-button");
-  const root = document.documentElement;
+// inline/darkmode_init.ts applies them before the first paint; this script
+// applies a change and keeps the menu in step.
+import { required } from "../lib/dom.ts";
+import { settings } from "../lib/storage.ts";
 
-  // The choices of this page, also when storage is not available.
-  const memory = {};
-  const read = (key) => {
-    try {
-      return localStorage.getItem(key);
-    } catch (e) {
-      return key in memory ? memory[key] : null;
-    }
-  };
-  const write = (key, value) => {
-    memory[key] = value;
-    try {
-      if (value === null) {
-        localStorage.removeItem(key);
-      } else {
-        localStorage.setItem(key, value);
-      }
-    } catch (e) {
-      // Storage is not available: the choice only lasts for this page.
-    }
-  };
+type Shown = "light" | "dark";
+
+const panel = document.getElementById("theme-menu-panel");
+const menu = panel?.closest<HTMLElement>(".theme-menu");
+if (panel && menu) {
+  const button = required(menu, ".theme-menu-button");
+  const root = document.documentElement;
+  const { read, write } = settings();
 
   const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
   const contrastQuery = window.matchMedia("(prefers-contrast: more)");
-  const variants = { light: ["colorblind", "tritanopia"], dark: ["dimmed", "colorblind", "tritanopia"] };
+  const variants: Record<Shown, string[]> = {
+    light: ["colorblind", "tritanopia"],
+    dark: ["dimmed", "colorblind", "tritanopia"],
+  };
 
+  const variant = (shown: Shown) => {
+    const value = read(`theme-${shown}`);
+    return value !== null && variants[shown].includes(value) ? value : "default";
+  };
+  const contrast = (shown: Shown) => {
+    const value = read(`contrast-${shown}`);
+    return value === null ? contrastQuery.matches : value === "more";
+  };
   const state = () => {
     const override = read("theme-override");
     const mode = override === "light" || override === "dark" ? override : "system";
-    const variant = (shown) => {
-      const value = read("theme-" + shown);
-      return variants[shown].includes(value) ? value : "default";
-    };
-    const contrast = (shown) => {
-      const value = read("contrast-" + shown);
-      return value === null ? contrastQuery.matches : value === "more";
-    };
     return {
       mode,
       light: variant("light"),
@@ -62,13 +46,19 @@
     };
   };
 
+  const check = (selector: string, checked: (input: HTMLInputElement) => boolean) => {
+    panel.querySelectorAll<HTMLInputElement>(selector).forEach((input) => {
+      input.checked = checked(input);
+    });
+  };
+
   const apply = () => {
     const s = state();
     const dark = s.mode === "system" ? darkQuery.matches : s.mode === "dark";
-    const shown = dark ? "dark" : "light";
-    let theme = shown;
+    const shown: Shown = dark ? "dark" : "light";
+    let theme: string = shown;
     if (s[shown] !== "default") {
-      theme += "_" + s[shown];
+      theme += `_${s[shown]}`;
     }
     if (dark ? s.contrastDark : s.contrastLight) {
       theme += "_high_contrast";
@@ -82,21 +72,15 @@
     }
 
     // Keep the controls in step, also after a change in another tab.
-    panel.querySelectorAll('input[name="theme-mode"]').forEach((input) => {
-      input.checked = input.value === s.mode;
-    });
-    panel.querySelectorAll('input[name="theme-light"]').forEach((input) => {
-      input.checked = input.value === s.light;
-    });
-    panel.querySelectorAll('input[name="theme-dark"]').forEach((input) => {
-      input.checked = input.value === s.dark;
-    });
-    panel.querySelector('input[name="contrast-light"]').checked = s.contrastLight;
-    panel.querySelector('input[name="contrast-dark"]').checked = s.contrastDark;
+    check('input[name="theme-mode"]', (input) => input.value === s.mode);
+    check('input[name="theme-light"]', (input) => input.value === s.light);
+    check('input[name="theme-dark"]', (input) => input.value === s.dark);
+    check('input[name="contrast-light"]', () => s.contrastLight);
+    check('input[name="contrast-dark"]', () => s.contrastDark);
   };
 
   panel.addEventListener("change", (event) => {
-    const input = event.target;
+    const input = event.target as HTMLInputElement;
     if (input.name === "theme-mode") {
       write("theme-override", input.value === "system" ? null : input.value);
     } else if (input.name === "theme-light" || input.name === "theme-dark") {
@@ -111,44 +95,31 @@
   const open = () => {
     panel.hidden = false;
     button.setAttribute("aria-expanded", "true");
-    const checked = panel.querySelector('input[name="theme-mode"]:checked');
-    if (checked) {
-      checked.focus();
-    }
+    panel.querySelector<HTMLInputElement>('input[name="theme-mode"]:checked')?.focus();
   };
-  const close = (focusButton) => {
-    if (panel.hidden) {
-      return;
-    }
+  const close = (focusButton: boolean) => {
+    if (panel.hidden) return;
     panel.hidden = true;
     button.setAttribute("aria-expanded", "false");
-    if (focusButton) {
-      button.focus();
-    }
+    if (focusButton) button.focus();
   };
 
   button.addEventListener("click", () => (panel.hidden ? open() : close(false)));
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      close(menu.contains(document.activeElement));
-    }
+    if (event.key === "Escape") close(menu.contains(document.activeElement));
   });
   document.addEventListener("click", (event) => {
-    if (!menu.contains(event.target)) {
-      close(false);
-    }
+    if (!menu.contains(event.target as Node | null)) close(false);
   });
   menu.addEventListener("focusout", (event) => {
     // Ignore focus that goes to an element around the menu (a click on a
     // row can focus a container with tabindex="-1").
-    const to = event.relatedTarget;
-    if (to && !menu.contains(to) && !to.contains(menu)) {
-      close(false);
-    }
+    const to = event.relatedTarget as Node | null;
+    if (to && !menu.contains(to) && !to.contains(menu)) close(false);
   });
 
   darkQuery.addEventListener("change", apply);
   contrastQuery.addEventListener("change", apply);
   window.addEventListener("storage", apply);
   apply();
-})();
+}

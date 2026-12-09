@@ -1,2 +1,2 @@
-{{- /* KaTeX settings (assets/docs/js/katex-config.js), after katex.js and auto-render.js. */ -}}
-{{ partial "docs/script.html" (dict "res" (resources.Get (printf "/%s/%s" ($.Scratch.Get "pathName") "js/katex-config.js"))) }}
+{{- /* KaTeX settings (assets/docs/ts/site/katex_config.ts), after katex.js and auto-render.js. */ -}}
+{{ partial "docs/script.html" (dict "res" (partial "docs/ts.html" (dict "name" "site/katex_config"))) }}
