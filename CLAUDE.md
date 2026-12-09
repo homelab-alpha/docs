@@ -24,6 +24,8 @@ npm run lint                    # Prettier, textlint, conflict markers (all file
                                 # (with a base ref also the lastmod of changed pages)
 npm run lint -- origin/main     # the same, for the files changed since main
 npm run lint:fix                # repair formatting and terminology, then lint again
+npm run typecheck               # TypeScript type check (also part of npm run lint)
+npm run test:unit               # unit tests of the tools (tests/unit/)
 npm test                        # links, accessibility, Lighthouse on a built site
 npm run test:screenshots -- x   # screenshots to tests/output/screenshots/x/
 npm run test:csp                # inline scripts match the Content Security Policy
@@ -39,9 +41,10 @@ third-party file check, and the accessibility check (`test:a11y`) also run in CI
 The dev tooling needs the Node.js version in `engines` in `package.json`.
 
 Linting has two parts. Pull requests run `npm run lint` (workflow
-`lint_pull_request.yml`, script `.github/scripts/lint.sh`): Prettier, textlint
-terminology, the lastmod of changed pages, and merge conflict markers, with the
-same configuration as Super Linter. Pushes to `main` run the full Super Linter
+`lint_pull_request.yml`, script `.github/scripts/lint.sh`): Prettier, the
+TypeScript type check, textlint terminology, the lastmod of changed pages, and
+merge conflict markers, with the same configuration as Super Linter; then the
+unit tests. Pushes to `main` run the full Super Linter
 (`.github/super_linter.env`, workflow `lint_repository.yml`), which adds
 actionlint, Gitleaks, Checkov, and the other linters. For one file,
 `npx prettier --write <file>` uses the same `.prettierrc`.
@@ -122,14 +125,26 @@ actionlint, Gitleaks, Checkov, and the other linters. For one file,
   page with the partial `svg-icon.html`, which also finds brand marks in
   `assets/icons/brands/` (such as `github`). A missing icon stops the build. See
   `assets/icons/README.md` to add one.
+- TypeScript: every script of this site is TypeScript in `assets/docs/ts/`
+  (`lib/` shared helpers, `site/` the site behavior, `inline/` the inline
+  scripts, `tools/` the calculators, `types/` the types of the vendored
+  libraries and of `@params`). Hugo's `js.Build` removes the types
+  (`layouts/_partials/docs/ts.html`); `npm run typecheck` checks them
+  (`tsconfig.json`, and `tsconfig.node.json` for the tests and the repository
+  scripts). `assets/docs/js/` holds only vendored files. Rules: `strict`; only
+  syntax that can be removed (`erasableSyntaxOnly`: no `enum`, `namespace`, or
+  parameter properties); no framework; values from a template go through the
+  `params` of `js.Build`, never JavaScript in a Go template. Tests, scripts, and
+  tools are TypeScript too; Node.js runs them directly.
 - Tools (calculators) are shortcodes (`layouts/_shortcodes/*_calculator.html`)
-  with a script in `assets/docs/js/` and styles in `_calculators.scss`, on a
-  page of their own (`content/<language>/*_calculator.md`, layout `tool`) with
-  docs in `content/<language>/docs/linux/tools/`. The `tools` section of
-  `links.yml` lists them on `/tools/`, `/links/`, and the landing page. Their
-  scripts load with `sync` (no defer) right after the calculator, so nothing
-  shifts; every value goes into the page as text, never as HTML. See "Tools" in
-  `README.md`.
+  with a script in `assets/docs/ts/tools/<name>-calculator/` (the logic without
+  the DOM in its own file, with unit tests in `tests/unit/`) and styles in
+  `_calculators.scss`, on a page of their own
+  (`content/<language>/*_calculator.md`, layout `tool`) with docs in
+  `content/<language>/docs/linux/tools/`. The `tools` section of `links.yml`
+  lists them on `/tools/`, `/links/`, and the landing page. Their scripts load
+  with `sync` (no defer) right after the calculator, so nothing shifts; every
+  value goes into the page as text, never as HTML. See "Tools" in `README.md`.
 - The site header (pages outside the docs) has the language, reading, and theme
   menus and, last, the pages menu (☰) with Docs, Tools, Links, and E-reader
   (`layouts/_partials/pages-menu.html`). The docs sidebar links to Tools, Links,
@@ -171,7 +186,7 @@ These come from the repository blueprint and are mandatory.
   API, Bash, and Python, except the approved actions, npm, and Dart Sass. Every
   action is pinned to a full commit SHA.
 - Formatting: Prettier. Markdown wraps at 80 columns, YAML at 120, code in
-  `*.js`, `*.cjs`, and `*.mjs` at 120.
+  `*.ts`, `*.js`, `*.cjs`, and `*.mjs` at 120.
 - Names: root community files keep their GitHub names (`README.md`). Other files
   are lowercase with underscores, folders lowercase with hyphens.
 

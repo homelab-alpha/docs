@@ -1,7 +1,7 @@
 # Tests
 
 - **Policy ID:** ENG-TEST-001
-- **Version:** 1.0.0
+- **Version:** 1.1.0
 - **Status:** Active
 - **Effective Date:** 2026-10-29
 - **Owner:** Homelab-Alpha
@@ -138,28 +138,18 @@ def test_save_writes_record_to_output_directory(tmp_path):
 
 ## Running Tests
 
-> [!NOTE]
->
-> Specific test commands will be documented here as the testing framework is
-> established. The section below outlines the expected conventions.
-
-Tests should be runnable with a single command from the root of the repository.
-The exact command depends on the language and framework chosen for the project.
-
-**Expected pattern:**
+The tests are TypeScript, run by the test runner of Node.js. See
+[`tests/README.md`](../../tests/README.md) for the site tests.
 
 ```bash
-# Run all tests
-<test-runner> tests/
-
-# Run only unit tests
-<test-runner> tests/unit/
-
-# Run only integration tests
-<test-runner> tests/integration/
+# Run the unit tests
+npm run test:unit
 
 # Run a specific test file
-<test-runner> tests/unit/parser.test.<ext>
+node --test tests/unit/cron.test.ts
+
+# Type check the code and the tests
+npm run typecheck
 ```
 
 All tests must pass locally before submitting a pull request. Do not rely on CI
@@ -234,4 +224,5 @@ For more details on the linting setup, see
 
 | Version | Date       | Author        | Changes          |
 | :------ | :--------- | :------------ | :--------------- |
+| 1.1.0   | 2026-12-09 | Homelab-Alpha | Test commands.   |
 | 1.0.0   | 2026-10-29 | Homelab-Alpha | Initial release. |

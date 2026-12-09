@@ -60,8 +60,8 @@ Before contributing, make sure you have the following set up:
 
 - **Git**: For version control.
 - **Node.js** (the version in `engines` in `package.json`) and **Bash 4 or
-  higher**: To run `npm run lint`. On macOS, install a newer Bash with
-  `brew install bash`.
+  higher**: To run `npm run lint` (which includes the TypeScript type check) and
+  `npm run test:unit`. On macOS, install a newer Bash with `brew install bash`.
 - A **GitHub account**: Required to submit issues and pull requests.
 - Familiarity with the project's purpose — read the [README](./README.md) to
   understand what docs is and how it works.
