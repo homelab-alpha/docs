@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- perf(js): minify site scripts with esbuild [2013aa8](https://github.com/homelab-alpha/docs/commit/2013aa89b5af8f3f5f242f5c38a5f2c55a5752b7) by [@homelab-alpha](https://github.com/homelab-alpha)
+
 ## [1.10.0] - 2026-12-09
 
 ### Changed
