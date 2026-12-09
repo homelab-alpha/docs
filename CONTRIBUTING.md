@@ -62,6 +62,9 @@ Before contributing, make sure you have the following set up:
 - **Node.js** (the version in `engines` in `package.json`) and **Bash 4 or
   higher**: To run `npm run lint` (which includes the TypeScript type check) and
   `npm run test:unit`. On macOS, install a newer Bash with `brew install bash`.
+  On Linux, the official Node.js binaries since version 25 need libatomic; some
+  distributions install it separately (for example `sudo dnf install libatomic`
+  or `sudo apt install libatomic1`).
 - A **GitHub account**: Required to submit issues and pull requests.
 - Familiarity with the project's purpose — read the [README](./README.md) to
   understand what docs is and how it works.
