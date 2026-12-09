@@ -114,7 +114,8 @@ actionlint, Gitleaks, Checkov, and the other linters. For one file,
   `javascript:` URLs). Raw HTML in Markdown is allowed: review it as code.
 - Every page also has an e-reader version under `/ereader/` (templates with
   `.ereader` in the name). Keep it plain: no scripts, web fonts, or CSS
-  variables.
+  variables. There is no automatic redirect: people reach it through the pages
+  menu, the docs sidebar, and the link on every docs page.
 - The code style guide is in `.github/docs/`, not in the site content under
   `content/<language>/docs/`.
 - Icons are inline SVG, not a font: `assets/icons/material/<name>.svg`, put in a
@@ -130,9 +131,9 @@ actionlint, Gitleaks, Checkov, and the other linters. For one file,
   shifts; every value goes into the page as text, never as HTML. See "Tools" in
   `README.md`.
 - The site header (pages outside the docs) has the language, reading, and theme
-  menus and, last, the pages menu (☰) with Docs, Tools, and Links
+  menus and, last, the pages menu (☰) with Docs, Tools, Links, and E-reader
   (`layouts/_partials/pages-menu.html`). The docs sidebar links to Tools, Links,
-  and GitHub below the topics.
+  E-reader, and GitHub below the topics.
 
 ## Repository conventions
 

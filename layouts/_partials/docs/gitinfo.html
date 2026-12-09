@@ -35,7 +35,7 @@
     <div id="ereader-version" class="mt-1">
         <a href="{{ .RelPermalink }}">
             {{ partial "svg-icon.html" (dict "name" "chrome_reader_mode" "tag" "span" "class" "size-20 align-text-bottom me-1") }}
-            E-reader version
+            {{ i18n "ereader_version" | default "E-reader version" }}
         </a>
     </div>
     {{ end }}

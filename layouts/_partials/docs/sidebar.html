@@ -41,6 +41,13 @@
                     <span class="sidebar-label">{{ i18n "links" | default "Links" }}<span class="visually-hidden"> ({{ i18n "opens_new_tab" }})</span></span>
                 </a>
             </li>
+            {{- /* The e-reader home page: the fixed entry point for Kindle, Kobo, and other e-readers. */}}
+            <li class="depth-0">
+                <a class="sidebar-row sidebar-root-link" href="{{ relLangURL "ereader/" }}" rel="noopener" target="_blank">
+                    {{- if $icons }}{{ partial "svg-icon.html" (dict "name" "chrome_reader_mode" "tag" "span" "class" "sidebar-icon") }}{{ end -}}
+                    <span class="sidebar-label">{{ i18n "ereader" | default "E-reader" }}<span class="visually-hidden"> ({{ i18n "opens_new_tab" }})</span></span>
+                </a>
+            </li>
             {{- /* The GitHub account: repoURL in params.toml without the repository name. */}}
             {{- with .Site.Params.docs.repoURL }}
             <li class="depth-0">

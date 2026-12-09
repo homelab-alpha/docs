@@ -259,6 +259,9 @@
 [terminal_example]
     other = "Voorbeeld van een terminalsessie"
 
+[ereader]
+    other = "E-reader"
+
 [ereader_version]
     other = "E-readerversie"
 

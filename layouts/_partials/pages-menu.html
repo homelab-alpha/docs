@@ -1,6 +1,6 @@
 {{- /*
-  Pages menu: the Docs, Tools, and Links of the site in one button with three
-  lines, the last item of the site header (site-header.html), with a panel
+  Pages menu: the Docs, Tools, Links, and e-reader version of the site in one
+  button with three lines, the last item of the site header (site-header.html), with a panel
   like the language menu. Opened and closed by assets/docs/js/toolbar-menus.js.
 
   Context: the page being rendered.
@@ -10,6 +10,7 @@
   (dict "url" "docs/" "icon" "menu_book" "label" (i18n "docs" | default "Docs") "current" (hasPrefix $page.RelPermalink (relLangURL "docs/")))
   (dict "url" "tools/" "icon" "tools_wrench" "label" (i18n "tools" | default "Tools") "current" (or (eq $page.RelPermalink (relLangURL "tools/")) (eq $page.Layout "tool")))
   (dict "url" "links/" "icon" "link" "label" (i18n "links" | default "Links") "current" (eq $page.RelPermalink (relLangURL "links/")))
+  (dict "url" "ereader/" "icon" "chrome_reader_mode" "label" (i18n "ereader" | default "E-reader") "current" false)
 -}}
 <div class="pages-menu theme-menu">
     <button type="button" class="theme-menu-button" aria-expanded="false" aria-controls="pages-menu-panel" title="{{ i18n "menu" }}">
