@@ -27,18 +27,18 @@
                 {{ end }}
             {{ end }}
         </ul>
-        {{- /* Pages outside the docs, below a separator line. */}}
+        {{- /* Pages outside the docs, below a separator line. They open in a new tab. */}}
         <ul class="sidebar-menu sidebar-extra">
             <li class="depth-0">
-                <a class="sidebar-row sidebar-root-link" href="{{ relLangURL "tools/" }}">
+                <a class="sidebar-row sidebar-root-link" href="{{ relLangURL "tools/" }}" rel="noopener" target="_blank">
                     {{- if $icons }}{{ partial "svg-icon.html" (dict "name" "tools_wrench" "tag" "span" "class" "sidebar-icon") }}{{ end -}}
-                    <span class="sidebar-label">{{ i18n "tools" | default "Tools" }}</span>
+                    <span class="sidebar-label">{{ i18n "tools" | default "Tools" }}<span class="visually-hidden"> ({{ i18n "opens_new_tab" }})</span></span>
                 </a>
             </li>
             <li class="depth-0">
-                <a class="sidebar-row sidebar-root-link" href="{{ relLangURL "links/" }}">
+                <a class="sidebar-row sidebar-root-link" href="{{ relLangURL "links/" }}" rel="noopener" target="_blank">
                     {{- if $icons }}{{ partial "svg-icon.html" (dict "name" "link" "tag" "span" "class" "sidebar-icon") }}{{ end -}}
-                    <span class="sidebar-label">{{ i18n "links" | default "Links" }}</span>
+                    <span class="sidebar-label">{{ i18n "links" | default "Links" }}<span class="visually-hidden"> ({{ i18n "opens_new_tab" }})</span></span>
                 </a>
             </li>
             {{- /* The GitHub account: repoURL in params.toml without the repository name. */}}
