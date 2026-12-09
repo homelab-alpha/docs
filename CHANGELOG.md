@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-09
+
 ### Added
 
 - feat(sidebar): open tools and links in new tab [1c3a0af](https://github.com/homelab-alpha/docs/commit/1c3a0af5858fe25f6efeb9186409d2e293c83c4b) by [@homelab-alpha](https://github.com/homelab-alpha)
