@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- build(node): move dev tooling to Node.js 26 LTS [a7bca26](https://github.com/homelab-alpha/docs/commit/a7bca26e8b4c3b99686a107b24b6f6ff413e89e9) by [@homelab-alpha](https://github.com/homelab-alpha)
+
 ## [1.9.0] - 2026-12-09
 
 ### Changed
