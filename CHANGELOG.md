@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- feat(ereader): add entry points, drop redirect [a2dfae9](https://github.com/homelab-alpha/docs/commit/a2dfae94977e27d12961de58ef1ea04d4cd8a26d) by [@homelab-alpha](https://github.com/homelab-alpha)
+
 ## [1.7.0] - 2026-12-09
 
 ### Added
