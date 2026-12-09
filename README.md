@@ -145,13 +145,20 @@ git clone https://github.com/homelab-alpha/docs.git
 cd docs
 npm ci
 npm run lint
+npm run test:unit
 ```
+
+The scripts of the site, the tests, and the repository scripts are TypeScript
+(`assets/docs/ts/`, `tests/`, `.github/scripts/*.ts`). Hugo builds the scripts
+of the site with `js.Build`, which removes the types; `npm run typecheck` checks
+them, and `npm run test:unit` runs the unit tests of the tools (`tests/unit/`).
 
 Linting has two parts. Every pull request runs `npm run lint` (Prettier,
 textlint terminology, the lastmod of changed pages, and merge conflict markers
-on the changed files), which you can also run locally. `npm run lint:fix`
-repairs formatting and terminology for you. Every push to `main` runs the full
-Super Linter, which you can run locally with Docker:
+on the changed files, and the TypeScript type check of the whole project) and
+the unit tests, which you can also run locally. `npm run lint:fix` repairs
+formatting and terminology for you. Every push to `main` runs the full Super
+Linter, which you can run locally with Docker:
 
 ```bash
 docker run --rm -e RUN_LOCAL=true -e USE_FIND_ALGORITHM=true \
@@ -204,12 +211,15 @@ last commit that changed the page.
 
 ### Tools
 
-A tool is a shortcode with a plain JavaScript file and a page of its own:
+A tool is a shortcode with a TypeScript script and a page of its own:
 
-- The calculator: `layouts/_shortcodes/<name>_calculator.html`, its script
-  `assets/docs/js/<name>_calculator.js`, and the shared styles in
+- The calculator: `layouts/_shortcodes/<name>_calculator.html`, its script in
+  `assets/docs/ts/tools/<name>-calculator/`, and the shared styles in
   `assets/docs/scss/custom/components/_calculators.scss`. The texts are i18n
   keys, passed to the script as JSON in a data attribute.
+- The script has two files: the logic without the DOM (such as `cron.ts`) and
+  the part that works on the page (`<name>_calculator.ts`). Shared helpers are
+  in `assets/docs/ts/lib/`. The logic has unit tests in `tests/unit/`.
 - The script loads without `defer`, right after the calculator
   (`layouts/_partials/docs/script.html`, option `sync`), so the calculator is
   filled before the content below it is laid out and nothing shifts.
@@ -290,7 +300,7 @@ docs/
 │   │   ├── lint.sh                             # Local lint (Prettier, textlint, lastmod, conflict markers)
 │   │   ├── pull_request_body.py                # Builds a pull request description from the template
 │   │   ├── setup_signing.sh                    # Configures API or GPG signing for Git operations
-│   │   ├── update_vendored_assets.mjs          # Fetches the third-party files from npm
+│   │   ├── update_vendored_assets.ts           # Fetches the third-party files from npm
 │   │   └── verify_signatures.sh                # Verifies commit and tag signatures
 │   ├── workflows/                              # GitHub Actions workflows
 │   │   ├── badges.yml                          # Self-hosted README badges
@@ -328,7 +338,7 @@ docs/
 ├── i18n/                                       # Translations (2 files)
 ├── layouts/                                    # Hugo layouts, partials, and shortcodes (102 files)
 ├── static/                                     # Static files such as fonts, images, and robots.txt (86 files)
-├── tests/                                      # Development tests for the built site
+├── tests/                                      # Unit tests and development tests for the built site
 ├── .editorconfig                               # Editor settings (indent, line endings)
 ├── .gitignore                                  # Git ignore rules
 ├── .gitleaksignore                             # Gitleaks secret scanning allowlist
@@ -355,7 +365,9 @@ docs/
 ├── ROADMAP.md                                  # Planned features and milestones
 ├── SECURITY.md                                 # Security policy and reporting guidelines
 ├── SUPPORT.md                                  # Support channels and response times
-└── TERMS_OF_SERVICE.md                         # Terms of service
+├── TERMS_OF_SERVICE.md                         # Terms of service
+├── tsconfig.json                               # TypeScript type check of the site scripts
+└── tsconfig.node.json                          # TypeScript type check of the tests and repository scripts
 ```
 
 ## CI/CD and Automation
@@ -427,14 +439,14 @@ switch to a dark variant with the system theme.
 ### Linting
 
 Pull requests are linted with `npm run lint` (`.github/scripts/lint.sh`), which
-uses Prettier, textlint, the lastmod check of changed pages
-(`.github/scripts/content_lastmod.py`), and a merge conflict marker check with
-the configuration files below. Pushes to `main` run
+uses Prettier, the TypeScript type check (`tsc`), textlint, the lastmod check of
+changed pages (`.github/scripts/content_lastmod.py`), and a merge conflict
+marker check with the configuration files below. Pushes to `main` run
 [Super Linter](https://github.com/super-linter/super-linter), configured through
 `.github/super_linter.env`. The following linters are enabled: Bash, Bash Exec,
 Checkov, ENV, GitHub Actions (actionlint and zizmor), Gitleaks, Git merge
 conflict markers, JSON (Prettier), Markdown (Prettier), Natural Language
-(textlint), Pre-commit, Renovate, and YAML (Prettier).
+(textlint), Pre-commit, Renovate, TypeScript (Prettier), and YAML (Prettier).
 
 Super Linter reads its configuration files from `.github/linters/`: the rules
 for Checkov, Gitleaks, textlint, actionlint, and PowerShell. The same folder

@@ -2,13 +2,13 @@
 
 # Filename:    lint.sh
 # Author:      Homelab-Alpha
-# Date:        2026-12-02
-# Version:     1.2.0
+# Date:        2026-12-09
+# Version:     1.3.0
 
 # Description: Fast, local-first lint that follows the same rules as the Super
-#              Linter run on `main`: Prettier (JS, JSON, Markdown, YAML),
-#              textlint terminology (Markdown, text), and merge conflict
-#              markers. With a base ref it also checks that a content page
+#              Linter run on `main`: Prettier (JS, TS, JSON, Markdown, YAML),
+#              the TypeScript type check (tsc), textlint terminology
+#              (Markdown, text), and merge conflict markers. With a base ref it also checks that a content page
 #              whose title, description, or text changed got a new lastmod
 #              (.github/scripts/content_lastmod.py). It does not replace Super Linter: actionlint,
 #              Gitleaks, Checkov, and the other linters run only there.
@@ -87,7 +87,7 @@ pick() {
   done
 }
 
-mapfile -t pretty < <(pick '\.(js|cjs|mjs|json|md|yml|yaml)$')
+mapfile -t pretty < <(pick '\.(js|cjs|mjs|ts|json|md|yml|yaml)$')
 mapfile -t prose < <(pick '\.(md|txt)$')
 
 echo "Files to check: ${#files[@]} (Prettier: ${#pretty[@]}, textlint: ${#prose[@]})"
@@ -133,6 +133,31 @@ if [ "${#pretty[@]}" -gt 0 ]; then
 else
   echo "No files to check."
 fi
+endgroup
+
+group "TypeScript"
+# The whole project, not only the changed files: a change in one file can break
+# the types of another. tsconfig.json is the browser code, tsconfig.node.json
+# the unit tests, the site tests, and the repository scripts.
+for config in tsconfig.json tsconfig.node.json; do
+  set +e
+  out=$(npx --no-install tsc --noEmit --pretty false -p "$config" 2>&1)
+  code=$?
+  set -e
+  if [ "$code" -ne 0 ]; then
+    # tsc prints `<file>(<line>,<column>): error TS<code>: <message>`.
+    while IFS= read -r line; do
+      if [[ "$line" =~ ^(.+)\(([0-9]+),[0-9]+\):\ error\ (TS[0-9]+):\ (.*)$ ]]; then
+        problem "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}" "TypeScript" "${BASH_REMATCH[3]}: ${BASH_REMATCH[4]}"
+      elif [ -n "$line" ]; then
+        echo "$line"
+      fi
+    done <<<"$out"
+    [ "$failed" -eq 1 ] || problem "$config" 1 "TypeScript" "tsc failed. See the log for the error."
+  else
+    echo "No type errors ($config)."
+  fi
+done
 endgroup
 
 group "textlint"

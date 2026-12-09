@@ -1,9 +1,53 @@
 {{- /*
-  The search script (assets/docs/js/search.gotmpl), rendered once as a file with
-  the search settings and the URLs of FlexSearch and the search index.
+  The search script (assets/docs/ts/site/search.ts). This partial builds the
+  search index and passes its URL, the URL of FlexSearch, the search settings,
+  and the texts to the script through the params of js.Build.
 */ -}}
-{{- $search := resources.Get (printf "/%s/%s" ($.Scratch.Get "pathName") "js/search.gotmpl") -}}
-{{- $search = $search | resources.ExecuteAsTemplate (printf "/%s/%s" ($.Scratch.Get "pathName") "js/search.tmpl.out") . -}}
-{{- /* A new resource, so the file is served and minified as JavaScript. */ -}}
-{{- $search = resources.FromString (printf "/%s/%s" ($.Scratch.Get "pathName") "js/search.js") $search.Content -}}
+{{- $flexSearch := resources.Get (printf "/%s/%s" ($.Scratch.Get "pathName") "js/flexsearch.bundle.js") }}
+{{- $flexSearchIntegrity := "" }}
+{{- if not hugo.IsServer }}
+  {{- $flexSearch = $flexSearch | minify | fingerprint "sha384" }}
+  {{- $flexSearchIntegrity = $flexSearch.Data.Integrity }}
+{{- end }}
+{{- /* The search index: one JSON file for the whole site, made once (this
+       partial is cached) and fingerprinted, so browsers can cache it. */}}
+{{- $list := slice -}}
+{{- $pathName := $.Scratch.Get "pathName" -}}
+{{- if and (isset .Site.Params.flexsearch "searchsectionsindex") (not (eq (len .Site.Params.flexsearch.searchSectionsIndex) 0)) -}}
+  {{- if eq .Site.Params.flexsearch.searchSectionsIndex "ALL" -}}
+    {{- $list = .Site.Pages -}}
+  {{- else -}}
+    {{- $list = where .Site.Pages "Type" "in" .Site.Params.flexsearch.searchSectionsIndex -}}
+    {{- if in .Site.Params.flexsearch.searchSectionsIndex "HomePage" -}}
+      {{- $list = $list | append .Site.Home -}}
+    {{- end -}}
+  {{- end -}}
+{{- else -}}
+  {{- $list = where .Site.Pages "Section" $pathName -}}
+{{- end -}}
+{{- $docs := slice -}}
+{{- range $index, $page := $list -}}
+  {{- $description := .Description | default (.Summary | htmlUnescape | plainify) -}}
+  {{- $docs = $docs | append (dict
+    "id" $index
+    "href" .RelPermalink
+    "title" .Title
+    "description" $description
+    "content" (.Content | htmlUnescape | plainify)
+  ) -}}
+{{- end -}}
+{{- $searchIndex := resources.FromString "docs/search-index.json" ($docs | jsonify) | minify | fingerprint "sha256" }}
+{{- $params := dict
+  "flexSearchSrc" $flexSearch.RelPermalink
+  "flexSearchIntegrity" $flexSearchIntegrity
+  "searchIndexURL" $searchIndex.RelPermalink
+  "tokenize" (.Site.Params.flexsearch.tokenize | default "forward")
+  "minQueryChar" (.Site.Params.flexsearch.minQueryChar | default 0)
+  "cache" (.Site.Params.flexsearch.cache | default 100)
+  "maxResult" (.Site.Params.flexsearch.maxResult | default 5)
+  "textError" (i18n "search_error" | default "The search index could not be loaded.")
+  "textNoResults" (i18n "search_no_results" | default "No results for")
+-}}
+{{- /* The texts differ per language, so each language gets its own file. */}}
+{{- $search := partial "docs/ts.html" (dict "name" "site/search" "params" $params "targetPath" (printf "docs/js/search.%s.js" site.Language.Lang)) -}}
 {{ partial "docs/script.html" (dict "res" $search "module" true) }}

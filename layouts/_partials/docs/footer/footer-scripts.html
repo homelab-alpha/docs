@@ -1,40 +1,29 @@
+{{- /*
+  The scripts of every docs page (deferred, in this order): Bootstrap, then one
+  bundle of Day.js, the site behavior, ScrollSpy, the mobile bar, and the copy
+  buttons. The scripts of this site are built from assets/docs/ts/
+  (layouts/_partials/docs/ts.html); Day.js and simple-scrollspy are vendored.
+*/ -}}
 {{ $dayjs := resources.Get (printf "/%s/%s" ($.Scratch.Get "pathName") "js/dayjs.min.js") }}
 {{ $relativeTime := resources.Get (printf "/%s/%s" ($.Scratch.Get "pathName") "js/relativeTime.min.js") }}
-{{ $app := resources.Get (printf "/%s/%s" ($.Scratch.Get "pathName") "js/app.js") -}}
+{{ $app := partial "docs/ts.html" (dict "name" "site/app") -}}
 
 {{ $slice := slice $dayjs $relativeTime $app -}}
 
-{{ if site.Params.docs.toc | default true }}
-    {{ if eq .Site.Params.docs.scrollSpy true -}}
-        {{ $simplescrollspy := resources.Get (printf "/%s/%s" ($.Scratch.Get "pathName") "js/simple-scrollspy.min.js") }}
-        {{ $slice = $slice | append $simplescrollspy -}}
-    {{ end -}}
-
-    {{ if eq .Site.Params.docs.scrollSpy true -}}
-        {{ $scrollspyScript := resources.Get (printf "/%s/%s" ($.Scratch.Get "pathName") "js/scrollspy-script.js") }}
-        {{ $scrollspyScript := $scrollspyScript | js.Build -}}
-        {{ $slice = $slice | append $scrollspyScript -}}
-    {{ end -}}
+{{ if and (site.Params.docs.toc | default true) (eq .Site.Params.docs.scrollSpy true) -}}
+    {{ $simplescrollspy := resources.Get (printf "/%s/%s" ($.Scratch.Get "pathName") "js/simple-scrollspy.min.js") }}
+    {{ $scrollspyScript := partial "docs/ts.html" (dict "name" "site/scrollspy_script") }}
+    {{ $slice = $slice | append $simplescrollspy $scrollspyScript -}}
 {{ end -}}
 
 {{- /* Mobile bar and sheet, and the sidebar menu on narrow screens. */ -}}
-{{ $mobileBar := resources.Get (printf "/%s/%s" ($.Scratch.Get "pathName") "js/mobile-bar.js") }}
-{{ $slice = $slice | append $mobileBar -}}
+{{ $slice = $slice | append (partial "docs/ts.html" (dict "name" "site/mobile_bar")) -}}
 
 {{- /* Copy buttons of the code blocks (render-codeblock.html). */ -}}
-{{ $codeCopy := resources.Get (printf "/%s/%s" ($.Scratch.Get "pathName") "js/code-copy.js") }}
-{{ $slice = $slice | append $codeCopy -}}
+{{ $slice = $slice | append (partial "docs/ts.html" (dict "name" "site/code_copy")) -}}
 
 <!-- Bootstrap JS -->
-{{ $js := resources.Get (printf "/%s/%s" ($.Scratch.Get "pathName") "js/bootstrap.js") }}
-{{ $params := dict }}
-{{ $sourceMap := cond hugo.IsProduction "" "inline" }}
-{{ $opts := dict "sourceMap" $sourceMap "minify" hugo.IsProduction "target" "es2018" "params" $params }}
-{{ $js = $js | js.Build $opts }}
-{{ if hugo.IsProduction }}
-    {{ $js = $js | fingerprint "sha384" }}
-{{ end }}
-    <script src="{{ $js.RelPermalink }}" {{ if hugo.IsProduction }}integrity="{{ $js.Data.Integrity }}"{{ end -}} defer></script>
+{{ partial "docs/script.html" (dict "res" (partial "docs/ts.html" (dict "name" "site/bootstrap" "target" "es2018"))) }}
 
 {{ $js := $slice | resources.Concat (printf "/%s/%s" ($.Scratch.Get "pathName") "js/bundle.js") -}}
 

@@ -1,7 +1,21 @@
-# Site tests
+# Tests
 
-Development tests for the built site: links, accessibility, screenshots, and
-Lighthouse. They belong to the test plan in
+Unit tests for the logic of the tools (`tests/unit/`), and development tests for
+the built site: links, accessibility, screenshots, and Lighthouse. All of them
+are TypeScript; Node.js runs them directly.
+
+## Unit tests
+
+`npm run test:unit` runs `tests/unit/*.test.ts` with the test runner of Node.js
+(`node --test`). They test the logic of the tools, which has no DOM (for example
+`assets/docs/ts/tools/cron-calculator/cron.ts`), with the texts of
+`i18n/en.toml` (`tests/helpers/i18n.ts`). They need no built site and no
+browser, and they run on every pull request (`lint_pull_request.yml`).
+
+## Site tests
+
+The site tests check the built site. Like the unit tests, they are TypeScript.
+The site tests They belong to the test plan in
 [`.github/docs/new_site_design_plan.md`](../.github/docs/new_site_design_plan.md).
 They do not run in CI, except the CSP check (`.github/scripts/check_csp.py`) and
 the accessibility check (`npm run test:a11y`), which the Build & Deploy workflow
@@ -28,6 +42,7 @@ the tests then include it.
 ## Commands
 
 ```bash
+npm run test:unit               # unit tests of the tools (no site needed)
 npm run test:csp                # every inline script matches its page's CSP
 npm run test:links              # every internal link and anchor resolves
 npm run test:a11y               # axe-core, WCAG 2.2 A and AA, light and dark
@@ -47,13 +62,15 @@ npm test                        # links, accessibility, and Lighthouse
 | `LH_MIN`        | `100`                      | Lowest passing Lighthouse score.             |
 | `LH_PORT`       | `9222`                     | DevTools port for Lighthouse.                |
 
-The test pages, widths, and modes are in `tests/helpers/config.mjs`. Reports and
+The test pages, widths, and modes are in `tests/helpers/config.ts`. Reports and
 screenshots go to `tests/output/`, which Git ignores.
 
 ## Dependencies
 
 | Package           | Why                                                          |
 | ----------------- | ------------------------------------------------------------ |
+| `typescript`      | Type check of the tests (`npm run typecheck`).               |
+| `@types/node`     | Types of Node.js for the tests and the repository scripts.   |
 | `playwright-core` | Drives Chromium for the accessibility tests and screenshots. |
 | `axe-core`        | The WCAG 2.2 accessibility rules.                            |
 | `lighthouse`      | Performance, accessibility, best practices, and SEO scores.  |

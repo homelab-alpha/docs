@@ -1,0 +1,26 @@
+{
+  "$comment": "Type check of the code that Node.js runs (npm run typecheck): the unit tests, the site tests, and the repository scripts. Node.js runs these .ts files directly; it removes the types, so only syntax that can be removed is allowed (erasableSyntaxOnly). The dom library is for the code that the site tests run in the browser (page.evaluate).",
+  "compilerOptions": {
+    "target": "es2024",
+    "lib": ["es2024", "dom"],
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "types": ["node"],
+    "noEmit": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "allowImportingTsExtensions": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true
+  },
+  "include": [
+    "assets/docs/ts/**/*.test.ts",
+    "tests/**/*.ts",
+    ".github/scripts/**/*.ts"
+  ]
+}

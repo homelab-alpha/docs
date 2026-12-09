@@ -7,12 +7,13 @@
 
     {{ if .Page.Store.Get "hasMermaid" }}
     {{ $mermaid := resources.Get (printf "%s/%s" ($.Scratch.Get "pathName") "js/mermaid.min.js") }}
+    {{ $integrity := "" }}
     {{ if hugo.IsProduction }}
         {{ $mermaid = $mermaid | fingerprint "sha384" }}
+        {{ $integrity = $mermaid.Data.Integrity }}
     {{ end }}
-    {{- $loader := resources.Get (printf "%s/%s" ($.Scratch.Get "pathName") "js/mermaid-loader.gotmpl") }}
-    {{- $loader = $loader | resources.ExecuteAsTemplate (printf "%s/%s" ($.Scratch.Get "pathName") "js/mermaid-loader.tmpl.out") (dict "mermaid" $mermaid) }}
-    {{- $loader = resources.FromString (printf "%s/%s" ($.Scratch.Get "pathName") "js/mermaid-loader.js") $loader.Content }}
+    {{- /* The loader (assets/docs/ts/site/mermaid_loader.ts) gets the URL of Mermaid through its params. */}}
+    {{- $loader := partial "docs/ts.html" (dict "name" "site/mermaid_loader" "params" (dict "mermaidSrc" $mermaid.RelPermalink "mermaidIntegrity" $integrity)) }}
     {{ partial "docs/script.html" (dict "res" $loader) }}
     {{ end }}
 

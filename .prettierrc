@@ -24,7 +24,7 @@
 
   "overrides": [
     {
-      "files": ["*.js", "*.cjs", "*.mjs"],
+      "files": ["*.js", "*.cjs", "*.mjs", "*.ts"],
       "options": {
         "printWidth": 120,
         "proseWrap": "preserve",

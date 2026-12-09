@@ -2,8 +2,9 @@
 name: 🧹 Lint Pull Request
 
 # Runs npm run lint on the files that a pull request to main changes: Prettier, textlint
-# terminology, and merge conflict markers, with the same configuration as Super Linter. First it
-# installs the dev tooling with npm ci and checks it with npm audit and npm audit signatures. The
+# terminology, and merge conflict markers, with the same configuration as Super Linter, and the
+# TypeScript type check of the whole project. Then it runs the unit tests (npm run test:unit). First
+# it installs the dev tooling with npm ci and checks it with npm audit and npm audit signatures. The
 # full Super Linter runs on main after the merge (lint_repository.yml).
 
 on:
@@ -82,6 +83,12 @@ jobs:
           else
             npm run lint
           fi
+
+      - name: 🧪 Run unit tests
+        id: unit
+        run: |
+          set -Eeuo pipefail
+          npm run test:unit
 
       - name: 📊 Generate summary report
         if: always()

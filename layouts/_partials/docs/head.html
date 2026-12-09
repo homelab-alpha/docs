@@ -59,7 +59,7 @@
     <!-- Dark Mode -->
     {{ if eq .Site.Params.docs.darkMode true -}}
         {{- /* Inline before the first paint; its hash is in the CSP (csp.html). */}}
-        <script>{{ (partial (printf "%s/%s" ($.Scratch.Get "pathName") "inline-script.html") "darkmode-init").Content | safeJS }}</script>
+        <script>{{ (partial (printf "%s/%s" ($.Scratch.Get "pathName") "inline-script.html") "darkmode_init").Content | safeJS }}</script>
     {{ end -}}
     <!-- Fonts: text uses the system font; only the code font (JetBrains Mono)
          is self-hosted, with font-display: optional, so it is not preloaded. -->
