@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 // Fetch the third-party files in .github/vendored_assets.json from npm, apply their patches (if any), and record
 // their SHA-256.
 //
@@ -18,24 +17,42 @@ import { dirname, join, resolve } from "node:path";
 
 const root = resolve(dirname(new URL(import.meta.url).pathname), "../..");
 const manifestPath = join(root, ".github/vendored_assets.json");
-const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+interface Patch {
+  why: string;
+  find: string;
+  replace: string;
+}
+interface FileEntry {
+  from: string;
+  match?: string;
+  sha256: string | Record<string, string>;
+  patches?: Patch[];
+}
+interface Manifest {
+  packages: Record<string, { version: string; files: Record<string, FileEntry> }>;
+}
+
+const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as Manifest;
 const only = process.argv.slice(2);
 
-const sha256 = (file) => createHash("sha256").update(readFileSync(file)).digest("hex");
+const sha256 = (file: string): string => createHash("sha256").update(readFileSync(file)).digest("hex");
 
 for (const [name, pkg] of Object.entries(manifest.packages)) {
   if (only.length && !only.includes(name)) continue;
   const work = mkdtempSync(join(tmpdir(), "vendored-"));
   try {
-    const packed = JSON.parse(
-      execFileSync(
-        "npm",
-        ["pack", `${name}@${pkg.version}`, "--json", "--ignore-scripts", "--pack-destination", work],
-        {
-          encoding: "utf8",
-        },
-      ),
+    const packed = (
+      JSON.parse(
+        execFileSync(
+          "npm",
+          ["pack", `${name}@${pkg.version}`, "--json", "--ignore-scripts", "--pack-destination", work],
+          {
+            encoding: "utf8",
+          },
+        ),
+      ) as { filename: string; integrity: string }[]
     )[0];
+    if (!packed) throw new Error(`npm pack returned nothing for ${name}@${pkg.version}`);
     execFileSync("tar", ["-xzf", join(work, packed.filename), "-C", work]);
     const pkgRoot = join(work, "package");
     console.log(`${name}@${pkg.version} (${packed.integrity})`);
@@ -53,11 +70,12 @@ for (const [name, pkg] of Object.entries(manifest.packages)) {
           rmSync(join(root, target, old));
           console.log(`  removed ${target}${old}`);
         }
-        entry.sha256 = {};
+        const hashes: Record<string, string> = {};
         for (const f of names) {
           copyFileSync(join(pkgRoot, entry.from, f), join(root, target, f));
-          entry.sha256[f] = sha256(join(root, target, f));
+          hashes[f] = sha256(join(root, target, f));
         }
+        entry.sha256 = hashes;
         console.log(`  ${target} (${names.length} files)`);
       } else {
         mkdirSync(dirname(join(root, target)), { recursive: true });

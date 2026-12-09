@@ -12,8 +12,8 @@ import lighthouse from "lighthouse";
 import desktopConfig from "lighthouse/core/config/desktop-config.js";
 import { chromium } from "playwright-core";
 
-import { OUTPUT_DIR, chromiumPath, pagesInBuild } from "./helpers/config.mjs";
-import { buildHasLanding, origin, startServer } from "./helpers/server.mjs";
+import { OUTPUT_DIR, chromiumPath, pagesInBuild } from "./helpers/config.ts";
+import { buildHasLanding, origin, startServer } from "./helpers/server.ts";
 
 const MIN = Number(process.env.LH_MIN || 100);
 const CATEGORIES = ["performance", "accessibility", "best-practices", "seo"];
@@ -25,7 +25,7 @@ const browser = await chromium.launch({
   executablePath: chromiumPath(),
   args: [`--remote-debugging-port=${DEBUG_PORT}`],
 });
-const summary = [];
+const summary: { page: string; form: string; scores: Record<string, number> }[] = [];
 let failed = 0;
 
 try {
@@ -37,16 +37,17 @@ try {
         { port: DEBUG_PORT, output: "json", logLevel: "error", onlyCategories: CATEGORIES },
         config,
       );
-      const scores = Object.fromEntries(
-        CATEGORIES.map((c) => [c, Math.round((result.lhr.categories[c]?.score ?? 0) * 100)]),
-      );
+      if (!result) throw new Error(`Lighthouse returned no result for ${page.path}`);
+      const { lhr } = result;
+      const scores = Object.fromEntries(CATEGORIES.map((c) => [c, Math.round((lhr.categories[c]?.score ?? 0) * 100)]));
       const low = Object.entries(scores).filter(([, s]) => s < MIN);
       if (low.length) failed++;
       summary.push({ page: page.path, form, scores });
       console.log(`${page.path.padEnd(48)} ${form.padEnd(8)} ${CATEGORIES.map((c) => scores[c]).join(" ")}`);
       for (const [cat] of low) {
-        const audits = result.lhr.categories[cat].auditRefs
-          .map((r) => result.lhr.audits[r.id])
+        const audits = (lhr.categories[cat]?.auditRefs ?? [])
+          .map((r) => lhr.audits[r.id])
+          .filter((a) => a !== undefined)
           .filter((a) => a.score !== null && a.score < 1 && a.scoreDisplayMode !== "informative")
           .slice(0, 5);
         for (const a of audits) console.log(`    ${cat}: ${a.id} ${a.displayValue || ""}`);

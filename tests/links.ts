@@ -7,10 +7,10 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
-import { BASE_URL, SITE_DIR } from "./helpers/config.mjs";
-import { resolveFile } from "./helpers/server.mjs";
+import { BASE_URL, SITE_DIR } from "./helpers/config.ts";
+import { resolveFile } from "./helpers/server.ts";
 
-function htmlFiles(dir) {
+function htmlFiles(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const p = path.join(dir, e.name);
     if (e.isDirectory()) return htmlFiles(p);
@@ -19,26 +19,27 @@ function htmlFiles(dir) {
 }
 
 // Ids and names on a page, cached per file.
-const anchors = new Map();
-function anchorsOf(file) {
-  if (!anchors.has(file)) {
+const anchors = new Map<string, Set<string>>();
+function anchorsOf(file: string): Set<string> {
+  let ids = anchors.get(file);
+  if (!ids) {
     const html = readFileSync(file, "utf8");
-    const ids = new Set();
+    ids = new Set<string>();
     for (const m of html.matchAll(/\s(?:id|name)=(?:"([^"]+)"|'([^']+)'|([^\s>]+))/g)) {
-      ids.add(m[1] ?? m[2] ?? m[3]);
+      ids.add(m[1] ?? m[2] ?? m[3] ?? "");
     }
     anchors.set(file, ids);
   }
-  return anchors.get(file);
+  return ids;
 }
 
 // The URL path of a file in the site, for resolving relative links.
-function urlPathOf(file) {
+function urlPathOf(file: string): string {
   const rel = "/" + path.relative(SITE_DIR, file).split(path.sep).join("/");
   return rel.endsWith("/index.html") ? rel.slice(0, -"index.html".length) : rel;
 }
 
-const problems = [];
+const problems: string[] = [];
 const files = htmlFiles(SITE_DIR);
 let checked = 0;
 
@@ -49,7 +50,7 @@ for (const file of files) {
     .replace(/<code[\s\S]*?<\/code>/g, "");
   const pagePath = urlPathOf(file);
   for (const m of html.matchAll(/\s(?:href|src)=(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)) {
-    let url = (m[1] ?? m[2] ?? m[3]).trim().replace(/&amp;/g, "&");
+    let url = (m[1] ?? m[2] ?? m[3] ?? "").trim().replace(/&amp;/g, "&");
     if (!url || /^(mailto:|tel:|javascript:|data:|blob:)/i.test(url)) continue;
     if (url.startsWith(BASE_URL)) url = url.slice(BASE_URL.length) || "/";
     if (/^[a-z][a-z0-9+.-]*:/i.test(url) || url.startsWith("//")) continue;

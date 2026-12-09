@@ -20,7 +20,13 @@ export const OUTPUT_DIR = path.resolve("tests/output");
 // The test pages of the design plan (.github/docs/new_site_design_plan.md).
 // The landing page at / is only tested when the build has it (a development
 // build); a production build redirects / to /docs/.
-export const PAGES = [
+export interface TestPage {
+  name: string;
+  path: string;
+  landingOnly?: boolean;
+}
+
+export const PAGES: TestPage[] = [
   { name: "landing", path: "/", landingOnly: true },
   { name: "docs_home", path: "/docs/" },
   { name: "links", path: "/links/" },
@@ -45,11 +51,11 @@ export const WIDTHS = [
   { name: "smartphone", width: 390, height: 844 },
 ];
 
-export const MODES = ["light", "dark"];
+export const MODES = ["light", "dark"] as const;
 
 // Chromium for Playwright and Lighthouse. npm does not download browsers
 // (ignore-scripts), so point CHROMIUM_PATH at an installed Chrome or Chromium.
-export function chromiumPath() {
+export function chromiumPath(): string {
   const candidates = [
     process.env.CHROMIUM_PATH,
     "/usr/bin/google-chrome",
@@ -57,7 +63,7 @@ export function chromiumPath() {
     "/usr/bin/chromium-browser",
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
     "/Applications/Chromium.app/Contents/MacOS/Chromium",
-  ].filter(Boolean);
+  ].filter((p): p is string => Boolean(p));
   const found = candidates.find((p) => existsSync(p));
   if (!found) {
     throw new Error("No Chromium found. Set CHROMIUM_PATH to a Chrome or Chromium executable.");
@@ -66,6 +72,6 @@ export function chromiumPath() {
 }
 
 // The test pages that exist in this build.
-export function pagesInBuild(hasLanding) {
+export function pagesInBuild(hasLanding: boolean): TestPage[] {
   return PAGES.filter((p) => !p.landingOnly || hasLanding);
 }

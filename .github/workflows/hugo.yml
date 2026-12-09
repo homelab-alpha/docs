@@ -273,7 +273,7 @@ jobs:
           # The dev tooling from the lockfile, with install scripts off.
           npm ci --ignore-scripts
 
-          # The test pages (tests/helpers/config.mjs) are built again with the base URL of the local test
+          # The test pages (tests/helpers/config.ts) are built again with the base URL of the local test
           # server, so the server serves their styles and scripts.
           hugo --gc --minify --quiet --baseURL http://localhost:8765/ -d "${SITE_DIR}"
 
@@ -286,7 +286,7 @@ jobs:
           fi
           export CHROMIUM_PATH
 
-          # axe-core, the WCAG 2.2 A and AA rules, light and dark, desktop and smartphone (tests/a11y.mjs).
+          # axe-core, the WCAG 2.2 A and AA rules, light and dark, desktop and smartphone (tests/a11y.ts).
           # A page with a violation is not deployed.
           if ! npm run test:a11y; then
             echo "::error title=Accessibility Check Failed::❌ axe-core found WCAG violations on a test page"

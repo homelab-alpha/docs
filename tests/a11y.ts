@@ -9,8 +9,19 @@ import path from "node:path";
 
 import { chromium } from "playwright-core";
 
-import { MODES, OUTPUT_DIR, WIDTHS, chromiumPath, pagesInBuild } from "./helpers/config.mjs";
-import { buildHasLanding, origin, startServer } from "./helpers/server.mjs";
+import { MODES, OUTPUT_DIR, WIDTHS, chromiumPath, pagesInBuild } from "./helpers/config.ts";
+import { buildHasLanding, origin, startServer } from "./helpers/server.ts";
+
+// The part of the axe-core API that the test uses.
+interface Violation {
+  id: string;
+  impact: string;
+  help: string;
+  nodes: { target: string[] }[];
+}
+interface Axe {
+  run(context: Document, options: unknown): Promise<{ violations: Violation[] }>;
+}
 
 const require = createRequire(import.meta.url);
 const axeSource = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
@@ -19,7 +30,7 @@ const widths = WIDTHS.filter((w) => w.name !== "laptop");
 
 const server = await startServer();
 const browser = await chromium.launch({ executablePath: chromiumPath() });
-const results = [];
+const results: { page: string; mode: string; width: string; violations: unknown[] }[] = [];
 let total = 0;
 
 try {
@@ -37,7 +48,7 @@ try {
         await tab.goto(origin + page.path, { waitUntil: "load" });
         await tab.addScriptTag({ content: axeSource });
         const { violations } = await tab.evaluate(
-          (tags) => window.axe.run(document, { runOnly: { type: "tag", values: tags } }),
+          (tags) => (window as unknown as { axe: Axe }).axe.run(document, { runOnly: { type: "tag", values: tags } }),
           TAGS,
         );
         await context.close();

@@ -10,8 +10,8 @@ import path from "node:path";
 
 import { chromium } from "playwright-core";
 
-import { MODES, OUTPUT_DIR, WIDTHS, chromiumPath, pagesInBuild } from "./helpers/config.mjs";
-import { buildHasLanding, origin, startServer } from "./helpers/server.mjs";
+import { MODES, OUTPUT_DIR, WIDTHS, chromiumPath, pagesInBuild } from "./helpers/config.ts";
+import { buildHasLanding, origin, startServer } from "./helpers/server.ts";
 
 const label = (process.argv[2] || "current").replace(/[^a-z0-9_-]/gi, "_");
 const dir = path.join(OUTPUT_DIR, "screenshots", label);
