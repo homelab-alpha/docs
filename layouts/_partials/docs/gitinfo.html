@@ -1,18 +1,6 @@
-{{ $repoURL := slice .Site.Params.docs.repoURL }}
-{{ $repoHostname := (urls.Parse (.Site.Params.docs.repoURL)).Hostname }}
+{{- /* The repository is on GitHub: the "Edit this page" link opens the file there. */ -}}
+{{ $repoURL := slice .Site.Params.docs.repoURL "blob" (.Site.Params.docs.repoBranch | default "main") }}
 {{ $filePath := replace .File.Path "\\" "/" }}
-{{ $iconPath := "" }}
-
-{{ if strings.Contains ($repoHostname | lower) "github" }}
-    {{ $repoURL = $repoURL | append "blob" (.Site.Params.docs.repoBranch | default "main") }}
-    {{ $iconPath = "images/social/github_icon.svg" }}
-{{ else if strings.Contains ($repoHostname | lower) "gitlab" }}
-    {{ $repoURL = $repoURL | append "-/blob" (.Site.Params.docs.repoBranch | default "main") }}
-    {{ $iconPath = "images/social/gitlab_icon.svg" }}
-{{ else if strings.Contains ($repoHostname | lower) "bitbucket" }}
-    {{ $repoURL = $repoURL | append "src" (.Site.Params.docs.repoBranch | default "master") }}
-    {{ $iconPath = "images/social/bitbucket_icon.svg" }}
-{{ end }}
 
 {{ $repoURL = $repoURL | append "content" .Site.Language.Lang $filePath }}
 {{ $repoURL = delimit $repoURL "/" }}
@@ -22,11 +10,7 @@
     {{ if .Site.Params.docs.editPage | default false -}}
     <div id="edit-this-page" class="mt-1">
         <a href="{{ $editPageURL }}" alt="{{ .Title }}" rel="noopener noreferrer" target="_blank">
-            <span class="me-1 align-text-bottom">
-                {{ with resources.Get $iconPath }}
-                    {{ .Content | safeHTML }}
-                {{ end }}
-            </span>
+            {{ partial "svg-icon.html" (dict "name" "github" "tag" "span" "class" "size-20 align-text-bottom me-1") }}
             Edit this page
         </a>
     </div>
