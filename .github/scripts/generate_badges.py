@@ -3,15 +3,15 @@
 # Filename:    generate_badges.py
 # Author:      Homelab-Alpha
 # Date:        2026-11-05
-# Version:     1.2.0
+# Version:     1.3.0
 
 # Description: Generates the README badges as self-contained SVG files, in the
 #              Apple Human Interface Guidelines style described in
 #              .github/branding/brand_guide.md. It replaces
 #              img.shields.io: nothing is fetched from a third-party service.
 #
-#              Dynamic badges (Super Linter, CodeQL, Build & Deploy, last commit,
-#              repo size, license) are rendered from a JSON file that the badges workflow
+#              Dynamic badges (Super Linter, CodeQL, Build & Deploy, Lighthouse,
+#              last commit, repo size, license) are rendered from a JSON file that the badges workflow
 #              fills with GitHub API data. Static badges (changelog, code of
 #              conduct, commit convention, versioning) need no input.
 #
@@ -28,7 +28,14 @@
 #     "license": "Apache-2.0",                  SPDX id or license name
 #     "super_linter": "success",                workflow result (optional)
 #     "codeql": "failure",                      workflow result (optional)
-#     "hugo": "success"                         workflow result (optional)
+#     "hugo": "success",                        workflow result (optional)
+#     "lighthouse": "failure",                  workflow result (optional)
+#     "lighthouse_scores": {                    lowest score per category of
+#       "performance": 88,                      the latest Lighthouse run
+#       "accessibility": 100,                   (optional)
+#       "best-practices": 100,
+#       "seo": 100
+#     }
 #   }
 #
 #   A workflow result is one of:
@@ -39,6 +46,11 @@
 #     "absent"    the workflow does not exist: the badge is empty, a
 #                 transparent image, so the README shows nothing
 #   Anything else, or a missing key, is unknown (no finished run yet).
+#
+#   The Lighthouse badge shows passing like the other workflow badges. A failing
+#   run shows its four lowest scores instead (Performance, Accessibility, Best
+#   Practices, SEO), when lighthouse_scores has them; without them it shows
+#   failing.
 #
 # Environment Variables:
 #   GITHUB_ACTIONS — When "true", problems are also emitted as annotations.
@@ -128,6 +140,11 @@ ICONS = {
         'C4.8 13 2.5 11 2.5 8 V3.8 Z M5.7 8 L7.3 9.6 L10.3 6.4"/>'
     ),
     "tag": '<path d="M2 2.5 H8 L14 8.5 L8.5 14 L2 7.5 Z M5 5.5 H5.01"/>',
+    "lighthouse": (
+        '<path d="M6.5 14 L7.2 6 H8.8 L9.5 14 Z"/><path d="M6.8 4 H9.2 V6 H6.8 Z"/>'
+        '<path d="M8 2 V4"/><path d="M5 14 H11"/>'
+        '<path d="M10.5 4.5 L14 3 M10.5 5.5 L14 7 M5.5 4.5 L2 3 M5.5 5.5 L2 7"/>'
+    ),
     "globe": (
         '<circle cx="8" cy="8" r="6"/><path d="M2 8 H14 '
         "M8 2 C5.5 4.5 5.5 11.5 8 14 M8 2 C10.5 4.5 10.5 11.5 8 14"
@@ -195,6 +212,26 @@ def run_status(result: object) -> tuple[str, str]:
     if result == "disabled":
         return "disabled", "none"
     return "unknown", "none"
+
+
+# The Lighthouse categories, in the order of the badge and of tests/lighthouse.ts.
+LIGHTHOUSE_CATEGORIES = ("performance", "accessibility", "best-practices", "seo")
+
+
+def lighthouse_value(result: object, scores: object) -> tuple[str, str]:
+    """Value and dot of the Lighthouse badge: passing, or the scores of a failing run."""
+    value, status = run_status(result)
+    if status != "fail" or not isinstance(scores, dict):
+        return value, status
+    try:
+        numbers = [int(scores[category]) for category in LIGHTHOUSE_CATEGORIES]
+    except (KeyError, TypeError, ValueError):
+        logger.warning("The Lighthouse scores are incomplete: the badge shows failing.")
+        return value, status
+    if any(number < 0 or number > 100 for number in numbers):
+        logger.warning("A Lighthouse score is out of range: the badge shows failing.")
+        return value, status
+    return " · ".join(str(number) for number in numbers), status
 
 
 def text_width(text: str, bold: bool) -> float:
@@ -327,6 +364,7 @@ def build_badges(data: dict) -> list[Badge]:
         ("super_linter", "search", "Super Linter"),
         ("codeql", "shield", "CodeQL"),
         ("hugo", "globe", "Build & Deploy"),
+        ("lighthouse", "lighthouse", "Lighthouse"),
     ):
         result = data.get(key)
         if result == "absent":
@@ -335,7 +373,10 @@ def build_badges(data: dict) -> list[Badge]:
                 Badge(key, icon, label, "absent", True, "none", visible=False)
             )
             continue
-        value, status = run_status(result)
+        if key == "lighthouse":
+            value, status = lighthouse_value(result, data.get("lighthouse_scores"))
+        else:
+            value, status = run_status(result)
         workflow_badges.append(Badge(key, icon, label, value, True, status))
 
     return [

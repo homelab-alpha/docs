@@ -2,11 +2,11 @@
 name: 🏷️ Update Badges
 
 # Renders the README badges as SVG files and publishes them to the "badges" branch, which the README
-# links to. It starts when Lint Repository, CodeQL, or Build & Deploy Hugo Site has finished (whatever
-# the result), once a day, and by hand. It creates the branch on its first run. See "CI/CD and Automation" in README.md.
+# links to. It starts when Lint Repository, CodeQL, Build & Deploy Hugo Site, or Lighthouse has finished
+# (whatever the result), once a day, and by hand. It creates the branch on its first run. See "CI/CD and Automation" in README.md.
 
 on:
-  # Run after Lint Repository, CodeQL, and Build & Deploy Hugo Site have finished, whatever the result: a
+  # Run after Lint Repository, CodeQL, Build & Deploy Hugo Site, and Lighthouse have finished, whatever the result: a
   # push to the default branch does not start this workflow itself. The names
   # must match the `name` of the workflows exactly. The badges show a passing,
   # failing, or disabled workflow, and an empty badge for a workflow that does not
@@ -16,6 +16,7 @@ on:
       - 🔍 Lint Repository
       - 🛡️ CodeQL Security Analysis
       - 🚀 Build & Deploy Hugo Site
+      - 🔦 Lighthouse
     types:
       - completed
     branches:
@@ -143,11 +144,43 @@ jobs:
           SUPER_LINTER=$(workflow_result lint_repository.yml)
           CODEQL=$(workflow_result codeql.yml)
           HUGO=$(workflow_result hugo.yml)
+          LIGHTHOUSE=$(workflow_result lighthouse.yml)
+
+          # A failing Lighthouse badge shows the lowest score per category of that run, from its
+          # lighthouse-scores artifact (tests/output/lighthouse.json). Without the artifact (expired after
+          # 28 days, or the run stopped before Lighthouse) the badge shows failing.
+          LIGHTHOUSE_SCORES="null"
+          if [[ "$LIGHTHOUSE" == "failure" || "$LIGHTHOUSE" == "timed_out" ]]; then
+            RUN_ID=$(gh api "repos/$REPO/actions/workflows/lighthouse.yml/runs?branch=$DEFAULT_BRANCH&exclude_pull_requests=true&per_page=20" \
+              --jq '[.workflow_runs[] | select(.status == "completed")
+                | select(.conclusion == "success" or .conclusion == "failure" or .conclusion == "timed_out")]
+                | (.[0].id // empty)' 2> /dev/null || true)
+            ARTIFACT_ID=""
+            if [[ "$RUN_ID" =~ ^[0-9]+$ ]]; then
+              ARTIFACT_ID=$(gh api "repos/$REPO/actions/runs/$RUN_ID/artifacts" \
+                --jq '[.artifacts[] | select(.name == "lighthouse-scores" and .expired == false)] | (.[0].id // empty)' \
+                2> /dev/null || true)
+            fi
+            if [[ "$ARTIFACT_ID" =~ ^[0-9]+$ ]] &&
+              gh api "repos/$REPO/actions/artifacts/$ARTIFACT_ID/zip" > "$RUNNER_TEMP/lighthouse.zip" 2> /dev/null &&
+              unzip -o -q "$RUNNER_TEMP/lighthouse.zip" lighthouse.json -d "$RUNNER_TEMP/lighthouse"; then
+              LIGHTHOUSE_SCORES=$(jq -c '
+                if (type == "array" and length > 0) then
+                  {performance: (map(.scores.performance) | min),
+                   accessibility: (map(.scores.accessibility) | min),
+                   "best-practices": (map(.scores["best-practices"]) | min),
+                   seo: (map(.scores.seo) | min)}
+                else null end' "$RUNNER_TEMP/lighthouse/lighthouse.json" 2> /dev/null || echo "null")
+            else
+              echo "::warning title=No Lighthouse scores::⚠️ The scores of the failing Lighthouse run are not available."
+            fi
+          fi
 
           {
             echo "super_linter=$SUPER_LINTER"
             echo "codeql=$CODEQL"
             echo "hugo=$HUGO"
+            echo "lighthouse=$LIGHTHOUSE"
           } >> "$GITHUB_OUTPUT"
 
           jq -n \
@@ -157,12 +190,15 @@ jobs:
             --arg super_linter "$SUPER_LINTER" \
             --arg codeql "$CODEQL" \
             --arg hugo "$HUGO" \
+            --arg lighthouse "$LIGHTHOUSE" \
+            --argjson lighthouse_scores "$LIGHTHOUSE_SCORES" \
             '{last_commit: $last_commit, size_kb: $size_kb, license: $license,
-              super_linter: $super_linter, codeql: $codeql, hugo: $hugo}' \
+              super_linter: $super_linter, codeql: $codeql, hugo: $hugo,
+              lighthouse: $lighthouse, lighthouse_scores: $lighthouse_scores}' \
             > "$DATA_FILE"
 
           cat "$DATA_FILE"
-          echo "::notice title=Collected::ℹ️ Last commit $LAST_COMMIT, size $SIZE_KB KB, license $LICENSE_TEXT, Super Linter $SUPER_LINTER, CodeQL $CODEQL, Build & Deploy $HUGO."
+          echo "::notice title=Collected::ℹ️ Last commit $LAST_COMMIT, size $SIZE_KB KB, license $LICENSE_TEXT, Super Linter $SUPER_LINTER, CodeQL $CODEQL, Build & Deploy $HUGO, Lighthouse $LIGHTHOUSE."
           echo "::endgroup::"
 
       - name: 🎨 Generate badges
@@ -269,6 +305,7 @@ jobs:
           STEP_COLLECT_SUPER_LINTER: ${{ steps.collect.outputs.super_linter || 'n/a' }}
           STEP_COLLECT_CODEQL: ${{ steps.collect.outputs.codeql || 'n/a' }}
           STEP_COLLECT_HUGO: ${{ steps.collect.outputs.hugo || 'n/a' }}
+          STEP_COLLECT_LIGHTHOUSE: ${{ steps.collect.outputs.lighthouse || 'n/a' }}
           STEP_GENERATE_COUNT: ${{ steps.generate.outputs.count || '0' }}
           STEP_PUBLISH_CHANGED: ${{ steps.publish.outputs.changed || '0' }}
           STEP_BRANCH_CREATED: ${{ steps.branch.outputs.created || 'false' }}
@@ -304,6 +341,7 @@ jobs:
           | 🔍 Lint Repository | ${STEP_COLLECT_SUPER_LINTER} |
           | 🛡️ CodeQL          | ${STEP_COLLECT_CODEQL}       |
           | 🚀 Build & Deploy  | ${STEP_COLLECT_HUGO}         |
+          | 🔦 Lighthouse      | ${STEP_COLLECT_LIGHTHOUSE}   |
 
           \`success\` is passing and \`failure\` is failing. \`disabled\` means the
           workflow is turned off. \`absent\` means there is no workflow file, so the
