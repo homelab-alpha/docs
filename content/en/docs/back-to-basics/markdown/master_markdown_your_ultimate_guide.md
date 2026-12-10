@@ -36,7 +36,6 @@ keywords:
 weight: 2503
 
 toc: true
-katex: true
 ---
 
 ## Benchmark Markdown Support

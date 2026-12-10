@@ -34,7 +34,6 @@ keywords:
 weight: 2101
 
 toc: true
-katex: true
 ---
 
 ## How to Calculate Speed?

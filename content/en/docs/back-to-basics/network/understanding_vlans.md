@@ -35,7 +35,6 @@ keywords:
 weight: 2706
 
 toc: true
-katex: true
 ---
 
 ## What is a VLAN?

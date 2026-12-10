@@ -41,7 +41,6 @@ keywords:
 weight: 10221
 
 toc: true
-katex: true
 ---
 
 <!-- textlint-disable terminology -->

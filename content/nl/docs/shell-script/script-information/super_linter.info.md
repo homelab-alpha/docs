@@ -36,8 +36,6 @@ keywords:
   - lintingtool
 
 weight: 10218
-
-katex: true
 ---
 
 <!-- textlint-disable terminology -->

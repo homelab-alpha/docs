@@ -40,7 +40,6 @@ keywords:
 weight: 4104
 
 toc: true
-katex: true
 ---
 
 {{% alert context="primary" %}} Claude has contributed to this document.

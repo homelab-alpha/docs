@@ -32,7 +32,6 @@ keywords:
 weight: 900000104
 
 toc: true
-katex: true
 ---
 
 **Last Updated:** 2026-10-29
