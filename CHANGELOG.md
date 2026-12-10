@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.12.0] - 2026-12-10
+
 ### Added
 
 - feat(badges): add a Lighthouse badge [7dc3dfc](https://github.com/homelab-alpha/docs/commit/7dc3dfcf32ef7aae0032a156e47c5edb8bedf0de) by [@homelab-alpha](https://github.com/homelab-alpha)
