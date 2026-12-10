@@ -7,10 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- feat(badges): add a Lighthouse badge [7dc3dfc](https://github.com/homelab-alpha/docs/commit/7dc3dfcf32ef7aae0032a156e47c5edb8bedf0de) by [@homelab-alpha](https://github.com/homelab-alpha)
+
 ### Changed
 
 - ci(lighthouse): add a manual Lighthouse workflow [750eca6](https://github.com/homelab-alpha/docs/commit/750eca6e4919893c8926ef12692b9d457b72f4fb) by [@homelab-alpha](https://github.com/homelab-alpha)
 - test(lighthouse): add a warm-up run [890bd5f](https://github.com/homelab-alpha/docs/commit/890bd5f6045b1df456dc75d5579a3d90ba2e3a9e) by [@homelab-alpha](https://github.com/homelab-alpha)
+- ci(lighthouse): keep the scores for 28 days [51e86de](https://github.com/homelab-alpha/docs/commit/51e86de61dd0593ba4304e40a317825ef198511d) by [@homelab-alpha](https://github.com/homelab-alpha)
 
 ## [1.11.0] - 2026-12-10
 
