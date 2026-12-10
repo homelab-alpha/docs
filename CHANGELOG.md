@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- ci(lighthouse): add a manual Lighthouse workflow [750eca6](https://github.com/homelab-alpha/docs/commit/750eca6e4919893c8926ef12692b9d457b72f4fb) by [@homelab-alpha](https://github.com/homelab-alpha)
+- test(lighthouse): add a warm-up run [890bd5f](https://github.com/homelab-alpha/docs/commit/890bd5f6045b1df456dc75d5579a3d90ba2e3a9e) by [@homelab-alpha](https://github.com/homelab-alpha)
+
 ## [1.11.0] - 2026-12-10
 
 ### Added
