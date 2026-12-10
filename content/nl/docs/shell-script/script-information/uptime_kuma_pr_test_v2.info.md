@@ -32,8 +32,6 @@ keywords:
   - persistente opslag
 
 weight: 10220
-
-katex: true
 ---
 
 <!-- textlint-disable terminology -->

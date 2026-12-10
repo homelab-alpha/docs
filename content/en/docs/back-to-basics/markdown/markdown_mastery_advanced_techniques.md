@@ -41,7 +41,6 @@ keywords:
 weight: 2502
 
 toc: true
-katex: true
 ---
 
 ## Markdown Alerts

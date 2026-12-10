@@ -42,7 +42,6 @@ keywords:
 weight: 2603
 
 toc: true
-katex: true
 ---
 
 ## Persistent Undo

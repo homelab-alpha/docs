@@ -31,7 +31,6 @@ keywords:
 weight: 900000103
 
 toc: true
-katex: true
 ---
 
 ## Attribution-NonCommercial-ShareAlike 4.0 International

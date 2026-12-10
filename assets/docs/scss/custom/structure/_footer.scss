@@ -14,14 +14,6 @@ footer {
   color: var(--text-muted);
   background: var(--body-bg);
   height: 58px;
-  .text-foot {
-    color: var(--gray-500);
-  }
-  .footer-head {
-    font-size: 18px !important;
-    letter-spacing: 1px;
-    font-weight: 500;
-  }
   a {
     color: var(--content-link-color);
     // Links in the copyright line are underlined, so they do not rely on

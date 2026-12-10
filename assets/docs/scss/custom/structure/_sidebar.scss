@@ -94,26 +94,6 @@
         font-size: 24px;
         transition: all 0.3s ease;
       }
-
-      svg .logo-text {
-        fill: var(--text-default) !important;
-      }
-    }
-    .sidebar-header {
-      padding: 20px;
-      overflow: hidden;
-    }
-
-    .sidebar-brand {
-      .sidebar-colored {
-        display: none;
-      }
-      .logo-dark-mode {
-        display: none;
-      }
-      .logo-light-mode {
-        display: inline-block;
-      }
     }
   }
 
@@ -160,12 +140,6 @@
           }
           .big {
             display: none;
-            .logo-dark-mode {
-              display: none;
-            }
-            .logo-light-mode {
-              display: inline-block;
-            }
             @media (min-width: 768px) and (max-width: 1024px) {
               display: block;
             }
@@ -218,20 +192,5 @@
         left: -300px;
       }
     }
-  }
-}
-
-.sidebar-footer {
-  position: absolute;
-  background: var(--sidebar-bg);
-  width: 100%;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 9px 24px 9px 20px !important;
-  border-right: 1px solid var(--sidebar-border-color);
-  height: 60px;
-  @media (max-width: 425px) {
-    padding: 9px 12px !important;
   }
 }

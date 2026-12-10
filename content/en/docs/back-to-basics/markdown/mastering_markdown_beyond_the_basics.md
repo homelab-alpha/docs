@@ -41,7 +41,6 @@ keywords:
 weight: 2504
 
 toc: true
-katex: true
 ---
 
 ## Markdown Syntax

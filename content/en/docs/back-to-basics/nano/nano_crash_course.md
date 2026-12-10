@@ -42,7 +42,6 @@ keywords:
 weight: 2602
 
 toc: true
-katex: true
 ---
 
 ## Introduction to Nano – The Text Editor

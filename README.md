@@ -357,11 +357,11 @@ docs/
 │   ├── super_linter.env                        # Super Linter environment configuration
 │   └── vendored_assets.json                    # Third-party files from npm and their versions
 ├── archetypes/                                 # Templates for new content (1 file)
-├── assets/                                     # Images, styles, and TypeScript (178 files)
+├── assets/                                     # Images, styles, and TypeScript (173 files)
 ├── config/                                     # Hugo configuration (7 files)
 ├── content/                                    # Documentation and tool pages (372 files)
 ├── i18n/                                       # Translations (2 files)
-├── layouts/                                    # Hugo layouts, partials, and shortcodes (105 files)
+├── layouts/                                    # Hugo layouts, partials, and shortcodes (103 files)
 ├── static/                                     # Static files such as fonts, images, and robots.txt (86 files)
 ├── tests/                                      # Unit tests and development tests for the built site (11 files)
 ├── .editorconfig                               # Editor settings (indent, line endings)

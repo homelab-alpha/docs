@@ -44,7 +44,6 @@ draft: false
 weight: 7002
 
 toc: true
-katex: true
 ---
 
 <!-- textlint-disable terminology -->

@@ -6,7 +6,6 @@
 :root {
   --content-icon-color: var(--primary);
   --content-icon-bg: var(--sidebar-icon-bg);
-  --content-icon-border: var(--sidebar-icon-bg);
   --content-link-color: var(--primary);
 
   --ordered-list-bg: var(--gray-300);
@@ -17,7 +16,6 @@
 [data-dark-mode] {
   --content-icon-color: var(--primary-200);
   --content-icon-bg: hsl(var(--primary-hsl), 0.15);
-  --content-icon-border: var(--primary-800);
   --content-link-color: var(--primary-300);
 
   --ordered-list-bg: var(--gray-700);

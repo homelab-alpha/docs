@@ -102,11 +102,6 @@ body {
 // Touch targets: at least 44 x 44 points on a touch screen. A mouse or trackpad
 // keeps the compact sizes of the theme.
 @media (pointer: coarse) {
-  .btn.btn-icon {
-    width: var(--hig-hit-target);
-    height: var(--hig-hit-target);
-  }
-
   #sidebar .sidebar-root-link,
   #sidebar .sidebar-nested-link,
   #sidebar .sidebar-dropdown > button {

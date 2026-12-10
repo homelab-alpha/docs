@@ -31,7 +31,6 @@ keywords:
 weight: 2704
 
 toc: true
-katex: true
 ---
 
 ## Basic Concepts

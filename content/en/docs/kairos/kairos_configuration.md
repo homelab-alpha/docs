@@ -32,7 +32,6 @@ draft: false
 weight: 7001
 
 toc: true
-katex: true
 ---
 
 A minimal card:

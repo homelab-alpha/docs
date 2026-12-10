@@ -31,8 +31,6 @@ keywords:
   - persistent storage
 
 weight: 10220
-
-katex: true
 ---
 
 {{% alert context="primary" %}}

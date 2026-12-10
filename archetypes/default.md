@@ -24,7 +24,7 @@ draft: true
 weight:
 
 toc: true
-katex: true
+katex: false
 ---
 
 {{% alert context="warning" %}}

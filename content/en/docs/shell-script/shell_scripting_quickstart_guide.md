@@ -31,7 +31,6 @@ keywords:
 weight: 10902
 
 toc: true
-katex: true
 ---
 
 ## Introduction to Shell Scripting
