@@ -76,8 +76,14 @@ basics, and how to contribute.
 - **Hugo site** — Layouts, shortcodes, styles, and configuration for the site.
   The design follows the Apple Human Interface Guidelines in the GitHub Primer
   colors. Code is highlighted at build time. The docs pages have a sidebar with
-  the topics and links to the tools, the links page, and GitHub; the other pages
-  have a header with a menu (☰) for Docs, Tools, and Links.
+  the topics and links to the tools, the links page, the e-reader version, and
+  GitHub; the other pages have a header with a menu (☰) for Docs, Tools, Links,
+  and E-reader.
+- **TypeScript** — Every script of the site is TypeScript in `assets/docs/ts/`.
+  Hugo's `js.Build` removes the types and minifies the scripts; there is no
+  framework and no other build tool. The tests and the repository scripts are
+  TypeScript too. Only the vendored third-party libraries in `assets/docs/js/`
+  stay JavaScript.
 - **Themes** — The appearance follows the system, or Light or Dark when chosen,
   with the GitHub themes, including high contrast, colorblind, and tritanopia
   variants.
@@ -91,6 +97,7 @@ basics, and how to contribute.
   `/ereader/` for the browsers of Kindle and Kobo e-readers. It has no scripts,
   web fonts, or CSS variables. It starts at `/ereader/` (`/nl/ereader/` in
   Dutch), linked from the pages menu, the docs sidebar, and every docs page.
+  There is no automatic redirect; e-reader users bookmark `/ereader/`.
 - **Automatic build and deploy** — The `hugo.yml` workflow builds the site on
   every change and publishes it to GitHub Pages from `main`. It also rebuilds
   the site on January 1, so the copyright year in the footer stays current.
@@ -125,6 +132,9 @@ basics, and how to contribute.
   `DART_SASS_VERSION` in the `hugo.yml` workflow.
 - [Go](https://go.dev/dl/), for the Hugo Modules in `go.mod`.
 
+Node.js is not needed to run the site: Hugo builds the TypeScript itself. It is
+only needed for the dev tooling below.
+
 ### Run the site locally
 
 ```bash
@@ -151,8 +161,21 @@ npm run test:unit
 
 The scripts of the site, the tests, and the repository scripts are TypeScript
 (`assets/docs/ts/`, `tests/`, `.github/scripts/*.ts`). Hugo builds the scripts
-of the site with `js.Build`, which removes the types; `npm run typecheck` checks
-them, and `npm run test:unit` runs the unit tests of the tools (`tests/unit/`).
+of the site with `js.Build` (`layouts/_partials/docs/ts.html`), which removes
+the types and, outside `hugo server`, minifies them. `npm run typecheck` checks
+the types (`tsconfig.json` for the site, `tsconfig.node.json` for the tests and
+the repository scripts), and `npm run test:unit` runs the unit tests of the
+tools (`tests/unit/`). Values from a template reach a script through the
+`params` of `js.Build` (`assets/docs/ts/types/params.d.ts`), not through
+JavaScript in a Go template.
+
+| Folder in `assets/docs/ts/` | Contents                                                       |
+| :-------------------------- | :------------------------------------------------------------- |
+| `lib/`                      | Shared helpers: DOM, settings in localStorage, text            |
+| `site/`                     | Site behavior: menus, sidebar, search, code blocks, Mermaid    |
+| `inline/`                   | Scripts that run inline before the first paint (CSP hash)      |
+| `tools/`                    | The calculators, with their logic in a file without the DOM    |
+| `types/`                    | Types of the vendored libraries and of the `@params` of a page |
 
 Linting has two parts. Every pull request runs `npm run lint` (Prettier,
 textlint terminology, the lastmod of changed pages, and merge conflict markers
@@ -173,8 +196,9 @@ same `.prettierrc`.
 The site has development tests for links, accessibility, screenshots, and
 Lighthouse, and a check of the Content Security Policy (`npm test`). They run on
 a built site and need Chrome or Chromium; see
-[`tests/README.md`](./tests/README.md). Only the CSP check and the accessibility
-check (axe-core) also run in CI, in the Build & Deploy workflow.
+[`tests/README.md`](./tests/README.md). In CI, the Build & Deploy workflow runs
+the CSP check, the third-party file check, and the accessibility check
+(axe-core), and every pull request runs the unit tests.
 
 ### Languages
 
@@ -298,7 +322,7 @@ docs/
 │   │   ├── content_lastmod.py                  # Writes and checks the lastmod of the content pages
 │   │   ├── generate_badges.py                  # Renders the README badges as SVG files
 │   │   ├── indexnow.py                         # Reports changed URLs to IndexNow after a deploy
-│   │   ├── lint.sh                             # Local lint (Prettier, textlint, lastmod, conflict markers)
+│   │   ├── lint.sh                             # Local lint (Prettier, type check, textlint, lastmod, conflict markers)
 │   │   ├── pull_request_body.py                # Builds a pull request description from the template
 │   │   ├── setup_signing.sh                    # Configures API or GPG signing for Git operations
 │   │   ├── update_vendored_assets.ts           # Fetches the third-party files from npm
@@ -325,7 +349,7 @@ docs/
 │   │   ├── sync_labels.yml                     # Label synchronization
 │   │   ├── unreproducible_issues.yml           # Unreproducible issue management
 │   │   ├── update_changelog.yml                # Changelog entry for merged pull requests
-│   │   └── vendor_assets.yml                   # Fetches third-party files for a pull request
+│   │   └── vendor_assets.yml                   # Fetches third-party files for a pull request, or a dry run
 │   ├── CODEOWNERS                              # Code ownership definitions
 │   ├── labels.yml                              # Repository label definitions
 │   ├── pull_request_template.md                # Pull request template
@@ -333,13 +357,13 @@ docs/
 │   ├── super_linter.env                        # Super Linter environment configuration
 │   └── vendored_assets.json                    # Third-party files from npm and their versions
 ├── archetypes/                                 # Templates for new content (1 file)
-├── assets/                                     # Images, styles, and scripts (156 files)
+├── assets/                                     # Images, styles, and TypeScript (163 files)
 ├── config/                                     # Hugo configuration (7 files)
 ├── content/                                    # Documentation and tool pages (372 files)
 ├── i18n/                                       # Translations (2 files)
-├── layouts/                                    # Hugo layouts, partials, and shortcodes (102 files)
+├── layouts/                                    # Hugo layouts, partials, and shortcodes (103 files)
 ├── static/                                     # Static files such as fonts, images, and robots.txt (86 files)
-├── tests/                                      # Unit tests and development tests for the built site
+├── tests/                                      # Unit tests and development tests for the built site (11 files)
 ├── .editorconfig                               # Editor settings (indent, line endings)
 ├── .gitignore                                  # Git ignore rules
 ├── .gitleaksignore                             # Gitleaks secret scanning allowlist
@@ -389,7 +413,7 @@ on push, pull request, and scheduled triggers.
 | `dependency_review.yml`              | PR, manual                        | Reviews dependency changes for known vulnerabilities          |
 | `hugo.yml`                           | Push to `main`, PR, Jan 1, manual | Builds and deploys the site; reports changes to IndexNow      |
 | `issues.yml`                         | Issue events, manual              | Automates issue labeling and triage                           |
-| `lint_pull_request.yml`              | PR, manual                        | Runs `npm run lint` on the changed files                      |
+| `lint_pull_request.yml`              | PR, manual                        | Runs `npm run lint` on the changed files, then the unit tests |
 | `lint_repository.yml`                | Push to `main`, manual            | Runs Super Linter across the codebase                         |
 | `manage_workflows.yml`               | Manual                            | Switches the other workflows on or off                        |
 | `merge_conflicts.yml`                | Push, PR                          | Detects merge conflicts in open pull requests                 |
@@ -465,7 +489,8 @@ before it can be merged, and prioritizes security updates. Renovate groups
 updates by kind, and all non-major npm updates arrive in one pull request, as do
 all non-major Docker Compose image updates. Nothing is automerged; a maintainer
 reviews every update. Pull Request Automation does not put the pull requests of
-Renovate back to draft. Renovate also keeps a dependency dashboard issue.
+Renovate back to draft. Renovate keeps Node.js and `@types/node` on the current
+LTS major version (26). Renovate also keeps a dependency dashboard issue.
 
 ## Policies and Standards
 

@@ -15,7 +15,7 @@ browser, and they run on every pull request (`lint_pull_request.yml`).
 ## Site tests
 
 The site tests check the built site. Like the unit tests, they are TypeScript.
-The site tests They belong to the test plan in
+They belong to the test plan in
 [`.github/docs/new_site_design_plan.md`](../.github/docs/new_site_design_plan.md).
 They do not run in CI, except the CSP check (`.github/scripts/check_csp.py`) and
 the accessibility check (`npm run test:a11y`), which the Build & Deploy workflow
