@@ -1,0 +1,268 @@
+---
+name: 🔦 Lighthouse
+
+# Runs Lighthouse (tests/lighthouse.ts) on the test pages of tests/helpers/config.ts, mobile and desktop, and shows
+# the scores in the job summary. It runs by hand only: scores can vary by a few points between runs, so they are
+# not a check for every push or pull request.
+#
+# The site is built like the Build & Deploy workflow does, with the base URL of the local test server. The versions
+# of Hugo and Dart Sass are read from hugo.yml, so they stay in one place.
+
+on:
+  workflow_dispatch:
+    inputs:
+      min_score:
+        description: "Lowest passing score (0-100)"
+        required: true
+        type: string
+        default: "100"
+
+# No permission for the workflow as a whole. Each job asks for what it needs.
+permissions: {}
+
+concurrency:
+  group: lighthouse-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  lighthouse:
+    name: 🔦 Run Lighthouse
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+
+    permissions:
+      contents: read
+
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      LH_MIN: ${{ inputs.min_score }}
+
+    steps:
+      - name: 🏁 Notify start of process
+        run: |
+          set -Eeuo pipefail
+
+          # LH_MIN is a number from 0 to 100; anything else stops the run.
+          if [[ ! "${LH_MIN}" =~ ^[0-9]+$ ]] || ((10#${LH_MIN} > 100)); then
+            echo "::error title=Invalid Input::❌ min_score must be a whole number from 0 to 100"
+            exit 1
+          fi
+
+          echo "::notice title=Lighthouse Started::🔦 Lighthouse on ${GITHUB_REF_NAME}, lowest passing score ${LH_MIN}"
+
+      - name: 📑 Checkout source code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: 🔍 Read the tool versions from hugo.yml
+        id: versions
+        run: |
+          set -Eeuo pipefail
+
+          HUGO_VERSION="$(yq -r '.jobs.build.env.HUGO_VERSION' .github/workflows/hugo.yml)"
+          DART_SASS_VERSION="$(yq -r '.jobs.build.steps[] | select(.id == "dart_sass") | .env.DART_SASS_VERSION' \
+            .github/workflows/hugo.yml)"
+
+          for version in "${HUGO_VERSION}" "${DART_SASS_VERSION}"; do
+            if [[ ! "${version}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              echo "::error title=Version Not Found::❌ Could not read the Hugo or Dart Sass version from hugo.yml"
+              exit 1
+            fi
+          done
+
+          {
+            echo "hugo=${HUGO_VERSION}"
+            echo "dart_sass=${DART_SASS_VERSION}"
+          } >>"$GITHUB_OUTPUT"
+
+          echo "Hugo ${HUGO_VERSION}, Dart Sass ${DART_SASS_VERSION}"
+
+      - name: 📥 Install Hugo CLI
+        env:
+          HUGO_VERSION: ${{ steps.versions.outputs.hugo }}
+        run: |
+          set -Eeuo pipefail
+          echo "::group::📥 Downloading and installing Hugo v${HUGO_VERSION}"
+
+          HUGO_DEB="hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          HUGO_URL="https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}"
+
+          if ! wget -O "${RUNNER_TEMP}/${HUGO_DEB}" "${HUGO_URL}/${HUGO_DEB}" ||
+            ! wget -O "${RUNNER_TEMP}/hugo_checksums.txt" \
+              "${HUGO_URL}/hugo_${HUGO_VERSION}_checksums.txt"; then
+            echo "::error title=Hugo Download Failed::❌ Could not download Hugo binary or checksums"
+            exit 1
+          fi
+
+          if ! (cd "${RUNNER_TEMP}" &&
+            grep -F " ${HUGO_DEB}" hugo_checksums.txt | sha256sum --check --strict -); then
+            echo "::error title=Hugo Checksum Failed::❌ SHA-256 checksum of the Hugo package does not match"
+            exit 1
+          fi
+
+          if ! sudo dpkg -i "${RUNNER_TEMP}/${HUGO_DEB}"; then
+            echo "::error title=Hugo Install Failed::❌ Could not install Hugo package"
+            exit 1
+          fi
+
+          echo "::endgroup::"
+
+      - name: 🎨 Install Dart Sass
+        env:
+          DART_SASS_VERSION: ${{ steps.versions.outputs.dart_sass }}
+        run: |
+          set -Eeuo pipefail
+          echo "::group::🎨 Installing Dart Sass v${DART_SASS_VERSION}"
+
+          DART_SASS_ARCHIVE="dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
+          DART_SASS_URL="https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/${DART_SASS_ARCHIVE}"
+
+          if ! wget -O "${RUNNER_TEMP}/${DART_SASS_ARCHIVE}" "${DART_SASS_URL}"; then
+            echo "::error title=Dart Sass Download Failed::❌ Could not download Dart Sass"
+            exit 1
+          fi
+
+          if ! DART_SASS_SHA256="$(gh api "repos/sass/dart-sass/releases/tags/${DART_SASS_VERSION}" \
+            --jq ".assets[] | select(.name == \"${DART_SASS_ARCHIVE}\") | .digest | ltrimstr(\"sha256:\")")" ||
+            [[ ! "${DART_SASS_SHA256}" =~ ^[0-9a-f]{64}$ ]]; then
+            echo "::error title=Dart Sass Digest Failed::❌ Could not read the SHA-256 digest of the Dart Sass release"
+            exit 1
+          fi
+
+          if ! echo "${DART_SASS_SHA256}  ${RUNNER_TEMP}/${DART_SASS_ARCHIVE}" | sha256sum --check --strict -; then
+            echo "::error title=Dart Sass Checksum Failed::❌ SHA-256 checksum of the Dart Sass archive does not match"
+            exit 1
+          fi
+
+          sudo tar -xzf "${RUNNER_TEMP}/${DART_SASS_ARCHIVE}" -C /opt
+          echo "/opt/dart-sass" >>"$GITHUB_PATH"
+
+          echo "::endgroup::"
+
+      - name: 🔨 Build the site for the test server
+        env:
+          HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
+          HUGO_ENVIRONMENT: production
+          TZ: Europe/Amsterdam
+          SITE_DIR: ${{ runner.temp }}/lighthouse_site
+        run: |
+          set -Eeuo pipefail
+          echo "::group::🔨 Hugo build"
+
+          # A production build with the base URL of the local test server, so the server serves the styles and
+          # scripts (tests/README.md).
+          if ! hugo --gc --minify --quiet --baseURL http://localhost:8765/ -d "${SITE_DIR}"; then
+            echo "::error title=Hugo Build Failed::❌ Hugo compilation encountered errors"
+            echo "::endgroup::"
+            exit 1
+          fi
+
+          echo "::endgroup::"
+
+      - name: 🟢 Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: package.json
+          cache: npm
+
+      - name: 📦 Install the dev tooling
+        run: |
+          set -Eeuo pipefail
+
+          # The dev tooling from the lockfile, with install scripts off.
+          npm ci --ignore-scripts
+
+      - name: 🔦 Run Lighthouse
+        id: lighthouse
+        env:
+          SITE_DIR: ${{ runner.temp }}/lighthouse_site
+        run: |
+          set -Eeuo pipefail
+          echo "::group::🔦 Lighthouse (mobile and desktop)"
+
+          # npm does not download a browser; the runner has Chrome.
+          CHROMIUM_PATH="$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)"
+          if [[ -z "${CHROMIUM_PATH}" ]]; then
+            echo "::error title=Lighthouse::❌ No Chrome or Chromium on the runner"
+            echo "::endgroup::"
+            exit 1
+          fi
+          export CHROMIUM_PATH
+
+          if ! npm run test:lighthouse; then
+            echo "::error title=Lighthouse Below Minimum::❌ A score is below ${LH_MIN}; see the job summary"
+            echo "::endgroup::"
+            exit 1
+          fi
+
+          echo "::notice title=Lighthouse::✅ Every score is ${LH_MIN} or higher"
+          echo "::endgroup::"
+
+      - name: 📤 Upload the Lighthouse scores
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lighthouse-scores
+          path: tests/output/lighthouse.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: 📊 Generate job summary
+        if: always()
+        env:
+          LIGHTHOUSE_OUTCOME: ${{ steps.lighthouse.outcome }}
+          HUGO_VERSION: ${{ steps.versions.outputs.hugo }}
+        run: |
+          set -Eeuo pipefail
+          echo "::group::📊 Generating Summary Report"
+
+          case "${LIGHTHOUSE_OUTCOME}" in
+            success) LIGHTHOUSE_STATUS="✅ Passed" ;;
+            failure) LIGHTHOUSE_STATUS="❌ Failed" ;;
+            *) LIGHTHOUSE_STATUS="⏭️ Not run" ;;
+          esac
+
+          {
+            echo "## 🔦 Lighthouse Summary"
+            echo
+            echo "Execution completed at: $(date -u)"
+            echo
+            echo "- **Result:** ${LIGHTHOUSE_STATUS}"
+            echo "- **Lowest passing score:** ${LH_MIN}"
+            echo "- **Branch:** ${GITHUB_REF_NAME}"
+            echo "- **Hugo version:** ${HUGO_VERSION:-unknown}"
+            echo
+          } >>"$GITHUB_STEP_SUMMARY"
+
+          # One row per page and form factor; a score below the minimum gets a warning sign.
+          if [[ -f tests/output/lighthouse.json ]]; then
+            {
+              echo "### 📈 Scores"
+              echo
+              echo "| Page | Form | Performance | Accessibility | Best Practices | SEO |"
+              echo "| :--- | :--- | ---: | ---: | ---: | ---: |"
+              jq -r --arg min "${LH_MIN}" '
+                def cell: if . < ($min | tonumber) then "⚠️ \(.)" else "\(.)" end;
+                .[] | "| `\(.page)` | \(.form) | \(.scores.performance | cell) | \(.scores.accessibility | cell)"
+                  + " | \(.scores["best-practices"] | cell) | \(.scores.seo | cell) |"
+              ' tests/output/lighthouse.json
+              echo
+            } >>"$GITHUB_STEP_SUMMARY"
+          else
+            echo "No scores: Lighthouse did not finish." >>"$GITHUB_STEP_SUMMARY"
+          fi
+
+          {
+            echo "### 🧩 Workflow Details"
+            echo
+            echo "- **Workflow Run:** [View Details](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})"
+          } >>"$GITHUB_STEP_SUMMARY"
+
+          echo "::endgroup::"

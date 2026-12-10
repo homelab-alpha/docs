@@ -114,6 +114,10 @@ on:
         description: "📦 Update Vendored Assets: third-party files of a pull request"
         type: boolean
         default: false
+      lighthouse:
+        description: "🔦 Lighthouse: scores of the test pages (manual)"
+        type: boolean
+        default: false
       dry_run:
         description: "Simulation (do not change any workflow)"
         type: boolean

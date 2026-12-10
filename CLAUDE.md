@@ -36,7 +36,7 @@ npm run vendor:update           # fetch the third-party files from npm
 The tests need a built site (`SITE_DIR`, default `public/`) and Chrome or
 Chromium (`CHROMIUM_PATH`); see `tests/README.md`. Only the CSP check, the
 third-party file check, and the accessibility check (`test:a11y`) also run in CI
-(Build & Deploy).
+(Build & Deploy). Lighthouse runs in CI by hand: the workflow `lighthouse.yml`.
 
 The dev tooling needs the Node.js version in `engines` in `package.json`.
 
