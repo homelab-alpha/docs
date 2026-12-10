@@ -23,7 +23,9 @@ runs on every build. For the accessibility check it builds the site a second
 time with the base URL of the test server and uses the Chrome of the runner.
 Lighthouse runs in CI by hand only: the Lighthouse workflow (`lighthouse.yml`)
 builds the site the same way, runs `npm run test:lighthouse` with the lowest
-passing score as input (`LH_MIN`), and shows the scores in its job summary.
+passing score as input (`LH_MIN`), and shows the scores in its job summary. The
+Lighthouse test starts with a warm-up run on the first page that does not count,
+so a cold browser on a fresh runner does not lower the first score.
 
 ## Requirements
 
