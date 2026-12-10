@@ -1,0 +1,4 @@
+{{- /* skill-icons shortcode in the e-reader version (see skill-icons.html): the
+names as plain text, without icons. */ -}} {{- $labels := slice -}} {{- range
+$icon, $label := .Params }}{{ $labels = $labels | append $label }}{{ end -}}
+<p>{{ delimit $labels ", " }}</p>

@@ -4,7 +4,7 @@ description:
   "Who is behind Homelab-Alpha and who it is for, with the open source
   repositories and the skills used to build this homelab documentation."
 url: "about-us"
-lastmod: "2026-12-02T12:14:54+00:00"
+lastmod: "2026-12-10T10:38:25+00:00"
 aliases: ""
 icon: "info_i"
 
@@ -79,12 +79,7 @@ hands-on environment.
 ## My Skills
 
 <!-- prettier-ignore -->
-![Skill icons: Bash, Bitbucket, Debian, Docker, Git, GitHub, GitHub Actions, GitLab, Linux, Markdown, Raspberry Pi, Red Hat, Ubuntu, Visual Studio, and VS Code][My Skills light]
-{.skills-light}
-
-<!-- prettier-ignore -->
-![Skill icons: Bash, Bitbucket, Debian, Docker, Git, GitHub, GitHub Actions, GitLab, Linux, Markdown, Raspberry Pi, Red Hat, Ubuntu, Visual Studio, and VS Code][My Skills dark]
-{.skills-dark}
+{{< skill-icons bash="Bash" bitbucket="Bitbucket" debian="Debian" docker="Docker" git="Git" github="GitHub" github_actions="GitHub Actions" gitlab="GitLab" linux="Linux" markdown="Markdown" raspberry_pi="Raspberry Pi" red_hat="Red Hat" ubuntu="Ubuntu" visual_studio="Visual Studio" vscode="VS Code" >}}
 
 ## Notes
 
@@ -113,10 +108,6 @@ following documents in each repository:
 - **Legal and security:** SECURITY, TERMS OF SERVICE, LICENSE, and NOTICE.
 {{% /alert %}}
 
-[My Skills light]:
-  https://skillicons.dev/icons?i=bash,bitbucket,debian,docker,git,github,githubactions,gitlab,linux,markdown,raspberrypi,redhat,ubuntu,visualstudio,vscode&theme=light&perline=15
-[My Skills dark]:
-  https://skillicons.dev/icons?i=bash,bitbucket,debian,docker,git,github,githubactions,gitlab,linux,markdown,raspberrypi,redhat,ubuntu,visualstudio,vscode&theme=dark&perline=15
 [contributing guidelines]: contributing/how_to_contribute.md
 [Homelab-Alpha website]: https://homelab-alpha.nl
 [Homelab-Alpha GitHub repositories]: https://github.com/homelab-alpha

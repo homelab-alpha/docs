@@ -1,0 +1,15 @@
+{{- /* skill-icons shortcode: a row of brand icons, each with its name. Every
+named parameter is an icon from assets/icons/brands/ (or assets/icons/material/)
+with its name as the value. The icons are shown in the order of the icon names.
+The SVG is inline in the text color, so it follows the light and dark theme; the
+name is the tooltip and the text for screen readers. Usage: {{< skill-icons
+bash="Bash" git="Git" >}} */ -}}
+<ul class="skill-icons">
+  {{- range $icon, $label := .Params }}
+  <li>
+    {{- partial "svg-icon.html" (dict "name" $icon "tag" "span" "title" $label)
+    -}}
+    <span class="visually-hidden">{{ $label }}</span>
+  </li>
+  {{- end }}
+</ul>
