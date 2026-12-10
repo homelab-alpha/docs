@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.11.0] - 2026-12-10
+
 ### Added
 
 - feat(about): self-host the skill icons and images [fa4f9cb](https://github.com/homelab-alpha/docs/commit/fa4f9cb76deaec478358c02cd3524e328348e865) by [@homelab-alpha](https://github.com/homelab-alpha)
