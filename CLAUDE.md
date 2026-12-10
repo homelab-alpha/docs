@@ -101,8 +101,9 @@ actionlint, Gitleaks, Checkov, and the other linters. For one file,
   `layouts/_partials/docs/code-block.html`; there is no Prism. The Chroma colors
   are in `assets/docs/scss/custom/plugins/chroma/_github.scss`.
 - Security: `config/_default/security.toml` allows only the programs, image
-  hosts, and environment variables that the build uses; add an image host there
-  before a page uses it. Every page has a Content Security Policy
+  hosts, and environment variables that the build uses. Before a page uses a new
+  image host, add it there and to `imageHosts` in `config/_default/params.toml`
+  (the CSP `img-src`). Every page has a Content Security Policy
   (`layouts/_partials/docs/csp.html`): scripts are files with SRI
   (`layouts/_partials/docs/script.html`), and the few scripts that must run
   inline come from `layouts/_partials/docs/inline-script.html`, which adds their
