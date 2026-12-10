@@ -4,6 +4,8 @@
 // Usage: npm run test:lighthouse
 // LH_MIN sets the lowest passing score (default 100). Scores on mobile can vary
 // by a few points between runs; run again before you act on a 98 or 99.
+// A warm-up run on the first page comes first and does not count: on a fresh
+// runner the first measurement is slower (a cold browser and disk cache).
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -29,7 +31,19 @@ const summary: { page: string; form: string; scores: Record<string, number> }[] 
 let failed = 0;
 
 try {
-  for (const page of pagesInBuild(buildHasLanding())) {
+  const pages = pagesInBuild(buildHasLanding());
+  const first = pages[0];
+  if (first) {
+    await lighthouse(origin + first.path, {
+      port: DEBUG_PORT,
+      output: "json",
+      logLevel: "error",
+      onlyCategories: CATEGORIES,
+    });
+    console.log(`Warm-up run on ${first.path} (not counted).`);
+  }
+
+  for (const page of pages) {
     for (const form of ["mobile", "desktop"]) {
       const config = form === "desktop" ? desktopConfig : undefined;
       const result = await lighthouse(
