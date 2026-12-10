@@ -5,6 +5,9 @@ name: 📦 Update Vendored Assets
 # simple-scrollspy, and the fonts) and commits them to a pull request. It runs by hand only, with the pull request
 # number. The pull request must be open and come from a branch in this repository.
 #
+# Dry run: fetches and checks the files and shows which ones would change, but commits nothing. It works on the branch
+# the workflow runs from (main by default), or on a pull request, open or closed, from a branch in this repository.
+#
 # Commits are made through the GitHub API with GITHUB_TOKEN, so GitHub signs them. The checks on such a commit
 # wait for approval: select "Approve workflows to run" on the pull request.
 
@@ -12,15 +15,20 @@ on:
   workflow_dispatch:
     inputs:
       pr_number:
-        description: "Pull request number"
+        description: "Pull request number (optional for a dry run)"
+        required: false
+        type: string
+      dry_run:
+        description: "Simulation (do not commit changes)"
         required: true
-        type: number
+        type: boolean
+        default: false
 
 # No permission for the workflow as a whole. Each job asks for what it needs.
 permissions: {}
 
 concurrency:
-  group: vendor-assets-${{ inputs.pr_number }}
+  group: vendor-assets-${{ inputs.pr_number || github.ref }}
   cancel-in-progress: true
 
 defaults:
@@ -40,11 +48,16 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       PR_NUMBER: ${{ inputs.pr_number }}
+      DRY_RUN: ${{ inputs.dry_run }}
 
     steps:
       - name: 🏁 Notify start of process
         run: |
-          echo "::notice title=Workflow Started::📦 Updating third-party files"
+          if [[ "${DRY_RUN}" == "true" ]]; then
+            echo "::notice title=Workflow Started::🧪 Dry run: checking third-party files, nothing is committed"
+          else
+            echo "::notice title=Workflow Started::📦 Updating third-party files"
+          fi
 
       - name: 🔎 Look up pull request
         id: pr
@@ -56,20 +69,36 @@ jobs:
             exit 1
           }
 
+          # A dry run without a pull request works on the branch the workflow runs from.
+          if [[ -z "${PR_NUMBER}" ]]; then
+            [[ "${DRY_RUN}" == "true" ]] || fail "Missing Input" "A pull request number is needed unless dry_run is on"
+            {
+              echo "head_ref=${GITHUB_REF_NAME}"
+              echo "head_sha=${GITHUB_SHA}"
+              echo "target=${GITHUB_REF_NAME}"
+            } >>"$GITHUB_OUTPUT"
+            exit 0
+          fi
+
           [[ "${PR_NUMBER}" =~ ^[0-9]+$ ]] || fail "Invalid Input" "The pull request number must be a whole number"
 
           PR="$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}")" ||
             fail "Lookup Failed" "Could not read pull request #${PR_NUMBER}"
 
-          [[ "$(jq -r '.state' <<<"${PR}")" == "open" ]] ||
-            fail "Pull Request Closed" "Pull request #${PR_NUMBER} is not open"
+          # A dry run commits nothing, so it may also check a closed pull request.
+          if [[ "${DRY_RUN}" != "true" ]]; then
+            [[ "$(jq -r '.state' <<<"${PR}")" == "open" ]] ||
+              fail "Pull Request Closed" "Pull request #${PR_NUMBER} is not open"
+          fi
 
+          # Never run npm ci on code from a fork: the job has a token that can write.
           [[ "$(jq -r '.head.repo.full_name' <<<"${PR}")" == "${GITHUB_REPOSITORY}" ]] ||
             fail "Fork Not Allowed" "Pull request #${PR_NUMBER} comes from a fork"
 
           {
             echo "head_ref=$(jq -r '.head.ref' <<<"${PR}")"
             echo "head_sha=$(jq -r '.head.sha' <<<"${PR}")"
+            echo "target=#${PR_NUMBER}"
           } >>"$GITHUB_OUTPUT"
 
       - name: 📑 Checkout pull request branch
@@ -111,6 +140,17 @@ jobs:
           if git diff --cached --quiet; then
             echo "result=No changes" >>"$GITHUB_OUTPUT"
             echo "::notice title=Up To Date::✅ All third-party files already match"
+            exit 0
+          fi
+
+          # Dry run: show what would change and stop before the commit.
+          if [[ "${DRY_RUN}" == "true" ]]; then
+            echo "::group::🧪 Files that would change"
+            git diff --cached --stat
+            echo "::endgroup::"
+            CHANGED="$(git diff --cached --name-only | wc -l)"
+            echo "result=Dry run: ${CHANGED} file(s) would change" >>"$GITHUB_OUTPUT"
+            echo "::notice title=Dry Run::🧪 ${CHANGED} file(s) would change; nothing was committed"
             exit 0
           fi
 
@@ -176,8 +216,12 @@ jobs:
         env:
           OVERALL: ${{ job.status == 'success' && '✅' || '❌' }}
           FETCH_STATUS: ${{ steps.fetch.outcome == 'success' && '✅ Success' || '❌ Not completed' }}
-          COMMIT_STATUS: ${{ steps.commit.outcome == 'success' && '✅ Success' || '❌ Not completed' }}
+          COMMIT_STATUS: >-
+            ${{ inputs.dry_run && '🧪 Skipped (dry run)' || steps.commit.outcome == 'success' && '✅ Success' || '❌ Not
+            completed' }}
           RESULT: ${{ steps.commit.outputs.result || 'N/A' }}
+          MODE: ${{ inputs.dry_run && '🧪 Dry run' || '📦 Commit' }}
+          TARGET: ${{ steps.pr.outputs.target || 'N/A' }}
         run: |
           set -Eeuo pipefail
 
@@ -189,9 +233,13 @@ jobs:
           | Third-party files | ${FETCH_STATUS}  |
           | Commit            | ${COMMIT_STATUS} |
 
-          - **Pull request:** #${PR_NUMBER}
+          - **Mode:** ${MODE}
+          - **Target:** ${TARGET}
           - **Outcome:** ${RESULT}
           - **Workflow run:** [View details](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})
 
-          After a new commit, select **Approve workflows to run** on the pull request.
           EOF
+
+          if [[ "${DRY_RUN}" != "true" ]]; then
+            echo "After a new commit, select **Approve workflows to run** on the pull request." >>"$GITHUB_STEP_SUMMARY"
+          fi
