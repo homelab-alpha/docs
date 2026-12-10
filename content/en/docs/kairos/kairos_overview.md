@@ -43,7 +43,6 @@ draft: false
 weight: 7002
 
 toc: true
-katex: true
 ---
 
 ## Description

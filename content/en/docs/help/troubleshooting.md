@@ -30,7 +30,6 @@ keywords:
 weight: 6002
 
 toc: true
-katex: true
 ---
 
 Welcome to the Troubleshooting Guide, your go-to resource for finding solutions

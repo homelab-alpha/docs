@@ -42,7 +42,6 @@ keywords:
 weight: 2801
 
 toc: true
-katex: true
 ---
 
 ## Mastering Vim

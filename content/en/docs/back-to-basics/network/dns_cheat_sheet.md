@@ -39,7 +39,6 @@ keywords:
 weight: 2703
 
 toc: true
-katex: true
 ---
 
 ## Basics of DNS

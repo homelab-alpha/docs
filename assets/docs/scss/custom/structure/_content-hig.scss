@@ -353,10 +353,6 @@
 }
 
 // Previous and next page: two cards.
-.doc-hr {
-  display: none;
-}
-
 .doc-nav {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

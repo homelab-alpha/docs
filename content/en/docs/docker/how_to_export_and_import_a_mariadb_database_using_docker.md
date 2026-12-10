@@ -34,7 +34,6 @@ keywords:
 weight: 4903
 
 toc: true
-katex: true
 ---
 
 ## 1. SSH into the Docker Host

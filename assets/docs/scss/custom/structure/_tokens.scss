@@ -107,7 +107,6 @@ html:not([data-code-dark="off"]) .code-block {
   --gray-900: #151b23;
   --dark: #0d1117;
   --dark-alt: #151b23;
-  --dark-secondary: #151b23;
 
   // Accent. The theme uses --primary mostly for text and icons, so it is the
   // text-safe accent; solid fills with white text use --color-accent-emphasis.
@@ -115,8 +114,6 @@ html:not([data-code-dark="off"]) .code-block {
   --primary-200: var(--color-accent-fg);
   --primary-300: var(--color-accent-fg);
   --primary-800: var(--color-accent-hover);
-  --link-color: var(--color-accent-fg);
-  --icon-color: var(--color-accent-fg);
 
   // Body and text
   --body-bg: var(--color-canvas-default);
@@ -131,9 +128,6 @@ html:not([data-code-dark="off"]) .code-block {
   --btn-primary-border: transparent;
   --btn-default-color: var(--color-fg-default);
   --btn-default-hover-color: var(--color-accent-fg);
-  --btn-soft-color: var(--color-accent-fg);
-  --btn-soft-bg: transparent;
-  --btn-soft-border: var(--color-border-default);
 
   // Cards
   --card-bg: var(--color-canvas-default);
@@ -142,12 +136,8 @@ html:not([data-code-dark="off"]) .code-block {
 
   // Toolbar and sidebar
   --top-header-bg: var(--color-header-bg);
-  --sidebar-primary: var(--color-accent-fg);
   --sidebar-bg: var(--color-canvas-subtle);
-  --sidebar-text-color: var(--color-fg-muted);
   --sidebar-border-color: var(--color-border-default);
-  --sidebar-dropdown-hover-bg: var(--color-neutral-muted);
-  --sidebar-menu-active-bg: var(--color-neutral-muted);
   --sidebar-icon-bg: var(--color-canvas-subtle);
   --sidebar-scrollbar-thumb-color: var(--color-border-default);
 

@@ -36,8 +36,6 @@ keywords:
   - linting tool
 
 weight: 10218
-
-katex: true
 ---
 
 {{% alert context="primary" %}}

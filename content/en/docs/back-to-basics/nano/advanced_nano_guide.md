@@ -43,7 +43,6 @@ keywords:
 weight: 2601
 
 toc: true
-katex: true
 ---
 
 ## Multiple Buffer Editing

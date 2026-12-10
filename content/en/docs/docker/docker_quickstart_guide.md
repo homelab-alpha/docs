@@ -36,7 +36,6 @@ keywords:
 weight: 4902
 
 toc: true
-katex: true
 ---
 
 ## Fedora

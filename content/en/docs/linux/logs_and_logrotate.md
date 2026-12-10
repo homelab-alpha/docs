@@ -38,7 +38,6 @@ keywords:
 weight: 8901
 
 toc: true
-katex: true
 ---
 
 ## Introduction

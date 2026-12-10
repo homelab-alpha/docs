@@ -88,10 +88,9 @@ actionlint, Gitleaks, Checkov, and the other linters. For one file,
   must match. The key is public by design; do not delete or rename the file.
 - The pages in `script-information/` show the text of scripts from the other
   repositories. Keep them in line with the scripts.
-- Gitleaks allowlists for example credentials (a Stripe example key, an example
-  EC private key, and the vendored Mermaid bundle) are in
-  `.github/linters/.gitleaks.toml`. Add new example credentials there by rule
-  and file or by content, not by line number.
+- Gitleaks allowlists for example credentials (an example EC private key and the
+  vendored Mermaid bundle) are in `.github/linters/.gitleaks.toml`. Add new
+  example credentials there by rule and file or by content, not by line number.
 - The design follows the Apple Human Interface Guidelines in GitHub Primer
   colors. The colors are tokens in
   `assets/docs/scss/custom/structure/_tokens.scss`, for light and dark; use the

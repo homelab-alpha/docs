@@ -41,7 +41,6 @@ keywords:
 weight: 2707
 
 toc: true
-katex: true
 ---
 
 ## What is VLAN Tagging?

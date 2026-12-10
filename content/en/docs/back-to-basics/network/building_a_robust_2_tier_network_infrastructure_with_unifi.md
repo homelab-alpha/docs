@@ -35,7 +35,6 @@ keywords:
 weight: 2701
 
 toc: true
-katex: true
 ---
 
 A 2-tier network architecture simplifies network design by combining the Core

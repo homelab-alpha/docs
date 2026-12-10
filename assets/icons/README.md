@@ -39,11 +39,11 @@ CSS mask in `assets/docs/scss/_variables.scss` (`--chevron-right`).
 ## Brand icons
 
 `brands/<name>.svg` holds brand marks that the site shows next to the Material
-icons, such as `github.svg` (the GitHub mark, the same drawing as
-`../images/social/github_icon.svg`). The partial `svg-icon.html` looks in
-`material/` first and then in `brands/`, so `icon: github` works in the front
-matter, in `links.yml`, and in `landing.yml`. Keep
-`width="1em" height="1em" fill="currentColor"` on the `<svg>` element.
+icons, such as `github.svg` (the GitHub mark, also on the "Edit this page" link
+of a docs page). The partial `svg-icon.html` looks in `material/` first and then
+in `brands/`, so `icon: github` works in the front matter, in `links.yml`, and
+in `landing.yml`. Keep `width="1em" height="1em" fill="currentColor"` on the
+`<svg>` element.
 
 The other brand marks are the skill icons of the About page (shortcode
 `skill-icons`). They come from two sets, with the colors removed so that they
@@ -60,6 +60,3 @@ To add a brand mark, take the SVG from Simple Icons (`icons/<name>.svg` in the
 npm package `simple-icons`), remove the `<title>` and any `fill`, and set
 `width="1em" height="1em" fill="currentColor"` on the `<svg>` element. The marks
 are trademarks of their owners; use them only to name the product.
-
-The icons in `../images/social/` (GitHub, GitLab, Bitbucket) are separate SVG
-files for the "Edit on" link of a page (`layouts/_partials/docs/gitinfo.html`).

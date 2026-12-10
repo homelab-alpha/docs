@@ -4,7 +4,7 @@ description:
   "Leer hoe je de codeblokken van Markdown gebruikt, met syntaxmarkering door
   Chroma en mogelijkheden om ze aan te passen."
 url: "terug-naar-de-basis/markdown/codeblokken"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-10T11:16:41+00:00"
 aliases:
   - "/back-to-basics/markdown/code-blocks/"
 icon: "code_blocks"
@@ -32,7 +32,6 @@ keywords:
 weight: 2501
 
 toc: true
-katex: true
 ---
 
 <!-- textlint-disable terminology -->
@@ -41,8 +40,7 @@ katex: true
 ## Syntaxmarkering {#syntax-highlighting}
 
 De ingebouwde syntaxmarkering van Hugo, [Chroma], markeert codeblokken bij het
-bouwen van de site, in de kleuren GitHub Light en GitHub Dark. De shortcode
-`prism` hieronder werkt nog en gebruikt dezelfde markering.
+bouwen van de site, in de kleuren GitHub Light en GitHub Dark.
 
 ## code fences - `bash`
 
@@ -200,108 +198,100 @@ Uitvoer:
     └── app.scss
 ```
 
-## prism shortcode - `go`
+## code fences - `go`
 
-{{% alert context="danger" %}}
-Dit geldt alleen voor de website van Homelab-Alpha {{% /alert %}}
-
-Syntaxis:
-
-```plaintext
-{{</* prism lang="go" start="46" line="6-13,15-25,27-44,45,46,48-52" */>}} package
-main
-
-import ( "net/http"
-
-"github.com/labstack/echo" "github.com/labstack/echo/middleware"
-"github.com/stripe/stripe-go/v72"
-"github.com/stripe/stripe-go/v72/checkout/session" )
-
-// This example sets up an endpoint using the Echo framework. // Watch this
-video to get started: <https://youtu.be/ePmEVBu8w6Y>.
-
-func main() { stripe.Key = "UfXXWzQ2B1yVX57GU3QV8EQyTizMUvUm"
-
-e := echo.New() e.Use(middleware.Logger()) e.Use(middleware.Recover())
-
-e.POST("/create-checkout-session", createCheckoutSession)
-
-e.Logger.Fatal(e.Start("localhost:4242")) }
-
-func createCheckoutSession(c echo.Context) (err error) { params :=
-&stripe.CheckoutSessionParams{ Mode:
-stripe.String(string(stripe.CheckoutSessionModePayment)), LineItems:
-[]\*stripe.CheckoutSessionLineItemParams{ &stripe.CheckoutSessionLineItemParams{
-PriceData: &stripe.CheckoutSessionLineItemPriceDataParams{ Currency:
-stripe.String("usd"), ProductData:
-&stripe.CheckoutSessionLineItemPriceDataProductDataParams{ Name:
-stripe.String("T-shirt"), }, UnitAmount: stripe.Int64(2000), }, Quantity:
-stripe.Int64(1), }, }, SuccessURL:
-stripe.String("<http://localhost:4242/success>"), CancelURL:
-stripe.String("<http://localhost:4242/cancel>"), }
-
-s, \_ := session.New(params)
-
-if err != nil { return err }
-
-return c.Redirect(http.StatusSeeOther, s.URL) } {{</* /prism */>}}
-```
-
-Uitvoer:
-
-{{< prism lang="go" start="46" line="6-13,15-25,27-44,45,46,48-52" >}} package
-main
-
-import ( "net/http"
-
-"github.com/labstack/echo" "github.com/labstack/echo/middleware"
-"github.com/stripe/stripe-go/v72"
-"github.com/stripe/stripe-go/v72/checkout/session" )
-
-// This example sets up an endpoint using the Echo framework. // Watch this
-video to get started: <https://youtu.be/ePmEVBu8w6Y>.
-
-func main() { stripe.Key = "UfXXWzQ2B1yVX57GU3QV8EQyTizMUvUm"
-
-e := echo.New() e.Use(middleware.Logger()) e.Use(middleware.Recover())
-
-e.POST("/create-checkout-session", createCheckoutSession)
-
-e.Logger.Fatal(e.Start("localhost:4242")) }
-
-func createCheckoutSession(c echo.Context) (err error) { params :=
-&stripe.CheckoutSessionParams{ Mode:
-stripe.String(string(stripe.CheckoutSessionModePayment)), LineItems:
-[]\*stripe.CheckoutSessionLineItemParams{ &stripe.CheckoutSessionLineItemParams{
-PriceData: &stripe.CheckoutSessionLineItemPriceDataParams{ Currency:
-stripe.String("usd"), ProductData:
-&stripe.CheckoutSessionLineItemPriceDataProductDataParams{ Name:
-stripe.String("T-shirt"), }, UnitAmount: stripe.Int64(2000), }, Quantity:
-stripe.Int64(1), }, }, SuccessURL:
-stripe.String("<http://localhost:4242/success>"), CancelURL:
-stripe.String("<http://localhost:4242/cancel>"), }
-
-s, \_ := session.New(params)
-
-if err != nil { return err }
-
-return c.Redirect(http.StatusSeeOther, s.URL) } {{< /prism >}}
-
-## prism shortcode - `JavaScript`
-
-{{% alert context="danger" %}}
-Dit geldt alleen voor de website van Homelab-Alpha {{% /alert %}}
+Een fence kan ook regelnummers tonen en regels markeren. `linenos` zet de
+regelnummers aan, `linenostart` bepaalt het eerste nummer, en `hl_lines` noemt
+de regels die gemarkeerd worden, geteld vanaf de eerste regel van het blok.
 
 Syntaxis:
 
-```plaintext
-{{</* prism lang="JavaScript" linkable-line-numbers="true" line-numbers="true" start="19" line-offset="19" line="19,22-23" */>}}
-function foo(bar) { var a = 42, b = 'Prism'; return a + bar(b); } {{</* /prism */>}}
+````plaintext
+```go {linenos=table,hl_lines=["14-23",31]}
+package main
+
+import (
+	"net/http"
+	"os"
+
+	"github.com/labstack/echo"
+	"github.com/labstack/echo/middleware"
+	"github.com/stripe/stripe-go/v72"
+	"github.com/stripe/stripe-go/v72/checkout/session"
+)
+
+// This example sets up an endpoint using the Echo framework.
+func main() {
+	stripe.Key = os.Getenv("STRIPE_SECRET_KEY")
+
+	e := echo.New()
+	e.Use(middleware.Logger())
+	e.Use(middleware.Recover())
+
+	e.POST("/create-checkout-session", createCheckoutSession)
+
+	e.Logger.Fatal(e.Start("localhost:4242"))
+}
+
+func createCheckoutSession(c echo.Context) error {
+	params := &stripe.CheckoutSessionParams{
+		Mode:       stripe.String(string(stripe.CheckoutSessionModePayment)),
+		SuccessURL: stripe.String("http://localhost:4242/success"),
+		CancelURL:  stripe.String("http://localhost:4242/cancel"),
+	}
+
+	s, err := session.New(params)
+	if err != nil {
+		return err
+	}
+
+	return c.Redirect(http.StatusSeeOther, s.URL)
+}
 ```
+````
 
 Uitvoer:
 
-{{< prism lang="JavaScript" linkable-line-numbers="true" line-numbers="true" start="19" line-offset="19" line="19,22-23" >}}
-function foo(bar) { var a = 42, b = 'Prism'; return a + bar(b); } {{< /prism >}}
+```go {linenos=table,hl_lines=["14-23",31]}
+package main
+
+import (
+	"net/http"
+	"os"
+
+	"github.com/labstack/echo"
+	"github.com/labstack/echo/middleware"
+	"github.com/stripe/stripe-go/v72"
+	"github.com/stripe/stripe-go/v72/checkout/session"
+)
+
+// This example sets up an endpoint using the Echo framework.
+func main() {
+	stripe.Key = os.Getenv("STRIPE_SECRET_KEY")
+
+	e := echo.New()
+	e.Use(middleware.Logger())
+	e.Use(middleware.Recover())
+
+	e.POST("/create-checkout-session", createCheckoutSession)
+
+	e.Logger.Fatal(e.Start("localhost:4242"))
+}
+
+func createCheckoutSession(c echo.Context) error {
+	params := &stripe.CheckoutSessionParams{
+		Mode:       stripe.String(string(stripe.CheckoutSessionModePayment)),
+		SuccessURL: stripe.String("http://localhost:4242/success"),
+		CancelURL:  stripe.String("http://localhost:4242/cancel"),
+	}
+
+	s, err := session.New(params)
+	if err != nil {
+		return err
+	}
+
+	return c.Redirect(http.StatusSeeOther, s.URL)
+}
+```
 
 [Chroma]: https://github.com/alecthomas/chroma

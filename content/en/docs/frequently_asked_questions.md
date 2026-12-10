@@ -37,7 +37,6 @@ keywords:
 weight: 900000102
 
 toc: true
-katex: true
 ---
 
 Answers to common questions about the site, the documentation, and support.
