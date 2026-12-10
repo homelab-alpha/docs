@@ -168,31 +168,9 @@
     white-space: pre;
   }
 
-  // Line numbers in a table: no borders, muted numbers.
-  .lntable {
-    width: auto;
-    margin: 0;
-    border: 0;
-
-    td {
-      padding: 0;
-      border: 0;
-    }
-
-    .lntd:first-child pre.chroma {
-      padding-right: 0;
-    }
-  }
-
   .lnt,
   .ln {
     color: var(--color-fg-muted);
-  }
-
-  // Blocks with line numbers: lines of 24 px, so linked numbers are big
-  // enough to tap (WCAG 2.5.8), and both columns stay in line.
-  .lntable pre.chroma {
-    line-height: 24px;
   }
 
   .lnlinks {
