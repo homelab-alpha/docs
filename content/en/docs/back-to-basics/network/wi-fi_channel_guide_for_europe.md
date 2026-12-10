@@ -4,7 +4,7 @@ description:
   "Comprehensive guide on selecting the optimal Wi-Fi channels in Europe for
   different frequency bands and bandwidths."
 url: "back-to-basics/network/wi-fi-channel-guide-for-europe"
-lastmod: "2026-11-25T16:29:56+01:00"
+lastmod: "2026-12-10T11:32:00+00:00"
 aliases: ""
 icon: "description"
 
@@ -29,15 +29,11 @@ keywords:
   - DFS
   - Europe
 
-draft: true
 weight: 2708
 
 toc: true
 katex: true
 ---
-
-{{% alert context="warning" %}}
-**Caution** - This documentation is in progress {{% /alert %}}
 
 ## Introduction
 
@@ -61,13 +57,22 @@ performance.
 - **Country-Specific Variations:** Note that rules and available channels can
   vary by country within Europe. Always check local regulations for precise
   details.
-- **Power Limits:** In the EU, the 5 GHz channels 36-48 are limited to indoor
-  use. Channels 149-165 (5725-5875 MHz) fall under the short-range device rules
-  with a much lower power limit (25 mW EIRP) and are not available in every
-  country.
-- **6 GHz:** The lower 6 GHz band (5945-6425 MHz) is available license-exempt
-  across the EU. The upper 6 GHz band (6425-7125 MHz) has not been released for
-  Wi-Fi at EU level yet. Check your national regulator.
+- **5 GHz:** The EU rules are in Commission Implementing Decision (EU) 2022/179.
+  - Channels 36-48 (5150-5250 MHz): no DFS, 200 mW EIRP. Indoor use, including
+    in road vehicles, trains, and aircraft, and limited outdoor use.
+  - Channels 52-64 (5250-5350 MHz): DFS, 200 mW EIRP, inside buildings only.
+  - Channels 100-140 (5470-5725 MHz): DFS, up to 1 W EIRP, indoor and outdoor.
+    Channel 144 extends past 5725 MHz and is not allowed in the EU.
+  - Channels 149-165 (5725-5875 MHz): not a Wi-Fi band in the EU. They fall
+    under the short-range device rules, with a limit of 25 mW EIRP, and many
+    access points sold in Europe do not offer them.
+- **6 GHz:** The lower 6 GHz band (5945-6425 MHz) is license-exempt across the
+  EU (Implementing Decision (EU) 2021/1067). The upper 6 GHz band (6425-7125
+  MHz) is not open to Wi-Fi in the EU. EU spectrum advisers recommend priority
+  for mobile networks in 6585-7125 MHz; the use of 6425-6585 MHz is to be
+  decided after the World Radiocommunication Conference of 2027 (WRC-27). The
+  United Kingdom, which is not in the EU, opened 6425-6585 MHz to Wi-Fi in
+  November 2026.
 
 ## 2.4 GHz Band
 
@@ -81,9 +86,12 @@ performance.
 **Tip:** Use these channels to minimize interference and maximize performance.
 {{% /alert %}}
 
-### Channels to Avoid for 20 MHz Bandwidth
+### Other Channels for 20 MHz Bandwidth
 
-- **Channel 12 and 13**: 2467 MHz and 2472 MHz
+- **Channel 12 and 13**: 2467 MHz and 2472 MHz. These channels are allowed in
+  Europe, but some devices that are set to a region outside Europe cannot use
+  them. If all your devices support channel 13, the plan 1, 5, 9, and 13 gives
+  four channels instead of three.
 - **Channel 14**: 2484 MHz (not permitted in Europe)
 
 ### Recommended Channels for 40 MHz Bandwidth
@@ -104,14 +112,11 @@ to limited spectrum availability and increased potential for interference.
 - **Channel 40**: 5200 MHz
 - **Channel 44**: 5220 MHz
 - **Channel 48**: 5240 MHz
-- **Channel 149**: 5745 MHz
-- **Channel 153**: 5765 MHz
-- **Channel 157**: 5785 MHz
-- **Channel 161**: 5805 MHz
 
 {{% alert context="primary" %}}
-**Tip:** These channels provide reliable connections without the risk of radar
-interference. {{% /alert %}}
+**Tip:** These channels do not need DFS, so a radar cannot force the access
+point to switch. Channels 149-165 are left out: in the EU they are limited to 25
+mW. {{% /alert %}}
 
 ### DFS Channels for 20 MHz Bandwidth
 
@@ -130,18 +135,18 @@ interference. {{% /alert %}}
 - **Channel 132**: 5660 MHz
 - **Channel 136**: 5680 MHz
 - **Channel 140**: 5700 MHz
-- **Channel 144**: 5720 MHz (optional)
 
 {{% alert context="primary" %}}
-**Note:** DFS channels require Dynamic Frequency Selection (DFS) and may be
-subject to radar interference. {{% /alert %}}
+**Note:** On DFS channels the access point listens for radar first and must
+leave the channel when it detects one. Channels 120, 124, and 128 (5600-5650
+MHz) are shared with weather radars: the access point listens for 10 minutes
+before it uses them, so many devices skip these channels.
+{{% /alert %}}
 
 ### Recommended Channels for 40 MHz Bandwidth
 
 - **Channel 38**: 5190 MHz (combines channels 36 and 40)
 - **Channel 46**: 5230 MHz (combines channels 44 and 48)
-- **Channel 151**: 5755 MHz (combines channels 149 and 153)
-- **Channel 159**: 5795 MHz (combines channels 157 and 161)
 
 {{% alert context="primary" %}}
 **Tip:** For stable connections, use these channels outside of the DFS range.
@@ -160,10 +165,9 @@ subject to radar interference. {{% /alert %}}
 ### Recommended Channels for 80 MHz Bandwidth
 
 - **Channel 42**: 5210 MHz (combines channels 36, 40, 44, and 48)
-- **Channel 155**: 5775 MHz (combines channels 149, 153, 157, and 161)
 
 {{% alert context="primary" %}}
-**Tip:** Choose these channels for a balance between speed and stability.
+**Tip:** Choose this channel for a balance between speed and stability.
 {{% /alert %}}
 
 ### DFS Channels for 80 MHz Bandwidth
@@ -171,7 +175,9 @@ subject to radar interference. {{% /alert %}}
 - **Channel 58**: 5290 MHz (combines channels 52, 56, 60, and 64)
 - **Channel 106**: 5530 MHz (combines channels 100, 104, 108, and 112)
 - **Channel 122**: 5610 MHz (combines channels 116, 120, 124, and 128)
-- **Channel 138**: 5690 MHz (combines channels 132, 136, 140, and 144)
+
+Channel 138 (channels 132-144) is not available in the EU, because channel 144
+is not allowed.
 
 ### Recommended Channel for 160 MHz Bandwidth
 
@@ -180,7 +186,7 @@ subject to radar interference. {{% /alert %}}
 
 {{% alert context="primary" %}}
 **Tip:** Use this channel if maximum speed is required and DFS support is
-available.
+available. It includes the weather radar channels 120-128.
 {{% /alert %}}
 
 ### Channel for 160 MHz Bandwidth (Lower 5 GHz)
@@ -197,8 +203,12 @@ which is rarely used. {{% /alert %}}
 
 The lower 6 GHz band (5945-6425 MHz) offers 480 MHz of spectrum without DFS.
 Only devices that support Wi-Fi 6E or Wi-Fi 7 can use it, and WPA3 is mandatory.
-In the EU, the 6 GHz band is limited to indoor use at low power (Low Power
-Indoor, LPI).
+The EU allows two kinds of devices:
+
+- **Low Power Indoor (LPI):** up to 200 mW EIRP (23 dBm), indoors only,
+  including in trains and aircraft. This covers most access points.
+- **Very Low Power (VLP):** up to 25 mW EIRP (14 dBm), indoors and outdoors, for
+  portable devices that connect directly over a short distance.
 
 ### Channels per Bandwidth
 
@@ -273,23 +283,26 @@ only if your clients support it and neighboring networks do not overlap.
 
 ### Staying Informed
 
-- **Regulatory Changes:** Keep up-to date with any changes in Wi-Fi regulations
-  and standards that may affect channel usage and network performance.
-
+- **Regulatory Changes:** Keep up to date with changes in Wi-Fi regulations and
+  standards that may affect channel usage and network performance. The upper 6
+  GHz band is the main open question in the EU.
 - **Technological Advances:** Stay informed about new technologies and
   improvements that can enhance your Wi-Fi network.
 
 ## Summary
 
-- **2.4 GHz:** Use channels 1, 6, and 11 for 20 MHz bandwidth. Limit the use of
-  40 MHz unless absolutely necessary.
-- **5 GHz:** Prioritize non-DFS channels for reliable performance, and only use
-  DFS channels if no other options are available.
+- **2.4 GHz:** Use channels 1, 6, and 11 for 20 MHz bandwidth (or 1, 5, 9, and
+  13 if all devices support channel 13). Avoid 40 MHz unless absolutely
+  necessary.
+- **5 GHz:** Prioritize the non-DFS channels 36-48 for reliable performance, and
+  use DFS channels when you need more channels or wider bandwidth. Channels 144
+  and 149-165 are not Wi-Fi channels in the EU.
 - **DFS Channels:** DFS channels offer additional spectrum but may be less
   stable due to radar interference. Use them only if your equipment supports
   DFS.
-- **6 GHz:** Use it for Wi-Fi 6E and Wi-Fi 7 clients. It has no DFS, plenty of
-  80 MHz channels, and requires WPA3.
+- **6 GHz:** Use it for Wi-Fi 6E and Wi-Fi 7 clients. In the EU only the lower
+  band (5945-6425 MHz) is available; it has no DFS, six 80 MHz channels, and
+  requires WPA3.
 
 This guide will help you select the optimal Wi-Fi channels for a stable and
 efficient network in your European environment.

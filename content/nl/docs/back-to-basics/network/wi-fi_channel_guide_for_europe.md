@@ -4,7 +4,7 @@ description:
   "Een uitgebreide gids om in Europa de beste wifikanalen te kiezen voor de
   verschillende frequentiebanden en bandbreedtes."
 url: "terug-naar-de-basis/netwerken/wifi-kanalen-gids-europa"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-10T11:32:00+00:00"
 aliases: ""
 icon: "description"
 
@@ -29,18 +29,13 @@ keywords:
   - DFS
   - Europa
 
-draft: true
 weight: 2708
 
 toc: true
-katex: true
 ---
 
 <!-- textlint-disable terminology -->
 <!-- The terminology rules are for English; this page is Dutch. -->
-
-{{% alert context="warning" %}}
-**Let op** - Deze documentatie is nog in bewerking {{% /alert %}}
 
 ## Inleiding {#introduction}
 
@@ -61,13 +56,23 @@ voor zo min mogelijk storing en zo goed mogelijke prestaties.
   in Europa, met eventuele beperkingen voor het gebruik.
 - **Verschillen per land:** de regels en beschikbare kanalen kunnen per Europees
   land verschillen. Controleer altijd de lokale regels voor de details.
-- **Vermogensgrenzen:** in de EU zijn de 5 GHz-kanalen 36-48 beperkt tot gebruik
-  binnenshuis. De kanalen 149-165 (5725-5875 MHz) vallen onder de regels voor
-  apparaten met een kort bereik, met een veel lager vermogen (25 mW EIRP), en
-  zijn niet in elk land beschikbaar.
+- **5 GHz:** de regels van de EU staan in Uitvoeringsbesluit (EU) 2022/179 van
+  de Commissie.
+  - Kanalen 36-48 (5150-5250 MHz): geen DFS, 200 mW EIRP. Gebruik binnenshuis,
+    ook in auto's, treinen en vliegtuigen, en beperkt gebruik buiten.
+  - Kanalen 52-64 (5250-5350 MHz): DFS, 200 mW EIRP, alleen binnen gebouwen.
+  - Kanalen 100-140 (5470-5725 MHz): DFS, tot 1 W EIRP, binnen en buiten. Kanaal
+    144 loopt door tot boven 5725 MHz en is in de EU niet toegestaan.
+  - Kanalen 149-165 (5725-5875 MHz): in de EU geen wifiband. Ze vallen onder de
+    regels voor apparaten met een kort bereik, met een grens van 25 mW EIRP, en
+    veel accesspoints die in Europa worden verkocht, bieden ze niet aan.
 - **6 GHz:** de lage 6 GHz-band (5945-6425 MHz) is in de hele EU zonder
-  vergunning beschikbaar. De hoge 6 GHz-band (6425-7125 MHz) is op EU-niveau nog
-  niet vrijgegeven voor wifi. Raadpleeg je nationale toezichthouder.
+  vergunning beschikbaar (Uitvoeringsbesluit (EU) 2021/1067). De hoge 6 GHz-band
+  (6425-7125 MHz) is in de EU niet open voor wifi. De adviseurs van de EU voor
+  spectrum raden voorrang aan voor mobiele netwerken in 6585-7125 MHz; over het
+  gebruik van 6425-6585 MHz wordt na de Wereldradioconferentie van 2027 (WRC-27)
+  besloten. Het Verenigd Koninkrijk, dat niet in de EU zit, heeft 6425-6585 MHz
+  in november 2026 opengesteld voor wifi.
 
 ## De band van 2.4 GHz {#24-ghz-band}
 
@@ -82,9 +87,12 @@ voor zo min mogelijk storing en zo goed mogelijke prestaties.
 prestaties.
 {{% /alert %}}
 
-### Te vermijden kanalen voor een bandbreedte van 20 MHz {#channels-to-avoid-for-20-mhz-bandwidth}
+### Andere kanalen voor een bandbreedte van 20 MHz {#other-channels-for-20-mhz-bandwidth}
 
-- **Kanaal 12 en 13**: 2467 MHz en 2472 MHz
+- **Kanaal 12 en 13**: 2467 MHz en 2472 MHz. Deze kanalen zijn in Europa
+  toegestaan, maar sommige apparaten die op een regio buiten Europa staan,
+  kunnen ze niet gebruiken. Als al je apparaten kanaal 13 ondersteunen, geeft
+  het plan 1, 5, 9 en 13 vier kanalen in plaats van drie.
 - **Kanaal 14**: 2484 MHz (niet toegestaan in Europa)
 
 ### Aanbevolen kanalen voor een bandbreedte van 40 MHz {#recommended-channels-for-40-mhz-bandwidth}
@@ -105,14 +113,11 @@ afgeraden, door het beperkte spectrum en de grotere kans op storing.
 - **Kanaal 40**: 5200 MHz
 - **Kanaal 44**: 5220 MHz
 - **Kanaal 48**: 5240 MHz
-- **Kanaal 149**: 5745 MHz
-- **Kanaal 153**: 5765 MHz
-- **Kanaal 157**: 5785 MHz
-- **Kanaal 161**: 5805 MHz
 
 {{% alert context="primary" %}}
-**Tip:** deze kanalen geven betrouwbare verbindingen zonder risico op storing
-door radar. {{% /alert %}}
+**Tip:** deze kanalen hebben geen DFS nodig, dus een radar kan het accesspoint
+niet dwingen te wisselen. De kanalen 149-165 staan er niet bij: in de EU zijn ze
+beperkt tot 25 mW. {{% /alert %}}
 
 ### DFS-kanalen voor een bandbreedte van 20 MHz {#dfs-channels-for-20-mhz-bandwidth}
 
@@ -131,18 +136,18 @@ door radar. {{% /alert %}}
 - **Kanaal 132**: 5660 MHz
 - **Kanaal 136**: 5680 MHz
 - **Kanaal 140**: 5700 MHz
-- **Kanaal 144**: 5720 MHz (optioneel)
 
 {{% alert context="primary" %}}
-**Let op:** DFS-kanalen vereisen Dynamic Frequency Selection (DFS) en kunnen
-last hebben van storing door radar. {{% /alert %}}
+**Let op:** op DFS-kanalen luistert het accesspoint eerst naar radar, en het
+moet het kanaal verlaten als het er een detecteert. De kanalen 120, 124 en 128
+(5600-5650 MHz) worden gedeeld met weerradars: het accesspoint luistert 10
+minuten voordat het ze gebruikt, en daarom slaan veel apparaten deze kanalen
+over. {{% /alert %}}
 
 ### Aanbevolen kanalen voor een bandbreedte van 40 MHz {#recommended-channels-for-40-mhz-bandwidth-1}
 
 - **Kanaal 38**: 5190 MHz (combineert de kanalen 36 en 40)
 - **Kanaal 46**: 5230 MHz (combineert de kanalen 44 en 48)
-- **Kanaal 151**: 5755 MHz (combineert de kanalen 149 en 153)
-- **Kanaal 159**: 5795 MHz (combineert de kanalen 157 en 161)
 
 {{% alert context="primary" %}}
 **Tip:** gebruik voor stabiele verbindingen deze kanalen buiten het DFS-bereik.
@@ -161,10 +166,9 @@ last hebben van storing door radar. {{% /alert %}}
 ### Aanbevolen kanalen voor een bandbreedte van 80 MHz {#recommended-channels-for-80-mhz-bandwidth}
 
 - **Kanaal 42**: 5210 MHz (combineert de kanalen 36, 40, 44 en 48)
-- **Kanaal 155**: 5775 MHz (combineert de kanalen 149, 153, 157 en 161)
 
 {{% alert context="primary" %}}
-**Tip:** kies deze kanalen voor een balans tussen snelheid en stabiliteit.
+**Tip:** kies dit kanaal voor een balans tussen snelheid en stabiliteit.
 {{% /alert %}}
 
 ### DFS-kanalen voor een bandbreedte van 80 MHz {#dfs-channels-for-80-mhz-bandwidth}
@@ -172,7 +176,9 @@ last hebben van storing door radar. {{% /alert %}}
 - **Kanaal 58**: 5290 MHz (combineert de kanalen 52, 56, 60 en 64)
 - **Kanaal 106**: 5530 MHz (combineert de kanalen 100, 104, 108 en 112)
 - **Kanaal 122**: 5610 MHz (combineert de kanalen 116, 120, 124 en 128)
-- **Kanaal 138**: 5690 MHz (combineert de kanalen 132, 136, 140 en 144)
+
+Kanaal 138 (kanalen 132-144) is in de EU niet beschikbaar, omdat kanaal 144 niet
+is toegestaan.
 
 ### Aanbevolen kanaal voor een bandbreedte van 160 MHz {#recommended-channel-for-160-mhz-bandwidth}
 
@@ -181,7 +187,7 @@ last hebben van storing door radar. {{% /alert %}}
 
 {{% alert context="primary" %}}
 **Tip:** gebruik dit kanaal als je de hoogste snelheid nodig hebt en DFS wordt
-ondersteund.
+ondersteund. Het bevat de weerradarkanalen 120-128.
 {{% /alert %}}
 
 ### Kanaal voor een bandbreedte van 160 MHz (lage 5 GHz) {#channel-for-160-mhz-bandwidth-lower-5-ghz}
@@ -197,9 +203,13 @@ voor DFS. Wi-Fi 7 kent ook een niet-aaneengesloten modus van 240 MHz (160 MHz +
 ## De band van 6 GHz (Wi-Fi 6E en Wi-Fi 7) {#6-ghz-band-wi-fi-6e-and-wi-fi-7}
 
 De lage 6 GHz-band (5945-6425 MHz) biedt 480 MHz spectrum zonder DFS. Alleen
-apparaten met Wi-Fi 6E of Wi-Fi 7 kunnen die gebruiken, en WPA3 is verplicht. In
-de EU is de 6 GHz-band beperkt tot gebruik binnenshuis met een laag vermogen
-(Low Power Indoor, LPI).
+apparaten met Wi-Fi 6E of Wi-Fi 7 kunnen die gebruiken, en WPA3 is verplicht. De
+EU staat twee soorten apparaten toe:
+
+- **Low Power Indoor (LPI):** tot 200 mW EIRP (23 dBm), alleen binnenshuis, ook
+  in treinen en vliegtuigen. Hieronder vallen de meeste accesspoints.
+- **Very Low Power (VLP):** tot 25 mW EIRP (14 dBm), binnen en buiten, voor
+  draagbare apparaten die direct over een korte afstand verbinden.
 
 ### Kanalen per bandbreedte {#channels-per-bandwidth}
 
@@ -278,22 +288,27 @@ MHz alleen als je clients het ondersteunen en buurnetwerken niet overlappen.
 
 - **Veranderingen in de regels:** blijf op de hoogte van veranderingen in de
   regels en standaarden voor wifi die het gebruik van kanalen en de prestaties
-  van het netwerk kunnen beïnvloeden.
+  van het netwerk kunnen beïnvloeden. De hoge 6 GHz-band is in de EU de
+  belangrijkste open vraag.
 
 - **Technologische vooruitgang:** blijf op de hoogte van nieuwe technieken en
   verbeteringen die je wifinetwerk beter kunnen maken.
 
 ## Samenvatting {#summary}
 
-- **2.4 GHz:** gebruik de kanalen 1, 6 en 11 voor een bandbreedte van 20 MHz.
-  Gebruik 40 MHz alleen als het echt nodig is.
-- **5 GHz:** geef voorrang aan kanalen zonder DFS voor betrouwbare prestaties,
-  en gebruik DFS-kanalen alleen als er geen andere mogelijkheden zijn.
+- **2.4 GHz:** gebruik de kanalen 1, 6 en 11 voor een bandbreedte van 20 MHz (of
+  1, 5, 9 en 13 als alle apparaten kanaal 13 ondersteunen). Gebruik 40 MHz
+  alleen als het echt nodig is.
+- **5 GHz:** geef voorrang aan de kanalen 36-48 zonder DFS voor betrouwbare
+  prestaties, en gebruik DFS-kanalen als je meer kanalen of een grotere
+  bandbreedte nodig hebt. De kanalen 144 en 149-165 zijn in de EU geen
+  wifikanalen.
 - **DFS-kanalen:** DFS-kanalen bieden extra spectrum, maar kunnen minder stabiel
   zijn door storing van radar. Gebruik ze alleen als je apparatuur DFS
   ondersteunt.
-- **6 GHz:** gebruik deze band voor clients met Wi-Fi 6E en Wi-Fi 7. Er is geen
-  DFS, er zijn genoeg kanalen van 80 MHz en WPA3 is verplicht.
+- **6 GHz:** gebruik deze band voor clients met Wi-Fi 6E en Wi-Fi 7. In de EU is
+  alleen de lage band (5945-6425 MHz) beschikbaar; er is geen DFS, er zijn zes
+  kanalen van 80 MHz en WPA3 is verplicht.
 
 Deze gids helpt je de beste wifikanalen te kiezen voor een stabiel en efficiënt
 netwerk in je Europese omgeving.
