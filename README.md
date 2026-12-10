@@ -401,7 +401,7 @@ on push, pull request, and scheduled triggers.
 | `sync_labels.yml`                    | Push, manual                      | Synchronizes repository labels from `.github/labels.yml`      |
 | `unreproducible_issues.yml`          | Issue events, weekly, manual      | Manages issues that cannot be reproduced                      |
 | `update_changelog.yml`               | Every 8 hours, manual             | Adds an entry to `CHANGELOG.md` for every merged pull request |
-| `vendor_assets.yml`                  | Manual                            | Fetches the third-party files and commits them to a PR        |
+| `vendor_assets.yml`                  | Manual                            | Commits third-party files to a PR; a dry run only shows them  |
 
 All workflows follow the standards documented in
 [`.github/policies/github_actions.md`](./.github/policies/github_actions.md),
