@@ -4,7 +4,7 @@ description:
   "Advanced Markdown examples for rare styling cases: shortcode alerts, image
   sizes, and ordered and unordered lists of headings."
 url: "back-to-basics/markdown/unorthodox"
-lastmod: "2026-12-02T12:09:55+00:00"
+lastmod: "2026-12-10T10:38:25+00:00"
 aliases: ""
 icon: "fingerprint"
 
@@ -142,12 +142,12 @@ Output:
 Syntax:
 
 ```plaintext
-![Redis](https://res.cloudinary.com/qunux/image/upload/v1643320066/isometric_redis_proxy_icon_nmf5dm.webp)
+![Homelab-Alpha logo](images/logos/logo.png)
 ```
 
 Output:
 
-![Redis](https://res.cloudinary.com/qunux/image/upload/v1643320066/isometric_redis_proxy_icon_nmf5dm.webp)
+![Homelab-Alpha logo](images/logos/logo.png)
 
 ## Markdown Headings
 

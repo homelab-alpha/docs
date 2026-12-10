@@ -45,5 +45,21 @@ icons, such as `github.svg` (the GitHub mark, the same drawing as
 matter, in `links.yml`, and in `landing.yml`. Keep
 `width="1em" height="1em" fill="currentColor"` on the `<svg>` element.
 
+The other brand marks are the skill icons of the About page (shortcode
+`skill-icons`). They come from two sets, with the colors removed so that they
+take the text color:
+
+- [Simple Icons](https://simpleicons.org/) 16.40.0 (CC0 1.0): `bash` (GNU Bash),
+  `bitbucket`, `debian`, `docker`, `git`, `github_actions`, `gitlab`, `linux`,
+  `markdown`, `raspberry_pi`, `red_hat`, and `ubuntu`.
+- [Devicon](https://devicon.dev/) 2.18.0 (MIT, see
+  `brands/devicon_license.txt`): `visual_studio` and `vscode`, the "plain"
+  versions. Simple Icons does not have the Microsoft marks.
+
+To add a brand mark, take the SVG from Simple Icons (`icons/<name>.svg` in the
+npm package `simple-icons`), remove the `<title>` and any `fill`, and set
+`width="1em" height="1em" fill="currentColor"` on the `<svg>` element. The marks
+are trademarks of their owners; use them only to name the product.
+
 The icons in `../images/social/` (GitHub, GitLab, Bitbucket) are separate SVG
 files for the "Edit on" link of a page (`layouts/_partials/docs/gitinfo.html`).

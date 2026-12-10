@@ -4,7 +4,7 @@ description:
   "Gevorderde Markdown-voorbeelden voor zeldzame opmaak: meldingen met
   shortcodes, de grootte van afbeeldingen en lijsten met kopjes."
 url: "terug-naar-de-basis/markdown/gevorderde-technieken"
-lastmod: "2026-12-02T12:09:57+00:00"
+lastmod: "2026-12-10T10:38:25+00:00"
 aliases:
   - "/back-to-basics/markdown/unorthodox/"
 icon: "fingerprint"
@@ -144,12 +144,12 @@ Uitvoer:
 Syntaxis:
 
 ```plaintext
-![Redis](https://res.cloudinary.com/qunux/image/upload/v1643320066/isometric_redis_proxy_icon_nmf5dm.webp)
+![Homelab-Alpha logo](images/logos/logo.png)
 ```
 
 Uitvoer:
 
-![Redis](https://res.cloudinary.com/qunux/image/upload/v1643320066/isometric_redis_proxy_icon_nmf5dm.webp)
+![Homelab-Alpha logo](images/logos/logo.png)
 
 ## Kopjes in Markdown {#markdown-headings}
 

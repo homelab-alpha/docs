@@ -103,17 +103,28 @@
   }
 }
 
-// The skill icons of the About page: one image per theme.
-.docs-content .main-content .skills-dark {
-  display: none;
-}
+// The skill icons of the About page (layouts/_shortcodes/skill-icons.html).
+.docs-content .main-content .skill-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0;
+  margin: 1rem 0 1.5rem;
+  list-style: none;
 
-[data-dark-mode] .docs-content .main-content {
-  .skills-light {
+  // No bullets of the content lists (structure/_content-hig.scss).
+  > li {
+    padding-left: 0;
+    margin: 0;
+  }
+
+  > li::before {
+    content: none;
     display: none;
   }
 
-  .skills-dark {
-    display: block;
+  .material-icons {
+    font-size: 2.5rem;
+    line-height: 1;
   }
 }

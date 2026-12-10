@@ -321,11 +321,6 @@ main > br {
   padding: 0.2em 0;
 }
 
-/* About page: show the skill icons once, in the light theme. */
-.skills-dark {
-  display: none;
-}
-
 /*
  * chmod calculator (layouts/_shortcodes/chmod_calculator.ereader.html), without
  * a script: counters add up the digits of the checked boxes, and sibling
