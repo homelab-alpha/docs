@@ -24,8 +24,9 @@ important than personal preference — when in doubt, match the existing style.
       2. [Markdown](#markdown)
       3. [Environment Files](#environment-files)
       4. [JSON](#json)
-      5. [Shell Scripts](#shell-scripts)
-      6. [GitHub Actions Workflows](#github-actions-workflows)
+      5. [TypeScript](#typescript)
+      6. [Shell Scripts](#shell-scripts)
+      7. [GitHub Actions Workflows](#github-actions-workflows)
    7. [Linting](#linting)
       1. [Run Super Linter locally with Docker](#run-super-linter-locally-with-docker)
    8. [Dependency Management](#dependency-management)
@@ -268,6 +269,38 @@ JSON is used for Renovate configuration and linter configurations such as
 - Files must be valid JSON; use a linter or formatter to verify before
   committing.
 
+### TypeScript
+
+Every script of the site, the tests, and the repository scripts are TypeScript.
+Only the vendored third-party libraries in `assets/docs/js/` stay JavaScript; do
+not edit or format them.
+
+- **Where:** the scripts of the site are in `assets/docs/ts/` (`lib/` shared
+  helpers, `site/` the site behavior, `inline/` the inline scripts, `tools/` the
+  calculators, `types/` declarations). The tests are in `tests/`, the unit tests
+  in `tests/unit/`, and the repository scripts in `.github/scripts/`.
+- **Build:** Hugo's `js.Build` removes the types and bundles the imports
+  (`layouts/_partials/docs/ts.html`). Node.js runs the tests and the repository
+  scripts directly, without a build. Neither checks the types: run
+  `npm run typecheck`, which is also part of `npm run lint`.
+- **Configuration:** `tsconfig.json` (the site) and `tsconfig.node.json` (the
+  tests and the repository scripts), both `strict` with `noEmit`.
+- **Only syntax that can be removed** (`erasableSyntaxOnly`): no `enum`,
+  `namespace`, or parameter properties. Use a union of string literals or an
+  object `as const` instead of an `enum`.
+- **Imports** use the `.ts` extension (`import { fill } from "../lib/text.ts"`),
+  and `import type` for a type (`verbatimModuleSyntax`).
+- **No framework**: plain DOM code with Bootstrap.
+- **Values from a template** go through the `params` of `js.Build` and are
+  imported from `"@params"` (typed in `assets/docs/ts/types/params.d.ts`). Never
+  write JavaScript in a Go template.
+- **Text, not HTML**: put values into the page with `textContent` or DOM nodes,
+  never with `innerHTML`.
+- **No `any`** and no `@ts-ignore` without a comment that says why.
+- **Tools** keep their logic in a file without the DOM (for example `cron.ts`),
+  with unit tests in `tests/unit/`.
+- Prettier formats `*.ts` with lines up to 120 characters.
+
 ### Shell Scripts
 
 Shell scripts are used both inside GitHub Actions workflows and as repository
@@ -326,8 +359,10 @@ This repository lints in two stages.
 
 - **Pull requests** run `npm run lint` (`lint_pull_request.yml`,
   `.github/scripts/lint.sh`) on the changed files: Prettier, textlint
-  terminology, and merge conflict markers. Run `npm run lint:fix` to repair
-  formatting and terminology locally.
+  terminology, the lastmod of changed pages, and merge conflict markers, plus
+  the TypeScript type check of the whole project. Then they run the unit tests
+  (`npm run test:unit`). Run `npm run lint:fix` to repair formatting and
+  terminology locally.
 - **Pushes to `main`** run
   [Super Linter](https://github.com/super-linter/super-linter) across all file
   types. It adds actionlint, zizmor, Gitleaks, Checkov, and the other linters.
@@ -350,6 +385,7 @@ The following linters are currently active (configured in
 | Natural Language           | Terminology and grammar checking         |
 | Pre-commit                 | Pre-commit hook configuration validation |
 | Renovate                   | Dependency configuration validation      |
+| TypeScript (Prettier)      | TypeScript formatting                    |
 | YAML (Prettier)            | YAML formatting                          |
 
 Linting configuration files are stored in `.github/linters/`:
@@ -429,6 +465,8 @@ Dependencies are managed automatically by **Renovate** (see
 - The hook revisions in `.pre-commit-config.yaml` are pinned to a full commit
   SHA, with the version in a `# frozen:` comment. Renovate keeps both in sync
   (`:enablePreCommit`).
+- Node.js (`engines` in `package.json`) and `@types/node` stay on the current
+  LTS major version (26): Renovate does not propose the next major version.
 - Security updates are prioritized and labelled automatically.
 - OSV vulnerability alerts are enabled.
 
