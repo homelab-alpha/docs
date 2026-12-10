@@ -19,4 +19,4 @@ enableInlineShortcodes = false
   # image render hooks). Add a host here, and to [security] imageHosts in
   # params.toml, when a page uses a new one.
   methods = ['(?i)GET']
-  urls    = ['^https://raw\.githubusercontent\.com/', '^https://res\.cloudinary\.com/', '^https://skillicons\.dev/']
+  urls    = ['^https://raw\.githubusercontent\.com/']

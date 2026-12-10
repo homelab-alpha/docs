@@ -19,7 +19,7 @@ mono_font       = "'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Me
 # Content Security Policy (layouts/_partials/docs/csp.html and the e-reader
 # head) allows them as image sources, for an image that could not be fetched.
 [security]
-  imageHosts = ["https://raw.githubusercontent.com", "https://res.cloudinary.com", "https://skillicons.dev"]
+  imageHosts = ["https://raw.githubusercontent.com"]
 
 [footer]
 copyright = "&copy; Homelab-Alpha :YEAR: · Licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)"
