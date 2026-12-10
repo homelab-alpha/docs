@@ -34,7 +34,6 @@ $font-family-monospace:  {{ .Site.Params.mono_font | default "SFMono-Regular, Me
 @import "custom/components/alerts";
 @import "custom/components/card";
 @import "custom/components/table";
-@import "custom/components/tabs";
 @import "custom/components/tooltip";
 @import "custom/components/theme-menu";
 @import "custom/components/reading-menu";
