@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- ci(vendor): add a dry run to Update Vendored Assets [34b71a8](https://github.com/homelab-alpha/docs/commit/34b71a83568a3e508eb631582315c09976183b1a) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs: update README and repository docs [9f8485b](https://github.com/homelab-alpha/docs/commit/9f8485bc5980c41f9976250d5b03ba5a5f27e14a) by [@homelab-alpha](https://github.com/homelab-alpha)
+
 ## [1.10.1] - 2026-12-09
 
 ### Changed
