@@ -212,7 +212,8 @@ jobs:
           name: lighthouse-scores
           path: tests/output/lighthouse.json
           if-no-files-found: ignore
-          retention-days: 30
+          # The repository keeps artifacts at most 28 days, the same as the runs that Clean Up Actions keeps.
+          retention-days: 28
 
       - name: 📊 Generate job summary
         if: always()
