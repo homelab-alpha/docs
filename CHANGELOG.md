@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- feat(about): self-host the skill icons and images [fa4f9cb](https://github.com/homelab-alpha/docs/commit/fa4f9cb76deaec478358c02cd3524e328348e865) by [@homelab-alpha](https://github.com/homelab-alpha)
+
+### Changed
+
+- docs(claude): name imageHosts for new image hosts [caf7883](https://github.com/homelab-alpha/docs/commit/caf78835bfed811da354fb42933f9e0bb2d618de) by [@homelab-alpha](https://github.com/homelab-alpha)
+- chore(site): remove unused styles, shortcodes, and settings [3112590](https://github.com/homelab-alpha/docs/commit/31125900b5d5435ee7d43138ed24fa3ddbc44261) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs(network): update and publish the Wi-Fi channel guide [3647626](https://github.com/homelab-alpha/docs/commit/36476261152d7e4ff62f839973ea703be28b8acf) by [@homelab-alpha](https://github.com/homelab-alpha)
+- chore(site): remove unused icons, shortcodes, and plugins [9560d52](https://github.com/homelab-alpha/docs/commit/9560d52686baff3e45960bbbe6abf55f08f3016a) by [@homelab-alpha](https://github.com/homelab-alpha)
+
 ## [1.10.2] - 2026-12-10
 
 ### Changed
