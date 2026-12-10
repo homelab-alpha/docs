@@ -198,7 +198,8 @@ Lighthouse, and a check of the Content Security Policy (`npm test`). They run on
 a built site and need Chrome or Chromium; see
 [`tests/README.md`](./tests/README.md). In CI, the Build & Deploy workflow runs
 the CSP check, the third-party file check, and the accessibility check
-(axe-core), and every pull request runs the unit tests.
+(axe-core), and every pull request runs the unit tests. The Lighthouse workflow
+(`lighthouse.yml`) runs Lighthouse by hand and shows the scores in its summary.
 
 ### Languages
 
@@ -336,6 +337,7 @@ docs/
 │   │   ├── dependency_review.yml               # Dependency review
 │   │   ├── hugo.yml                            # Builds and deploys the site, reports changes to IndexNow
 │   │   ├── issues.yml                          # Issue automation
+│   │   ├── lighthouse.yml                      # Lighthouse scores of the test pages (manual)
 │   │   ├── lint_pull_request.yml               # npm linting for pull requests
 │   │   ├── lint_repository.yml                 # Super Linter
 │   │   ├── manage_workflows.yml                # Switches the other workflows on or off
@@ -412,6 +414,7 @@ on push, pull request, and scheduled triggers.
 | `dependency_review.yml`              | PR, manual                        | Reviews dependency changes for known vulnerabilities          |
 | `hugo.yml`                           | Push to `main`, PR, Jan 1, manual | Builds and deploys the site; reports changes to IndexNow      |
 | `issues.yml`                         | Issue events, manual              | Automates issue labeling and triage                           |
+| `lighthouse.yml`                     | Manual                            | Runs Lighthouse on the test pages and reports the scores      |
 | `lint_pull_request.yml`              | PR, manual                        | Runs `npm run lint` on the changed files, then the unit tests |
 | `lint_repository.yml`                | Push to `main`, manual            | Runs Super Linter across the codebase                         |
 | `manage_workflows.yml`               | Manual                            | Switches the other workflows on or off                        |

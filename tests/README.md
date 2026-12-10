@@ -21,6 +21,9 @@ They do not run in CI, except the CSP check (`.github/scripts/check_csp.py`) and
 the accessibility check (`npm run test:a11y`), which the Build & Deploy workflow
 runs on every build. For the accessibility check it builds the site a second
 time with the base URL of the test server and uses the Chrome of the runner.
+Lighthouse runs in CI by hand only: the Lighthouse workflow (`lighthouse.yml`)
+builds the site the same way, runs `npm run test:lighthouse` with the lowest
+passing score as input (`LH_MIN`), and shows the scores in its job summary.
 
 ## Requirements
 
