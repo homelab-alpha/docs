@@ -209,7 +209,6 @@ The site is in English at `/` and in Dutch at `/nl/`
 - Data files: `landing.yml` and `links.yml` in `content/en/` and `content/nl/`.
   `config/_default/hugo.toml` mounts them into `data/`, and
   `layouts/_partials/data.html` picks the one of the page language.
-- Menus: `config/_default/menus/menus.<language>.toml`.
 - Pages: a Dutch page goes in `content/nl/`, at the same path as the English
   page in `content/en/`, so the language menu links the two.
 - URLs: set with `url:` in the front matter. Dutch pages have Dutch URL paths;
@@ -357,11 +356,11 @@ docs/
 │   ├── super_linter.env                        # Super Linter environment configuration
 │   └── vendored_assets.json                    # Third-party files from npm and their versions
 ├── archetypes/                                 # Templates for new content (1 file)
-├── assets/                                     # Images, styles, and TypeScript (173 files)
-├── config/                                     # Hugo configuration (7 files)
+├── assets/                                     # Images, styles, and TypeScript (170 files)
+├── config/                                     # Hugo configuration (5 files)
 ├── content/                                    # Documentation and tool pages (372 files)
 ├── i18n/                                       # Translations (2 files)
-├── layouts/                                    # Hugo layouts, partials, and shortcodes (103 files)
+├── layouts/                                    # Hugo layouts, partials, and shortcodes (95 files)
 ├── static/                                     # Static files such as fonts, images, and robots.txt (86 files)
 ├── tests/                                      # Unit tests and development tests for the built site (11 files)
 ├── .editorconfig                               # Editor settings (indent, line endings)
