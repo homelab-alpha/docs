@@ -68,7 +68,7 @@ jobs:
 
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      HUGO_VERSION: 0.172.0
+      HUGO_VERSION: 0.172.1
       DRY_RUN: ${{ (github.event_name == 'pull_request' || inputs.dry_run) && 'true' || 'false' }}
 
     steps:
