@@ -3,7 +3,7 @@ title: "Kairos configureren"
 description:
   "Alle opties van de Kairos-kaart, gegroepeerd zoals in de visuele editor"
 url: "kairos/configuratie"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-14T07:35:35+00:00"
 aliases:
   - "/kairos/configuration/"
 icon: "tune"
@@ -170,9 +170,9 @@ Waarden van 0 tot 100, per weergave en grafiektype.
 
 Deze opties kunnen na een update van Home Assistant ophouden te werken.
 
-| Optie              | Standaard | Beschrijving                                                                  |
-| :----------------- | :-------- | :---------------------------------------------------------------------------- |
-| `edit_button`      | `false`   | Een knop in de koptekst die de kaarteditor opent (alleen beheerders).         |
-| `edit_button_icon` | `sliders` | `sliders`, `gear`, `pencil` of `pencil_square`.                               |
-| `edit_link`        | `false`   | Een link `Edit` in de voettekst die de kaarteditor opent (alleen beheerders). |
-| `update_menu`      | `false`   | Toon de knop voor de dashboardbron (Check, Update, Reload) in de editor.      |
+| Optie              | Standaard | Beschrijving                                                                                                         |
+| :----------------- | :-------- | :------------------------------------------------------------------------------------------------------------------- |
+| `edit_button`      | `false`   | Een knop in de koptekst die de kaarteditor opent (alleen beheerders).                                                |
+| `edit_button_icon` | `sliders` | `sliders`, `gear`, `pencil` of `pencil_square`.                                                                      |
+| `edit_link`        | `false`   | Een link `Edit` in de voettekst die de kaarteditor opent (alleen beheerders).                                        |
+| `update_menu`      | `false`   | Toon de knop voor de dashboardbron (Check, Update, Reload) in de editor. Verborgen bij een kaart uit de Marketplace. |

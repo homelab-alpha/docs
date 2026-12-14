@@ -4,7 +4,7 @@ description:
   "Get Acquainted with Kairos, a Home Assistant Lovelace Card for Day-Ahead
   Electricity Prices"
 url: "kairos/overview"
-lastmod: "2026-12-01T15:37:02+01:00"
+lastmod: "2026-12-14T07:35:35+00:00"
 aliases: ""
 icon: "overview"
 
@@ -48,16 +48,18 @@ toc: true
 ## Description
 
 **Kairos** shows day-ahead electricity prices in Home Assistant as a price
-chart, a heatmap, or a cost breakdown. It is a single JavaScript file with no
-dependencies, built with Shadow DOM and hand-written SVG, and it follows the
-Apple Human Interface Guidelines for layout, type, and touch targets.
+chart, a heatmap, or a cost breakdown. Home Assistant loads it as one JavaScript
+file with no dependencies, built with Shadow DOM and hand-written SVG, and it
+follows the Apple Human Interface Guidelines for layout, type, and touch
+targets. It installs and updates through the Home Assistant Marketplace.
 
 The name comes from the Greek _kairos_ (καιρός), the right moment. The card
 shows when electricity is cheapest, so you can charge your EV or your home
 battery at the right moment, for a better price.
 
-The card currently reads the Nord Pool integration (Netherlands) with 15-minute
-prices. Support for more sources, such as ENTSO-E, is planned.
+The card reads the Nord Pool integration (Netherlands) with 15-minute prices.
+Kairos is made for the Netherlands; ENTSO-E is planned as a second source for
+the Dutch prices.
 
 ## Features
 
@@ -186,8 +188,10 @@ Contributions are not accepted for now. When release v1.0.0 is published,
 contributions are very welcome.
 {{% /alert %}}
 
-Verified so far: the card in Chromium with a mocked Home Assistant, and the code
-of version 0.1.0 on real devices, reported by the maintainer. See the
+Verified so far: the card in Chromium with a mocked Home Assistant, and version
+0.4.0-rc.2 installed through the Home Assistant Marketplace on a desktop, a
+laptop, a tablet, and a smartphone, in Brave, Safari, and Firefox, reported by
+the maintainer. See the
 [project status](https://github.com/homelab-alpha/kairos/blob/main/docs/project_status.md)
 in the repository for the current state and open items.
 

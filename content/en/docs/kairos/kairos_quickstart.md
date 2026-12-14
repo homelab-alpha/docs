@@ -4,7 +4,7 @@ description:
   "Set up Kairos in Home Assistant: install the Nord Pool integration, create
   the template sensor, install the card, and add your first card."
 url: "kairos/quickstart"
-lastmod: "2026-12-02T12:14:54+00:00"
+lastmod: "2026-12-14T07:35:35+00:00"
 aliases: ""
 icon: "rocket_launch"
 
@@ -36,7 +36,8 @@ toc: true
 
 ## Requirements
 
-- Home Assistant with the recorder (included in `default_config`).
+- Home Assistant 2026.12.2 or later, with the recorder (included in
+  `default_config`).
 - The
   [Nord Pool integration](https://www.home-assistant.io/integrations/nordpool/),
   set up for the Netherlands.
@@ -187,15 +188,33 @@ days before the installation stay empty.
 
 ## Installation
 
-Install the card by hand. Home Assistant is building its own marketplace, and
-the card will move there when it is ready.
+### Marketplace
 
-1. Download `kairos_card.js` from the
-   [latest release](https://github.com/homelab-alpha/kairos/releases) (source
-   code archive) and copy it to `/config/www/`.
+Install the card through the Home Assistant Marketplace. The Marketplace adds
+the dashboard resource and offers every new release as an update.
+
+1. [Open Kairos in the Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=homelab-alpha&repository=kairos&category=plugin)
+   of your Home Assistant, or go to **Settings**, **Marketplace** and search for
+   **Kairos**. Until Kairos is in the catalog of the Marketplace, use the link;
+   adding a repository by link needs a GitHub connection in the Marketplace.
+2. Install the card.
+3. Reload the browser.
+
+Updates arrive as an update entity. The release notes of every version are on
+the [releases page](https://github.com/homelab-alpha/kairos/releases).
+
+### By hand
+
+1. Download the source code archive of the
+   [latest release](https://github.com/homelab-alpha/kairos/releases) and copy
+   `dist/kairos_card.js` from it to `/config/www/`.
 2. Add a dashboard resource `/local/kairos_card.js` of the type **JavaScript
    module**.
 3. Reload the browser.
+
+A card installed by hand does not update itself. The experimental Dashboard
+resource button in the editor (option `update_menu`) helps after you copy a new
+file.
 
 ## First Card
 
