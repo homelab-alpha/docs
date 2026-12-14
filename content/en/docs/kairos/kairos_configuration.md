@@ -4,7 +4,7 @@ description:
   "Every option of the Kairos card for Home Assistant, grouped as in the visual
   editor, with the default values and a minimal example."
 url: "kairos/configuration"
-lastmod: "2026-12-02T12:14:54+00:00"
+lastmod: "2026-12-14T07:35:35+00:00"
 aliases: ""
 icon: "tune"
 
@@ -166,9 +166,9 @@ Values from 0 to 100, for each view and chart type.
 
 These can stop working after a Home Assistant update.
 
-| Option             | Default   | Description                                                                    |
-| :----------------- | :-------- | :----------------------------------------------------------------------------- |
-| `edit_button`      | `false`   | A header button that opens the card editor (administrators only).              |
-| `edit_button_icon` | `sliders` | `sliders`, `gear`, `pencil`, or `pencil_square`.                               |
-| `edit_link`        | `false`   | An `Edit` link in the footer that opens the card editor (administrators only). |
-| `update_menu`      | `false`   | Show the Dashboard resource button (Check, Update, Reload) in the editor.      |
+| Option             | Default   | Description                                                                                                       |
+| :----------------- | :-------- | :---------------------------------------------------------------------------------------------------------------- |
+| `edit_button`      | `false`   | A header button that opens the card editor (administrators only).                                                 |
+| `edit_button_icon` | `sliders` | `sliders`, `gear`, `pencil`, or `pencil_square`.                                                                  |
+| `edit_link`        | `false`   | An `Edit` link in the footer that opens the card editor (administrators only).                                    |
+| `update_menu`      | `false`   | Show the Dashboard resource button (Check, Update, Reload) in the editor. Hidden for a card from the Marketplace. |

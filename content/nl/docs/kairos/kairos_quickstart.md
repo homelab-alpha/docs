@@ -4,7 +4,7 @@ description:
   "Stel Kairos in Home Assistant in: installeer de Nord Pool-integratie, maak de
   templatesensor, installeer de kaart en voeg je eerste kaart toe."
 url: "kairos/snelstart"
-lastmod: "2026-12-02T12:14:54+00:00"
+lastmod: "2026-12-14T07:35:35+00:00"
 aliases:
   - "/kairos/quickstart/"
 icon: "rocket_launch"
@@ -40,7 +40,8 @@ toc: true
 
 ## Vereisten {#requirements}
 
-- Home Assistant met de recorder (onderdeel van `default_config`).
+- Home Assistant 2026.12.2 of nieuwer, met de recorder (onderdeel van
+  `default_config`).
 - De
   [Nord Pool-integratie](https://www.home-assistant.io/integrations/nordpool/),
   ingesteld voor Nederland.
@@ -192,15 +193,34 @@ geschiedenis, dus dagen vóór de installatie blijven leeg.
 
 ## Installatie {#installation}
 
-Installeer de kaart met de hand. Home Assistant bouwt aan een eigen marktplaats,
-en de kaart verhuist daarheen zodra die klaar is.
+### Marketplace {#marketplace}
 
-1. Download `kairos_card.js` uit de
-   [nieuwste release](https://github.com/homelab-alpha/kairos/releases) (archief
-   met de broncode) en kopieer het naar `/config/www/`.
+Installeer de kaart via de Home Assistant Marketplace. De Marketplace voegt de
+dashboardbron toe en biedt elke nieuwe release aan als update.
+
+1. [Open Kairos in de Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=homelab-alpha&repository=kairos&category=plugin)
+   van je Home Assistant, of ga naar **Instellingen**, **Marketplace** en zoek
+   naar **Kairos**. Zolang Kairos niet in de catalogus van de Marketplace staat,
+   gebruik je de link; een repository toevoegen via een link vraagt een
+   GitHub-koppeling in de Marketplace.
+2. Installeer de kaart.
+3. Laad de browser opnieuw.
+
+Updates komen binnen als update-entiteit. De releasenotes van elke versie staan
+op de [releasepagina](https://github.com/homelab-alpha/kairos/releases).
+
+### Met de hand {#by-hand}
+
+1. Download het archief met de broncode van de
+   [nieuwste release](https://github.com/homelab-alpha/kairos/releases) en
+   kopieer `dist/kairos_card.js` daaruit naar `/config/www/`.
 2. Voeg een dashboardbron `/local/kairos_card.js` toe van het type
    **JavaScript-module**.
 3. Laad de browser opnieuw.
+
+Een met de hand geïnstalleerde kaart werkt zichzelf niet bij. De experimentele
+knop voor de dashboardbron in de editor (optie `update_menu`) helpt nadat je een
+nieuw bestand hebt gekopieerd.
 
 ## De eerste kaart {#first-card}
 
