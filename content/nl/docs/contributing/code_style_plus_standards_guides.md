@@ -4,7 +4,7 @@ description:
   "Lees de afspraken over codestijl en standaarden, voor consistente en
   duidelijke ontwikkeling van het project."
 url: "bijdragen/codestijl-en-standaarden"
-lastmod: "2026-11-26T13:01:23+01:00"
+lastmod: "2026-12-14T10:00:00+01:00"
 aliases:
   - "/contributing/code-style-plus-standards-guides/"
 icon: "handshake"
@@ -542,7 +542,12 @@ geen regels staan. Tekst die je zelf onder `[Unreleased]` schrijft, vervangt die
 lijst, dus voeg in dat geval elke wijziging met de hand toe. Omdat Update
 Changelog elke 8 uur draait, start je hem met de hand voordat je Release Manager
 draait; anders ontbreekt een pull request die een paar uur eerder is gemerged in
-de release. **Squash and merge** is de standaard (zie
+de release. Voor een prerelease vanuit een integratiebranch (bijvoorbeeld
+`dev/v1.2.0/new-parser`) zet je de invoer `base` van Update Changelog op die
+branch: hij voegt dan de pull requests die in die branch zijn gemerged toe aan
+de `CHANGELOG.md` van die branch, zodat ze in de notes van de prerelease staan.
+De pull request die die branch in `main` merget, krijgt geen eigen regel.
+**Squash and merge** is de standaard (zie
 [het reviewproces](https://github.com/homelab-alpha/docs/blob/main/.github/policies/review_process.md#merge-strategy));
 **Create a merge commit** werkt ook. **Rebase and merge** laat geen pull request
 achter in de geschiedenis, dus dan wordt de pull request niet vermeld.
@@ -552,8 +557,10 @@ achter in de geschiedenis, dus dan wordt de pull request niet vermeld.
 versie in `package.json` en `package-lock.json` zet, op de branch
 `chore/changelog-<tag>`. De tag en de GitHub-release wijzen naar die commit, dus
 daar staat overal de nieuwe versie. Een pull request brengt de commit naar
-`main`: merge die na de release. Prereleases (`alpha`, `beta` en `rc`) maken
-geen commit en houden de versie.
+`main`: merge die na de release. Een prerelease (`alpha`, `beta` of `rc`) commit
+alleen de versiebestanden, op de tijdelijke branch `chore/prerelease-<tag>`, en
+tagt die commit; `[Unreleased]` blijft zoals het is. Er komt geen pull request,
+en de branch wordt na de release verwijderd.
 
 Een losse `@naam` in een titel of onder `[Unreleased]` (bijvoorbeeld `use @use`)
 zetten Update Changelog en Release Manager in een codeblokje, zodat GitHub dat

@@ -442,8 +442,10 @@ meta tag (`layouts/_partials/site-version.html`). For a release (release type
 `chore/changelog-<tag>` that updates `CHANGELOG.md` and the version in
 `package.json` and `package-lock.json`, and tags that commit, so the tag and the
 release have the new version everywhere. A pull request brings the commit to
-`main`; merge it after the release, and the next deploy shows the new version.
-Prereleases (alpha, beta, and rc) do not change the version. Do not write the
+`main`; merge it after the release, and the next deploy shows the new version. A
+prerelease (alpha, beta, or rc) commits only the version in `package.json` and
+`package-lock.json`, on the temporary branch `chore/prerelease-<tag>`, and tags
+that commit, so the tag of a prerelease has its own version. Do not write the
 version anywhere else.
 
 The README badges are not fetched from a third-party service. `badges.yml`
