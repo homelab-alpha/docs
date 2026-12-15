@@ -317,6 +317,7 @@ docs/
 │   │   ├── security.md                         # Security policy
 │   │   └── tests.md                            # Testing policy
 │   ├── scripts/                                # Repository tooling (not project code)
+│   │   ├── announcement_body.py                # Builds a release announcement from the form
 │   │   ├── copyright_year.py                   # Sets the copyright year of the owner to this year
 │   │   ├── check_csp.py                        # Checks the Content Security Policy of a built site
 │   │   ├── check_vendored_assets.py            # Checks the third-party files against vendored_assets.json
