@@ -4,7 +4,7 @@ description:
   "Get Acquainted with Kairos, a Home Assistant Lovelace Card for Day-Ahead
   Electricity Prices"
 url: "kairos/overview"
-lastmod: "2026-12-14T07:35:35+00:00"
+lastmod: "2026-12-15T10:59:20+00:00"
 aliases: ""
 icon: "overview"
 
@@ -58,8 +58,7 @@ shows when electricity is cheapest, so you can charge your EV or your home
 battery at the right moment, for a better price.
 
 The card reads the Nord Pool integration (Netherlands) with 15-minute prices.
-Kairos is made for the Netherlands; ENTSO-E is planned as a second source for
-the Dutch prices.
+Kairos is made for the Netherlands.
 
 ## Features
 
@@ -189,7 +188,7 @@ contributions are very welcome.
 {{% /alert %}}
 
 Verified so far: the card in Chromium with a mocked Home Assistant, and version
-0.4.0-rc.2 installed through the Home Assistant Marketplace on a desktop, a
+0.5.0-rc.1 installed through the Home Assistant Marketplace on a desktop, a
 laptop, a tablet, and a smartphone, in Brave, Safari, and Firefox, reported by
 the maintainer. See the
 [project status](https://github.com/homelab-alpha/kairos/blob/main/docs/project_status.md)

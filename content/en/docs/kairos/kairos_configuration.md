@@ -4,7 +4,7 @@ description:
   "Every option of the Kairos card for Home Assistant, grouped as in the visual
   editor, with the default values and a minimal example."
 url: "kairos/configuration"
-lastmod: "2026-12-14T07:35:35+00:00"
+lastmod: "2026-12-15T10:59:20+00:00"
 aliases: ""
 icon: "tune"
 
@@ -60,17 +60,17 @@ Booleans are `true` or `false`. A wrong value shows a configuration error.
 
 | Option        | Default  | Description                                                                        |
 | :------------ | :------- | :--------------------------------------------------------------------------------- |
-| `source`      | `custom` | `custom`, `nord_pool`, or `entsoe`: the title and logo of the header.              |
+| `source`      | `custom` | `custom` or `nord_pool`: the title and logo of the header.                         |
 | `show_header` | `true`   | Show the header.                                                                   |
 | `title`       | empty    | Title for `source: custom`; `{day}` is the selected day. Empty uses the default.   |
 | `icon`        | empty    | Icon for `source: custom`: an `mdi` icon such as `mdi:flash`, or `false` for none. |
 
-The default titles are `Kairos` (`custom`, with the Kairos logo),
-`Nord Pool · Day-Ahead Market`, and `ENTSO-E · Day-Ahead Market`. Only the
-`custom` source uses your own `title` and `icon`; the other sources ignore them,
-and the editor hides those two options. For now `source` only sets the title and
-the logo; the card still reads the sensors you configure. Reading ENTSO-E data
-is planned.
+The default titles are `Kairos` (`custom`, with the Kairos logo) and
+`Nord Pool · Day-Ahead Market`. Only the `custom` source uses your own `title`
+and `icon`; the other sources ignore them, and the editor hides those two
+options. `source` only sets the title and the logo; the card reads the sensors
+you configure. Reading ENTSO-E data is out of scope (see the
+[roadmap](https://github.com/homelab-alpha/kairos/blob/main/ROADMAP.md#out-of-scope)).
 
 ## Data and view
 

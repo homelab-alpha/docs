@@ -4,7 +4,7 @@ description:
   "Maak kennis met Kairos, een Lovelace-kaart voor Home Assistant met de
   stroomprijzen van morgen"
 url: "kairos/overzicht"
-lastmod: "2026-12-14T07:35:35+00:00"
+lastmod: "2026-12-15T10:59:20+00:00"
 aliases:
   - "/kairos/overview/"
 icon: "overview"
@@ -63,8 +63,7 @@ zien wanneer stroom het goedkoopst is, zodat je je elektrische auto of
 thuisbatterij op het juiste moment oplaadt, voor een betere prijs.
 
 De kaart leest de Nord Pool-integratie (Nederland) met prijzen per 15 minuten.
-Kairos is gemaakt voor Nederland; ENTSO-E staat op de planning als tweede bron
-voor de Nederlandse prijzen.
+Kairos is gemaakt voor Nederland.
 
 ## Functies {#features}
 
@@ -190,7 +189,7 @@ zijn bijdragen van harte welkom.
 {{% /alert %}}
 
 Tot nu toe gecontroleerd: de kaart in Chromium met een nagebootste Home
-Assistant, en versie 0.4.0-rc.2, geïnstalleerd via de Home Assistant Marketplace
+Assistant, en versie 0.5.0-rc.1, geïnstalleerd via de Home Assistant Marketplace
 op een desktop, een laptop, een tablet en een smartphone, in Brave, Safari en
 Firefox, gemeld door de beheerder. Zie de
 [projectstatus](https://github.com/homelab-alpha/kairos/blob/main/docs/project_status.md)

@@ -3,7 +3,7 @@ title: "Kairos configureren"
 description:
   "Alle opties van de Kairos-kaart, gegroepeerd zoals in de visuele editor"
 url: "kairos/configuratie"
-lastmod: "2026-12-14T07:35:35+00:00"
+lastmod: "2026-12-15T10:59:20+00:00"
 aliases:
   - "/kairos/configuration/"
 icon: "tune"
@@ -64,17 +64,17 @@ configuratiefout.
 
 | Optie         | Standaard | Beschrijving                                                                          |
 | :------------ | :-------- | :------------------------------------------------------------------------------------ |
-| `source`      | `custom`  | `custom`, `nord_pool` of `entsoe`: de titel en het logo van de koptekst.              |
+| `source`      | `custom`  | `custom` of `nord_pool`: de titel en het logo van de koptekst.                        |
 | `show_header` | `true`    | Toon de koptekst.                                                                     |
 | `title`       | leeg      | Titel voor `source: custom`; `{day}` is de gekozen dag. Leeg gebruikt de standaard.   |
 | `icon`        | leeg      | Icoon voor `source: custom`: een `mdi`-icoon zoals `mdi:flash`, of `false` voor geen. |
 
-De standaardtitels zijn `Kairos` (`custom`, met het Kairos-logo),
-`Nord Pool · Day-Ahead Market` en `ENTSO-E · Day-Ahead Market`. Alleen de bron
-`custom` gebruikt je eigen `title` en `icon`; de andere bronnen negeren ze, en
-de editor verbergt die twee opties. Voorlopig bepaalt `source` alleen de titel
-en het logo; de kaart leest nog steeds de sensoren die je instelt. Het lezen van
-ENTSO-E-gegevens staat op de planning.
+De standaardtitels zijn `Kairos` (`custom`, met het Kairos-logo) en
+`Nord Pool · Day-Ahead Market`. Alleen de bron `custom` gebruikt je eigen
+`title` en `icon`; de andere bronnen negeren ze, en de editor verbergt die twee
+opties. `source` bepaalt alleen de titel en het logo; de kaart leest de sensoren
+die je instelt. Het lezen van ENTSO-E-gegevens valt buiten de scope (zie de
+[roadmap](https://github.com/homelab-alpha/kairos/blob/main/ROADMAP.md#out-of-scope)).
 
 ## Gegevens en weergave {#data-and-view}
 
