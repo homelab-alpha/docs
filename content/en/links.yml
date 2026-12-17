@@ -89,11 +89,16 @@ sections:
         icon: "text_fields"
         category: "text"
       - title: "Text Diff"
-        description:
-          "Compares two texts with syntax colors and statistics, and converts Markdown, HTML, JSON, and YAML."
+        description: "Compares two texts line by line and word by word, with syntax colors and statistics."
         url: "/text-diff/"
         topic: "/linux/"
         icon: "difference"
+        category: "text"
+      - title: "Text Converter"
+        description: "Converts Markdown, HTML, JSON, YAML, Base64, and URLs while you type."
+        url: "/text-converter/"
+        topic: "/linux/"
+        icon: "transform"
         category: "text"
 
   - id: "community"

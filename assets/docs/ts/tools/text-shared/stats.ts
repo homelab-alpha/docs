@@ -1,5 +1,5 @@
-// Text statistics of the text diff tool, without the DOM. Tested by
-// tests/unit/text_diff.test.ts.
+// Text statistics of the Text Diff and the Text Converter, without the DOM.
+// Tested by tests/unit/text_diff.test.ts.
 
 export interface Stats {
   characters: number;

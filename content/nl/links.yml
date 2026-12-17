@@ -92,11 +92,16 @@ sections:
         icon: "text_fields"
         category: "text"
       - title: "Tekstvergelijker"
-        description:
-          "Vergelijkt twee teksten met syntaxkleuren en statistieken, en zet Markdown, HTML, JSON en YAML om."
+        description: "Vergelijkt twee teksten per regel en per woord, met syntaxkleuren en statistieken."
         url: "/text-diff/"
         topic: "/linux/"
         icon: "difference"
+        category: "text"
+      - title: "Tekstconverter"
+        description: "Zet Markdown, HTML, JSON, YAML, Base64 en URL's om terwijl je typt."
+        url: "/text-converter/"
+        topic: "/linux/"
+        icon: "transform"
         category: "text"
 
   - id: "community"

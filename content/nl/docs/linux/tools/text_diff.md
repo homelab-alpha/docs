@@ -2,9 +2,9 @@
 title: "Tekstvergelijker"
 description:
   "Hoe de tekstvergelijker werkt: hoe hij teksten vergelijkt, welke talen hij
-  kleurt, wat de statistieken tellen en wat elke conversie ondersteunt."
+  kleurt, wat de statistieken tellen en hoe je hem op volledig scherm gebruikt."
 url: "linux/hulpmiddelen/tekstvergelijker"
-lastmod: "2026-12-17T09:30:00+00:00"
+lastmod: "2026-12-17T12:20:00+00:00"
 aliases:
   - "/linux/tools/text-diff/"
 icon: "difference"
@@ -21,15 +21,13 @@ series:
 tags:
   - diff
   - tekst
-  - Markdown
-  - JSON
-  - YAML
+  - code
 keywords:
   - tekstvergelijker
   - twee teksten vergelijken
-  - markdown naar html
-  - json naar yaml
-  - base64 decoderen
+  - online diff
+  - code vergelijken
+  - woordverschillen
 
 weight: 8205
 
@@ -46,9 +44,9 @@ informatie hier en controleer die zo nodig. {{% /alert %}}
 ## Hulpmiddel
 
 De [tekstvergelijker](../../../text_diff.md) vergelijkt twee teksten, kleurt ze
-naar hun taal, telt wat erin staat en zet een tekst om naar een ander formaat.
-Alles draait in je browser: de teksten worden nergens heen gestuurd en komen
-niet in de adresbalk.
+naar hun taal en telt wat erin staat. Om een tekst naar een ander formaat om te
+zetten, gebruik je de [tekstconverter](text_converter.md). Alles draait in je
+browser: de teksten worden nergens heen gestuurd en komen niet in de adresbalk.
 
 ## Teksten vergelijken
 
@@ -110,38 +108,19 @@ alleen op de eerste regel kleur.
 
 De laatste kolom toont het verschil van het origineel naar de gewijzigde tekst.
 
-## Conversies
+## Volledig scherm
 
-Kies de tekst (origineel of gewijzigd) en een conversie; het resultaat heeft een
-kopieerknop. Het hulpmiddel stelt een conversie voor die bij de taal van de
-tekst past.
-
-| Conversie                  | Ondersteunt                                                   |
-| -------------------------- | ------------------------------------------------------------- |
-| Markdown → HTML            | Koppen, alinea's, lijsten, citaten, code, links, vet en meer  |
-| Markdown → platte tekst    | De tekst zonder Markdown-tekens; links houden hun URL         |
-| HTML → Markdown            | Koppen, alinea's, lijsten, links, afbeeldingen, code, nadruk  |
-| HTML → platte tekst        | De tekst, met regeleinden voor blokken; zonder scripts        |
-| JSON → YAML                | Elke JSON-waarde; strings krijgen aanhalingstekens waar nodig |
-| YAML → JSON                | Mappings, lijsten, waarden, strings, `[a, b]`, commentaar     |
-| JSON → opgemaakt / compact | JSON met twee spaties inspringing, of op één regel            |
-| Tekst ↔ Base64             | UTF-8-tekst; decoderen leest ook Base64URL en zonder padding  |
-| Tekst ↔ URL-gecodeerd      | Procentcodering, zoals in een querystring; `+` wordt spatie   |
-
-De converters dekken de gangbare syntaxis, niet alles:
-
-- Markdown → HTML zet geen tabellen, geneste lijsten of HTML in de Markdown om;
-  HTML in de tekst wordt ge-escaped. Een `javascript:`- of `data:`-link wordt
-  `#`.
-- YAML → JSON leest geen anchors (`&`, `*`), tags (`!`), bloktekst (`|` en `>`)
-  of meer documenten in één tekst. Het hulpmiddel zegt dan op welke regel het
-  stopte.
+Kies **Volledig scherm** boven de vergelijking om die op het hele scherm te
+tonen, met de weergave, **Witruimte negeren** en de telling bovenaan. Kies
+**Volledig scherm sluiten** of druk op Escape om terug te gaan. De knop staat er
+alleen als de browser volledig scherm ondersteunt; Safari op de iPhone doet dat
+niet.
 
 ## Tips
 
 - Vergelijk twee versies van een Docker Compose-bestand om te zien wat een
   update verandert, zoals een image-tag of een poort.
 - Zet **Witruimte negeren** aan wanneer een bestand alleen anders is opgemaakt.
-- Gebruik eerst **JSON → opgemaakte JSON** op beide teksten wanneer een
-  JSON-bestand op één regel staat; dan toont de vergelijking elke gewijzigde
-  waarde.
+- Staat een JSON-bestand op één regel, maak dan eerst beide teksten op met
+  **JSON → opgemaakte JSON** in de [tekstconverter](text_converter.md); dan
+  toont de vergelijking elke gewijzigde waarde.

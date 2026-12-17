@@ -16,6 +16,7 @@
     body      the HTML of the page content
     overview  optional: true for an overview page with the docs head
     class     optional: classes of the centered column, such as "tool-page"
+    wide      optional: true for a column over the whole width of the content
 */ -}}
 {{- $page := .page -}}
 {{- $page.Scratch.Set "pathName" (printf "%s" (site.Params.docs.pathName | default "docs")) -}}
@@ -59,7 +60,7 @@
                                 </div>
                             </div>
                             {{- else }}
-                            <div class="container site-page-main{{ with .class }} {{ . }}{{ end }}">
+                            <div class="{{ if eq .wide true }}container-fluid{{ else }}container{{ end }} site-page-main{{ with .class }} {{ . }}{{ end }}">
                                 {{ .body }}
                             </div>
                             {{- end }}

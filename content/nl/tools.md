@@ -2,9 +2,9 @@
 title: "Hulpmiddelen"
 description:
   "Hulpmiddelen voor je homelab, in je browser: crontab-schema's, chmod-rechten,
-  IP-subnetten, notaties en een tekstvergelijker met conversies."
+  IP-subnetten, notaties, een tekstvergelijker en een tekstconverter."
 url: "tools"
-lastmod: "2026-12-17T09:30:00+00:00"
+lastmod: "2026-12-17T12:20:00+00:00"
 layout: "tools"
 icon: "tools_wrench"
 topic: "/linux/"

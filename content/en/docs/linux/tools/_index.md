@@ -2,9 +2,9 @@
 title: "Tools"
 description:
   "Interactive tools: calculators for cron schedules, file permissions, and
-  subnets, a case converter, and a text diff with conversions."
+  subnets, a case converter, a text diff, and a text converter."
 url: "linux/tools"
-lastmod: "2026-12-17T09:30:00+00:00"
+lastmod: "2026-12-17T12:20:00+00:00"
 icon: "tools_wrench"
 
 weight: 8200
@@ -24,6 +24,9 @@ These pages explain the tools that run in your browser:
 - [Case Converter](case_converter.md): the case formats behind the
   [Case Converter](../../../case_converter.md), which writes a text in 19 case
   formats, such as camelCase, snake_case, and kebab-case.
-- [Text Diff](text_diff.md): the comparison, languages, statistics, and
-  conversions behind the [Text Diff](../../../text_diff.md), which compares two
-  texts and converts Markdown, HTML, JSON, YAML, Base64, and URLs.
+- [Text Diff](text_diff.md): the comparison, languages, statistics, and full
+  screen view behind the [Text Diff](../../../text_diff.md), which compares two
+  texts line by line and word by word.
+- [Text Converter](text_converter.md): the conversions behind the
+  [Text Converter](../../../text_converter.md), which converts Markdown, HTML,
+  JSON, YAML, Base64, and URLs while you type.

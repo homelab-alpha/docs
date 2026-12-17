@@ -353,11 +353,13 @@
   font-weight: 500;
 }
 
-// Text diff: two inputs side by side, statistics, the diff, and a converter.
-// The syntax colors are those of GitHub Light and GitHub Dark (Primer), and
-// follow the site theme, not the code block theme, because the diff sits on
-// the light or dark page. Added and removed lines are tinted green and red.
-.text-diff {
+// Text tools: the Text Diff (two inputs, statistics, and the diff) and the
+// Text Converter (input and result side by side). The syntax colors are those
+// of GitHub Light and GitHub Dark (Primer), and follow the site theme, not the
+// code block theme, because the text sits on the light or dark page. Added and
+// removed lines are tinted green and red.
+.text-diff,
+.text-conv {
   --syntax-keyword: #a40e26;
   --syntax-string: #0a3069;
   --syntax-number: #0550ae;
@@ -416,7 +418,8 @@
   }
 }
 
-[data-dark-mode] .text-diff {
+[data-dark-mode] .text-diff,
+[data-dark-mode] .text-conv {
   --syntax-keyword: #ff7b72;
   --syntax-string: #a5d6ff;
   --syntax-number: #79c0ff;
@@ -749,10 +752,99 @@
   }
 }
 
+// Full screen (Fullscreen API) of the Text Diff: the comparison alone, its
+// toolbar at the top and the diff filling the rest of the screen. The class
+// is-fullscreen is for Safari before 16.4 (webkit names, no :fullscreen).
+.text-diff-compare:fullscreen,
+.text-diff-compare.is-fullscreen {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 16px 20px;
+  border: 0;
+  background: var(--color-canvas-default);
+  overflow: hidden;
+
+  .text-diff-output {
+    flex: 1 1 auto;
+    max-height: none;
+    min-height: 0;
+  }
+
+  .text-diff-table {
+    font-size: 0.875rem;
+  }
+}
+
+.text-diff-compare::backdrop {
+  background: var(--color-canvas-default);
+}
+
+.text-diff-fullscreen .text-diff-exit-icon,
+.text-diff-fullscreen[aria-pressed="true"] .text-diff-enter-icon {
+  display: none;
+}
+
+.text-diff-fullscreen[aria-pressed="true"] .text-diff-exit-icon {
+  display: inline-flex;
+}
+
+// Text Converter: the conversion and the actions above, then the input and the
+// result side by side at the same height.
+.text-conv-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+
+  .text-conv-actions {
+    margin-top: 0;
+  }
+}
+
+.text-conv-select {
+  flex: 0 1 22rem;
+  min-width: 14rem;
+}
+
+.text-conv-panes {
+  .tool-calc-input.text-diff-text {
+    height: 24rem;
+  }
+
+  .text-conv-result {
+    height: 24rem;
+    margin-top: 0;
+
+    pre {
+      align-self: stretch;
+      max-height: none;
+      padding: 8px 0;
+    }
+
+    pre:focus-visible {
+      outline: 2px solid var(--color-accent-emphasis);
+      outline-offset: 2px;
+    }
+
+    .is-empty {
+      color: var(--color-fg-muted);
+      font-style: italic;
+    }
+  }
+}
+
 // Tool pages (layouts/tool.html): one column, the tool in the middle, with the
-// header of the links page.
+// header of the links page. A wide tool (wide: true in the front matter, such
+// as the Text Diff) uses the whole width of the content area.
 .tool-page {
   max-width: 52rem;
+
+  &.tool-page-wide {
+    max-width: none;
+  }
 
   .tool-calc {
     margin-block: 2rem;

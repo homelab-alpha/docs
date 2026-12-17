@@ -2,9 +2,9 @@
 title: "Text Diff"
 description:
   "How the Text Diff works: how it compares texts, which languages it colors,
-  what the statistics count, and what each conversion supports."
+  what the statistics count, and how to use it in full screen."
 url: "linux/tools/text-diff"
-lastmod: "2026-12-17T09:30:00+00:00"
+lastmod: "2026-12-17T12:20:00+00:00"
 aliases: ""
 icon: "difference"
 
@@ -20,15 +20,13 @@ series:
 tags:
   - Diff
   - Text
-  - Markdown
-  - JSON
-  - YAML
+  - Code
 keywords:
   - text diff
   - compare two texts
-  - markdown to html
-  - json to yaml
-  - base64 decode
+  - diff online
+  - compare code
+  - word diff
 
 weight: 8205
 
@@ -42,9 +40,9 @@ information here with caution and verify it if necessary. {{% /alert %}}
 ## Tool
 
 The [Text Diff](../../../text_diff.md) compares two texts, colors them after
-their language, counts what is in them, and converts a text to another format.
-Everything runs in your browser: the texts are not sent anywhere and not put in
-the address bar.
+their language, and counts what is in them. To convert a text to another format,
+use the [Text Converter](text_converter.md). Everything runs in your browser:
+the texts are not sent anywhere and not put in the address bar.
 
 ## Comparing Texts
 
@@ -105,36 +103,18 @@ first line only.
 
 The last column shows the difference from the original to the changed text.
 
-## Conversions
+## Full Screen
 
-Pick the text (original or changed) and a conversion; the result has a copy
-button. The tool suggests a conversion that fits the language of the text.
-
-| Conversion                  | Supports                                                     |
-| --------------------------- | ------------------------------------------------------------ |
-| Markdown → HTML             | Headings, paragraphs, lists, quotes, code, links, bold, more |
-| Markdown → Plain text       | The text without Markdown marks; links keep their URL        |
-| HTML → Markdown             | Headings, paragraphs, lists, links, images, code, emphasis   |
-| HTML → Plain text           | The text, with line breaks for blocks; no scripts or styles  |
-| JSON → YAML                 | Every JSON value; strings get quotes where YAML needs them   |
-| YAML → JSON                 | Mappings, lists, values, quoted strings, `[a, b]`, comments  |
-| JSON → Formatted / Minified | JSON with two spaces of indentation, or on one line          |
-| Text ↔ Base64               | UTF-8 text; decoding also reads Base64URL and no padding     |
-| Text ↔ URL encoded          | Percent-encoding, as in a query string; `+` decodes to space |
-
-The converters cover the common syntax, not all of it:
-
-- Markdown → HTML does not convert tables, nested lists, or HTML inside the
-  Markdown; HTML in the text is escaped. A `javascript:` or `data:` link becomes
-  `#`.
-- YAML → JSON does not read anchors (`&`, `*`), tags (`!`), block text (`|` and
-  `>`), or more documents in one text. The tool then says on which line it
-  stopped.
+Select **Full screen** above the comparison to show it on the whole screen, with
+the view, **Ignore whitespace**, and the count at the top. Select **Exit full
+screen** or press Escape to go back. The button shows only where the browser
+supports full screen; Safari on iPhone does not.
 
 ## Tips
 
 - Compare two versions of a Docker Compose file to see what an update changes,
   such as an image tag or a port.
 - Turn on **Ignore whitespace** when a file was only reformatted.
-- Use **JSON → Formatted JSON** on both texts first when a JSON file is on one
-  line; then the diff shows each changed value.
+- When a JSON file is on one line, format both texts first with **JSON →
+  Formatted JSON** in the [Text Converter](text_converter.md); then the diff
+  shows each changed value.

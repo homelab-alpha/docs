@@ -43,6 +43,7 @@ export const PAGES: TestPage[] = [
   { name: "ip_calculator", path: "/ip-calculator/" },
   { name: "case_converter", path: "/case-converter/" },
   { name: "text_diff", path: "/text-diff/" },
+  { name: "text_converter", path: "/text-converter/" },
   { name: "terms", path: "/terms-of-homelab-alpha/" },
 ];
 

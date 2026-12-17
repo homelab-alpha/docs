@@ -824,28 +824,28 @@
 [diff_changed]
     other = "Changed"
 
-[diff_placeholder]
+[text_placeholder]
     other = "Type or paste a text"
 
 [diff_swap]
     other = "Swap"
 
-[diff_statistics]
+[text_statistics]
     other = "Statistics"
 
-[diff_difference]
+[text_difference]
     other = "Difference"
 
-[diff_stat_characters]
+[text_stat_characters]
     other = "Characters"
 
-[diff_stat_words]
+[text_stat_words]
     other = "Words"
 
-[diff_stat_lines]
+[text_stat_lines]
     other = "Lines"
 
-[diff_stat_bytes]
+[text_stat_bytes]
     other = "Size"
 
 [diff_differences]
@@ -881,109 +881,105 @@
 [diff_added]
     other = "Added"
 
-[diff_detected]
+[text_detected]
     other = "Detected language: {0}"
 
-[diff_error_json]
+[conv_error_json]
     other = "This is not valid JSON."
 
-[diff_error_yaml]
+[conv_error_yaml]
     other = "This YAML cannot be read. The converter reads mappings, lists, and values, but not anchors or block text (| and >)."
 
-[diff_error_base64]
+[conv_error_base64]
     other = "This is not valid Base64 of a UTF-8 text."
 
-[diff_error_url]
+[conv_error_url]
     other = "This is not a valid URL-encoded text."
 
-[diff_convert]
-    other = "Convert"
 
-[diff_source]
-    other = "Text"
 
-[diff_conversion]
+[conv_conversion]
     other = "Conversion"
 
-[diff_group_markup]
+[conv_group_markup]
     other = "Markdown and HTML"
 
-[diff_group_data]
+[conv_group_data]
     other = "JSON and YAML"
 
-[diff_group_encoding]
+[conv_group_encoding]
     other = "Encoding"
 
-[diff_conv_md_html]
+[conv_md_html]
     other = "Markdown → HTML"
 
-[diff_conv_md_text]
+[conv_md_text]
     other = "Markdown → Plain text"
 
-[diff_conv_html_md]
+[conv_html_md]
     other = "HTML → Markdown"
 
-[diff_conv_html_text]
+[conv_html_text]
     other = "HTML → Plain text"
 
-[diff_conv_json_yaml]
+[conv_json_yaml]
     other = "JSON → YAML"
 
-[diff_conv_yaml_json]
+[conv_yaml_json]
     other = "YAML → JSON"
 
-[diff_conv_json_format]
+[conv_json_format]
     other = "JSON → Formatted JSON"
 
-[diff_conv_json_minify]
+[conv_json_minify]
     other = "JSON → Minified JSON"
 
-[diff_conv_base64_encode]
+[conv_base64_encode]
     other = "Text → Base64"
 
-[diff_conv_base64_decode]
+[conv_base64_decode]
     other = "Base64 → Text"
 
-[diff_conv_url_encode]
+[conv_url_encode]
     other = "Text → URL encoded"
 
-[diff_conv_url_decode]
+[conv_url_decode]
     other = "URL encoded → Text"
 
-[diff_lang_markdown]
+[text_lang_markdown]
     other = "Markdown"
 
-[diff_lang_html]
+[text_lang_html]
     other = "HTML"
 
-[diff_lang_json]
+[text_lang_json]
     other = "JSON"
 
-[diff_lang_yaml]
+[text_lang_yaml]
     other = "YAML"
 
-[diff_lang_toml]
+[text_lang_toml]
     other = "TOML / INI"
 
-[diff_lang_bash]
+[text_lang_bash]
     other = "Bash"
 
-[diff_lang_python]
+[text_lang_python]
     other = "Python"
 
-[diff_lang_javascript]
+[text_lang_javascript]
     other = "JavaScript"
 
-[diff_lang_css]
+[text_lang_css]
     other = "CSS"
 
-[diff_lang_sql]
+[text_lang_sql]
     other = "SQL"
 
-[diff_lang_dockerfile]
+[text_lang_dockerfile]
     other = "Dockerfile"
 
-[diff_lang_plain]
+[text_lang_plain]
     other = "Plain text"
 
 [diff_too_long]
@@ -991,3 +987,27 @@
 
 [diff_limited]
     other = "More than {max} lines changed, so the changed part shows as one block."
+
+[conv_input]
+    other = "Input"
+
+[conv_result]
+    other = "Result"
+
+[conv_swap]
+    other = "Use result as input"
+
+[conv_empty]
+    other = "Type or paste a text to convert."
+
+[diff_fullscreen]
+    other = "Full screen"
+
+[diff_fullscreen_exit]
+    other = "Exit full screen"
+
+[conv_example_base64]
+    other = "Base64"
+
+[conv_example_url]
+    other = "URL"
