@@ -4,7 +4,7 @@ description:
   "Ontdek hoe je KaTeX gebruikt voor wiskundige formules in LaTeX en Mermaid
   voor allerlei diagrammen in Markdown-documenten."
 url: "terug-naar-de-basis/markdown/katex-en-mermaid"
-lastmod: "2026-11-28T09:18:29+01:00"
+lastmod: "2026-12-17T08:15:14+01:00"
 aliases:
   - "/back-to-basics/markdown/katex-plus-mermaid/"
 icon: "function"
@@ -201,8 +201,8 @@ Syntax:
 gantt
     dateFormat YYYY-MM-DD
     section Section
-    Completed    :done,    des1, 2014-01-06,2014-01-08
-    Active       :active,  des2, 2014-01-07, 3d
+    Completed    :done,    des1, 2027-01-06,2027-01-08
+    Active       :active,  des2, 2027-01-07, 3d
     Parallel 1   :         des3, after des1, 1d
     Parallel 2   :         des4, after des1, 1d
     Parallel 3   :         des5, after des3, 1d
@@ -216,8 +216,8 @@ Output:
 gantt
     dateFormat YYYY-MM-DD
     section Section
-    Completed    :done,    des1, 2014-01-06,2014-01-08
-    Active       :active,  des2, 2014-01-07, 3d
+    Completed    :done,    des1, 2027-01-06,2027-01-08
+    Active       :active,  des2, 2027-01-07, 3d
     Parallel 1   :         des3, after des1, 1d
     Parallel 2   :         des4, after des1, 1d
     Parallel 3   :         des5, after des3, 1d
