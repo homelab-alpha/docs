@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 173 24" width="173" height="24" role="img" aria-label="Lighthouse: unknown">
+  <title>Lighthouse: unknown</title>
+  <style>
+    .tile { fill: #eaeef2; stroke: #c3c9cf; }
+    .icon { stroke: #5c5c61; }
+    .label { fill: #5c5c61; }
+    .value { fill: #000000; font-variant-numeric: tabular-nums; }
+    .dot-now { fill: #0062cc; }
+    .dot-ok { fill: #1b7a34; }
+    .dot-fail { fill: #c4161c; }
+    .dot-none { stroke: #5c5c61; }
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #151b23; stroke: #353a3f; }
+      .icon { stroke: #8b949e; }
+      .label { fill: #8b949e; }
+      .value { fill: #dfe2e6; }
+      .dot-now { fill: #398cfe; }
+      .dot-ok { fill: #3fbc51; }
+      .dot-fail { fill: #df3733; }
+      .dot-none { stroke: #8b949e; }
+    }
+  </style>
+  <rect class="tile" x="0.5" y="0.5" width="172" height="23" rx="11.5" stroke-width="1"/>
+  <g class="icon" transform="translate(12 6.0) scale(0.75)" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 14 L7.2 6 H8.8 L9.5 14 Z"/><path d="M6.8 4 H9.2 V6 H6.8 Z"/><path d="M8 2 V4"/><path d="M5 14 H11"/><path d="M10.5 4.5 L14 3 M10.5 5.5 L14 7 M5.5 4.5 L2 3 M5.5 5.5 L2 7"/></g>
+  <text class="label" x="32" y="16" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="400" textLength="61.2" lengthAdjust="spacing">Lighthouse</text>
+  <text class="value" x="97.2" y="16" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600" textLength="50.1" lengthAdjust="spacing">unknown</text>
+  <circle class="dot-none" cx="158.3" cy="12.0" r="2.25" fill="none" stroke-width="1.5"/>
+</svg>
