@@ -827,28 +827,28 @@
 [diff_changed]
     other = "Gewijzigd"
 
-[diff_placeholder]
+[text_placeholder]
     other = "Typ of plak een tekst"
 
 [diff_swap]
     other = "Omwisselen"
 
-[diff_statistics]
+[text_statistics]
     other = "Statistieken"
 
-[diff_difference]
+[text_difference]
     other = "Verschil"
 
-[diff_stat_characters]
+[text_stat_characters]
     other = "Tekens"
 
-[diff_stat_words]
+[text_stat_words]
     other = "Woorden"
 
-[diff_stat_lines]
+[text_stat_lines]
     other = "Regels"
 
-[diff_stat_bytes]
+[text_stat_bytes]
     other = "Grootte"
 
 [diff_differences]
@@ -884,109 +884,105 @@
 [diff_added]
     other = "Toegevoegd"
 
-[diff_detected]
+[text_detected]
     other = "Herkende taal: {0}"
 
-[diff_error_json]
+[conv_error_json]
     other = "Dit is geen geldige JSON."
 
-[diff_error_yaml]
+[conv_error_yaml]
     other = "Deze YAML kan niet worden gelezen. De converter leest mappings, lijsten en waarden, maar geen anchors of bloktekst (| en >)."
 
-[diff_error_base64]
+[conv_error_base64]
     other = "Dit is geen geldige Base64 van een UTF-8-tekst."
 
-[diff_error_url]
+[conv_error_url]
     other = "Dit is geen geldige URL-gecodeerde tekst."
 
-[diff_convert]
-    other = "Converteren"
 
-[diff_source]
-    other = "Tekst"
 
-[diff_conversion]
+[conv_conversion]
     other = "Conversie"
 
-[diff_group_markup]
+[conv_group_markup]
     other = "Markdown en HTML"
 
-[diff_group_data]
+[conv_group_data]
     other = "JSON en YAML"
 
-[diff_group_encoding]
+[conv_group_encoding]
     other = "Coderen"
 
-[diff_conv_md_html]
+[conv_md_html]
     other = "Markdown → HTML"
 
-[diff_conv_md_text]
+[conv_md_text]
     other = "Markdown → platte tekst"
 
-[diff_conv_html_md]
+[conv_html_md]
     other = "HTML → Markdown"
 
-[diff_conv_html_text]
+[conv_html_text]
     other = "HTML → platte tekst"
 
-[diff_conv_json_yaml]
+[conv_json_yaml]
     other = "JSON → YAML"
 
-[diff_conv_yaml_json]
+[conv_yaml_json]
     other = "YAML → JSON"
 
-[diff_conv_json_format]
+[conv_json_format]
     other = "JSON → opgemaakte JSON"
 
-[diff_conv_json_minify]
+[conv_json_minify]
     other = "JSON → compacte JSON"
 
-[diff_conv_base64_encode]
+[conv_base64_encode]
     other = "Tekst → Base64"
 
-[diff_conv_base64_decode]
+[conv_base64_decode]
     other = "Base64 → tekst"
 
-[diff_conv_url_encode]
+[conv_url_encode]
     other = "Tekst → URL-gecodeerd"
 
-[diff_conv_url_decode]
+[conv_url_decode]
     other = "URL-gecodeerd → tekst"
 
-[diff_lang_markdown]
+[text_lang_markdown]
     other = "Markdown"
 
-[diff_lang_html]
+[text_lang_html]
     other = "HTML"
 
-[diff_lang_json]
+[text_lang_json]
     other = "JSON"
 
-[diff_lang_yaml]
+[text_lang_yaml]
     other = "YAML"
 
-[diff_lang_toml]
+[text_lang_toml]
     other = "TOML / INI"
 
-[diff_lang_bash]
+[text_lang_bash]
     other = "Bash"
 
-[diff_lang_python]
+[text_lang_python]
     other = "Python"
 
-[diff_lang_javascript]
+[text_lang_javascript]
     other = "JavaScript"
 
-[diff_lang_css]
+[text_lang_css]
     other = "CSS"
 
-[diff_lang_sql]
+[text_lang_sql]
     other = "SQL"
 
-[diff_lang_dockerfile]
+[text_lang_dockerfile]
     other = "Dockerfile"
 
-[diff_lang_plain]
+[text_lang_plain]
     other = "Platte tekst"
 
 [diff_too_long]
@@ -994,3 +990,27 @@
 
 [diff_limited]
     other = "Er zijn meer dan {max} regels gewijzigd, dus het gewijzigde deel staat als één blok."
+
+[conv_input]
+    other = "Invoer"
+
+[conv_result]
+    other = "Resultaat"
+
+[conv_swap]
+    other = "Resultaat als invoer"
+
+[conv_empty]
+    other = "Typ of plak een tekst om om te zetten."
+
+[diff_fullscreen]
+    other = "Volledig scherm"
+
+[diff_fullscreen_exit]
+    other = "Volledig scherm sluiten"
+
+[conv_example_base64]
+    other = "Base64"
+
+[conv_example_url]
+    other = "URL"

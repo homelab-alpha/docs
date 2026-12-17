@@ -1,14 +1,15 @@
 ---
 title: "Text Diff"
 description:
-  "Compare two texts line by line and word by word with syntax colors, see their
-  statistics, and convert Markdown, HTML, JSON, YAML, Base64, and URLs."
+  "Compare two texts line by line and word by word, with syntax colors, text
+  statistics, and a full screen view to see every change."
 url: "/text-diff/"
-lastmod: "2026-12-17T09:30:00+00:00"
+lastmod: "2026-12-17T12:20:00+00:00"
 layout: "tool"
 icon: "difference"
 topic: "/linux/"
 docs: "/docs/linux/tools/text_diff"
+wide: true
 outputs:
   - html
 sitemap:

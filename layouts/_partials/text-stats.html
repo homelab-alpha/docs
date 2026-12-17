@@ -1,0 +1,31 @@
+{{- /*
+  The text statistics of the Text Diff and the Text Converter: characters,
+  words, lines, and size of two texts, with the difference. The script fills
+  the cells (assets/docs/ts/tools/text-shared/render.ts, renderStats).
+
+  Context: dict
+    id  the id of the heading
+    a   the name of the first text, such as "Original" or "Input"
+    b   the name of the second text, such as "Changed" or "Result"
+*/ -}}
+<p class="tool-calc-heading" id="{{ .id }}">{{ i18n "text_statistics" }}</p>
+<table class="tool-calc-table text-diff-stats" aria-labelledby="{{ .id }}">
+  <thead>
+    <tr>
+      <td></td>
+      <th scope="col">{{ .a }}</th>
+      <th scope="col">{{ .b }}</th>
+      <th scope="col">{{ i18n "text_difference" }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{- range slice "characters" "words" "lines" "bytes" }}
+    <tr data-stat="{{ . }}">
+      <th scope="row">{{ i18n (printf "text_stat_%s" .) }}</th>
+      <td data-side="a"></td>
+      <td data-side="b"></td>
+      <td data-side="delta"></td>
+    </tr>
+    {{- end }}
+  </tbody>
+</table>

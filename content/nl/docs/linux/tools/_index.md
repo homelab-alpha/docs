@@ -2,9 +2,9 @@
 title: "Hulpmiddelen"
 description:
   "Interactieve hulpmiddelen: rekenhulpen voor cron-schema's, bestandsrechten en
-  subnetten, een case-converter en een tekstvergelijker met conversies."
+  subnetten, een case-converter, een tekstvergelijker en een tekstconverter."
 url: "linux/hulpmiddelen"
-lastmod: "2026-12-17T09:30:00+00:00"
+lastmod: "2026-12-17T12:20:00+00:00"
 aliases:
   - "/linux/tools/"
 icon: "tools_wrench"
@@ -30,5 +30,9 @@ Deze pagina's leggen de hulpmiddelen uit die in je browser werken:
   [case-converter](../../../case_converter.md), die een tekst in 19 notaties
   schrijft, zoals camelCase, snake_case en kebab-case.
 - [Tekstvergelijker](text_diff.md): de vergelijking, talen, statistieken en
-  conversies achter de [tekstvergelijker](../../../text_diff.md), die twee
-  teksten vergelijkt en Markdown, HTML, JSON, YAML, Base64 en URL's omzet.
+  weergave op volledig scherm achter de
+  [tekstvergelijker](../../../text_diff.md), die twee teksten per regel en per
+  woord vergelijkt.
+- [Tekstconverter](text_converter.md): de conversies achter de
+  [tekstconverter](../../../text_converter.md), die Markdown, HTML, JSON, YAML,
+  Base64 en URL's omzet terwijl je typt.

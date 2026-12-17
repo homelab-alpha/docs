@@ -71,10 +71,12 @@ basics, and how to contribute.
   their documentation in `content/<language>/docs/linux/tools/`: a crontab
   calculator (`/crontab-calculator/`), a chmod calculator
   (`/chmod-calculator/`), an IPv4 and IPv6 calculator (`/ip-calculator/`), a
-  case converter (`/case-converter/`), and a text diff with syntax colors,
-  statistics, and conversions (`/text-diff/`). `/tools/` lists them all. A
-  result can be shared with a link, such as `/ip-calculator/#192.168.1.0/24`.
-  The chmod calculator also works in the e-reader version, without a script.
+  case converter (`/case-converter/`), a text diff with syntax colors,
+  statistics, and a full screen view (`/text-diff/`), and a text converter for
+  Markdown, HTML, JSON, YAML, Base64, and URLs (`/text-converter/`). `/tools/`
+  lists them all. A result can be shared with a link, such as
+  `/ip-calculator/#192.168.1.0/24`. The chmod calculator also works in the
+  e-reader version, without a script.
 - **Hugo site** — Layouts, shortcodes, styles, and configuration for the site.
   The design follows the Apple Human Interface Guidelines in the GitHub Primer
   colors. Code is highlighted at build time. Docs, Tools, and Links share one
@@ -250,7 +252,10 @@ name of its own, such as `case_converter` or `text_diff`:
   keys, passed to the script as JSON in a data attribute.
 - The script has two files: the logic without the DOM (such as `cron.ts`) and
   the part that works on the page (`<name>_calculator.ts`). Shared helpers are
-  in `assets/docs/ts/lib/`. The logic has unit tests in `tests/unit/`.
+  in `assets/docs/ts/lib/`; the Text Diff and the Text Converter share their
+  language detection, colors, and statistics in
+  `assets/docs/ts/tools/text-shared/`. The logic has unit tests in
+  `tests/unit/`.
 - The script loads without `defer`, right after the calculator
   (`layouts/_partials/docs/script.html`, option `sync`), so the calculator is
   filled before the content below it is laid out and nothing shifts.
@@ -265,6 +270,8 @@ name of its own, such as `case_converter` or `text_diff`:
   `tools_category_<id>`) of each group. It shows the tool on `/tools/`
   (`layouts/tools.html`) and in the tools sidebar, grouped by category, and on
   `/links/` and the landing page.
+- A tool page with `wide: true` in its front matter (the Text Diff and the Text
+  Converter) uses the whole width of the content area.
 - The layout: the tool pages, `/tools/`, and `/links/` share the shell
   `layouts/_partials/section/page.html`: the docs layout with the sidebar of the
   section (`layouts/_partials/tools/sidebar.html`,

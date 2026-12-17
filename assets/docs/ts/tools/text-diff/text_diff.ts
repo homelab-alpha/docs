@@ -1,11 +1,14 @@
 // Text diff tool (layouts/_shortcodes/text_diff.html). It compares two texts
 // line by line and word by word in a split or unified view, colors them after
-// their detected language, counts their characters, words, lines, and bytes,
-// and converts a text. The texts come from the data-i18n attribute (i18n keys
-// diff_*). The logic is in diff.ts, highlight.ts, convert.ts, and stats.ts.
-import { copyButton, required, setChildren, texts } from "../../lib/dom.ts";
+// their detected language, and counts their characters, words, lines, and
+// bytes. The comparison can fill the whole screen. The texts come from the
+// data-i18n attribute (i18n keys diff_* and text_*). The logic is in diff.ts;
+// the language, colors, and statistics are shared with the Text Converter
+// (../text-shared/).
+import { required, setChildren, texts } from "../../lib/dom.ts";
 import { fill } from "../../lib/text.ts";
-import { CONVERSIONS, ConvertError, OUTPUT, convert, type Conversion } from "./convert.ts";
+import { detect, type Language } from "../text-shared/highlight.ts";
+import { badge, element, line, renderStats } from "../text-shared/render.ts";
 import {
   MAX_EDITS,
   MAX_LINES,
@@ -17,20 +20,6 @@ import {
   unifiedRows,
   type Part,
 } from "./diff.ts";
-import { detect, tokenize, type Language, type TokenType } from "./highlight.ts";
-import { stats, type Stats } from "./stats.ts";
-
-// The classes of the syntax colors (_calculators.scss, "Text diff"), in the
-// GitHub colors of the site theme, light or dark.
-const CLASSES: Record<TokenType, string> = {
-  keyword: "hl-keyword",
-  string: "hl-string",
-  number: "hl-number",
-  comment: "hl-comment",
-  name: "hl-name",
-  heading: "hl-heading",
-  plain: "",
-};
 
 // Unchanged lines around a change; longer runs of unchanged lines fold.
 const CONTEXT = 3;
@@ -62,83 +51,9 @@ const EXAMPLES: Record<string, [string, string]> = {
   ],
 };
 
-// The conversion that fits a detected language best.
-const SUGGESTED: Partial<Record<Language, Conversion>> = {
-  markdown: "md-html",
-  html: "html-md",
-  json: "json-yaml",
-  yaml: "yaml-json",
-};
-
 const roots = document.querySelectorAll<HTMLElement>(".text-diff");
 const lang = document.documentElement.lang || "en";
 const number = new Intl.NumberFormat(lang);
-const decimal = new Intl.NumberFormat(lang, { maximumFractionDigits: 1 });
-
-function element<K extends keyof HTMLElementTagNameMap>(
-  tag: K,
-  className = "",
-  text?: string,
-): HTMLElementTagNameMap[K] {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
-
-// One line with its colors; the changed words, if given, in a mark. Every
-// value goes into the page as text, never as HTML.
-function line(text: string, language: Language, parts?: Part[]): DocumentFragment {
-  const fragment = document.createDocumentFragment();
-  const changed: [number, number][] = [];
-  if (parts) {
-    let at = 0;
-    for (const part of parts) {
-      if (part.changed) changed.push([at, at + part.text.length]);
-      at += part.text.length;
-    }
-  }
-  let at = 0;
-  for (const token of tokenize(text, language)) {
-    // Split the token where a changed range starts or ends.
-    const cuts = new Set([0, token.text.length]);
-    for (const [start, end] of changed) {
-      if (start > at && start < at + token.text.length) cuts.add(start - at);
-      if (end > at && end < at + token.text.length) cuts.add(end - at);
-    }
-    const points = [...cuts].sort((x, y) => x - y);
-    for (let i = 0; i < points.length - 1; i++) {
-      const from = points[i] ?? 0;
-      const to = points[i + 1] ?? 0;
-      const piece = token.text.slice(from, to);
-      const node: Node = CLASSES[token.type]
-        ? element("span", CLASSES[token.type], piece)
-        : document.createTextNode(piece);
-      const inChange = changed.some(([start, end]) => at + from >= start && at + from < end);
-      if (inChange) {
-        const mark = element("mark", "text-diff-word");
-        mark.append(node);
-        fragment.append(mark);
-      } else {
-        fragment.append(node);
-      }
-    }
-    at += token.text.length;
-  }
-  return fragment;
-}
-
-function formatBytes(bytes: number): string {
-  if (bytes < 1024) return `${number.format(bytes)} B`;
-  const units = ["KB", "MB", "GB"];
-  let value = bytes / 1024;
-  let unit = 0;
-  while (value >= 1024 && unit < units.length - 1) {
-    value /= 1024;
-    unit++;
-  }
-  return `${decimal.format(value)} ${units[unit]} (${number.format(bytes)} B)`;
-}
 
 roots.forEach((root) => {
   const t = texts(root);
@@ -156,31 +71,13 @@ roots.forEach((root) => {
   const notice = required(root, ".text-diff-notice");
   const whitespace = required<HTMLInputElement>(root, '[data-option="whitespace"]');
   const views = root.querySelectorAll<HTMLInputElement>(".text-diff-view input");
-  const source = required<HTMLSelectElement>(root, '[data-convert="source"]');
-  const conversion = required<HTMLSelectElement>(root, '[data-convert="conversion"]');
-  const result = required(root, "[data-result]");
-  const error = required(root, ".tool-calc-error");
+  const statsTable = required(root, ".text-diff-stats");
+  const compare = required(root, ".text-diff-compare");
+  const fullscreen = required<HTMLButtonElement>(root, ".text-diff-fullscreen");
+  const fullscreenLabel = required(fullscreen, ".text-diff-fullscreen-label");
   let languages: Record<"a" | "b", Language> = { a: "plain", b: "plain" };
-  // The visitor picked a conversion; stop suggesting one.
-  let picked = false;
 
   const view = () => [...views].find((input) => input.checked)?.value ?? "split";
-
-  function renderStats(): void {
-    const values = { a: stats(inputs.a.value), b: stats(inputs.b.value) };
-    root.querySelectorAll<HTMLElement>(".text-diff-stats tr[data-stat]").forEach((row) => {
-      const key = row.dataset["stat"] as keyof Stats;
-      const a = values.a[key];
-      const b = values.b[key];
-      const format = (value: number) => (key === "bytes" ? formatBytes(value) : number.format(value));
-      required(row, '[data-side="a"]').textContent = format(a);
-      required(row, '[data-side="b"]').textContent = format(b);
-      const delta = required(row, '[data-side="delta"]');
-      const change = b - a;
-      delta.textContent = change === 0 ? "0" : `${change > 0 ? "+" : "−"}${number.format(Math.abs(change))}`;
-      delta.className = change > 0 ? "text-diff-plus" : change < 0 ? "text-diff-minus" : "";
-    });
-  }
 
   // A row with a button for a folded run of unchanged lines.
   function foldRow(count: number, columns: number, unfold: () => HTMLTableRowElement[]): HTMLTableRowElement {
@@ -256,8 +153,7 @@ roots.forEach((root) => {
   function renderDiff(): void {
     const a = inputs.a.value;
     const b = inputs.b.value;
-    // A text longer than MAX_LINES is not compared; the statistics and the
-    // conversions still work.
+    // A text longer than MAX_LINES is not compared; the statistics still work.
     const longest = Math.max(splitLines(a).length, splitLines(b).length);
     if (longest > MAX_LINES) {
       summaryText.textContent = "";
@@ -331,43 +227,13 @@ roots.forEach((root) => {
     setChildren(output, table);
   }
 
-  function renderConvert(): void {
-    const side = source.value === "a" ? "a" : "b";
-    if (!picked) {
-      const suggested = SUGGESTED[languages[side]];
-      if (suggested) conversion.value = suggested;
-    }
-    const kind = (CONVERSIONS as readonly string[]).includes(conversion.value)
-      ? (conversion.value as Conversion)
-      : "md-html";
-    error.hidden = true;
-    error.textContent = "";
-    let value = "";
-    try {
-      value = convert(inputs[side].value, kind);
-    } catch (problem) {
-      if (!(problem instanceof ConvertError)) throw problem;
-      error.textContent = text(`diff_error_${problem.key}`) + (problem.message ? ` (${problem.message})` : "");
-      error.hidden = false;
-    }
-    const fragment = document.createDocumentFragment();
-    value.split("\n").forEach((row, i) => {
-      if (i) fragment.append("\n");
-      fragment.append(line(row, OUTPUT[kind]));
-    });
-    setChildren(result, fragment);
-  }
-
   function render(): void {
     languages = { a: detect(inputs.a.value), b: detect(inputs.b.value) };
-    (["a", "b"] as const).forEach((side) => {
-      const name = text(`diff_lang_${languages[side]}`);
-      badges[side].textContent = name;
-      badges[side].title = fill(text("diff_detected"), { 0: name });
-    });
-    renderStats();
+    (["a", "b"] as const).forEach((side) =>
+      badge(badges[side], text(`text_lang_${languages[side]}`), text("text_detected")),
+    );
+    renderStats(statsTable, inputs.a.value, inputs.b.value, lang);
     renderDiff();
-    renderConvert();
   }
 
   // Wait for a pause in typing, so a long text stays smooth to edit.
@@ -380,18 +246,12 @@ roots.forEach((root) => {
   inputs.b.addEventListener("input", later);
   whitespace.addEventListener("change", renderDiff);
   views.forEach((input) => input.addEventListener("change", renderDiff));
-  source.addEventListener("change", renderConvert);
-  conversion.addEventListener("change", () => {
-    picked = true;
-    renderConvert();
-  });
 
   root.querySelectorAll<HTMLElement>(".tool-calc-chip[data-example]").forEach((chip) =>
     chip.addEventListener("click", () => {
       const example = EXAMPLES[chip.dataset["example"] ?? ""];
       if (!example) return;
       [inputs.a.value, inputs.b.value] = example;
-      picked = false;
       render();
     }),
   );
@@ -402,17 +262,40 @@ roots.forEach((root) => {
   required(root, ".text-diff-clear").addEventListener("click", () => {
     inputs.a.value = "";
     inputs.b.value = "";
-    picked = false;
     render();
     inputs.a.focus();
   });
 
-  // Copy the result of the conversion; it says "Copied" for two seconds.
-  root
-    .querySelectorAll<HTMLElement>(".tool-calc-copy")
-    .forEach((button) =>
-      copyButton(button, () => result.textContent ?? "", { copied: text("copied"), failed: text("copy_failed") }),
-    );
+  // Full screen: the comparison alone fills the screen; the button or Escape
+  // (the browser's own) ends it. Safari before 16.4 has only the webkit
+  // names; where the browser has no Fullscreen API (iPhone), the button stays
+  // hidden.
+  type FullscreenDocument = Document & { webkitFullscreenElement?: Element | null; webkitExitFullscreen?: () => void };
+  type FullscreenElement = HTMLElement & { webkitRequestFullscreen?: () => void };
+  const page = document as FullscreenDocument;
+  const target = compare as FullscreenElement;
+  const current = () => page.fullscreenElement ?? page.webkitFullscreenElement ?? null;
+  if (target.requestFullscreen || target.webkitRequestFullscreen) {
+    fullscreen.hidden = false;
+    fullscreen.addEventListener("click", () => {
+      if (current() === compare) {
+        if (page.exitFullscreen) void page.exitFullscreen();
+        else page.webkitExitFullscreen?.();
+      } else if (target.requestFullscreen) {
+        void target.requestFullscreen();
+      } else {
+        target.webkitRequestFullscreen?.();
+      }
+    });
+    const sync = () => {
+      const on = current() === compare;
+      fullscreen.setAttribute("aria-pressed", String(on));
+      fullscreenLabel.textContent = text(on ? "diff_fullscreen_exit" : "diff_fullscreen");
+      compare.classList.toggle("is-fullscreen", on);
+    };
+    document.addEventListener("fullscreenchange", sync);
+    document.addEventListener("webkitfullscreenchange", sync);
+  }
 
   // On a narrow screen, start with the unified view: two columns of code are
   // too narrow there. The visitor can still pick the split view.

@@ -1,0 +1,105 @@
+{{- /*
+  text_converter shortcode: an interactive text converter. The input on the
+  left is converted live to the result on the right: Markdown, HTML, and plain
+  text; JSON and YAML; Base64 and URL encoding. It suggests a conversion for
+  the detected language, can use the result as the new input (with the
+  opposite conversion), and shows the statistics of both texts. The script is
+  assets/docs/ts/tools/text-converter/, with the parts it shares with the Text
+  Diff in assets/docs/ts/tools/text-shared/; the styles are in
+  assets/docs/scss/custom/components/_calculators.scss. The e-reader version is
+  text_converter.ereader.html.
+
+  Usage: {{< text_converter >}}
+
+  The texts come from i18n (keys conv_* and text_*), passed to the script as
+  JSON in a data attribute, so the page has no inline script.
+*/ -}}
+{{- $id := printf "text-conv-%d" .Ordinal -}}
+{{- $languages := slice "markdown" "html" "json" "yaml" "toml" "bash" "python" "javascript" "css" "sql" "dockerfile" "plain" -}}
+{{- $conversions := slice
+  (dict "group" "markup" "items" (slice "md-html" "md-text" "html-md" "html-text"))
+  (dict "group" "data" "items" (slice "json-yaml" "yaml-json" "json-format" "json-minify"))
+  (dict "group" "encoding" "items" (slice "base64-encode" "base64-decode" "url-encode" "url-decode"))
+-}}
+{{- $keys := slice
+  "conv_error_json" "conv_error_yaml" "conv_error_base64" "conv_error_url" "conv_empty" "text_detected" "copied"
+  "copy_failed"
+-}}
+{{- range $languages }}{{ $keys = $keys | append (printf "text_lang_%s" .) }}{{ end -}}
+{{- $strings := dict -}}
+{{- range $keys }}{{ $strings = merge $strings (dict . (i18n .)) }}{{ end -}}
+{{- $examples := slice "markdown" "html" "json" "yaml" "base64" "url" -}}
+<div class="tool-calc text-conv" data-i18n="{{ $strings | jsonify }}" hidden>
+  <div class="text-diff-examples">
+    <p class="tool-calc-heading">{{ i18n "tool_examples" }}</p>
+    <div class="tool-calc-chips">
+      {{- range $examples }}
+      <button class="tool-calc-chip" type="button" data-example="{{ . }}">{{ cond (in (slice "base64" "url") .) (i18n (printf "conv_example_%s" .)) (i18n (printf "text_lang_%s" .)) }}</button>
+      {{- end }}
+    </div>
+  </div>
+
+  <div class="text-conv-toolbar">
+    <div class="text-conv-select">
+      <label class="tool-calc-label" for="{{ $id }}-conversion">{{ i18n "conv_conversion" }}</label>
+      <select class="tool-calc-input text-diff-select" id="{{ $id }}-conversion" data-convert="conversion">
+        {{- range $conversions }}
+        <optgroup label="{{ i18n (printf "conv_group_%s" .group) }}">
+          {{- range .items }}
+          <option value="{{ . }}">{{ i18n (printf "conv_%s" (replace . "-" "_")) }}</option>
+          {{- end }}
+        </optgroup>
+        {{- end }}
+      </select>
+    </div>
+    <div class="text-diff-actions text-conv-actions">
+      <button class="tool-calc-chip tool-calc-clear-all text-conv-swap" type="button">
+        {{- partial "svg-icon.html" (dict "name" "swap_horiz" "tag" "span") -}}
+        <span>{{ i18n "conv_swap" }}</span>
+      </button>
+      <button class="tool-calc-chip tool-calc-clear-all text-conv-clear" type="button">
+        {{- partial "svg-icon.html" (dict "name" "close" "tag" "span") -}}
+        <span>{{ i18n "tool_clear" }}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="text-diff-inputs text-conv-panes">
+    <div class="text-diff-input">
+      <div class="text-diff-head">
+        <label class="tool-calc-label" for="{{ $id }}-input">{{ i18n "conv_input" }}</label>
+        <span class="text-diff-lang" data-lang="input"></span>
+      </div>
+      <textarea class="tool-calc-input text-diff-text" id="{{ $id }}-input" rows="16" maxlength="200000" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="{{ i18n "text_placeholder" }}"></textarea>
+    </div>
+    <div class="text-diff-input">
+      <div class="text-diff-head">
+        <span class="tool-calc-label" id="{{ $id }}-result-label">{{ i18n "conv_result" }}</span>
+        <span class="text-diff-lang" data-lang="result"></span>
+      </div>
+      <div class="tool-calc-command text-diff-result text-conv-result">
+        <pre role="region" aria-labelledby="{{ $id }}-result-label" aria-describedby="{{ $id }}-error" tabindex="0"><code data-result></code></pre>
+        {{- /* The copy button of the code blocks (_code.scss); code-copy.js
+          only handles the buttons inside a .code-block. */}}
+        <button class="code-copy tool-calc-copy" type="button" aria-label="{{ i18n "tool_copy" }}">
+          {{- partial "svg-icon.html" (dict "name" "content_copy" "tag" "span" "class" "code-copy-icon") -}}
+          {{- partial "svg-icon.html" (dict "name" "check" "tag" "span" "class" "code-copied-icon") -}}
+          <span class="code-copy-status" role="status" aria-live="polite"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <p class="tool-calc-error" id="{{ $id }}-error" aria-live="polite" hidden></p>
+
+  <div class="tool-calc-group">
+    {{- partial "text-stats.html" (dict "id" (printf "%s-stats" $id) "a" (i18n "conv_input") "b" (i18n "conv_result")) }}
+  </div>
+</div>
+<noscript><p class="tool-calc-noscript">{{ i18n "tool_noscript" }}</p></noscript>
+{{- if not (.Page.Store.Get "text_converter_script") }}
+{{- .Page.Store.Set "text_converter_script" true }}
+{{- /* esbuild turns newer syntax (such as ??) into ES2017 for older browsers. */}}
+{{- /* Without defer, right after the tool: it fills the tool before the
+  browser lays out the content below it, so nothing shifts (CLS). */}}
+{{ partial "docs/script.html" (dict "res" (partial "docs/ts.html" (dict "name" "tools/text-converter/text_converter")) "sync" true) }}
+{{- end }}

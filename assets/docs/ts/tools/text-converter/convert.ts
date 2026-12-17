@@ -1,9 +1,10 @@
-// The conversions of the text diff tool, without the DOM: Markdown, HTML, and
+// The conversions of the Text Converter, without the DOM: Markdown, HTML, and
 // plain text; JSON and YAML; Base64 and URL encoding. The Markdown and YAML
 // parsers cover the common syntax, not all of it (see the documentation page
-// docs/linux/tools/text_diff.md). Tested by tests/unit/text_diff.test.ts.
+// docs/linux/tools/text_converter.md). Tested by
+// tests/unit/text_converter.test.ts.
 
-import type { Language } from "./highlight.ts";
+import type { Language } from "../text-shared/highlight.ts";
 
 export type Conversion =
   | "md-html"

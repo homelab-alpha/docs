@@ -8,10 +8,12 @@
     icon   a Material Symbols icon name (assets/icons/material/)
     topic  the URL of the docs topic, for the tile color (for example "/linux/")
     docs   the path of the documentation page, for example "/docs/linux/tools/crontab_calculator"
+    wide   optional: true for a tool that uses the whole width of the content
+           area, such as the Text Diff and the Text Converter
 */ -}}
 {{- /* The shell (sidebar, toolbar, footer, scripts) is section/page.html; the
   content of the page is the template below. */ -}}
-{{ partial "section/page.html" (dict "page" . "sidebar" "tools/sidebar.html" "class" "tool-page" "body" (partial "inline/tool-body.html" .)) }}
+{{ partial "section/page.html" (dict "page" . "sidebar" "tools/sidebar.html" "wide" .Params.wide "class" (cond (eq .Params.wide true) "tool-page tool-page-wide" "tool-page") "body" (partial "inline/tool-body.html" .)) }}
 
 {{- define "_partials/inline/tool-body.html" -}}
     {{- $tile := partial "docs/tile-color.html" (dict "topic" .Params.topic) }}

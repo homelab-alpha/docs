@@ -1,5 +1,5 @@
-// Language detection and syntax highlighting of the text diff tool, without the
-// DOM. The highlighting works per line: a comment or string over more lines is
+// Language detection and syntax highlighting of the Text Diff and the Text
+// Converter, without the DOM. The highlighting works per line: a comment or string over more lines is
 // colored on its first line only. Tested by tests/unit/text_diff.test.ts.
 
 export type Language =
