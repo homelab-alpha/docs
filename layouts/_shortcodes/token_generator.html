@@ -13,7 +13,8 @@
   bar, and the tool does not start inside a frame of another site.
 
   The defaults (the pressed chips and the values below) match DEFAULT_OPTIONS
-  in token.ts; keep both the same. The texts come from i18n (keys token_*),
+  in token.ts; keep both the same. The tokens start hidden ("Hide tokens"
+  pressed), so they do not show on a shared screen; copying still works. The texts come from i18n (keys token_*),
   passed to the script as JSON in a data attribute, so the page has no inline
   script.
 */ -}}
@@ -25,9 +26,9 @@
   (dict "key" "upper" "sample" "ABC" "on" true)
   (dict "key" "lower" "sample" "abc" "on" true)
   (dict "key" "digits" "sample" "123" "on" true)
-  (dict "key" "symbols" "sample" "!-;" "on" false)
+  (dict "key" "symbols" "sample" "!-;" "on" true)
 -}}
-{{- $options := slice (dict "key" "avoid" "on" false) (dict "key" "every" "on" true) -}}
+{{- $options := slice (dict "key" "avoid" "on" true) (dict "key" "every" "on" true) -}}
 <p class="tool-calc-error security-framed" hidden>{{ i18n "security_framed" }}</p>
 <div class="tool-calc token-gen" data-i18n="{{ $strings | jsonify }}" hidden>
   <div class="tool-calc-group" role="group" aria-labelledby="{{ $id }}-types">
@@ -40,7 +41,7 @@
       </button>
       {{- end }}
     </div>
-    <div class="token-gen-symbols" hidden>
+    <div class="token-gen-symbols">
       <label class="tool-calc-note" for="{{ $id }}-symbols">{{ i18n "token_symbol_set" }}</label>
       <input class="tool-calc-input" id="{{ $id }}-symbols" type="text" maxlength="64" value="!#$%&*+-=?@^_~" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">
     </div>
@@ -77,7 +78,7 @@
         {{- partial "svg-icon.html" (dict "name" "content_copy" "tag" "span") -}} {{ i18n "token_copy_all" }}
         <span class="code-copy-status visually-hidden" role="status" aria-live="polite"></span>
       </button>
-      <button class="tool-calc-chip tool-calc-toggle token-gen-hide" type="button" aria-pressed="false">
+      <button class="tool-calc-chip tool-calc-toggle token-gen-hide" type="button" aria-pressed="true">
         {{- partial "svg-icon.html" (dict "name" "visibility_off" "tag" "span") -}} {{ i18n "token_hide" }}
       </button>
     </div>

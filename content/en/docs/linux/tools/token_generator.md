@@ -4,7 +4,7 @@ description:
   "How the Token Generator works: where its randomness comes from, what entropy
   means, how long a token must be for quantum resistance, and how it stays safe."
 url: "linux/tools/token-generator"
-lastmod: "2026-12-17T13:20:00+00:00"
+lastmod: "2026-12-17T13:55:00+00:00"
 aliases: ""
 icon: "key"
 
@@ -41,8 +41,10 @@ information here with caution and verify it if necessary. {{% /alert %}}
 
 The [Token Generator](../../../token_generator.md) makes random tokens and
 passwords from the characters you choose: uppercase letters, lowercase letters,
-numbers, and symbols. Every change makes new tokens at once. It shows the
-entropy of a token and the length you need for quantum resistance.
+numbers, and symbols, all four by default, without look-alikes. Every change
+makes new tokens at once. The tokens start hidden, so they do not show on a
+shared screen; the copy buttons still copy them. It shows the entropy of a token
+and the length you need for quantum resistance.
 
 ## How It Works
 
@@ -61,12 +63,12 @@ entropy of a token and the length you need for quantum resistance.
 | Option                          | What it does                                                   |
 | ------------------------------- | -------------------------------------------------------------- |
 | Uppercase, Lowercase, Numbers   | `A` to `Z`, `a` to `z`, and `0` to `9`                         |
-| Symbols                         | The symbols in the field below it; by default `!#$%&*+-=?@^_~` |
+| Symbols                         | The symbols in the field below it: `!#$%&*+-=?@^_~` by default |
 | Length                          | 8 to 512 characters; 16 by default                             |
-| Avoid look-alikes               | Leaves out `0 O o 1 l I \|`, which look alike in many fonts    |
+| Avoid look-alikes               | On by default: leaves out `0 O o 1 l I \|`, which look alike   |
 | Every chosen type at least once | For password rules that ask for, say, a digit and a symbol     |
 | Quantity                        | 1 to 500 tokens at once                                        |
-| Hide tokens                     | Shows dots instead of the tokens; the copy buttons still work  |
+| Hide tokens                     | On by default: dots instead of the tokens; copying still works |
 
 The symbols field takes printable ASCII that is not a letter, a digit, or a
 space, each symbol once and at most 32. The default leaves out quotes,
@@ -77,19 +79,20 @@ files without escaping.
 
 The entropy of a token is the number of bits an attacker must guess: the length
 times log2 of the number of characters in the set. A 16-character token of
-letters and numbers (62 characters) has about 95 bits.
+letters, numbers, and the 14 default symbols (76 characters) has about 99 bits.
 
 A quantum computer with Grover's algorithm halves the effective number of bits.
 A token is therefore called quantum resistant here from 256 bits of entropy,
 which still leaves 128 bits against such an attack. That is the usual level for
 a key, such as AES-256.
 
-| Characters                                  | Set | Length for 256 bits |
-| ------------------------------------------- | --- | ------------------- |
-| Numbers                                     | 10  | 78                  |
-| Lowercase letters                           | 26  | 55                  |
-| Uppercase, lowercase, and numbers (default) | 62  | 43                  |
-| The same with the 14 default symbols        | 76  | 41                  |
+| Characters                             | Set | Length for 256 bits |
+| -------------------------------------- | --- | ------------------- |
+| Numbers                                | 10  | 78                  |
+| Lowercase letters                      | 26  | 55                  |
+| Uppercase, lowercase, and numbers      | 62  | 43                  |
+| The same with the 14 symbols           | 76  | 41                  |
+| The same without look-alikes (default) | 70  | 42                  |
 
 "Every chosen type at least once" lowers the entropy a little, because it rules
 out some tokens; the tool counts that in.
