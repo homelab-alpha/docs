@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- feat(tools): add case converter [246de51](https://github.com/homelab-alpha/docs/commit/246de51ed7fef236b6b4a8387a1cfa3df0b1d4b3) by [@homelab-alpha](https://github.com/homelab-alpha)
+- feat(tools): add tools sidebar with categories [8c39853](https://github.com/homelab-alpha/docs/commit/8c39853545f5b16e97fd6e2d886ea1c7f330e806) by [@homelab-alpha](https://github.com/homelab-alpha)
+- feat(tools): add text diff tool [c1af3ce](https://github.com/homelab-alpha/docs/commit/c1af3ce686f8a7261579d86fb5292d192b70e252) by [@homelab-alpha](https://github.com/homelab-alpha)
+- feat(tools): group the tools sidebar like docs [1495a58](https://github.com/homelab-alpha/docs/commit/1495a58d611b9668836ebea7e8afcf57e73a69f6) by [@homelab-alpha](https://github.com/homelab-alpha)
+- feat(site): one sidebar standard for all sections [fb63c59](https://github.com/homelab-alpha/docs/commit/fb63c5933018907550076032521224a446b39884) by [@homelab-alpha](https://github.com/homelab-alpha)
+- feat(site): keep sidebar rows fixed at the bottom [396dfd0](https://github.com/homelab-alpha/docs/commit/396dfd0a2f2cfdb5c419467d38085dc4debdf957) by [@homelab-alpha](https://github.com/homelab-alpha)
+- feat(tools): split text diff and converter [f084221](https://github.com/homelab-alpha/docs/commit/f084221c185f04d20ee2fdabb31e0bf1b72b00c6) by [@homelab-alpha](https://github.com/homelab-alpha)
+- feat(ip): show the IPv4-mapped IPv6 address [c98d683](https://github.com/homelab-alpha/docs/commit/c98d683d511e1c919669db2bb72c9d89a774d545) by [@homelab-alpha](https://github.com/homelab-alpha)
+- feat(tools): add the token generator [6f4d6b4](https://github.com/homelab-alpha/docs/commit/6f4d6b49ab7903b36c23c0f0fd4383212b5c50d0) by [@homelab-alpha](https://github.com/homelab-alpha)
+- feat(tools): change token generator defaults [ed22132](https://github.com/homelab-alpha/docs/commit/ed221323523bbf2511f472090278d2cc9eee0826) by [@homelab-alpha](https://github.com/homelab-alpha)
+
+### Changed
+
+- docs: describe the security tools and their plan [93fb93b](https://github.com/homelab-alpha/docs/commit/93fb93bd1dd1d9e4a16a22f635f8ebda7523b3d8) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs: bring docs and readmes up to date [1200d04](https://github.com/homelab-alpha/docs/commit/1200d04be27ebed4fa0fc88151d45dc6e3707741) by [@homelab-alpha](https://github.com/homelab-alpha)
+
 ## [1.13.0] - 2026-12-17
 
 ### Added
