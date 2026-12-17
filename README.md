@@ -78,8 +78,9 @@ basics, and how to contribute.
   The design follows the Apple Human Interface Guidelines in the GitHub Primer
   colors. Code is highlighted at build time. The docs pages have a sidebar with
   the topics and links to the tools, the links page, the e-reader version, and
-  GitHub; the other pages have a header with a menu (☰) for Docs, Tools, Links,
-  and E-reader.
+  GitHub. The tool pages and `/tools/` have the same layout with a tools sidebar
+  that lists every tool. The other pages have a header with a menu (☰) for
+  Docs, Tools, Links, and E-reader.
 - **TypeScript** — Every script of the site is TypeScript in `assets/docs/ts/`.
   Hugo's `js.Build` removes the types and minifies the scripts; there is no
   framework and no other build tool. The tests and the repository scripts are
@@ -256,8 +257,14 @@ that converts rather than calculates is named `<name>_converter` instead of
   `/crontab-calculator/` and `/nl/crontab-calculator/`.
 - The documentation: a page in `content/<language>/docs/linux/tools/`, named in
   the `docs` front matter of the tool page.
-- The list: a link in the `tools` section of `links.yml`. It shows the tool on
-  `/tools/` (`layouts/tools.html`), on `/links/`, and on the landing page.
+- The list: a link in the `tools` section of `links.yml`, with a `category`
+  (such as `linux`, `network`, or `text`; its heading is the i18n key
+  `tools_category_<category>`). It shows the tool on `/tools/`
+  (`layouts/tools.html`) and in the tools sidebar, grouped by category in the
+  order of `links.yml`, and on `/links/` and the landing page.
+- The layout: the tool pages and `/tools/` share the shell
+  `layouts/_partials/tools/page.html`: the docs layout with the tools sidebar
+  (`layouts/_partials/tools/sidebar.html`) in place of the docs sidebar.
 - The e-reader version: a `<name>_calculator.ereader.html` template. A tool that
   works without a script gets `ereader` in the `outputs` of its page
   (`layouts/tool.ereader.html`); links from e-reader pages to the others go to

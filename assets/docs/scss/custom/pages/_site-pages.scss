@@ -116,8 +116,11 @@
   }
 }
 
-// Shared page parts: large title, lead, headings, and buttons.
-.site-page {
+// Shared page parts: large title, lead, headings, and buttons. The tool pages
+// have the sidebar layout of the docs (layouts/_partials/tools/page.html) but
+// the same page parts.
+.site-page,
+.tools-page {
   .content-title {
     margin: 0 0 0.5rem;
     font-size: clamp(2rem, 1.6rem + 1.4vw, 2.5rem);
@@ -288,4 +291,11 @@ footer.site-footer {
   @media (max-width: 575.98px) {
     padding-right: 0;
   }
+}
+
+// Tool pages and /tools/ (layouts/_partials/tools/page.html): the content sits
+// in the docs layout, whose .layout-spacing already leaves room for the
+// toolbar.
+.tools-page .site-page-main {
+  padding-block: 0 2rem;
 }

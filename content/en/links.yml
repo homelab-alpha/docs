@@ -5,6 +5,9 @@
 # and a Material Symbols icon name (the same icons as the sidebar). A project
 # can name its docs topic ("topic", the URL of the topic) to get the tile color
 # of that topic, or set a "color"; without them the tile has the accent color.
+# A tool also has a "category" (linux, network, text, ...): the tools sidebar and
+# /tools/ group the tools by it, in the order of this file, under the heading of
+# the i18n key tools_category_<category>.
 
 sections:
   - id: "projects"
@@ -49,26 +52,30 @@ sections:
   - id: "tools"
     title: "Tools"
     links:
-      - title: "Crontab Calculator"
-        description: "Explains a cron expression in plain words and shows when it runs next."
-        url: "/crontab-calculator/"
-        topic: "/linux/"
-        icon: "history"
       - title: "chmod Calculator"
         description: "Converts Linux file permissions between checkboxes, numbers, and letters."
         url: "/chmod-calculator/"
         topic: "/linux/"
         icon: "shield_locked"
+        category: "linux"
+      - title: "Crontab Calculator"
+        description: "Explains a cron expression in plain words and shows when it runs next."
+        url: "/crontab-calculator/"
+        topic: "/linux/"
+        icon: "history"
+        category: "linux"
       - title: "IP Calculator"
         description: "Works out the network, range, and hosts of an IPv4 or IPv6 address, and splits it into subnets."
         url: "/ip-calculator/"
         topic: "/linux/"
         icon: "public"
+        category: "network"
       - title: "Case Converter"
         description: "Writes a text in 19 case formats, such as camelCase, snake_case, and kebab-case."
         url: "/case-converter/"
         topic: "/linux/"
         icon: "text_fields"
+        category: "text"
 
   - id: "community"
     title: "Community"

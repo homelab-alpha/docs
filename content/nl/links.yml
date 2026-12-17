@@ -6,6 +6,9 @@
 # and a Material Symbols icon name (the same icons as the sidebar). A project
 # can name its docs topic ("topic", the URL of the topic) to get the tile color
 # of that topic, or set a "color"; without them the tile has the accent color.
+# A tool also has a "category" (linux, network, text, ...): the tools sidebar and
+# /tools/ group the tools by it, in the order of this file, under the heading of
+# the i18n key tools_category_<category>.
 
 sections:
   - id: "projects"
@@ -51,27 +54,31 @@ sections:
   - id: "tools"
     title: "Hulpmiddelen"
     links:
-      - title: "Crontab-rekenhulp"
-        description: "Legt een cron-expressie uit in gewone woorden en toont wanneer hij weer draait."
-        url: "/crontab-calculator/"
-        topic: "/linux/"
-        icon: "history"
       - title: "chmod-rekenhulp"
         description: "Zet Linux-bestandsrechten om tussen vinkjes, cijfers en letters."
         url: "/chmod-calculator/"
         topic: "/linux/"
         icon: "shield_locked"
+        category: "linux"
+      - title: "Crontab-rekenhulp"
+        description: "Legt een cron-expressie uit in gewone woorden en toont wanneer hij weer draait."
+        url: "/crontab-calculator/"
+        topic: "/linux/"
+        icon: "history"
+        category: "linux"
       - title: "IP-rekenhulp"
         description:
           "Berekent het netwerk, het bereik en de hosts van een IPv4- of IPv6-adres, en splitst het in subnetten."
         url: "/ip-calculator/"
         topic: "/linux/"
         icon: "public"
+        category: "network"
       - title: "Case-converter"
         description: "Schrijft een tekst in 19 notaties, zoals camelCase, snake_case en kebab-case."
         url: "/case-converter/"
         topic: "/linux/"
         icon: "text_fields"
+        category: "text"
 
   - id: "community"
     title: "Community"

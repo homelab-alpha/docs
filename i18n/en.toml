@@ -807,3 +807,15 @@
 
 [case_name_reverse]
     other = "Reversecase"
+
+[all_tools]
+    other = "All tools"
+
+[tools_category_linux]
+    other = "Linux"
+
+[tools_category_network]
+    other = "Network"
+
+[tools_category_text]
+    other = "Text"
