@@ -1,6 +1,7 @@
 // IP calculator (layouts/_shortcodes/ip_calculator.html). It shows the network,
 // the range, the number of addresses, the type of the address, the reverse DNS
-// zone, and the subnets of an IPv4 or IPv6 address. The texts come from the
+// zone, and the subnets of an IPv4 or IPv6 address, and the IPv4-mapped IPv6
+// form of an IPv4 address. The texts come from the
 // data-i18n attribute (i18n keys ip_*). Every value goes into the page as text,
 // never as HTML. The logic is in ip.ts.
 import { required, setChildren, texts } from "../../lib/dom.ts";
@@ -13,6 +14,7 @@ import {
   block,
   details,
   fromHash,
+  mappedRows,
   parse,
   subnets,
   toHash,
@@ -72,6 +74,8 @@ roots.forEach((root) => {
   const output = required(root, ".ip-calc-output");
   const detailRows = required(root, ".ip-calc-details tbody");
   const binaryGroup = required(root, ".ip-calc-binary");
+  const mappedGroup = required(root, ".ip-calc-mapped");
+  const mappedBody = required(root, ".ip-calc-mapped tbody");
   const split = required<HTMLSelectElement>(root, ".tool-calc-select");
   const splitCount = required(root, ".ip-calc-split-count");
   const splitScroll = required(root, ".ip-calc-split-scroll");
@@ -155,7 +159,9 @@ roots.forEach((root) => {
     setChildren(detailRows, ...rows.map(([label, value]) => row(label, value)));
 
     binaryGroup.hidden = !v4;
+    mappedGroup.hidden = !v4;
     if (address.version === 4) {
+      setChildren(mappedBody, ...mappedRows(address.number, prefix, t).map(([label, value]) => row(label, value)));
       const range = block(address.family, address.number, prefix);
       setChildren(required(root, '[data-binary="address"]'), ...binary(address.number, prefix));
       setChildren(required(root, '[data-binary="netmask"]'), ...binary(2 ** 32 - range.size, prefix));

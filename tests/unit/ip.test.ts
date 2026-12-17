@@ -7,6 +7,7 @@ import {
   block,
   details,
   fromHash,
+  mappedRows,
   parse,
   parseV4,
   parseV6,
@@ -14,6 +15,7 @@ import {
   subnets,
   toHash,
   typeOf,
+  v4Mapped,
   v6Expanded,
   v6ToString,
 } from "../../assets/docs/ts/tools/ip-calculator/ip.ts";
@@ -53,6 +55,20 @@ describe("IPv4", () => {
     assert.equal(r["Last host"], "192.168.1.254");
     assert.equal(r["Usable hosts"], "254");
     assert.equal(r["Reverse DNS zone"], "1.168.192.in-addr.arpa");
+  });
+
+  it("shows the IPv4-mapped IPv6 address", () => {
+    assert.deepEqual(v4Mapped(0xc0a80a0f), {
+      short: "::ffff:c0a8:a0f",
+      full: "0000:0000:0000:0000:0000:ffff:c0a8:0a0f",
+    });
+    assert.deepEqual(v4Mapped(0), { short: "::ffff:0:0", full: "0000:0000:0000:0000:0000:ffff:0000:0000" });
+    const r = Object.fromEntries(mappedRows(0xc0a80a0f, 24, t));
+    assert.equal(r["Address"], "::ffff:c0a8:a0f");
+    assert.equal(r["Full form"], "0000:0000:0000:0000:0000:ffff:c0a8:0a0f");
+    assert.equal(r["Network"], "::ffff:c0a8:a00/120");
+    assert.equal(v6Expanded(parseV6(r["Address"] ?? "") ?? 0n), r["Full form"]);
+    assert.equal(Object.fromEntries(mappedRows(0, 0, t))["Network"], "::ffff:0:0/96");
   });
 
   it("takes a netmask instead of a prefix", () => {

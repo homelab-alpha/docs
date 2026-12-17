@@ -4,7 +4,7 @@ description:
   "Hoe de IP-rekenhulp werkt: CIDR-prefixen en netmaskers, speciale
   IPv4-bereiken, IPv6-adressoorten en -notatie, en tips voor subnetten."
 url: "linux/hulpmiddelen/ip-rekenhulp"
-lastmod: "2026-12-08T14:41:49+00:00"
+lastmod: "2026-12-17T12:40:00+00:00"
 aliases:
   - "/linux/tools/ip-calculator/"
 icon: "public"
@@ -47,9 +47,10 @@ informatie hier en controleer die zo nodig. {{% /alert %}}
 De [IP-rekenhulp](../../../ip_calculator.md) neemt een IPv4- of IPv6-adres met
 een prefixlengte (`192.168.1.10/24`) of een netmasker
 (`192.168.1.10 255.255.255.0`). Hij toont het netwerk, het eerste en laatste
-adres, het aantal hosts, de soort adres en de reverse-DNS-zone, en hij splitst
-het netwerk in kleinere subnetten. Deel een resultaat met de link in de
-adresbalk, bijvoorbeeld `/nl/ip-calculator/#10.0.0.0/8`.
+adres, het aantal hosts, de soort adres, de reverse-DNS-zone en bij IPv4 het
+IPv4-gekoppelde IPv6-adres, en hij splitst het netwerk in kleinere subnetten.
+Deel een resultaat met de link in de adresbalk, bijvoorbeeld
+`/nl/ip-calculator/#10.0.0.0/8`.
 
 Deze pagina legt de begrippen erachter uit. Meer tabellen staan in het
 [spiekbriefje voor IP-subnetten](../../back-to-basics/network/ip_subnet_cheat_sheet.md).
@@ -120,6 +121,24 @@ reeks nulgroepen één keer door `::`:
 IPv6 heeft geen broadcastadres, dus elk adres in een netwerk kan een host zijn.
 Een LAN is bijna altijd een `/64`: SLAAC heeft dat nodig. Een provider geeft een
 huis meestal een `/56` of een `/48`, oftewel 256 of 65.536 netwerken van `/64`.
+
+### IPv4 in IPv6
+
+Bij een IPv4-adres toont de rekenhulp ook het IPv4-gekoppelde IPv6-adres
+(IPv4-mapped, RFC 4291) in een eigen groep: `::ffff:` gevolgd door de 32 bits
+van het IPv4-adres als twee hexadecimale groepen. Het gekoppelde netwerk heeft
+een prefix die 96 bits langer is, dus `192.168.10.0/24` wordt
+`::ffff:c0a8:a00/120`. Een dual-stackprogramma ziet een IPv4-client in deze vorm
+op een IPv6-socket.
+
+```text
+192.168.10.15                             IPv4
+::ffff:c0a8:a0f                           IPv6, korte vorm
+0000:0000:0000:0000:0000:ffff:c0a8:0a0f   IPv6, volledige vorm
+::ffff:192.168.10.15                      IPv6, gemengde notatie
+```
+
+De rekenhulp leest het gekoppelde adres ook als IPv6-adres, in beide notaties.
 
 ## Tips
 

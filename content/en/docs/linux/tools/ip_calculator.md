@@ -4,7 +4,7 @@ description:
   "How the IP Calculator works: CIDR prefixes and netmasks, special IPv4 ranges,
   IPv6 address types and notation, and tips for subnetting."
 url: "linux/tools/ip-calculator"
-lastmod: "2026-12-08T14:41:49+00:00"
+lastmod: "2026-12-17T12:40:00+00:00"
 aliases: ""
 icon: "public"
 
@@ -43,9 +43,10 @@ information here with caution and verify it if necessary. {{% /alert %}}
 The [IP Calculator](../../../ip_calculator.md) takes an IPv4 or IPv6 address
 with a prefix length (`192.168.1.10/24`) or a netmask
 (`192.168.1.10 255.255.255.0`). It shows the network, the first and last
-address, the number of hosts, the type of the address, and the reverse DNS zone,
-and it splits the network into smaller subnets. Share a result with the link in
-the address bar, for example `/ip-calculator/#10.0.0.0/8`.
+address, the number of hosts, the type of the address, the reverse DNS zone, and
+for IPv4 the IPv4-mapped IPv6 address, and it splits the network into smaller
+subnets. Share a result with the link in the address bar, for example
+`/ip-calculator/#10.0.0.0/8`.
 
 This page explains the terms behind it. For more tables, see the
 [IP Subnet Cheat Sheet](../../back-to-basics/network/ip_subnet_cheat_sheet.md).
@@ -116,6 +117,24 @@ zero groups with `::`, once:
 IPv6 has no broadcast address, so every address in a network can be a host. A
 LAN is almost always a `/64`: SLAAC needs it. A provider usually gives a home a
 `/56` or a `/48`, which is 256 or 65,536 networks of `/64`.
+
+### IPv4 in IPv6
+
+For an IPv4 address the calculator also shows its IPv4-mapped IPv6 address
+(RFC 4291) in a group of its own: `::ffff:` followed by the 32 bits of the IPv4
+address as two hex groups. The mapped network has a prefix 96 bits longer, so
+`192.168.10.0/24` becomes `::ffff:c0a8:a00/120`. A dual-stack program sees an
+IPv4 client in this form on an IPv6 socket.
+
+```text
+192.168.10.15                             IPv4
+::ffff:c0a8:a0f                           IPv6, short form
+0000:0000:0000:0000:0000:ffff:c0a8:0a0f   IPv6, full form
+::ffff:192.168.10.15                      IPv6, mixed notation
+```
+
+The calculator also reads the mapped address as an IPv6 address, in either
+notation.
 
 ## Tips
 
