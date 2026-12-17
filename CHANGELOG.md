@@ -16,6 +16,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs(kairos): update install and status [fb084db](https://github.com/homelab-alpha/docs/commit/fb084dbb5d1c1a0509ec623a04f64d69f7849057) by [@homelab-alpha](https://github.com/homelab-alpha)
 - chore(workflow): sync release and changelog [f70284d](https://github.com/homelab-alpha/docs/commit/f70284ded8fbf7845ee69d75a9a304d71be46a44) by [@homelab-alpha](https://github.com/homelab-alpha)
 - docs(kairos): remove ENTSO-E plans for v0.5.0 [07e21dc](https://github.com/homelab-alpha/docs/commit/07e21dc030c01efa9acab128e66f2255683c899c) by [@homelab-alpha](https://github.com/homelab-alpha)
+- build(deps): upgrade Dart Sass to v2.1.0 [9434c3d](https://github.com/homelab-alpha/docs/commit/9434c3d9e9e0215fcc218f83a3596b69b7ffacb6) by [@homelab-alpha](https://github.com/homelab-alpha)
+- build(deps): upgrade Mermaid to v13.0.0 [e2ff36b](https://github.com/homelab-alpha/docs/commit/e2ff36bd4cd29e9e8cbe52354f9482e7ebcf76b3) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs(markdown): update the Gantt example dates [e0b7e0f](https://github.com/homelab-alpha/docs/commit/e0b7e0f0c97c0982dfd391d4fddd184294bef8c1) by [@homelab-alpha](https://github.com/homelab-alpha)
 
 ## [1.12.0] - 2026-12-10
 
