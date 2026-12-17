@@ -55,7 +55,7 @@ declare const dayjs: Dayjs;
 
 declare const mermaid: {
   initialize(config: Record<string, unknown>): void;
-  run(options: { nodes: NodeListOf<Element> }): unknown;
+  run(options: { nodes: NodeListOf<Element> }): Promise<void>;
 };
 
 declare function scrollSpy(id: string, options: { sectionClass: string; offset: number }): void;
