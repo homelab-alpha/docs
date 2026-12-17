@@ -12,6 +12,17 @@ are TypeScript; Node.js runs them directly.
 `i18n/en.toml` (`tests/helpers/i18n.ts`). They need no built site and no
 browser, and they run on every pull request (`lint_pull_request.yml`).
 
+Two of them guard the security tools (see "Security tools" in the root
+`README.md`). `security_random.test.ts` tests the shared randomness: the range,
+the rejection of biased values, and a rough check that it is uniform.
+`security_tools.test.ts` reads every tool of the `security` category in
+`content/en/links.yml` and fails when its script or the shared code uses
+`Math.random`, storage, a network request, logging, HTML from a string, or the
+address bar, when it does not start through `startSecurityTool`, or when a field
+of its shortcode lacks `spellcheck="false"`, `autocomplete="off"`,
+`autocapitalize="off"`, or `autocorrect="off"`. A new security tool is checked
+without a change to the test.
+
 ## Site tests
 
 The site tests check the built site. Like the unit tests, they are TypeScript.

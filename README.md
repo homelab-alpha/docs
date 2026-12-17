@@ -115,7 +115,9 @@ basics, and how to contribute.
 - **Security** — A Content Security Policy on every page, Subresource Integrity
   for every script and style sheet, a strict Hugo security policy, and
   `/.well-known/security.txt`. Third-party files are checked against
-  `.github/vendored_assets.json` on every build.
+  `.github/vendored_assets.json` on every build. The tools of the Security
+  category follow stricter rules of their own (see
+  [Security tools](#security-tools)).
 - **Crawler rules** — The `dark_visitors_agents.yml` workflow rebuilds
   `static/robots.txt` from the list of known crawlers and bots on a schedule.
 
@@ -175,13 +177,13 @@ tools (`tests/unit/`). Values from a template reach a script through the
 `params` of `js.Build` (`assets/docs/ts/types/params.d.ts`), not through
 JavaScript in a Go template.
 
-| Folder in `assets/docs/ts/` | Contents                                                       |
-| :-------------------------- | :------------------------------------------------------------- |
-| `lib/`                      | Shared helpers: DOM, settings in localStorage, text            |
-| `site/`                     | Site behavior: menus, sidebar, search, code blocks, Mermaid    |
-| `inline/`                   | Scripts that run inline before the first paint (CSP hash)      |
-| `tools/`                    | The calculators, with their logic in a file without the DOM    |
-| `types/`                    | Types of the vendored libraries and of the `@params` of a page |
+| Folder in `assets/docs/ts/` | Contents                                                                                                    |
+| :-------------------------- | :---------------------------------------------------------------------------------------------------------- |
+| `lib/`                      | Shared helpers: DOM, settings in localStorage, text                                                         |
+| `site/`                     | Site behavior: menus, sidebar, search, code blocks, Mermaid                                                 |
+| `inline/`                   | Scripts that run inline before the first paint (CSP hash)                                                   |
+| `tools/`                    | The tools, with their logic in a file without the DOM; shared code in `text-shared/` and `security-shared/` |
+| `types/`                    | Types of the vendored libraries and of the `@params` of a page                                              |
 
 Linting has two parts. Every pull request runs `npm run lint` (Prettier,
 textlint terminology, the lastmod of changed pages, and merge conflict markers
@@ -403,13 +405,13 @@ docs/
 │   ├── super_linter.env                        # Super Linter environment configuration
 │   └── vendored_assets.json                    # Third-party files from npm and their versions
 ├── archetypes/                                 # Templates for new content (1 file)
-├── assets/                                     # Images, styles, and TypeScript (170 files)
+├── assets/                                     # Images, styles, and TypeScript (194 files)
 ├── config/                                     # Hugo configuration (5 files)
-├── content/                                    # Documentation and tool pages (372 files)
+├── content/                                    # Documentation and tool pages (388 files)
 ├── i18n/                                       # Translations (2 files)
-├── layouts/                                    # Hugo layouts, partials, and shortcodes (95 files)
+├── layouts/                                    # Hugo layouts, partials, and shortcodes (109 files)
 ├── static/                                     # Static files such as fonts, images, and robots.txt (86 files)
-├── tests/                                      # Unit tests and development tests for the built site (11 files)
+├── tests/                                      # Unit tests and development tests for the built site (17 files)
 ├── .editorconfig                               # Editor settings (indent, line endings)
 ├── .gitignore                                  # Git ignore rules
 ├── .gitleaksignore                             # Gitleaks secret scanning allowlist
