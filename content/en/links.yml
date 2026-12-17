@@ -76,6 +76,13 @@ sections:
         topic: "/linux/"
         icon: "text_fields"
         category: "text"
+      - title: "Text Diff"
+        description:
+          "Compares two texts with syntax colors and statistics, and converts Markdown, HTML, JSON, and YAML."
+        url: "/text-diff/"
+        topic: "/linux/"
+        icon: "difference"
+        category: "text"
 
   - id: "community"
     title: "Community"

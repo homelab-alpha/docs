@@ -70,10 +70,11 @@ basics, and how to contribute.
 - **Tools** — Calculators that run in the browser, each on its own page, with
   their documentation in `content/<language>/docs/linux/tools/`: a crontab
   calculator (`/crontab-calculator/`), a chmod calculator
-  (`/chmod-calculator/`), an IPv4 and IPv6 calculator (`/ip-calculator/`), and a
-  case converter (`/case-converter/`). `/tools/` lists them all. A result can be
-  shared with a link, such as `/ip-calculator/#192.168.1.0/24`. The chmod
-  calculator also works in the e-reader version, without a script.
+  (`/chmod-calculator/`), an IPv4 and IPv6 calculator (`/ip-calculator/`), a
+  case converter (`/case-converter/`), and a text diff with syntax colors,
+  statistics, and conversions (`/text-diff/`). `/tools/` lists them all. A
+  result can be shared with a link, such as `/ip-calculator/#192.168.1.0/24`.
+  The chmod calculator also works in the e-reader version, without a script.
 - **Hugo site** — Layouts, shortcodes, styles, and configuration for the site.
   The design follows the Apple Human Interface Guidelines in the GitHub Primer
   colors. Code is highlighted at build time. The docs pages have a sidebar with
@@ -238,9 +239,9 @@ last commit that changed the page.
 
 ### Tools
 
-A tool is a shortcode with a TypeScript script and a page of its own. A tool
-that converts rather than calculates is named `<name>_converter` instead of
-`<name>_calculator`, such as `case_converter`:
+A tool is a shortcode with a TypeScript script and a page of its own. A tool is
+named after what it does: `<name>_calculator`, or for another kind of tool a
+name of its own, such as `case_converter` or `text_diff`:
 
 - The calculator: `layouts/_shortcodes/<name>_calculator.html`, its script in
   `assets/docs/ts/tools/<name>-calculator/`, and the shared styles in

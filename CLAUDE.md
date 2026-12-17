@@ -147,15 +147,15 @@ actionlint, Gitleaks, Checkov, and the other linters. For one file,
   `params` of `js.Build`, never JavaScript in a Go template. Tests, scripts, and
   tools are TypeScript too; Node.js runs them directly.
 - Tools (calculators) are shortcodes (`layouts/_shortcodes/*_calculator.html`,
-  or `*_converter.html` for a converter) with a script in
-  `assets/docs/ts/tools/<name>-calculator/` (the logic without the DOM in its
-  own file, with unit tests in `tests/unit/`) and styles in `_calculators.scss`,
-  on a page of their own (`content/<language>/*_calculator.md`, layout `tool`)
-  with docs in `content/<language>/docs/linux/tools/`. The `tools` section of
-  `links.yml` lists them on `/tools/`, `/links/`, and the landing page. Their
-  scripts load with `sync` (no defer) right after the calculator, so nothing
-  shifts; every value goes into the page as text, never as HTML. See "Tools" in
-  `README.md`.
+  or a name of their own, such as `case_converter.html` and `text_diff.html`)
+  with a script in `assets/docs/ts/tools/<name>-calculator/` (the logic without
+  the DOM in its own file, with unit tests in `tests/unit/`) and styles in
+  `_calculators.scss`, on a page of their own
+  (`content/<language>/*_calculator.md`, layout `tool`) with docs in
+  `content/<language>/docs/linux/tools/`. The `tools` section of `links.yml`
+  lists them on `/tools/`, `/links/`, and the landing page. Their scripts load
+  with `sync` (no defer) right after the calculator, so nothing shifts; every
+  value goes into the page as text, never as HTML. See "Tools" in `README.md`.
 - The site header (pages outside the docs and the tools) has the language,
   reading, and theme menus and, last, the pages menu (☰) with Docs, Tools,
   Links, and E-reader (`layouts/_partials/pages-menu.html`). The docs sidebar

@@ -1,0 +1,148 @@
+{{- /*
+  text_diff shortcode: an interactive text diff tool. It compares two texts
+  line by line and word by word, detects their language for the colors, shows
+  text statistics, and converts a text (Markdown, HTML, JSON, YAML, Base64,
+  URL). The script is assets/docs/ts/tools/text-diff/; the styles are in
+  assets/docs/scss/custom/components/_calculators.scss. The e-reader version is
+  text_diff.ereader.html.
+
+  Usage: {{< text_diff >}}
+
+  The texts come from i18n (keys diff_*), passed to the script as JSON in a
+  data attribute, so the page has no inline script.
+*/ -}}
+{{- $id := printf "text-diff-%d" .Ordinal -}}
+{{- $languages := slice "markdown" "html" "json" "yaml" "toml" "bash" "python" "javascript" "css" "sql" "dockerfile" "plain" -}}
+{{- $conversions := slice
+  (dict "group" "markup" "items" (slice "md-html" "md-text" "html-md" "html-text"))
+  (dict "group" "data" "items" (slice "json-yaml" "yaml-json" "json-format" "json-minify"))
+  (dict "group" "encoding" "items" (slice "base64-encode" "base64-decode" "url-encode" "url-decode"))
+-}}
+{{- $keys := slice
+  "diff_original" "diff_changed" "diff_summary" "diff_same" "diff_empty" "diff_show_unchanged" "diff_too_long" "diff_limited"
+  "diff_removed" "diff_added" "diff_detected" "diff_error_json" "diff_error_yaml" "diff_error_base64"
+  "diff_error_url" "copied" "copy_failed"
+-}}
+{{- range $languages }}{{ $keys = $keys | append (printf "diff_lang_%s" .) }}{{ end -}}
+{{- $strings := dict -}}
+{{- range $keys }}{{ $strings = merge $strings (dict . (i18n .)) }}{{ end -}}
+{{- $examples := slice "markdown" "yaml" "json" "html" "bash" "python" -}}
+<div class="tool-calc text-diff" data-i18n="{{ $strings | jsonify }}" hidden>
+  <div class="text-diff-examples">
+    <p class="tool-calc-heading">{{ i18n "tool_examples" }}</p>
+    <div class="tool-calc-chips">
+      {{- range $examples }}
+      <button class="tool-calc-chip" type="button" data-example="{{ . }}">{{ i18n (printf "diff_lang_%s" .) }}</button>
+      {{- end }}
+    </div>
+  </div>
+
+  <div class="text-diff-inputs">
+    {{- range slice "a" "b" }}
+    {{- $label := cond (eq . "a") (i18n "diff_original") (i18n "diff_changed") }}
+    <div class="text-diff-input">
+      <div class="text-diff-head">
+        <label class="tool-calc-label" for="{{ $id }}-{{ . }}">{{ $label }}</label>
+        <span class="text-diff-lang" data-lang="{{ . }}"></span>
+      </div>
+      <textarea class="tool-calc-input text-diff-text" id="{{ $id }}-{{ . }}" data-side="{{ . }}" rows="10" maxlength="200000" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="{{ i18n "diff_placeholder" }}"></textarea>
+    </div>
+    {{- end }}
+  </div>
+
+  {{- /* Swap the texts, or clear both. */}}
+  <div class="text-diff-actions">
+    <button class="tool-calc-chip tool-calc-clear-all text-diff-swap" type="button">
+      {{- partial "svg-icon.html" (dict "name" "swap_horiz" "tag" "span") -}}
+      <span>{{ i18n "diff_swap" }}</span>
+    </button>
+    <button class="tool-calc-chip tool-calc-clear-all text-diff-clear" type="button">
+      {{- partial "svg-icon.html" (dict "name" "close" "tag" "span") -}}
+      <span>{{ i18n "tool_clear" }}</span>
+    </button>
+  </div>
+
+  <div class="tool-calc-group">
+    <p class="tool-calc-heading" id="{{ $id }}-stats">{{ i18n "diff_statistics" }}</p>
+    <table class="tool-calc-table text-diff-stats" aria-labelledby="{{ $id }}-stats">
+      <thead>
+        <tr>
+          <td></td>
+          <th scope="col">{{ i18n "diff_original" }}</th>
+          <th scope="col">{{ i18n "diff_changed" }}</th>
+          <th scope="col">{{ i18n "diff_difference" }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{- range slice "characters" "words" "lines" "bytes" }}
+        <tr data-stat="{{ . }}">
+          <th scope="row">{{ i18n (printf "diff_stat_%s" .) }}</th>
+          <td data-side="a"></td>
+          <td data-side="b"></td>
+          <td data-side="delta"></td>
+        </tr>
+        {{- end }}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tool-calc-group">
+    <div class="text-diff-toolbar">
+      <p class="tool-calc-heading" id="{{ $id }}-diff">{{ i18n "diff_differences" }}</p>
+      <fieldset class="text-diff-view">
+        <legend class="visually-hidden">{{ i18n "diff_view" }}</legend>
+        {{- range slice "split" "unified" }}
+        <label class="text-diff-segment"><input type="radio" name="{{ $id }}-view" value="{{ . }}"{{ if eq . "split" }} checked{{ end }}><span>{{ i18n (printf "diff_view_%s" .) }}</span></label>
+        {{- end }}
+      </fieldset>
+      <label class="text-diff-option"><input class="tool-calc-check" type="checkbox" data-option="whitespace"> {{ i18n "diff_ignore_whitespace" }}</label>
+      <span class="text-diff-summary" aria-live="polite"></span>
+    </div>
+    <p class="tool-calc-note text-diff-notice" aria-live="polite" hidden></p>
+    <div class="text-diff-output" role="region" aria-labelledby="{{ $id }}-diff" tabindex="0"></div>
+  </div>
+
+  <div class="tool-calc-group">
+    <p class="tool-calc-heading">{{ i18n "diff_convert" }}</p>
+    <div class="text-diff-convert">
+      <div>
+        <label class="tool-calc-label" for="{{ $id }}-source">{{ i18n "diff_source" }}</label>
+        <select class="tool-calc-input text-diff-select" id="{{ $id }}-source" data-convert="source">
+          <option value="b">{{ i18n "diff_changed" }}</option>
+          <option value="a">{{ i18n "diff_original" }}</option>
+        </select>
+      </div>
+      <div>
+        <label class="tool-calc-label" for="{{ $id }}-conversion">{{ i18n "diff_conversion" }}</label>
+        <select class="tool-calc-input text-diff-select" id="{{ $id }}-conversion" data-convert="conversion">
+          {{- range $conversions }}
+          <optgroup label="{{ i18n (printf "diff_group_%s" .group) }}">
+            {{- range .items }}
+            <option value="{{ . }}">{{ i18n (printf "diff_conv_%s" (replace . "-" "_")) }}</option>
+            {{- end }}
+          </optgroup>
+          {{- end }}
+        </select>
+      </div>
+    </div>
+    <p class="tool-calc-error" id="{{ $id }}-error" aria-live="polite" hidden></p>
+    <div class="tool-calc-command text-diff-result">
+      <pre aria-describedby="{{ $id }}-error"><code data-result></code></pre>
+      {{- /* The copy button of the code blocks (_code.scss); code-copy.js
+        only handles the buttons inside a .code-block. */}}
+      <button class="code-copy tool-calc-copy" type="button" aria-label="{{ i18n "tool_copy" }}">
+        {{- partial "svg-icon.html" (dict "name" "content_copy" "tag" "span" "class" "code-copy-icon") -}}
+        {{- partial "svg-icon.html" (dict "name" "check" "tag" "span" "class" "code-copied-icon") -}}
+        <span class="code-copy-status" role="status" aria-live="polite"></span>
+      </button>
+    </div>
+  </div>
+</div>
+<noscript><p class="tool-calc-noscript">{{ i18n "tool_noscript" }}</p></noscript>
+{{- if not (.Page.Store.Get "text_diff_script") }}
+{{- .Page.Store.Set "text_diff_script" true }}
+{{- /* esbuild turns newer syntax (such as ??) into ES2017 for older browsers. */}}
+{{- /* Without defer, right after the tool: it fills the tool before the
+  browser lays out the content below it, so nothing shifts (CLS). */}}
+{{ partial "docs/script.html" (dict "res" (partial "docs/ts.html" (dict "name" "tools/text-diff/text_diff")) "sync" true) }}
+{{- end }}

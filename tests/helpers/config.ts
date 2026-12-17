@@ -42,6 +42,7 @@ export const PAGES: TestPage[] = [
   { name: "chmod_calculator", path: "/chmod-calculator/" },
   { name: "ip_calculator", path: "/ip-calculator/" },
   { name: "case_converter", path: "/case-converter/" },
+  { name: "text_diff", path: "/text-diff/" },
   { name: "terms", path: "/terms-of-homelab-alpha/" },
 ];
 
