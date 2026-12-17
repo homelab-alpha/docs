@@ -161,7 +161,8 @@ actionlint, Gitleaks, Checkov, and the other linters. For one file,
   Links, and E-reader (`layouts/_partials/pages-menu.html`). The docs sidebar
   links to Tools, Links, E-reader, and GitHub below the topics. The tool pages
   and `/tools/` have the docs layout with a tools sidebar
-  (`layouts/_partials/tools/`): all tools, then Docs, Links, E-reader, and
+  (`layouts/_partials/tools/`): a collapsible group per category of the tools in
+  `links.yml`, like the docs topics, then Docs, Tools, Links, E-reader, and
   GitHub.
 
 ## Repository conventions

@@ -59,27 +59,6 @@
     border-top: 1px solid var(--color-border-default);
   }
 
-  // Groups with a small heading and no indent, such as the categories of the
-  // tools sidebar (layouts/_partials/tools/sidebar.html).
-  .sidebar-menu > .sidebar-group {
-    > ul {
-      margin: 0;
-      padding: 0;
-    }
-
-    & + .sidebar-group {
-      margin-top: 8px;
-    }
-  }
-
-  .sidebar-group-heading {
-    display: block;
-    padding: 4px 12px;
-    color: var(--color-fg-muted);
-    font-size: 0.75rem;
-    font-weight: 600;
-  }
-
   // Pages outside the docs (Links), below a separator line.
   .sidebar-menu:has(+ .sidebar-extra) {
     padding-bottom: 12px;
