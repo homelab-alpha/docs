@@ -628,6 +628,9 @@
 [ip_reverse_zones]
     other = "{0} zones, from {1} to {2}"
 
+[ip_mapped]
+    other = "IPv6 (IPv4-mapped)"
+
 [ip_binary]
     other = "Binary"
 

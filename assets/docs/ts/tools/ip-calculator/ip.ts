@@ -122,6 +122,32 @@ export const v6Expanded = (n: bigint): string =>
     .map((g) => g.toString(16).padStart(4, "0"))
     .join(":");
 
+// The IPv4-mapped IPv6 form of an IPv4 address (RFC 4291, ::ffff:0:0/96), in
+// hex groups: the short form (::ffff:c0a8:a0f) and the full form. Plain number
+// math, so it works without BigInt.
+export function v4Mapped(n: number): { short: string; full: string } {
+  const high = Math.floor(n / 65536);
+  const low = n % 65536;
+  const pad = (x: number) => x.toString(16).padStart(4, "0");
+  return {
+    short: `::ffff:${high.toString(16)}:${low.toString(16)}`,
+    full: `0000:0000:0000:0000:0000:ffff:${pad(high)}:${pad(low)}`,
+  };
+}
+
+// The IPv4-mapped IPv6 rows of an IPv4 address: the address in short and full
+// form, and its network (the prefix plus 96 bits).
+export function mappedRows(number: number, prefix: number, t: Record<string, string>): [string, string][] {
+  const text = (key: string) => t[key] ?? key;
+  const address = v4Mapped(number);
+  const network = v4Mapped(block(V4, number, prefix).network);
+  return [
+    [text("ip_row_address"), address.short],
+    [text("ip_row_expanded"), address.full],
+    [text("ip_row_network"), `${network.short}/${prefix + 96}`],
+  ];
+}
+
 // The short form of RFC 5952: lowercase, no leading zeros, and "::" for the
 // longest run of two or more zero groups (the first one on a tie).
 export function v6ToString(n: bigint): string {
