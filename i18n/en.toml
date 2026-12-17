@@ -302,10 +302,10 @@
     other = "Danger"
 
 [tool_noscript]
-    other = "This calculator needs JavaScript."
+    other = "This tool needs JavaScript."
 
 [tool_ereader]
-    other = "The interactive calculator is not part of the e-reader version. Open this page in a web browser to use it."
+    other = "The interactive tool is not part of the e-reader version. Open this page in a web browser to use it."
 
 [tool_copy]
     other = "Copy"

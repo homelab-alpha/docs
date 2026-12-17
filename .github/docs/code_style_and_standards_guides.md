@@ -277,8 +277,8 @@ not edit or format them.
 
 - **Where:** the scripts of the site are in `assets/docs/ts/` (`lib/` shared
   helpers, `site/` the site behavior, `inline/` the inline scripts, `tools/` the
-  calculators, `types/` declarations). The tests are in `tests/`, the unit tests
-  in `tests/unit/`, and the repository scripts in `.github/scripts/`.
+  tools, `types/` declarations). The tests are in `tests/`, the unit tests in
+  `tests/unit/`, and the repository scripts in `.github/scripts/`.
 - **Build:** Hugo's `js.Build` removes the types and bundles the imports
   (`layouts/_partials/docs/ts.html`). Node.js runs the tests and the repository
   scripts directly, without a build. Neither checks the types: run

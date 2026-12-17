@@ -67,24 +67,27 @@ basics, and how to contribute.
 - **Documentation** — Pages in `content/en/docs/` about AdGuard Home, back to
   basics, contributing, Docker, dotfiles, help, Kairos, Linux, OpenSSL, and
   shell-script.
-- **Tools** — Calculators that run in the browser, each on its own page, with
-  their documentation in `content/<language>/docs/linux/tools/`: a crontab
-  calculator (`/crontab-calculator/`), a chmod calculator
-  (`/chmod-calculator/`), an IPv4 and IPv6 calculator (`/ip-calculator/`), a
-  case converter (`/case-converter/`), a text diff with syntax colors,
-  statistics, and a full screen view (`/text-diff/`), and a text converter for
-  Markdown, HTML, JSON, YAML, Base64, and URLs (`/text-converter/`), and a token
-  generator (`/token-generator/`). `/tools/` lists them all. A result can be
-  shared with a link, such as `/ip-calculator/#192.168.1.0/24`. The chmod
-  calculator also works in the e-reader version, without a script.
+- **Tools** — Tools that run in the browser, each on its own page, with their
+  documentation in `content/<language>/docs/linux/tools/`: a crontab calculator
+  (`/crontab-calculator/`), a chmod calculator (`/chmod-calculator/`), an IPv4
+  and IPv6 calculator (`/ip-calculator/`), a case converter
+  (`/case-converter/`), a text diff with syntax colors, statistics, and a full
+  screen view (`/text-diff/`), and a text converter for Markdown, HTML, JSON,
+  YAML, Base64, and URLs (`/text-converter/`), and a token generator
+  (`/token-generator/`). `/tools/` lists them all. A result can be shared with a
+  link, such as `/ip-calculator/#192.168.1.0/24`; the security tools never put a
+  value in a link. The chmod calculator also works in the e-reader version,
+  without a script.
 - **Hugo site** — Layouts, shortcodes, styles, and configuration for the site.
   The design follows the Apple Human Interface Guidelines in the GitHub Primer
   colors. Code is highlighted at build time. Docs, Tools, and Links share one
   layout and one sidebar standard: collapsible groups for the section (the docs
-  topics, the tool categories, or the link groups), then the same rows Docs,
-  Tools, Links, E-reader, and GitHub (`layouts/_partials/sidebar/`). `/tools/`
-  and `/links/` have the head of the docs home. The landing page and the 404
-  page have a header with a menu (☰) for Docs, Tools, Links, and E-reader.
+  topics, the tool categories, or the link groups; the tool and link groups are
+  open by default), then the same rows Docs, Tools, Links, E-reader, and GitHub,
+  fixed at the bottom of the sidebar (`layouts/_partials/sidebar/`). GitHub
+  opens in a new tab; the other rows stay in the same tab. `/tools/` and
+  `/links/` have the head of the docs home. The landing page and the 404 page
+  have a header with a menu (☰) for Docs, Tools, Links, and E-reader.
 - **TypeScript** — Every script of the site is TypeScript in `assets/docs/ts/`.
   Hugo's `js.Build` removes the types and minifies the scripts; there is no
   framework and no other build tool. The tests and the repository scripts are

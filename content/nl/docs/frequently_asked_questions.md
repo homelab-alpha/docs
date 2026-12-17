@@ -4,7 +4,7 @@ description:
   "Antwoorden op veelgestelde vragen over Homelab-Alpha: de website, het gebruik
   van de documentatie, ondersteuning en meer."
 url: "veelgestelde-vragen"
-lastmod: "2026-12-08T12:00:00+00:00"
+lastmod: "2026-12-17T14:00:00+00:00"
 aliases:
   - "/faq/"
 icon: "quiz"
@@ -72,18 +72,25 @@ of druk op Ctrl + /.
 {{< /faq >}}
 
 {{< faq question="Welke hulpmiddelen staan er op de site?" >}}
-Op de [pagina met hulpmiddelen](../tools.md) staan rekenhulpen die in je browser
-werken: een crontab-rekenhulp die een cron-schema uitlegt en de volgende keren
-toont, een chmod-rekenhulp voor Linux-bestandsrechten en een IP-rekenhulp voor
-IPv4- en IPv6-netwerken en subnetten. Elk hulpmiddel heeft een pagina met uitleg
-onder Linux, Hulpmiddelen.
+Op de [pagina met hulpmiddelen](../tools.md) staan hulpmiddelen die in je
+browser werken, in vier groepen:
+
+- **Linux:** een crontab-rekenhulp die een cron-schema uitlegt en de volgende
+  keren toont, en een chmod-rekenhulp voor Linux-bestandsrechten.
+- **Netwerk:** een IP-rekenhulp voor IPv4- en IPv6-netwerken en subnetten.
+- **Tekst:** een case-converter, een tekstvergelijker en een tekstconverter voor
+  Markdown, HTML, JSON, YAML, Base64 en URL's.
+- **Beveiliging:** een tokengenerator voor willekeurige tokens en wachtwoorden.
+
+Elk hulpmiddel heeft een pagina met uitleg onder Linux, Hulpmiddelen.
 {{< /faq >}}
 
 {{< faq question="Sturen de hulpmiddelen door wat ik typ?" >}}
 Nee. De hulpmiddelen werken alleen in je browser: wat je typt, gaat niet naar
-een server en wordt niet bewaard. Om een resultaat te delen, zet een hulpmiddel
+een server en wordt niet bewaard. Om een resultaat te delen, zet een rekenhulp
 het in de adresbalk na de `#`; browsers sturen dat deel van een link niet naar
-de server.
+de server. De beveiligingshulpmiddelen zetten nooit een waarde in de adresbalk,
+en ze wissen hun waarden als je de pagina verlaat.
 {{< /faq >}}
 
 {{< faq question="Werkt de website goed op een mobiel apparaat?" >}}

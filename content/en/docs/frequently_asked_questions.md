@@ -4,7 +4,7 @@ description:
   "Answers to common questions about Homelab-Alpha: the website, using the
   documentation, support, and more."
 url: "faq"
-lastmod: "2026-12-08T12:00:00+00:00"
+lastmod: "2026-12-17T14:00:00+00:00"
 aliases: ""
 icon: "quiz"
 
@@ -69,17 +69,25 @@ Links. To find a page fast, use the search field or press Ctrl + /.
 {{< /faq >}}
 
 {{< faq question="Which tools are on the site?" >}}
-The [tools page](../tools.md) has calculators that run in your browser: a
-crontab calculator that explains a cron schedule and shows its next runs, a
-chmod calculator for Linux file permissions, and an IP calculator for IPv4 and
-IPv6 networks and subnets. Each tool has a page with its documentation under
-Linux, Tools.
+The [tools page](../tools.md) has tools that run in your browser, in four
+groups:
+
+- **Linux:** a crontab calculator that explains a cron schedule and shows its
+  next runs, and a chmod calculator for Linux file permissions.
+- **Network:** an IP calculator for IPv4 and IPv6 networks and subnets.
+- **Text:** a case converter, a text diff, and a text converter for Markdown,
+  HTML, JSON, YAML, Base64, and URLs.
+- **Security:** a token generator for random tokens and passwords.
+
+Each tool has a page with its documentation under Linux, Tools.
 {{< /faq >}}
 
 {{< faq question="Do the tools send what I type anywhere?" >}}
 No. The tools work only in your browser: what you type is not sent to a server
-and not stored. To share a result, a tool puts it in the address bar after the
-`#`; browsers do not send that part of a link to the server.
+and not stored. To share a result, a calculator puts it in the address bar after
+the `#`; browsers do not send that part of a link to the server. The security
+tools never put a value in the address bar, and they clear their values when you
+leave the page.
 {{< /faq >}}
 
 {{< faq question="Is the website mobile-friendly?" >}}

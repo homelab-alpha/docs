@@ -100,7 +100,7 @@ tools:
   template: card_grid
 
   title: "Homelab-hulpmiddelen"
-  subtitle: "Snelle rekenhulpen voor het plannen en beheren van je homelab, gewoon in je browser."
+  subtitle: "Snelle hulpmiddelen voor het plannen, beheren en beveiligen van je homelab, gewoon in je browser."
 
   # Take the items from a section of content/nl/links.yml (the /links/ page).
   linksSection: "tools"
