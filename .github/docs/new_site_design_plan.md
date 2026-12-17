@@ -120,23 +120,27 @@ a push, and screenshots.
 
 ### Test pages
 
-| Page                                           | Why                                         |
-| ---------------------------------------------- | ------------------------------------------- |
-| `/` (landing page, development build)          | Landing page                                |
-| `/docs/`                                       | Docs home                                   |
-| `/links/`                                      | Links page                                  |
-| `/404.html`                                    | Error page                                  |
-| `/docker/compose-info/`                        | Section list                                |
-| `/docker/compose-info/dozzle/`                 | Typical page with code blocks and a callout |
-| `/back-to-basics/markdown/code-blocks/`        | Many code languages                         |
-| `/back-to-basics/markdown/unorthodox/`         | GitHub alerts and shortcodes                |
-| `/back-to-basics/markdown/katex-plus-mermaid/` | KaTeX and Mermaid                           |
-| `/kairos/`                                     | Section with images                         |
-| `/tools/`                                      | Tools overview                              |
-| `/crontab-calculator/`                         | Tool page: text input, live result          |
-| `/chmod-calculator/`                           | Tool page: checkboxes and copy buttons      |
-| `/ip-calculator/`                              | Tool page: tables and a select              |
-| `/terms-of-homelab-alpha/`                     | Long text, many headings                    |
+| Page                                           | Why                                           |
+| ---------------------------------------------- | --------------------------------------------- |
+| `/` (landing page, development build)          | Landing page                                  |
+| `/docs/`                                       | Docs home                                     |
+| `/links/`                                      | Links page                                    |
+| `/404.html`                                    | Error page                                    |
+| `/docker/compose-info/`                        | Section list                                  |
+| `/docker/compose-info/dozzle/`                 | Typical page with code blocks and a callout   |
+| `/back-to-basics/markdown/code-blocks/`        | Many code languages                           |
+| `/back-to-basics/markdown/unorthodox/`         | GitHub alerts and shortcodes                  |
+| `/back-to-basics/markdown/katex-plus-mermaid/` | KaTeX and Mermaid                             |
+| `/kairos/`                                     | Section with images                           |
+| `/tools/`                                      | Tools overview                                |
+| `/crontab-calculator/`                         | Tool page: text input, live result            |
+| `/chmod-calculator/`                           | Tool page: checkboxes and copy buttons        |
+| `/ip-calculator/`                              | Tool page: tables and a select                |
+| `/case-converter/`                             | Tool page: many rows with copy buttons        |
+| `/text-diff/`                                  | Wide tool page: comparison and full screen    |
+| `/text-converter/`                             | Wide tool page: input and result side by side |
+| `/token-generator/`                            | Security tool page: chips and hidden tokens   |
+| `/terms-of-homelab-alpha/`                     | Long text, many headings                      |
 
 ### Manual, by Claude, every phase
 
@@ -381,6 +385,27 @@ three no longer fit in 320 px. They are now in a pages menu (☰,
 the same button design as the language and reading menus. The docs sidebar has
 Tools, Links, and GitHub below the topics; GitHub links use the GitHub mark
 (`assets/icons/brands/github.svg`).
+
+More tools (December 2026, at the maintainer's request, each shown as an example
+first):
+
+- Text tools: a case converter, a text diff, and a text converter. The text diff
+  and the converter were first one tool; they were split because the combination
+  was confusing. Both pages use the full width (`wide: true`), and the diff has
+  a full screen view of the comparison.
+- Sidebars: Docs, Tools, and Links follow one standard (groups per section, the
+  tool and link groups open by default, and the rows Docs, Tools, Links,
+  E-reader, and GitHub fixed at the bottom so they do not move between
+  sections). Only GitHub opens in a new tab.
+- The IP calculator shows the IPv4-mapped IPv6 address of an IPv4 address in a
+  group of its own: short form, full form, and network.
+- Security tools, a new category: first the token generator, then UUID, ULID,
+  hash, bcrypt, and password strength (see ROADMAP.md). The design had a strict
+  security audit before any code: CSPRNG only, no storage, URL state, network
+  requests, file uploads, or third-party code, fields hardened against spell
+  checkers, values cleared on `pagehide`, and no start inside a frame of another
+  site. The token generator starts with symbols on, look-alikes left out, and
+  the tokens hidden.
 
 ## Open questions for the end
 

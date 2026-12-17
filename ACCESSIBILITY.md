@@ -21,10 +21,12 @@ This is a goal, not a claim of verified conformance.
 - A skip link to the page content.
 - A reading menu to change the font (including Atkinson Hyperlegible and
   OpenDyslexic), text size, spacing, column width, and motion.
-- Tools (the crontab, chmod, and IP calculators) built from native form controls
-  with labels, work with the keyboard (Escape clears an input), announce their
-  results to screen readers, and mark errors in text, not only in color. The
-  chmod calculator also works in the e-reader version, without a script.
+- Tools (calculators, text tools, and security tools) built from native form
+  controls with labels, work with the keyboard (Escape clears an input),
+  announce their results to screen readers, and mark errors in text, not only in
+  color. On/off options are buttons with `aria-pressed` and a check mark, so
+  their state does not rely on color. The chmod calculator also works in the
+  e-reader version, without a script.
 - A header that fits in 320 px: on every page outside the docs, Docs, Tools, and
   Links are in one menu (☰), which opens with the keyboard and closes with
   Escape.

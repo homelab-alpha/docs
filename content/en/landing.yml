@@ -99,7 +99,7 @@ tools:
   template: card_grid
 
   title: "Homelab tools"
-  subtitle: "Quick calculators for planning and running your homelab, right in your browser."
+  subtitle: "Quick tools for planning, running, and securing your homelab, right in your browser."
 
   # Take the items from a section of content/en/links.yml (the /links/ page).
   linksSection: "tools"

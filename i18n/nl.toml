@@ -305,10 +305,10 @@
     other = "Gevaar"
 
 [tool_noscript]
-    other = "Deze rekenhulp heeft JavaScript nodig."
+    other = "Dit hulpmiddel heeft JavaScript nodig."
 
 [tool_ereader]
-    other = "De interactieve rekenhulp staat niet in de e-readerversie. Open deze pagina in een webbrowser om hem te gebruiken."
+    other = "Het interactieve hulpmiddel staat niet in de e-readerversie. Open deze pagina in een webbrowser om het te gebruiken."
 
 [tool_copy]
     other = "Kopiëren"

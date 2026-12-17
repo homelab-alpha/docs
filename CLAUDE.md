@@ -137,8 +137,8 @@ actionlint, Gitleaks, Checkov, and the other linters. For one file,
   `assets/icons/README.md` to add one.
 - TypeScript: every script of this site is TypeScript in `assets/docs/ts/`
   (`lib/` shared helpers, `site/` the site behavior, `inline/` the inline
-  scripts, `tools/` the calculators, `types/` the types of the vendored
-  libraries and of `@params`). Hugo's `js.Build` removes the types
+  scripts, `tools/` the tools, `types/` the types of the vendored libraries and
+  of `@params`). Hugo's `js.Build` removes the types
   (`layouts/_partials/docs/ts.html`); `npm run typecheck` checks them
   (`tsconfig.json`, and `tsconfig.node.json` for the tests and the repository
   scripts). `assets/docs/js/` holds only vendored files. Rules: `strict`; only
@@ -147,8 +147,8 @@ actionlint, Gitleaks, Checkov, and the other linters. For one file,
   `params` of `js.Build`, never JavaScript in a Go template. Tests, scripts, and
   tools are TypeScript too; Node.js runs them directly.
 - Tools (calculators) are shortcodes (`layouts/_shortcodes/*_calculator.html`,
-  or a name of their own, such as `case_converter.html`, `text_diff.html`, and
-  `text_converter.html`) with a script in
+  or a name of their own, such as `case_converter.html`, `text_diff.html`,
+  `text_converter.html`, and `token_generator.html`) with a script in
   `assets/docs/ts/tools/<name>-calculator/` (the logic without the DOM in its
   own file, with unit tests in `tests/unit/`) and styles in `_calculators.scss`,
   on a page of their own (`content/<language>/*_calculator.md`, layout `tool`)
