@@ -24,7 +24,15 @@ import {
   type TokenOptions,
 } from "../../assets/docs/ts/tools/token-generator/token.ts";
 
-const options = (changes: Partial<TokenOptions> = {}): TokenOptions => ({ ...DEFAULT_OPTIONS, ...changes });
+// Letters and numbers (62 characters), unless a test turns symbols or the
+// look-alikes filter on; the
+// defaults themselves are checked in "has the agreed defaults".
+const options = (changes: Partial<TokenOptions> = {}): TokenOptions => ({
+  ...DEFAULT_OPTIONS,
+  symbols: false,
+  avoidLookAlikes: false,
+  ...changes,
+});
 
 describe("token generator: options", () => {
   it("has the agreed defaults", () => {
@@ -32,9 +40,9 @@ describe("token generator: options", () => {
       upper: true,
       lower: true,
       digits: true,
-      symbols: false,
+      symbols: true,
       symbolSet: "!#$%&*+-=?@^_~",
-      avoidLookAlikes: false,
+      avoidLookAlikes: true,
       everyType: true,
       length: 16,
     });
@@ -47,11 +55,11 @@ describe("token generator: options", () => {
   });
 
   it("builds the character sets", () => {
-    assert.deepEqual(charsets(options()), [UPPER, LOWER, DIGITS]);
+    assert.deepEqual(charsets(options({ symbols: false })), [UPPER, LOWER, DIGITS]);
     assert.deepEqual(charsets(options({ symbols: true })), [UPPER, LOWER, DIGITS, DEFAULT_SYMBOLS]);
     const avoid = charsets(options({ avoidLookAlikes: true, symbols: true, symbolSet: "!|" })).join("");
     for (const c of LOOK_ALIKES) assert.ok(!avoid.includes(c), c);
-    assert.equal(alphabetSize(options({ avoidLookAlikes: true })), 62 - 6);
+    assert.equal(alphabetSize(options({ symbols: false, avoidLookAlikes: true })), 62 - 6);
   });
 
   it("clamps numbers", () => {
@@ -142,6 +150,9 @@ describe("token generator: entropy", () => {
   });
 
   it("finds the length for 256 bits", () => {
+    assert.equal(alphabetSize(DEFAULT_OPTIONS), 70);
+    assert.equal(quantumLength(DEFAULT_OPTIONS), 42);
+    assert.ok(Math.abs(entropy(DEFAULT_OPTIONS) - 97.8) < 0.01);
     assert.equal(quantumLength(options()), 43);
     assert.equal(quantumLength(options({ symbols: true })), 41);
     assert.equal(quantumLength(options({ upper: false, lower: false })), 78);

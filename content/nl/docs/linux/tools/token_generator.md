@@ -5,7 +5,7 @@ description:
   hoe lang een token moet zijn voor kwantumbestendigheid en hoe hij veilig
   blijft."
 url: "linux/hulpmiddelen/tokengenerator"
-lastmod: "2026-12-17T13:20:00+00:00"
+lastmod: "2026-12-17T13:55:00+00:00"
 aliases:
   - "/linux/tools/token-generator/"
 icon: "key"
@@ -46,8 +46,10 @@ informatie hier en controleer die zo nodig. {{% /alert %}}
 
 De [tokengenerator](../../../token_generator.md) maakt willekeurige tokens en
 wachtwoorden uit de tekens die je kiest: hoofdletters, kleine letters, cijfers
-en symbolen. Elke wijziging maakt meteen nieuwe tokens. Hij toont de entropie
-van een token en de lengte die je nodig hebt voor kwantumbestendigheid.
+en symbolen, standaard alle vier en zonder verwarrende tekens. Elke wijziging
+maakt meteen nieuwe tokens. De tokens zijn standaard verborgen, zodat ze niet op
+een gedeeld scherm verschijnen; de kopieerknoppen kopiëren ze wel. Hij toont de
+entropie van een token en de lengte die je nodig hebt voor kwantumbestendigheid.
 
 ## Hoe het werkt
 
@@ -67,12 +69,12 @@ van een token en de lengte die je nodig hebt voor kwantumbestendigheid.
 | Optie                                 | Wat het doet                                                           |
 | ------------------------------------- | ---------------------------------------------------------------------- |
 | Hoofdletters, Kleine letters, Cijfers | `A` tot `Z`, `a` tot `z` en `0` tot `9`                                |
-| Symbolen                              | De symbolen in het veld eronder; standaard `!#$%&*+-=?@^_~`            |
+| Symbolen                              | De symbolen in het veld eronder: standaard `!#$%&*+-=?@^_~`            |
 | Lengte                                | 8 tot 512 tekens; standaard 16                                         |
-| Zonder verwarrende tekens             | Laat `0 O o 1 l I \|` weg, die in veel lettertypen op elkaar lijken    |
+| Zonder verwarrende tekens             | Standaard aan: laat `0 O o 1 l I \|` weg, die op elkaar lijken         |
 | Elke gekozen soort minstens één keer  | Voor wachtwoordregels die bijvoorbeeld een cijfer en een symbool eisen |
 | Aantal                                | 1 tot 500 tokens tegelijk                                              |
-| Tokens verbergen                      | Toont puntjes in plaats van de tokens; de kopieerknoppen werken nog    |
+| Tokens verbergen                      | Standaard aan: puntjes in plaats van de tokens; kopiëren werkt nog     |
 
 Het symbolenveld neemt afdrukbare ASCII-tekens die geen letter, cijfer of spatie
 zijn, elk symbool één keer en hoogstens 32. De standaardset laat
@@ -82,20 +84,21 @@ werkt in de meeste shells en configuratiebestanden.
 ## Entropie en kwantumbestendigheid
 
 De entropie van een token is het aantal bits dat een aanvaller moet raden: de
-lengte maal log2 van het aantal tekens in de set. Een token van 16 letters en
-cijfers (62 tekens) heeft ongeveer 95 bits.
+lengte maal log2 van het aantal tekens in de set. Een token van 16 letters,
+cijfers en de 14 standaardsymbolen (76 tekens) heeft ongeveer 99 bits.
 
 Een kwantumcomputer met het algoritme van Grover halveert in feite het aantal
 bits. Een token heet hier daarom kwantumbestendig vanaf 256 bits entropie; dan
 blijven er tegen zo'n aanval nog 128 bits over. Dat is het gebruikelijke niveau
 voor een sleutel, zoals AES-256.
 
-| Tekens                                              | Set | Lengte voor 256 bits |
-| --------------------------------------------------- | --- | -------------------- |
-| Cijfers                                             | 10  | 78                   |
-| Kleine letters                                      | 26  | 55                   |
-| Hoofdletters, kleine letters en cijfers (standaard) | 62  | 43                   |
-| Hetzelfde met de 14 standaardsymbolen               | 76  | 41                   |
+| Tekens                                          | Set | Lengte voor 256 bits |
+| ----------------------------------------------- | --- | -------------------- |
+| Cijfers                                         | 10  | 78                   |
+| Kleine letters                                  | 26  | 55                   |
+| Hoofdletters, kleine letters en cijfers         | 62  | 43                   |
+| Hetzelfde met de 14 symbolen                    | 76  | 41                   |
+| Hetzelfde zonder verwarrende tekens (standaard) | 70  | 42                   |
 
 "Elke gekozen soort minstens één keer" verlaagt de entropie een beetje, omdat
 het sommige tokens uitsluit; het hulpmiddel rekent dat mee.

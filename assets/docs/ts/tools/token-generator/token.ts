@@ -38,9 +38,9 @@ export const DEFAULT_OPTIONS: TokenOptions = {
   upper: true,
   lower: true,
   digits: true,
-  symbols: false,
+  symbols: true,
   symbolSet: DEFAULT_SYMBOLS,
-  avoidLookAlikes: false,
+  avoidLookAlikes: true,
   everyType: true,
   length: DEFAULT_LENGTH,
 };
