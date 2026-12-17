@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.14.0] - 2026-12-17
+
 ### Added
 
 - feat(tools): add case converter [246de51](https://github.com/homelab-alpha/docs/commit/246de51ed7fef236b6b4a8387a1cfa3df0b1d4b3) by [@homelab-alpha](https://github.com/homelab-alpha)
