@@ -1,10 +1,10 @@
 ---
 title: "Tools"
 description:
-  "Calculators for planning and running your homelab: crontab schedules, chmod
-  file permissions, and IPv4 and IPv6 subnets, right in your browser."
+  "Tools for planning and running your homelab: crontab schedules, chmod file
+  permissions, IPv4 and IPv6 subnets, and text cases, right in your browser."
 url: "/tools/"
-lastmod: "2026-12-08T12:00:00+00:00"
+lastmod: "2026-12-17T08:00:00+00:00"
 layout: "tools"
 icon: "tools_wrench"
 topic: "/linux/"

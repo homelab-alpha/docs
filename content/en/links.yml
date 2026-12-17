@@ -64,6 +64,11 @@ sections:
         url: "/ip-calculator/"
         topic: "/linux/"
         icon: "public"
+      - title: "Case Converter"
+        description: "Writes a text in 19 case formats, such as camelCase, snake_case, and kebab-case."
+        url: "/case-converter/"
+        topic: "/linux/"
+        icon: "text_fields"
 
   - id: "community"
     title: "Community"

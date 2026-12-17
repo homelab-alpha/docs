@@ -67,6 +67,11 @@ sections:
         url: "/ip-calculator/"
         topic: "/linux/"
         icon: "public"
+      - title: "Case-converter"
+        description: "Schrijft een tekst in 19 notaties, zoals camelCase, snake_case en kebab-case."
+        url: "/case-converter/"
+        topic: "/linux/"
+        icon: "text_fields"
 
   - id: "community"
     title: "Community"
