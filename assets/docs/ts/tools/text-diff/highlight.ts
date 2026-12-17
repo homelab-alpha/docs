@@ -108,7 +108,8 @@ const RULES: Record<Language, readonly Rule[]> = {
     { pattern: /!?\[[^\]]*\]\([^)]*\)/y, type: "name" },
   ],
   html: [
-    { pattern: /<!--.*?(?:-->|$)/y, type: "comment" },
+    // [\s\S] also takes line breaks, although tokenize() gets one line.
+    { pattern: /<!--[\s\S]*?(?:-->|$)/y, type: "comment" },
     { pattern: /<\/?[A-Za-z][\w:-]*|\/?>/y, type: "name" },
     { pattern: /[\w:-]+(?==)/y, type: "keyword" },
     DOUBLE,
