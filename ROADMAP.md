@@ -47,13 +47,30 @@ The following items are under consideration but not yet scheduled for a specific
 milestone. Community feedback on priority is welcome via
 [GitHub Discussions](https://github.com/homelab-alpha/docs/discussions/categories/feature-request).
 
-- No items are planned at the moment.
+- **Security tools** — The Token Generator is the first tool of the Security
+  category. The next five follow, each in its own pull request and under the
+  same rules (see "Security tools" in [README.md](./README.md#security-tools)):
+  1. UUID Generator: versions 1, 3, 4, 5, 6, and 7, NIL, and Max; up to 500 at
+     once as raw text, JSON, or YAML; and a decoder.
+  2. ULID Generator: monotonic ULIDs, up to 500 at once as raw text, JSON, or
+     YAML; and a decoder.
+  3. Hash Text: MD5, SHA-1, SHA-2, SHA-3, RIPEMD-160, BLAKE2, and CRC32 of a
+     text, with an optional HMAC key and five digest encodings.
+  4. Bcrypt: make, check, and take apart a bcrypt hash, with cost 4 to 15, in a
+     Web Worker.
+  5. Password Strength: entropy, crack times for four kinds of attack, the
+     strength after Grover, and the patterns found, with the 10,000 most common
+     passwords of SecLists.
 
 ## Out of Scope
 
 The following are explicitly **not** planned for this project:
 
 - Changes that do not serve the purpose of docs.
+- File uploads in the tools: the security tools work on typed or pasted text
+  only.
+- Tools that send what you type to another service, such as a check of a
+  password against a list of data breaches.
 
 ## Contributing to the Roadmap
 
