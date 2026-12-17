@@ -65,9 +65,9 @@
          is self-hosted, with font-display: optional, so it is not preloaded. -->
 
     <!-- Custom CSS -->
-    {{- $options := dict "transpiler" "dartsass" "silenceDeprecations" (slice "import" "global-builtin" "if-function" "color-functions") "enableSourceMap" true }}
+    {{- $options := dict "transpiler" "dartsass" "silenceDeprecations" (slice "import" "global-builtin" "if-function") "enableSourceMap" true }}
     {{- if hugo.IsProduction}}
-        {{- $options = dict "transpiler" "dartsass" "silenceDeprecations" (slice "import" "global-builtin" "if-function" "color-functions") "enableSourceMap" false "outputStyle" "compressed" }}
+        {{- $options = dict "transpiler" "dartsass" "silenceDeprecations" (slice "import" "global-builtin" "if-function") "enableSourceMap" false "outputStyle" "compressed" }}
     {{- end }}
     {{- $style := resources.Get (printf "/%s/%s" ($.Scratch.Get "pathName") "scss/style.scss") }}
     {{- $style = $style | resources.ExecuteAsTemplate (printf "/%s/%s" ($.Scratch.Get "pathName") "scss/style.scss") . | css.Sass $options }}
@@ -84,9 +84,9 @@
         {{- $needsKatex = gt (len (findRE `\$|\\\(|\\\[` $text 1)) 0 -}}
     {{- end -}}
     {{- if $needsKatex -}}
-    {{- $options := dict "transpiler" "dartsass" "silenceDeprecations" (slice "import" "global-builtin" "if-function" "color-functions") "enableSourceMap" true }}
+    {{- $options := dict "transpiler" "dartsass" "silenceDeprecations" (slice "import" "global-builtin" "if-function") "enableSourceMap" true }}
     {{- if hugo.IsProduction}}
-        {{- $options = dict "transpiler" "dartsass" "silenceDeprecations" (slice "import" "global-builtin" "if-function" "color-functions") "enableSourceMap" false "outputStyle" "compressed" }}
+        {{- $options = dict "transpiler" "dartsass" "silenceDeprecations" (slice "import" "global-builtin" "if-function") "enableSourceMap" false "outputStyle" "compressed" }}
     {{- end -}}
     {{- $katexCSS := resources.Get (printf "/%s/%s" ($.Scratch.Get "pathName") "scss/katex.scss") }}
     {{- $katexCSS = $katexCSS | resources.ExecuteAsTemplate (printf "/%s/%s" ($.Scratch.Get "pathName") "scss/katex.scss") . | css.Sass $options }}

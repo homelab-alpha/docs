@@ -88,3 +88,6 @@ assets/docs/js/katex.js
 assets/docs/js/mermaid.min.js
 assets/docs/js/relativeTime.min.js
 assets/docs/js/simple-scrollspy.min.js
+
+# --- Bootstrap file with the Dart Sass 2 changes, kept in line with upstream ---
+assets/scss/bootstrap/_functions.scss
