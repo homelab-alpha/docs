@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.13.0] - 2026-12-17
+
 ### Added
 
 - feat(release): post the announcement as a form [fdaf744](https://github.com/homelab-alpha/docs/commit/fdaf74406e3c108c737367bb4cf5fcfa4cf08220) by [@homelab-alpha](https://github.com/homelab-alpha)
