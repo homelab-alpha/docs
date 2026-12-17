@@ -1,0 +1,50 @@
+{{- /*
+  The page shell of /tools/ and the tool pages: the layout of the docs pages
+  (layouts/docs/baseof.html) with the tools sidebar (tools/sidebar.html) in
+  place of the docs sidebar: the toolbar with the sidebar button, search, and
+  the language, reading, and theme menus, then the body, and the site footer.
+  The sidebar keeps the state that the visitor chose on the docs pages.
+
+  Context: dict
+    page  the page being rendered
+    body  the HTML of the page content (layouts/tool.html or tools.html)
+    class optional: classes of the content column, such as "tool-page"
+*/ -}}
+{{- $page := .page -}}
+{{- $page.Scratch.Set "pathName" (printf "%s" (site.Params.docs.pathName | default "docs")) -}}
+<!DOCTYPE html>
+<html lang="{{ site.Language.Lang }}" dir="{{ site.Language.Direction | default "ltr" }}">
+    {{- partial "docs/head.html" $page -}}
+    <body class="tools-page">
+        {{ partial "skip-link.html" $page }}
+        <div class="content">
+            <div class="page-wrapper toggled">
+                <!-- Keep the sidebar collapsed on desktop when the visitor collapsed it (inline; its hash is in the CSP) -->
+                <script>{{ (partial "docs/inline-script.html" "sidebar_state").Content | safeJS }}</script>
+                {{- partial "tools/sidebar.html" $page -}}
+                <main class="page-content bg-transparent">
+                    {{- partial "docs/top-header.html" $page -}}
+                    <!-- The target of the skip link (partials/skip-link.html): the page, past the toolbar. -->
+                    <div id="main" tabindex="-1" class="container-fluid">
+                        <div class="layout-spacing">
+                            <div class="container site-page-main{{ with .class }} {{ . }}{{ end }}">
+                                {{ .body }}
+                            </div>
+                        </div>
+                    </div>
+                    {{- partial "docs/footer.html" $page -}}
+                </main>
+            </div>
+        </div>
+
+        {{ if eq site.Params.docs.darkMode true -}}
+            {{ partial "docs/script.html" (dict "res" (partial "docs/ts.html" (dict "name" "site/darkmode_switch"))) }}
+        {{ end -}}
+        {{ partial "docs/script.html" (dict "res" (partial "docs/ts.html" (dict "name" "site/toolbar_menus"))) }}
+
+        <!-- FlexSearch Config -->
+        {{ if or (not (isset site.Params.flexsearch "enabled")) (eq site.Params.flexsearch.enabled true) -}}
+            {{- partial "docs/footer/flexsearch.html" $page -}}
+        {{ end }}
+    </body>
+</html>

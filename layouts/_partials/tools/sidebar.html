@@ -1,0 +1,67 @@
+{{- /*
+  Tools sidebar: the sidebar of the tool pages and of /tools/, in the same
+  style and markup as the docs sidebar (layouts/_partials/docs/sidebar.html),
+  so assets/docs/ts/site/app.ts opens and closes it in the same way. It lists
+  the overview, every tool of the "tools" section of links.yml grouped by its
+  "category" (in the order of links.yml, with the heading from the i18n key
+  tools_category_<category>), and below a separator line the other parts of
+  the site. The current page has the accent fill.
+
+  Context: the page being rendered.
+*/ -}}
+{{- $page := . -}}
+{{- $icons := eq site.Params.docs.sidebarIcons true -}}
+{{- $tools := slice -}}
+{{- range (partial "data.html" "links").sections -}}
+  {{- if eq .id "tools" }}{{ $tools = .links }}{{ end -}}
+{{- end -}}
+{{- if not $tools }}{{ errorf "tools/sidebar: no section with id \"tools\" in links.yml (%s)" $page.File.Path }}{{ end -}}
+{{- $overview := relLangURL "tools/" -}}
+<nav id="sidebar" class="sidebar-wrapper" aria-label="{{ i18n "tools" }}">
+    <div class="sidebar-brand">
+        {{- /* The same logo and name as the site header (layouts/_partials/site-header.html). */}}
+        <a class="site-header-brand sidebar-brand-link" href="{{ relLangURL "" }}" aria-label="{{ i18n "site_home" (dict "Site" (site.Params.docs.title | default site.Title)) }}">
+            {{ with resources.Get "images/logos/logo.svg" }}{{ .Content | safeHTML }}{{ end }}
+            <span class="sidebar-brand-name">{{ site.Params.docs.title | default site.Title }}</span>
+        </a>
+    </div>
+    <div class="sidebar-content">
+        <ul class="sidebar-menu">
+            {{- partial "inline/tools-sidebar-item.html" (dict "url" $overview "icon" "tools_wrench" "label" (i18n "all_tools") "current" (eq $page.RelPermalink $overview) "icons" $icons) }}
+            {{- $categories := slice }}
+            {{- range $tools }}{{ if not (in $categories .category) }}{{ $categories = $categories | append .category }}{{ end }}{{ end }}
+            {{- range $i, $category := $categories }}
+            {{- if not $category }}{{ errorf "tools/sidebar: a tool in links.yml has no category (%s)" $page.File.Path }}{{ end }}
+            {{- $heading := printf "tools-category-%s" $category }}
+            <li class="sidebar-group{{ if eq $i 0 }} sidebar-separator{{ end }}">
+                <span class="sidebar-group-heading" id="{{ $heading }}">{{ i18n (printf "tools_category_%s" $category) }}</span>
+                <ul aria-labelledby="{{ $heading }}">
+                    {{- range where $tools "category" $category }}
+                    {{- $url := relLangURL .url }}
+                    {{- partial "inline/tools-sidebar-item.html" (dict "url" $url "icon" (.icon | default "tools_wrench") "label" .title "current" (eq $page.RelPermalink $url) "icons" $icons) }}
+                    {{- end }}
+                </ul>
+            </li>
+            {{- end }}
+        </ul>
+        {{- /* The other parts of the site, below a separator line. */}}
+        <ul class="sidebar-menu sidebar-extra">
+            {{- partial "inline/tools-sidebar-item.html" (dict "url" (relLangURL "docs/") "icon" "menu_book" "label" (i18n "docs") "icons" $icons) }}
+            {{- partial "inline/tools-sidebar-item.html" (dict "url" (relLangURL "links/") "icon" "link" "label" (i18n "links") "icons" $icons) }}
+            {{- partial "inline/tools-sidebar-item.html" (dict "url" (relLangURL "ereader/") "icon" "chrome_reader_mode" "label" (i18n "ereader") "icons" $icons) }}
+            {{- /* The GitHub account: repoURL in params.toml without the repository name. */}}
+            {{- with site.Params.docs.repoURL }}
+            {{- partial "inline/tools-sidebar-item.html" (dict "url" (replaceRE `/[^/]+/?$` "" .) "icon" "github" "label" "GitHub" "icons" $icons "external" true) }}
+            {{- end }}
+        </ul>
+    </div>
+</nav>
+
+{{- define "_partials/inline/tools-sidebar-item.html" -}}
+<li class="depth-0{{ if .current }} current{{ end }}{{ if .separator }} sidebar-separator{{ end }}">
+    <a class="sidebar-row sidebar-root-link" href="{{ .url }}"{{ if .current }} aria-current="page"{{ end }}{{ if .external }} rel="noopener noreferrer" target="_blank"{{ end }}>
+        {{- if .icons }}{{ partial "svg-icon.html" (dict "name" .icon "tag" "span" "class" "sidebar-icon") }}{{ end -}}
+        <span class="sidebar-label">{{ .label }}{{ if .external }}<span class="visually-hidden"> ({{ i18n "opens_new_tab" }})</span>{{ end }}</span>
+    </a>
+</li>
+{{- end -}}

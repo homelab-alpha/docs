@@ -156,10 +156,13 @@ actionlint, Gitleaks, Checkov, and the other linters. For one file,
   scripts load with `sync` (no defer) right after the calculator, so nothing
   shifts; every value goes into the page as text, never as HTML. See "Tools" in
   `README.md`.
-- The site header (pages outside the docs) has the language, reading, and theme
-  menus and, last, the pages menu (☰) with Docs, Tools, Links, and E-reader
-  (`layouts/_partials/pages-menu.html`). The docs sidebar links to Tools, Links,
-  E-reader, and GitHub below the topics.
+- The site header (pages outside the docs and the tools) has the language,
+  reading, and theme menus and, last, the pages menu (☰) with Docs, Tools,
+  Links, and E-reader (`layouts/_partials/pages-menu.html`). The docs sidebar
+  links to Tools, Links, E-reader, and GitHub below the topics. The tool pages
+  and `/tools/` have the docs layout with a tools sidebar
+  (`layouts/_partials/tools/`): all tools, then Docs, Links, E-reader, and
+  GitHub.
 
 ## Repository conventions
 
