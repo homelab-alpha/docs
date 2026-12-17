@@ -3,8 +3,9 @@
   style and markup as the docs sidebar (layouts/_partials/docs/sidebar.html),
   so assets/docs/ts/site/app.ts opens and closes it in the same way. Each
   category of the "tools" section of links.yml is a collapsible group with its
-  icon, like a docs topic, with its tools in it; the group with the current
-  tool is open, and the current tool has the accent fill. Below a separator
+  icon, like a docs topic, with its tools in it. Every group starts open, as
+  in the links sidebar; the group with the current tool is bold, and the
+  current tool has the accent fill. Below a separator
   line: the rows of every sidebar (sidebar/extra.html).
 
   Context: the page being rendered.
@@ -24,15 +25,15 @@
         <ul class="sidebar-menu">
             {{- range $section.categories }}
             {{- $tools := where $section.links "category" .id }}
-            {{- $open := false }}
-            {{- range $tools }}{{ if eq $page.RelPermalink (relLangURL .url) }}{{ $open = true }}{{ end }}{{ end }}
-            <li class="sidebar-dropdown depth-0{{ if $open }} current active{{ end }}">
-                <button class="sidebar-row" type="button" aria-expanded="{{ if $open }}true{{ else }}false{{ end }}">
+            {{- $hasCurrent := false }}
+            {{- range $tools }}{{ if eq $page.RelPermalink (relLangURL .url) }}{{ $hasCurrent = true }}{{ end }}{{ end }}
+            <li class="sidebar-dropdown depth-0 active{{ if $hasCurrent }} current{{ end }}">
+                <button class="sidebar-row" type="button" aria-expanded="true">
                     {{- if $icons }}{{ partial "svg-icon.html" (dict "name" .icon "tag" "span" "class" "sidebar-icon") }}{{ end -}}
                     <span class="sidebar-label">{{ i18n (printf "tools_category_%s" .id) }}</span>
                     <span class="sidebar-chevron" aria-hidden="true"></span>
                 </button>
-                <div class="sidebar-submenu{{ if $open }} d-block{{ end }}">
+                <div class="sidebar-submenu d-block">
                     <ul>
                         {{- range $tools }}
                         {{- $url := relLangURL .url }}

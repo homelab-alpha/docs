@@ -6,11 +6,35 @@
 //
 
 .page-wrapper .sidebar-wrapper {
+  // The groups scroll; the rows below them (sidebar/extra.html) stay at the
+  // bottom of every sidebar, so Docs, Tools, and Links keep their place when
+  // you switch between the sections.
   .sidebar-content {
+    display: flex;
+    flex-direction: column;
     height: calc(100% - var(--toolbar-height, 56px));
     max-height: none;
+    overflow: hidden;
     background: var(--color-canvas-subtle);
     border-right: 1px solid var(--color-border-default);
+
+    > .sidebar-menu:not(.sidebar-extra) {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-x: hidden;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: transparent transparent;
+
+      &:hover,
+      &:focus-within {
+        scrollbar-color: var(
+            --sidebar-scrollbar-thumb-color,
+            var(--color-border-default)
+          )
+          transparent;
+      }
+    }
   }
 
   .sidebar-brand {
@@ -65,8 +89,9 @@
   }
 
   .sidebar-menu.sidebar-extra {
+    flex: 0 0 auto;
     margin: 0 8px;
-    padding: 12px 0 32px;
+    padding: 12px 0 16px;
     border-top: 1px solid var(--color-border-default);
   }
 
