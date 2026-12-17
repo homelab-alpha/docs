@@ -1,0 +1,42 @@
+{{- /*
+  Links sidebar: the sidebar of /links/, in the same style and markup as the
+  docs sidebar (layouts/_partials/docs/sidebar.html), so
+  assets/docs/ts/site/app.ts opens and closes it in the same way. Each section
+  of links.yml is a collapsible group with its icon (open on this page), with
+  its links in it; a full URL opens in a new tab, a path of this site does not.
+  Below a separator line: the rows of every sidebar (sidebar/extra.html).
+
+  Context: the page being rendered.
+*/ -}}
+{{- $page := . -}}
+{{- $icons := eq site.Params.docs.sidebarIcons true -}}
+<nav id="sidebar" class="sidebar-wrapper" aria-label="{{ i18n "links" }}">
+    {{- partial "sidebar/brand.html" . }}
+    <div class="sidebar-content">
+        <ul class="sidebar-menu">
+            {{- range (partial "data.html" "links").sections }}
+            <li class="sidebar-dropdown depth-0 active">
+                <button class="sidebar-row" type="button" aria-expanded="true">
+                    {{- if $icons }}{{ partial "svg-icon.html" (dict "name" (.icon | default "link") "tag" "span" "class" "sidebar-icon") }}{{ end -}}
+                    <span class="sidebar-label">{{ .title }}</span>
+                    <span class="sidebar-chevron" aria-hidden="true"></span>
+                </button>
+                <div class="sidebar-submenu d-block">
+                    <ul>
+                        {{- range .links }}
+                        {{- $external := strings.HasPrefix .url "http" }}
+                        <li class="depth-1">
+                            <a class="sidebar-row sidebar-nested-link" href="{{ cond $external .url (relLangURL .url) }}"{{ if $external }} rel="noopener noreferrer" target="_blank"{{ end }}>
+                                <span class="sidebar-label">{{ .title }}{{ if $external }}<span class="visually-hidden"> ({{ i18n "opens_new_tab" }})</span>{{ end }}</span>
+                            </a>
+                        </li>
+                        {{- end }}
+                    </ul>
+                </div>
+            </li>
+            {{- end }}
+        </ul>
+        {{- /* The same rows below the groups as in every sidebar. */}}
+        {{- partial "sidebar/extra.html" (dict "page" $page "section" "links") }}
+    </div>
+</nav>

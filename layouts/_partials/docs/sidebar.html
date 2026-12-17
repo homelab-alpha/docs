@@ -1,12 +1,6 @@
 <!-- sidebar-wrapper -->
 <nav id="sidebar" class="sidebar-wrapper" aria-label="{{ i18n "docs_navigation" | default "Documentation" }}">
-    <div class="sidebar-brand">
-        {{- /* The same logo and name as the site header (layouts/_partials/site-header.html). */}}
-        <a class="site-header-brand sidebar-brand-link" href='{{ with .Site.Params.docs.logoLinkURL }}{{ . }}{{ else }}{{ relLangURL "" }}{{ end }}' aria-label="{{ i18n "site_home" (dict "Site" (.Site.Params.docs.title | default .Site.Title)) }}">
-            {{ with resources.Get "images/logos/logo.svg" }}{{ .Content | safeHTML }}{{ end }}
-            <span class="sidebar-brand-name">{{ .Site.Params.docs.title | default .Site.Title }}</span>
-        </a>
-    </div>
+    {{- partial "sidebar/brand.html" . }}
     <div class="sidebar-content">
         {{- /*
           A source list, after the HIG sidebar: the sections of the docs with an
@@ -27,37 +21,8 @@
                 {{ end }}
             {{ end }}
         </ul>
-        {{- /* Pages outside the docs, below a separator line. They open in a new tab. */}}
-        <ul class="sidebar-menu sidebar-extra">
-            <li class="depth-0">
-                <a class="sidebar-row sidebar-root-link" href="{{ relLangURL "tools/" }}" rel="noopener" target="_blank">
-                    {{- if $icons }}{{ partial "svg-icon.html" (dict "name" "tools_wrench" "tag" "span" "class" "sidebar-icon") }}{{ end -}}
-                    <span class="sidebar-label">{{ i18n "tools" | default "Tools" }}<span class="visually-hidden"> ({{ i18n "opens_new_tab" }})</span></span>
-                </a>
-            </li>
-            <li class="depth-0">
-                <a class="sidebar-row sidebar-root-link" href="{{ relLangURL "links/" }}" rel="noopener" target="_blank">
-                    {{- if $icons }}{{ partial "svg-icon.html" (dict "name" "link" "tag" "span" "class" "sidebar-icon") }}{{ end -}}
-                    <span class="sidebar-label">{{ i18n "links" | default "Links" }}<span class="visually-hidden"> ({{ i18n "opens_new_tab" }})</span></span>
-                </a>
-            </li>
-            {{- /* The e-reader home page: the fixed entry point for Kindle, Kobo, and other e-readers. */}}
-            <li class="depth-0">
-                <a class="sidebar-row sidebar-root-link" href="{{ relLangURL "ereader/" }}" rel="noopener" target="_blank">
-                    {{- if $icons }}{{ partial "svg-icon.html" (dict "name" "chrome_reader_mode" "tag" "span" "class" "sidebar-icon") }}{{ end -}}
-                    <span class="sidebar-label">{{ i18n "ereader" | default "E-reader" }}<span class="visually-hidden"> ({{ i18n "opens_new_tab" }})</span></span>
-                </a>
-            </li>
-            {{- /* The GitHub account: repoURL in params.toml without the repository name. */}}
-            {{- with .Site.Params.docs.repoURL }}
-            <li class="depth-0">
-                <a class="sidebar-row sidebar-root-link" href="{{ replaceRE `/[^/]+/?$` "" . }}" rel="noopener noreferrer" target="_blank">
-                                        {{- if $icons }}{{ partial "svg-icon.html" (dict "name" "github" "tag" "span" "class" "sidebar-icon") }}{{ end -}}
-                    <span class="sidebar-label">GitHub<span class="visually-hidden"> ({{ i18n "opens_new_tab" }})</span></span>
-                </a>
-            </li>
-            {{- end }}
-        </ul>
+        {{- /* The same rows below the topics as in every sidebar. */}}
+        {{- partial "sidebar/extra.html" (dict "page" . "section" "docs") }}
     </div>
 </nav>
 <!-- sidebar-wrapper  -->

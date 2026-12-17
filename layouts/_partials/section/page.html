@@ -1,0 +1,83 @@
+{{- /*
+  The page shell of the tool pages, /tools/, and /links/: the layout of the docs
+  pages (layouts/docs/baseof.html) with the sidebar of the section in place of
+  the docs sidebar: the toolbar with the sidebar button, search, and the
+  language, reading, and theme menus, then the body, and the site footer. The
+  sidebar keeps the state that the visitor chose on the docs pages.
+
+  An overview (/tools/, /links/) has the head of the docs home: the home icon
+  as breadcrumb, the title on the left, and the description as lead, with the
+  body in the docs content column. Other pages (the tools) put the body in a
+  centered column.
+
+  Context: dict
+    page      the page being rendered
+    sidebar   the sidebar partial, such as "tools/sidebar.html"
+    body      the HTML of the page content
+    overview  optional: true for an overview page with the docs head
+    class     optional: classes of the centered column, such as "tool-page"
+*/ -}}
+{{- $page := .page -}}
+{{- $page.Scratch.Set "pathName" (printf "%s" (site.Params.docs.pathName | default "docs")) -}}
+<!DOCTYPE html>
+<html lang="{{ site.Language.Lang }}" dir="{{ site.Language.Direction | default "ltr" }}">
+    {{- partial "docs/head.html" $page -}}
+    <body class="section-page">
+        {{ partial "skip-link.html" $page }}
+        <div class="content">
+            <div class="page-wrapper toggled">
+                <!-- Keep the sidebar collapsed on desktop when the visitor collapsed it (inline; its hash is in the CSP) -->
+                <script>{{ (partial "docs/inline-script.html" "sidebar_state").Content | safeJS }}</script>
+                {{- partial .sidebar $page -}}
+                <main class="page-content bg-transparent">
+                    {{- partial "docs/top-header.html" $page -}}
+                    <!-- The target of the skip link (partials/skip-link.html): the page, past the toolbar. -->
+                    <div id="main" tabindex="-1" class="container-fluid">
+                        <div class="layout-spacing">
+                            {{- if .overview }}
+                            {{- /* The head of the docs home (layouts/docs/baseof.html): the
+                              home icon as the current breadcrumb, the title, and the lead. */}}
+                            <div class="d-md-flex justify-content-between align-items-center">
+                                <nav aria-label="{{ i18n "breadcrumb" | default "Breadcrumb" }}" class="d-inline-block pb-2 mt-1 mt-sm-0">
+                                    <ul id="breadcrumbs" class="breadcrumb bg-transparent mb-0">
+                                        <li class="breadcrumb-item active" aria-current="page">
+                                            {{- partial "svg-icon.html" (dict "name" "home" "tag" "i" "class" "size-20 align-text-bottom") -}}
+                                            <span class="visually-hidden">{{ $page.Title }}</span>
+                                        </li>
+                                    </ul>
+                                </nav>
+                            </div>
+                            <div class="row flex-xl-nowrap">
+                                <div class="docs-content col-12 mt-0">
+                                    <div class="mb-0 d-flex">
+                                        <h1 class="content-title mb-0">{{ $page.Title }}</h1>
+                                    </div>
+                                    <p class="lead mb-3">{{ $page.Description }}</p>
+                                    <div id="content" class="main-content">
+                                        {{ .body }}
+                                    </div>
+                                </div>
+                            </div>
+                            {{- else }}
+                            <div class="container site-page-main{{ with .class }} {{ . }}{{ end }}">
+                                {{ .body }}
+                            </div>
+                            {{- end }}
+                        </div>
+                    </div>
+                    {{- partial "docs/footer.html" $page -}}
+                </main>
+            </div>
+        </div>
+
+        {{ if eq site.Params.docs.darkMode true -}}
+            {{ partial "docs/script.html" (dict "res" (partial "docs/ts.html" (dict "name" "site/darkmode_switch"))) }}
+        {{ end -}}
+        {{ partial "docs/script.html" (dict "res" (partial "docs/ts.html" (dict "name" "site/toolbar_menus"))) }}
+
+        <!-- FlexSearch Config -->
+        {{ if or (not (isset site.Params.flexsearch "enabled")) (eq site.Params.flexsearch.enabled true) -}}
+            {{- partial "docs/footer/flexsearch.html" $page -}}
+        {{ end }}
+    </body>
+</html>

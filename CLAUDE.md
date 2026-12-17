@@ -156,14 +156,15 @@ actionlint, Gitleaks, Checkov, and the other linters. For one file,
   lists them on `/tools/`, `/links/`, and the landing page. Their scripts load
   with `sync` (no defer) right after the calculator, so nothing shifts; every
   value goes into the page as text, never as HTML. See "Tools" in `README.md`.
-- The site header (pages outside the docs and the tools) has the language,
-  reading, and theme menus and, last, the pages menu (☰) with Docs, Tools,
-  Links, and E-reader (`layouts/_partials/pages-menu.html`). The docs sidebar
-  links to Tools, Links, E-reader, and GitHub below the topics. The tool pages
-  and `/tools/` have the docs layout with a tools sidebar
-  (`layouts/_partials/tools/`): a collapsible group per category of the tools in
-  `links.yml`, like the docs topics, then Docs, Tools, Links, E-reader, and
-  GitHub.
+- Sidebars: Docs, Tools, and Links follow one standard. Each has collapsible
+  groups for its section (docs topics, the tool categories, or the sections of
+  `links.yml`) and below them the same rows Docs, Tools, Links, E-reader, and
+  GitHub (`layouts/_partials/sidebar/extra.html`; the brand is
+  `sidebar/brand.html`). The tool pages, `/tools/`, and `/links/` use the shell
+  `layouts/_partials/section/page.html` (the docs layout); `/tools/` and
+  `/links/` have the head of the docs home. Only the landing page and the 404
+  page have the site header with the pages menu (☰)
+  (`layouts/_partials/pages-menu.html`).
 
 ## Repository conventions
 

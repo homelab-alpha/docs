@@ -1,0 +1,42 @@
+{{- /*
+  The bottom of every sidebar (docs, tools, links), below a separator line: the
+  same five rows everywhere. Docs, Tools, and Links are the three sections of
+  the site. On the overview of a section (/docs/, /tools/, /links/) its row
+  has the accent fill; on its other pages the row is marked more quietly
+  (current-section), so only the current page has the fill. GitHub opens in a
+  new tab.
+
+  Context: dict
+    page     the page being rendered
+    section  the current section: "docs", "tools", or "links"
+*/ -}}
+{{- $page := .page -}}
+{{- $section := .section -}}
+{{- $icons := eq site.Params.docs.sidebarIcons true -}}
+{{- $rows := slice
+  (dict "id" "docs" "url" (relLangURL "docs/") "icon" "menu_book" "label" (i18n "docs"))
+  (dict "id" "tools" "url" (relLangURL "tools/") "icon" "tools_wrench" "label" (i18n "tools"))
+  (dict "id" "links" "url" (relLangURL "links/") "icon" "link" "label" (i18n "links"))
+  (dict "id" "ereader" "url" (relLangURL "ereader/") "icon" "chrome_reader_mode" "label" (i18n "ereader"))
+-}}
+<ul class="sidebar-menu sidebar-extra">
+    {{- range $rows }}
+    {{- $inSection := eq .id $section }}
+    {{- $isPage := eq $page.RelPermalink .url }}
+    <li class="depth-0{{ if $isPage }} current{{ else if $inSection }} current-section{{ end }}">
+        <a class="sidebar-row sidebar-root-link" href="{{ .url }}"{{ if $isPage }} aria-current="page"{{ else if $inSection }} aria-current="true"{{ end }}>
+            {{- if $icons }}{{ partial "svg-icon.html" (dict "name" .icon "tag" "span" "class" "sidebar-icon") }}{{ end -}}
+            <span class="sidebar-label">{{ .label }}</span>
+        </a>
+    </li>
+    {{- end }}
+    {{- /* The GitHub account: repoURL in params.toml without the repository name. */}}
+    {{- with site.Params.docs.repoURL }}
+    <li class="depth-0">
+        <a class="sidebar-row sidebar-root-link" href="{{ replaceRE `/[^/]+/?$` "" . }}" rel="noopener noreferrer" target="_blank">
+            {{- if $icons }}{{ partial "svg-icon.html" (dict "name" "github" "tag" "span" "class" "sidebar-icon") }}{{ end -}}
+            <span class="sidebar-label">GitHub<span class="visually-hidden"> ({{ i18n "opens_new_tab" }})</span></span>
+        </a>
+    </li>
+    {{- end }}
+</ul>

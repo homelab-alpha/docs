@@ -1,0 +1,13 @@
+{{- /*
+  The top of every sidebar (docs, tools, links): the logo and name of the site,
+  the same as the site header (layouts/_partials/site-header.html), linking to
+  the home page.
+
+  Context: none (uses site).
+*/ -}}
+<div class="sidebar-brand">
+    <a class="site-header-brand sidebar-brand-link" href='{{ with site.Params.docs.logoLinkURL }}{{ relLangURL . }}{{ else }}{{ relLangURL "" }}{{ end }}' aria-label="{{ i18n "site_home" (dict "Site" (site.Params.docs.title | default site.Title)) }}">
+        {{ with resources.Get "images/logos/logo.svg" }}{{ .Content | safeHTML }}{{ end }}
+        <span class="sidebar-brand-name">{{ site.Params.docs.title | default site.Title }}</span>
+    </a>
+</div>

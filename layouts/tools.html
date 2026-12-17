@@ -1,29 +1,22 @@
 {{- /*
-  Tools overview at /tools/ (content/<language>/tools.md, layout "tools"): the
-  tools sidebar, an icon tile, the title and description, a card per tool from
-  the "tools" section of content/<language>/links.yml under a heading per
-  category, a card to the documentation of the tools, and the site footer. A
+  Tools overview at /tools/ (content/<language>/tools.md, layout "tools"), in
+  the layout of the docs home: the tools sidebar, the title and description,
+  a card per tool from the "tools" section of content/<language>/links.yml
+  under a heading per category, a card to the documentation of the tools, and
+  the site footer. A
   new tool needs only a link with a category in links.yml: it then shows here
   and in the tools sidebar (layouts/_partials/tools/sidebar.html).
 
   Front matter:
-    icon   a Material Symbols icon name (assets/icons/material/)
     topic  the URL of the docs topic, for the tile color (for example "/linux/")
     docs   the path of the documentation section, for example "/docs/linux/tools"
 */ -}}
-{{- /* The shell (sidebar, toolbar, footer, scripts) is tools/page.html; the
-  content of the page is the template below. */ -}}
-{{ partial "tools/page.html" (dict "page" . "body" (partial "inline/tools-body.html" .)) }}
+{{- /* The shell (sidebar, toolbar, head of the docs home, footer, scripts) is
+  section/page.html; the content of the page is the template below. */ -}}
+{{ partial "section/page.html" (dict "page" . "sidebar" "tools/sidebar.html" "overview" true "body" (partial "inline/tools-body.html" .)) }}
 
 {{- define "_partials/inline/tools-body.html" -}}
     {{- $tile := partial "docs/tile-color.html" (dict "topic" .Params.topic) }}
-    <header class="tool-page-header">
-        <span class="docs-card-tile tool-page-tile{{ with $tile }} tile-{{ . }}{{ end }}" aria-hidden="true">
-            {{ partial "svg-icon.html" (dict "name" (.Params.icon | default "tools_wrench") "tag" "span" "class" "docs-card-icon") }}
-        </span>
-        <h1 class="content-title">{{ .Title }}</h1>
-        <p class="lead">{{ .Description }}</p>
-    </header>
 
     {{- $section := dict -}}
     {{- range (partial "data.html" "links").sections -}}
@@ -44,7 +37,7 @@
                     <span class="docs-card-tile{{ with $color }} tile-{{ . }}{{ end }}" aria-hidden="true">
                         {{ partial "svg-icon.html" (dict "name" (.icon | default "tools_wrench") "tag" "span" "class" "docs-card-icon") }}
                     </span>
-                    <h3 class="docs-card-title">{{ .title }}</h3>
+                    <span class="docs-card-title">{{ .title }}</span>
                     <span class="docs-card-text">{{ .description }}</span>
                 </a>
             </li>
