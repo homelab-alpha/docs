@@ -824,6 +824,9 @@
 [tools_category_text]
     other = "Tekst"
 
+[tools_category_security]
+    other = "Beveiliging"
+
 [diff_original]
     other = "Origineel"
 
@@ -1017,3 +1020,93 @@
 
 [conv_example_url]
     other = "URL"
+
+[security_framed]
+    other = "Dit hulpmiddel werkt alleen op deze site zelf, niet binnen een andere website."
+
+[token_characters]
+    other = "Tekens"
+
+[token_upper]
+    other = "Hoofdletters"
+
+[token_lower]
+    other = "Kleine letters"
+
+[token_digits]
+    other = "Cijfers"
+
+[token_symbols]
+    other = "Symbolen"
+
+[token_symbol_set]
+    other = "Te gebruiken symbolen"
+
+[token_length]
+    other = "Lengte"
+
+[token_length_hint]
+    other = "8 tot 512 tekens"
+
+[token_options]
+    other = "Opties"
+
+[token_avoid]
+    other = "Zonder verwarrende tekens (0 O o 1 l I |)"
+
+[token_every]
+    other = "Elke gekozen soort minstens één keer"
+
+[token_quantity]
+    other = "Aantal"
+
+[token_quantity_hint]
+    other = "1 tot 500"
+
+[token_generate]
+    other = "Opnieuw genereren"
+
+[token_copy_all]
+    other = "Alles kopiëren"
+
+[token_hide]
+    other = "Tokens verbergen"
+
+[token_tokens]
+    other = "Tokens"
+
+[token_statistics]
+    other = "Statistieken"
+
+[token_stat_set]
+    other = "Tekens in de set"
+
+[token_stat_entropy]
+    other = "Entropie per token"
+
+[token_stat_grover]
+    other = "Na Grover (kwantumcomputer)"
+
+[token_stat_quantum]
+    other = "Lengte voor 256 bits"
+
+[token_bits]
+    other = "{0} bits"
+
+[token_chars]
+    other = "{0} tekens"
+
+[token_not_reachable]
+    other = "Niet haalbaar binnen 512 tekens"
+
+[token_quantum_yes]
+    other = "Kwantumbestendig: {0} bits entropie of meer."
+
+[token_quantum_no]
+    other = "Niet kwantumbestendig: minder dan {0} bits entropie."
+
+[token_error_none]
+    other = "Kies minstens één soort tekens."
+
+[token_error_symbols]
+    other = "Vul minstens één symbool in, of zet Symbolen uit."

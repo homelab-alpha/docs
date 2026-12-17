@@ -157,6 +157,11 @@ actionlint, Gitleaks, Checkov, and the other linters. For one file,
   scripts load with `sync` (no defer) right after the calculator, so nothing
   shifts; every value goes into the page as text, never as HTML. See "Tools" in
   `README.md`.
+- Security tools (category `security`, such as the Token Generator) follow
+  stricter rules: see "Security tools" in `README.md`. Shared code is in
+  `assets/docs/ts/tools/security-shared/`; `tests/unit/security_tools.test.ts`
+  checks them. No `Math.random`, storage, URL state, network requests, file
+  uploads, or third-party code.
 - Sidebars: Docs, Tools, and Links follow one standard. Each has collapsible
   groups for its section (docs topics, the tool categories, or the sections of
   `links.yml`) and below them the same rows Docs, Tools, Links, E-reader, and

@@ -44,6 +44,7 @@ export const PAGES: TestPage[] = [
   { name: "case_converter", path: "/case-converter/" },
   { name: "text_diff", path: "/text-diff/" },
   { name: "text_converter", path: "/text-converter/" },
+  { name: "token_generator", path: "/token-generator/" },
   { name: "terms", path: "/terms-of-homelab-alpha/" },
 ];
 

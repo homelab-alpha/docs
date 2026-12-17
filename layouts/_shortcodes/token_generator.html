@@ -1,0 +1,120 @@
+{{- /*
+  token_generator shortcode: random tokens and passwords from the CSPRNG of the
+  browser, with their entropy and the length for quantum resistance. The script
+  is assets/docs/ts/tools/token-generator/; the styles are in
+  assets/docs/scss/custom/components/_calculators.scss. The e-reader version is
+  token_generator.ereader.html.
+
+  Usage: {{< token_generator >}}
+
+  A security tool: see "Security tools" in README.md. Every field has
+  spellcheck, autocomplete, autocapitalize, and autocorrect off
+  (tests/unit/security_tools.test.ts checks it), nothing goes into the address
+  bar, and the tool does not start inside a frame of another site.
+
+  The defaults (the pressed chips and the values below) match DEFAULT_OPTIONS
+  in token.ts; keep both the same. The texts come from i18n (keys token_*),
+  passed to the script as JSON in a data attribute, so the page has no inline
+  script.
+*/ -}}
+{{- $id := printf "token-gen-%d" .Ordinal -}}
+{{- $keys := slice "copied" "copy_failed" "token_bits" "token_chars" "token_not_reachable" "token_quantum_yes" "token_quantum_no" "token_error_none" "token_error_symbols" -}}
+{{- $strings := dict -}}
+{{- range $keys }}{{ $strings = merge $strings (dict . (i18n .)) }}{{ end -}}
+{{- $types := slice
+  (dict "key" "upper" "sample" "ABC" "on" true)
+  (dict "key" "lower" "sample" "abc" "on" true)
+  (dict "key" "digits" "sample" "123" "on" true)
+  (dict "key" "symbols" "sample" "!-;" "on" false)
+-}}
+{{- $options := slice (dict "key" "avoid" "on" false) (dict "key" "every" "on" true) -}}
+<p class="tool-calc-error security-framed" hidden>{{ i18n "security_framed" }}</p>
+<div class="tool-calc token-gen" data-i18n="{{ $strings | jsonify }}" hidden>
+  <div class="tool-calc-group" role="group" aria-labelledby="{{ $id }}-types">
+    <p class="tool-calc-heading" id="{{ $id }}-types">{{ i18n "token_characters" }}</p>
+    <div class="tool-calc-chips">
+      {{- range $types }}
+      <button class="tool-calc-chip tool-calc-toggle" type="button" data-option="{{ .key }}" aria-pressed="{{ .on }}">
+        {{- partial "svg-icon.html" (dict "name" "check" "tag" "span" "class" "tool-calc-toggle-icon") -}}
+        <span class="token-gen-sample" aria-hidden="true">{{ .sample }}</span> {{ i18n (printf "token_%s" .key) }}
+      </button>
+      {{- end }}
+    </div>
+    <div class="token-gen-symbols" hidden>
+      <label class="tool-calc-note" for="{{ $id }}-symbols">{{ i18n "token_symbol_set" }}</label>
+      <input class="tool-calc-input" id="{{ $id }}-symbols" type="text" maxlength="64" value="!#$%&*+-=?@^_~" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">
+    </div>
+  </div>
+  <div class="tool-calc-group">
+    <label class="tool-calc-heading" for="{{ $id }}-length">{{ i18n "token_length" }}</label>
+    <div class="token-gen-length">
+      <input class="token-gen-range" type="range" min="8" max="512" value="16" aria-label="{{ i18n "token_length" }}" aria-controls="{{ $id }}-length">
+      <input class="tool-calc-input token-gen-number" id="{{ $id }}-length" type="number" min="8" max="512" step="1" value="16" inputmode="numeric" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">
+    </div>
+    <p class="tool-calc-note">{{ i18n "token_length_hint" }}</p>
+  </div>
+  <div class="tool-calc-group" role="group" aria-labelledby="{{ $id }}-options">
+    <p class="tool-calc-heading" id="{{ $id }}-options">{{ i18n "token_options" }}</p>
+    <div class="tool-calc-chips">
+      {{- range $options }}
+      <button class="tool-calc-chip tool-calc-toggle" type="button" data-option="{{ .key }}" aria-pressed="{{ .on }}">
+        {{- partial "svg-icon.html" (dict "name" "check" "tag" "span" "class" "tool-calc-toggle-icon") -}}
+        {{ i18n (printf "token_%s" .key) }}
+      </button>
+      {{- end }}
+    </div>
+  </div>
+  <div class="tool-calc-group">
+    <label class="tool-calc-heading" for="{{ $id }}-quantity">{{ i18n "token_quantity" }}</label>
+    <div class="token-gen-toolbar">
+      <input class="tool-calc-input token-gen-number" id="{{ $id }}-quantity" type="number" min="1" max="500" step="1" value="1" inputmode="numeric" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">
+      <span class="tool-calc-note">{{ i18n "token_quantity_hint" }}</span>
+      <span class="token-gen-spacer"></span>
+      <button class="tool-calc-chip token-gen-generate" type="button">
+        {{- partial "svg-icon.html" (dict "name" "refresh" "tag" "span") -}} {{ i18n "token_generate" }}
+      </button>
+      <button class="tool-calc-chip token-gen-copy-all" type="button">
+        {{- partial "svg-icon.html" (dict "name" "content_copy" "tag" "span") -}} {{ i18n "token_copy_all" }}
+        <span class="code-copy-status visually-hidden" role="status" aria-live="polite"></span>
+      </button>
+      <button class="tool-calc-chip tool-calc-toggle token-gen-hide" type="button" aria-pressed="false">
+        {{- partial "svg-icon.html" (dict "name" "visibility_off" "tag" "span") -}} {{ i18n "token_hide" }}
+      </button>
+    </div>
+  </div>
+  <p class="tool-calc-error" aria-live="polite" hidden></p>
+  <div class="tool-calc-group">
+    <p class="tool-calc-heading" id="{{ $id }}-tokens">{{ i18n "token_tokens" }}</p>
+    <ol class="token-gen-list" aria-labelledby="{{ $id }}-tokens"></ol>
+    <template class="token-gen-row">
+      <li>
+        <div class="tool-calc-command">
+          <code></code>
+          <button class="code-copy tool-calc-copy" type="button" aria-label="{{ i18n "tool_copy" }}">
+            {{- partial "svg-icon.html" (dict "name" "content_copy" "tag" "span" "class" "code-copy-icon") -}}
+            {{- partial "svg-icon.html" (dict "name" "check" "tag" "span" "class" "code-copied-icon") -}}
+            <span class="code-copy-status" role="status" aria-live="polite"></span>
+          </button>
+        </div>
+      </li>
+    </template>
+  </div>
+  <div class="tool-calc-group">
+    <p class="tool-calc-heading" id="{{ $id }}-stats">{{ i18n "token_statistics" }}</p>
+    <table class="tool-calc-table token-gen-stats" aria-labelledby="{{ $id }}-stats">
+      <tbody>
+        {{- range slice "set" "entropy" "grover" "quantum" }}
+        <tr><th scope="row">{{ i18n (printf "token_stat_%s" .) }}</th><td data-stat="{{ . }}"></td></tr>
+        {{- end }}
+      </tbody>
+    </table>
+    <p class="token-gen-status" aria-live="polite"></p>
+  </div>
+</div>
+<noscript><p class="tool-calc-noscript">{{ i18n "tool_noscript" }}</p></noscript>
+{{- if not (.Page.Store.Get "token_generator_script") }}
+{{- .Page.Store.Set "token_generator_script" true }}
+{{- /* Without defer, right after the generator: it fills the generator before
+  the browser lays out the content below it, so nothing shifts (CLS). */}}
+{{ partial "docs/script.html" (dict "res" (partial "docs/ts.html" (dict "name" "tools/token-generator/token_generator")) "sync" true) }}
+{{- end }}
