@@ -63,6 +63,8 @@ sections:
         icon: "lan"
       - id: "text"
         icon: "article"
+      - id: "security"
+        icon: "shield"
     links:
       - title: "chmod Calculator"
         description: "Converts Linux file permissions between checkboxes, numbers, and letters."
@@ -100,6 +102,12 @@ sections:
         topic: "/linux/"
         icon: "transform"
         category: "text"
+      - title: "Token Generator"
+        description: "Makes random tokens and passwords, with their entropy and the length for quantum resistance."
+        url: "/token-generator/"
+        topic: "/linux/"
+        icon: "key"
+        category: "security"
 
   - id: "community"
     title: "Community"

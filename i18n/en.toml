@@ -821,6 +821,9 @@
 [tools_category_text]
     other = "Text"
 
+[tools_category_security]
+    other = "Security"
+
 [diff_original]
     other = "Original"
 
@@ -1014,3 +1017,93 @@
 
 [conv_example_url]
     other = "URL"
+
+[security_framed]
+    other = "This tool only works on this site itself, not inside another website."
+
+[token_characters]
+    other = "Characters"
+
+[token_upper]
+    other = "Uppercase"
+
+[token_lower]
+    other = "Lowercase"
+
+[token_digits]
+    other = "Numbers"
+
+[token_symbols]
+    other = "Symbols"
+
+[token_symbol_set]
+    other = "Symbols to use"
+
+[token_length]
+    other = "Length"
+
+[token_length_hint]
+    other = "8 to 512 characters"
+
+[token_options]
+    other = "Options"
+
+[token_avoid]
+    other = "Avoid look-alikes (0 O o 1 l I |)"
+
+[token_every]
+    other = "Every chosen type at least once"
+
+[token_quantity]
+    other = "Quantity"
+
+[token_quantity_hint]
+    other = "1 to 500"
+
+[token_generate]
+    other = "Generate again"
+
+[token_copy_all]
+    other = "Copy all"
+
+[token_hide]
+    other = "Hide tokens"
+
+[token_tokens]
+    other = "Tokens"
+
+[token_statistics]
+    other = "Statistics"
+
+[token_stat_set]
+    other = "Characters in the set"
+
+[token_stat_entropy]
+    other = "Entropy per token"
+
+[token_stat_grover]
+    other = "After Grover (quantum computer)"
+
+[token_stat_quantum]
+    other = "Length for 256 bits"
+
+[token_bits]
+    other = "{0} bits"
+
+[token_chars]
+    other = "{0} characters"
+
+[token_not_reachable]
+    other = "Not reachable within 512 characters"
+
+[token_quantum_yes]
+    other = "Quantum resistant: {0} bits of entropy or more."
+
+[token_quantum_no]
+    other = "Not quantum resistant: below {0} bits of entropy."
+
+[token_error_none]
+    other = "Choose at least one type of character."
+
+[token_error_symbols]
+    other = "Enter at least one symbol, or turn Symbols off."

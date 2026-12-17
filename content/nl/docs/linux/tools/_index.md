@@ -1,10 +1,10 @@
 ---
 title: "Hulpmiddelen"
 description:
-  "Interactieve hulpmiddelen: rekenhulpen voor cron-schema's, bestandsrechten en
-  subnetten, een case-converter, een tekstvergelijker en een tekstconverter."
+  "Interactieve hulpmiddelen: rekenhulpen voor cron, bestandsrechten en
+  subnetten, een case-converter, tekst vergelijken en omzetten, en tokens."
 url: "linux/hulpmiddelen"
-lastmod: "2026-12-17T12:20:00+00:00"
+lastmod: "2026-12-17T13:20:00+00:00"
 aliases:
   - "/linux/tools/"
 icon: "tools_wrench"
@@ -36,3 +36,6 @@ Deze pagina's leggen de hulpmiddelen uit die in je browser werken:
 - [Tekstconverter](text_converter.md): de conversies achter de
   [tekstconverter](../../../text_converter.md), die Markdown, HTML, JSON, YAML,
   Base64 en URL's omzet terwijl je typt.
+- [Tokengenerator](token_generator.md): de willekeur, entropie en
+  kwantumbestendigheid achter de [tokengenerator](../../../token_generator.md),
+  die willekeurige tokens en wachtwoorden maakt.

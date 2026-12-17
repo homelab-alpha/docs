@@ -65,6 +65,8 @@ sections:
         icon: "lan"
       - id: "text"
         icon: "article"
+      - id: "security"
+        icon: "shield"
     links:
       - title: "chmod-rekenhulp"
         description: "Zet Linux-bestandsrechten om tussen vinkjes, cijfers en letters."
@@ -103,6 +105,13 @@ sections:
         topic: "/linux/"
         icon: "transform"
         category: "text"
+      - title: "Tokengenerator"
+        description:
+          "Maakt willekeurige tokens en wachtwoorden, met hun entropie en de lengte voor kwantumbestendigheid."
+        url: "/token-generator/"
+        topic: "/linux/"
+        icon: "key"
+        category: "security"
 
   - id: "community"
     title: "Community"

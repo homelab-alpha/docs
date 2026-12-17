@@ -1107,3 +1107,108 @@
     fill: currentColor;
   }
 }
+
+// On/off chips (aria-pressed), such as the character types of the token
+// generator. A check mark shows "on", so the state does not rely on color.
+.tool-calc-chip.tool-calc-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: inherit;
+
+  .tool-calc-toggle-icon {
+    display: none;
+  }
+
+  &[aria-pressed="true"] {
+    background: var(--color-accent-subtle);
+    box-shadow: inset 0 0 0 1px var(--color-accent-muted);
+    color: var(--color-accent-fg);
+
+    .tool-calc-toggle-icon {
+      display: inline-flex;
+    }
+  }
+}
+
+// Token generator: chips, a length slider with a number field, the tokens,
+// and their statistics.
+.token-gen {
+  // The first group starts the tool: no divider above it.
+  > .tool-calc-group:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .token-gen-sample {
+    font-family: var(--bs-font-monospace);
+  }
+
+  .token-gen-symbols {
+    margin-top: 12px;
+
+    .tool-calc-input {
+      font-family: var(--bs-font-monospace);
+    }
+  }
+
+  .token-gen-length,
+  .token-gen-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+  }
+
+  .token-gen-range {
+    flex: 1 1 12rem;
+    accent-color: var(--color-accent-emphasis);
+  }
+
+  .tool-calc-input.token-gen-number {
+    width: 6.5rem;
+  }
+
+  .token-gen-toolbar .tool-calc-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: inherit;
+  }
+
+  .token-gen-spacer {
+    flex: 1 1 auto;
+  }
+
+  .token-gen-status {
+    margin: 8px 0 0;
+    color: var(--color-attention-fg);
+    font-size: 0.875rem;
+
+    &.is-strong {
+      color: var(--color-success-fg);
+    }
+  }
+}
+
+.docs-content .main-content .token-gen-list,
+.token-gen-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    margin: 0;
+    padding-left: 0;
+  }
+
+  > li::before {
+    content: none;
+    display: none;
+  }
+
+  code {
+    font-family: var(--bs-font-monospace);
+  }
+}

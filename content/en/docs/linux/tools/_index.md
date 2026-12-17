@@ -2,9 +2,10 @@
 title: "Tools"
 description:
   "Interactive tools: calculators for cron schedules, file permissions, and
-  subnets, a case converter, a text diff, and a text converter."
+  subnets, a case converter, a text diff, a text converter, and a token
+  generator."
 url: "linux/tools"
-lastmod: "2026-12-17T12:20:00+00:00"
+lastmod: "2026-12-17T13:20:00+00:00"
 icon: "tools_wrench"
 
 weight: 8200
@@ -30,3 +31,6 @@ These pages explain the tools that run in your browser:
 - [Text Converter](text_converter.md): the conversions behind the
   [Text Converter](../../../text_converter.md), which converts Markdown, HTML,
   JSON, YAML, Base64, and URLs while you type.
+- [Token Generator](token_generator.md): the randomness, entropy, and quantum
+  resistance behind the [Token Generator](../../../token_generator.md), which
+  makes random tokens and passwords.

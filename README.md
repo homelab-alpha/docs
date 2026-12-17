@@ -73,10 +73,10 @@ basics, and how to contribute.
   (`/chmod-calculator/`), an IPv4 and IPv6 calculator (`/ip-calculator/`), a
   case converter (`/case-converter/`), a text diff with syntax colors,
   statistics, and a full screen view (`/text-diff/`), and a text converter for
-  Markdown, HTML, JSON, YAML, Base64, and URLs (`/text-converter/`). `/tools/`
-  lists them all. A result can be shared with a link, such as
-  `/ip-calculator/#192.168.1.0/24`. The chmod calculator also works in the
-  e-reader version, without a script.
+  Markdown, HTML, JSON, YAML, Base64, and URLs (`/text-converter/`), and a token
+  generator (`/token-generator/`). `/tools/` lists them all. A result can be
+  shared with a link, such as `/ip-calculator/#192.168.1.0/24`. The chmod
+  calculator also works in the e-reader version, without a script.
 - **Hugo site** — Layouts, shortcodes, styles, and configuration for the site.
   The design follows the Apple Human Interface Guidelines in the GitHub Primer
   colors. Code is highlighted at build time. Docs, Tools, and Links share one
@@ -265,8 +265,8 @@ name of its own, such as `case_converter` or `text_diff`:
 - The documentation: a page in `content/<language>/docs/linux/tools/`, named in
   the `docs` front matter of the tool page.
 - The list: a link in the `tools` section of `links.yml`, with a `category`: the
-  id of one of the `categories` of that section (`linux`, `network`, `text`),
-  which set the order, the icon, and the heading (the i18n key
+  id of one of the `categories` of that section (`linux`, `network`, `text`,
+  `security`), which set the order, the icon, and the heading (the i18n key
   `tools_category_<id>`) of each group. It shows the tool on `/tools/`
   (`layouts/tools.html`) and in the tools sidebar, grouped by category, and on
   `/links/` and the landing page.
@@ -280,6 +280,29 @@ name of its own, such as `case_converter` or `text_diff`:
   works without a script gets `ereader` in the `outputs` of its page
   (`layouts/tool.ereader.html`); links from e-reader pages to the others go to
   the full page.
+
+### Security tools
+
+The tools of the `security` category (such as the Token Generator) handle
+secrets, so they follow stricter rules. The shared code is in
+`assets/docs/ts/tools/security-shared/`, and `tests/unit/security_tools.test.ts`
+checks the rules that a test can check.
+
+- Randomness comes only from `crypto.getRandomValues` (`random.ts`), with
+  rejection sampling so there is no bias. `Math.random` is not allowed.
+- Nothing is saved (no `localStorage`, `sessionStorage`, or IndexedDB), nothing
+  goes into the address bar, and nothing is sent: no `fetch` or
+  `XMLHttpRequest`. Values go into the page as text, never as HTML, and are
+  never logged.
+- Every field has `spellcheck="false"`, `autocomplete="off"`,
+  `autocapitalize="off"`, and `autocorrect="off"`: an enhanced spell checker
+  sends what you type to a server.
+- `startSecurityTool` (`guard.ts`) starts a tool: not inside a frame of another
+  site, with the fields hardened, and with every value cleared on `pagehide`.
+- No file uploads, and no third-party code: the algorithms are this site's own
+  TypeScript, tested against the official test vectors.
+- The documentation page says what a website cannot prevent (the clipboard,
+  memory, browser extensions) and gives a command-line alternative.
 
 ## Project Structure
 
