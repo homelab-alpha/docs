@@ -6,9 +6,8 @@
 # and a Material Symbols icon name (the same icons as the sidebar). A project
 # can name its docs topic ("topic", the URL of the topic) to get the tile color
 # of that topic, or set a "color"; without them the tile has the accent color.
-# A tool also has a "category" (linux, network, text, ...): the tools sidebar and
-# /tools/ group the tools by it, in the order of this file, under the heading of
-# the i18n key tools_category_<category>.
+# A tool also has a "category": one of the "categories" of the tools section,
+# which set the groups of the tools sidebar and of /tools/.
 
 sections:
   - id: "projects"
@@ -53,6 +52,16 @@ sections:
 
   - id: "tools"
     title: "Hulpmiddelen"
+    # The groups of the tools sidebar and of /tools/, in this order: the
+    # heading is the i18n key tools_category_<id>, the icon a Material Symbols
+    # name. Every tool below names one of these ids as its category.
+    categories:
+      - id: "linux"
+        icon: "terminal"
+      - id: "network"
+        icon: "lan"
+      - id: "text"
+        icon: "article"
     links:
       - title: "chmod-rekenhulp"
         description: "Zet Linux-bestandsrechten om tussen vinkjes, cijfers en letters."

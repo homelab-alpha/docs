@@ -25,21 +25,19 @@
         <p class="lead">{{ .Description }}</p>
     </header>
 
-    {{- $tools := slice -}}
+    {{- $section := dict -}}
     {{- range (partial "data.html" "links").sections -}}
-        {{- if eq .id "tools" }}{{ $tools = .links }}{{ end -}}
+        {{- if eq .id "tools" }}{{ $section = . }}{{ end -}}
     {{- end -}}
-    {{- if not $tools }}{{ errorf "tools: no section with id \"tools\" in links.yml (%s)" .File.Path }}{{ end }}
-    {{- /* One section per category, in the order of links.yml (the same
+    {{- if not $section.links }}{{ errorf "tools: no section with id \"tools\" in links.yml (%s)" .File.Path }}{{ end }}
+    {{- /* One section per category of links.yml, in its order (the same
       groups as the tools sidebar). */}}
-    {{- $categories := slice }}
-    {{- range $tools }}{{ if not (in $categories .category) }}{{ $categories = $categories | append .category }}{{ end }}{{ end }}
-    {{- range $categories }}
-    {{- $heading := printf "tools-category-%s" . }}
+    {{- range $section.categories }}
+    {{- $heading := printf "tools-category-%s" .id }}
     <section class="tools-category" aria-labelledby="{{ $heading }}">
-        <h2 id="{{ $heading }}" class="docs-list-heading">{{ i18n (printf "tools_category_%s" .) }}</h2>
+        <h2 id="{{ $heading }}" class="docs-list-heading">{{ i18n (printf "tools_category_%s" .id) }}</h2>
         <ul class="docs-list list-unstyled tools-list">
-            {{- range where $tools "category" . }}
+            {{- range where $section.links "category" .id }}
             <li>
                 <a class="docs-card" href="{{ relLangURL .url }}">
                     {{- $color := partial "docs/tile-color.html" (dict "color" .color "topic" .topic) }}
