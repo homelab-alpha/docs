@@ -117,6 +117,11 @@ actionlint, Gitleaks, Checkov, and the other linters. For one file,
   KaTeX patches listed there) and are listed in `.github/vendored_assets.json`.
   Do not edit or format them; after Renovate updates a version, run
   `npm run vendor:update` and commit the files.
+- Mermaid 13: diagrams are `<pre class="mermaid-diagram">`, not `mermaid`,
+  because the bundle renders every `.mermaid` element itself before the loader's
+  `initialize()` (`assets/docs/ts/site/mermaid_loader.ts`). The colors are
+  `--mermaid-*` CSS variables mapped to the tokens in `_mermaid.scss`; do not
+  restyle the SVG elements with `!important`.
 - Markdown attributes and link URLs are written by
   `layouts/_partials/docs/html-attributes.html` (escaped, no event handlers, no
   `javascript:` URLs). Raw HTML in Markdown is allowed: review it as code.

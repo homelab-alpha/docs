@@ -1,85 +1,162 @@
 /* Mermaid */
 
-.docs-content .main-content pre {
-  &.mermaid {
-    background-color: transparent !important;
-    text-align: center !important;
-    .messageText {
-      fill: var(--text-default) !important;
-    }
-    .messageLine0,
-    .messageLine1 {
-      stroke: var(--text-default) !important;
-    }
-    // Marker IDs start with the diagram ID and can end in "-margin", so match a part.
-    [id*="arrowhead"] path,
-    [id*="crosshead"] path,
-    [id*="filled-head"] path,
-    [id*="barbEnd"] path,
-    [id*="composition"] path,
-    [id*="dependency"] path {
-      fill: var(--text-default) !important;
-      stroke: var(--text-default) !important;
-    }
-    // Open shapes keep their transparent fill.
-    [id*="aggregation"] path,
-    [id*="extension"] path,
-    [id*="extension"] polygon,
-    [id*="lollipop"] circle {
-      stroke: var(--text-default) !important;
-    }
-    circle.state-start {
-      fill: var(--text-default) !important;
-      stroke: var(--text-default) !important;
-    }
-    .edgePaths path {
-      stroke: var(--text-default) !important;
-    }
-    .marker {
-      fill: var(--text-default) !important;
-      stroke: var(--text-default) !important;
-    }
-    .grid .tick {
-      stroke: var(--text-default) !important;
+// Mermaid 13 draws its colors as presentation attributes that read the
+// --mermaid-<themeVariable> CSS variables, with the theme value as fallback
+// (theme "base", set in assets/docs/ts/site/mermaid_loader.ts). The variables
+// below map them to the site tokens, so a diagram follows light, dark, and
+// every theme variant without a new render. Only colors are set here: sizes and
+// the font stay with Mermaid, which measures the text with them.
 
-      text {
-        fill: var(--text-default) !important;
-      }
+.docs-content .main-content pre.mermaid-diagram {
+  background-color: transparent !important;
+  text-align: center !important;
+
+  // Mixed fills: a tint of a token on the page background.
+  --mermaid-tint-accent: color-mix(
+    in srgb,
+    var(--color-accent-fg) 14%,
+    var(--color-canvas-default)
+  );
+  --mermaid-tint-accent-strong: color-mix(
+    in srgb,
+    var(--color-accent-fg) 32%,
+    var(--color-canvas-default)
+  );
+  --mermaid-tint-neutral: color-mix(
+    in srgb,
+    var(--color-fg-muted) 22%,
+    var(--color-canvas-default)
+  );
+  --mermaid-tint-attention: color-mix(
+    in srgb,
+    var(--color-attention-fg) 18%,
+    var(--color-canvas-default)
+  );
+
+  // General
+  --mermaid-background: var(--color-canvas-default);
+  --mermaid-mainBkg: var(--mermaid-tint-accent);
+  --mermaid-primaryColor: var(--mermaid-tint-accent);
+  --mermaid-primaryBorderColor: var(--color-accent-fg);
+  --mermaid-nodeBorder: var(--color-accent-fg);
+  --mermaid-clusterBkg: var(--color-canvas-subtle);
+  --mermaid-primaryTextColor: var(--color-fg-default);
+  --mermaid-textColor: var(--color-fg-default);
+  --mermaid-nodeTextColor: var(--color-fg-default);
+  --mermaid-titleColor: var(--color-fg-default);
+  --mermaid-lineColor: var(--color-fg-muted);
+  --mermaid-arrowheadColor: var(--color-fg-muted);
+  --mermaid-dropShadow: none;
+
+  // Edge labels: a tag on the page background
+  --mermaid-edgeLabelBackground: var(--color-canvas-default);
+  --mermaid-flowchartEdgeLabelBackground: var(--color-canvas-default);
+  --mermaid-flowchartEdgeLabelColor: var(--color-fg-default);
+  --mermaid-classEdgeLabelBackground: var(--color-canvas-default);
+  --mermaid-classEdgeLabelColor: var(--color-fg-default);
+  --mermaid-classText: var(--color-fg-default);
+
+  // Notes
+  --mermaid-noteBkgColor: var(--mermaid-tint-attention);
+  --mermaid-noteBorderColor: var(--color-attention-fg);
+  --mermaid-noteTextColor: var(--color-fg-default);
+
+  // Sequence diagrams
+  --mermaid-actorBkg: var(--mermaid-tint-accent);
+  --mermaid-actorBorder: var(--color-accent-fg);
+  --mermaid-actorTextColor: var(--color-fg-default);
+  --mermaid-actorLineColor: var(--color-fg-muted);
+  --mermaid-signalColor: var(--color-fg-muted);
+  --mermaid-signalTextColor: var(--color-fg-default);
+  --mermaid-labelBoxBkgColor: var(--color-canvas-subtle);
+  --mermaid-labelBoxBorderColor: var(--color-fg-muted);
+  --mermaid-labelTextColor: var(--color-fg-default);
+  --mermaid-loopTextColor: var(--color-fg-default);
+  --mermaid-activationBkgColor: var(--color-canvas-subtle);
+  --mermaid-activationBorderColor: var(--color-fg-muted);
+  --mermaid-sequenceNumberColor: var(--color-canvas-default);
+
+  // State diagrams
+  --mermaid-stateBkg: var(--mermaid-tint-accent);
+  --mermaid-stateLabelColor: var(--color-fg-default);
+  --mermaid-transitionColor: var(--color-fg-muted);
+
+  // Gantt charts
+  --mermaid-gridColor: var(--color-border-default);
+  --mermaid-sectionBkgColor: var(--color-canvas-subtle);
+  --mermaid-altSectionBkgColor: var(--color-canvas-default);
+  --mermaid-sectionBkgColor2: var(--mermaid-tint-attention);
+  --mermaid-taskBkgColor: var(--mermaid-tint-accent-strong);
+  --mermaid-taskBorderColor: var(--color-accent-fg);
+  --mermaid-taskTextColor: var(--color-fg-default);
+  --mermaid-taskTextDarkColor: var(--color-fg-default);
+  --mermaid-taskTextLightColor: var(--color-fg-default);
+  --mermaid-taskTextOutsideColor: var(--color-fg-default);
+  --mermaid-taskTextClickableColor: var(--color-accent-fg);
+  --mermaid-activeTaskBkgColor: var(--mermaid-tint-accent);
+  --mermaid-activeTaskBorderColor: var(--color-accent-fg);
+  --mermaid-doneTaskBkgColor: var(--mermaid-tint-neutral);
+  --mermaid-doneTaskBorderColor: var(--color-fg-muted);
+  --mermaid-critBkgColor: color-mix(
+    in srgb,
+    var(--color-danger-fg) 22%,
+    var(--color-canvas-default)
+  );
+  --mermaid-critBorderColor: var(--color-danger-fg);
+  --mermaid-todayLineColor: var(--color-danger-fg);
+
+  // Pie charts: tinted slices with the text color of the page
+  --mermaid-pieStrokeColor: var(--color-canvas-default);
+  --mermaid-pieOuterStrokeColor: var(--color-border-default);
+  --mermaid-pieSectionTextColor: var(--color-fg-default);
+  --mermaid-pieLegendTextColor: var(--color-fg-default);
+  --mermaid-pieTitleTextColor: var(--color-fg-default);
+  $pie: accent-fg, success-fg, attention-fg, done-fg, severe-fg, danger-fg;
+  @for $i from 1 through 12 {
+    $token: nth($pie, ($i - 1) % length($pie) + 1);
+    $share: 40%;
+    @if $i > length($pie) {
+      $share: 20%;
     }
-    line {
-      stroke: var(--text-default) !important;
-    }
-    text {
-      fill: var(--text-default) !important;
-    }
-    [id$="sequencenumber"] circle {
-      fill: var(--bg-mermaid) !important;
-      stroke: var(--text-default) !important;
-    }
-    .sequenceNumber {
-      fill: var(--text-default) !important;
-    }
-    // Sequence diagram loops and other frames.
-    .labelBox {
-      fill: var(--bg-mermaid) !important;
-    }
-    .loopText tspan {
-      fill: var(--text-default) !important;
-    }
-    // C4 relations have no class, only a fixed dark gray.
-    path[stroke="#444444"] {
-      stroke: var(--text-default) !important;
-    }
-    text[fill="#444444"] {
-      fill: var(--text-default) !important;
-    }
-    // These backgrounds have the same color in both modes, so the text does too.
-    .slice,
-    .branch-label1 text {
-      fill: #1f2328 !important;
-    }
-    .branch-label0 text {
-      fill: #ffffff !important;
-    }
+    --mermaid-pie#{$i}: color-mix(
+      in srgb,
+      var(--color-#{$token}) #{$share},
+      var(--color-canvas-default)
+    );
+    --mermaid-pieStroke#{$i}: var(--color-#{$token});
   }
+
+  // User journeys
+  // The faces have fixed gray features, so they stay light in dark mode too.
+  --mermaid-faceColor: color-mix(
+    in srgb,
+    var(--color-attention-fg) 25%,
+    #ffffff
+  );
+  --mermaid-fillType0: var(--mermaid-tint-accent);
+  --mermaid-fillType1: var(--mermaid-tint-neutral);
+
+  // Git graphs: the branch colors stay with the theme; they are mid tones with
+  // dark label text, readable on light and dark pages.
+  --mermaid-commitLineColor: var(--color-border-default);
+  --mermaid-commitLabelColor: var(--color-fg-default);
+  --mermaid-commitLabelBackground: var(--color-canvas-subtle);
+  --mermaid-gitBranchLabelBkg1: var(--color-canvas-subtle);
+  --mermaid-tagLabelColor: var(--color-fg-default);
+
+  // C4 diagrams
+  --mermaid-c4ElementTextColor: var(--color-fg-default);
+  --mermaid-c4TitleColor: var(--color-fg-default);
+  --mermaid-c4RelationColor: var(--color-fg-muted);
+  --mermaid-c4BoundaryColor: var(--color-fg-muted);
+  --mermaid-c4EdgeLabelBackground: var(--color-canvas-default);
+  --mermaid-c4EdgeLabelColor: var(--color-fg-default);
+  --mermaid-c4PersonBgColor: var(--mermaid-tint-accent-strong);
+  --mermaid-c4PersonBorderColor: var(--color-accent-fg);
+  --mermaid-c4SystemBgColor: var(--mermaid-tint-accent);
+  --mermaid-c4SystemBorderColor: var(--color-accent-fg);
+  --mermaid-c4ExternalPersonBgColor: var(--mermaid-tint-neutral);
+  --mermaid-c4ExternalPersonBorderColor: var(--color-fg-muted);
+  --mermaid-c4ExternalSystemBgColor: var(--mermaid-tint-neutral);
+  --mermaid-c4ExternalSystemBorderColor: var(--color-fg-muted);
 }
