@@ -77,12 +77,12 @@ basics, and how to contribute.
   The chmod calculator also works in the e-reader version, without a script.
 - **Hugo site** — Layouts, shortcodes, styles, and configuration for the site.
   The design follows the Apple Human Interface Guidelines in the GitHub Primer
-  colors. Code is highlighted at build time. The docs pages have a sidebar with
-  the topics and links to the tools, the links page, the e-reader version, and
-  GitHub. The tool pages and `/tools/` have the same layout with a tools
-  sidebar: the tools in a collapsible group per category, like the docs topics.
-  The other pages have a header with a menu (☰) for Docs, Tools, Links, and
-  E-reader.
+  colors. Code is highlighted at build time. Docs, Tools, and Links share one
+  layout and one sidebar standard: collapsible groups for the section (the docs
+  topics, the tool categories, or the link groups), then the same rows Docs,
+  Tools, Links, E-reader, and GitHub (`layouts/_partials/sidebar/`). `/tools/`
+  and `/links/` have the head of the docs home. The landing page and the 404
+  page have a header with a menu (☰) for Docs, Tools, Links, and E-reader.
 - **TypeScript** — Every script of the site is TypeScript in `assets/docs/ts/`.
   Hugo's `js.Build` removes the types and minifies the scripts; there is no
   framework and no other build tool. The tests and the repository scripts are
@@ -265,9 +265,10 @@ name of its own, such as `case_converter` or `text_diff`:
   `tools_category_<id>`) of each group. It shows the tool on `/tools/`
   (`layouts/tools.html`) and in the tools sidebar, grouped by category, and on
   `/links/` and the landing page.
-- The layout: the tool pages and `/tools/` share the shell
-  `layouts/_partials/tools/page.html`: the docs layout with the tools sidebar
-  (`layouts/_partials/tools/sidebar.html`) in place of the docs sidebar.
+- The layout: the tool pages, `/tools/`, and `/links/` share the shell
+  `layouts/_partials/section/page.html`: the docs layout with the sidebar of the
+  section (`layouts/_partials/tools/sidebar.html`,
+  `layouts/_partials/links/sidebar.html`) in place of the docs sidebar.
 - The e-reader version: a `<name>_calculator.ereader.html` template. A tool that
   works without a script gets `ereader` in the `outputs` of its page
   (`layouts/tool.ereader.html`); links from e-reader pages to the others go to

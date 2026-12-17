@@ -9,9 +9,9 @@
     topic  the URL of the docs topic, for the tile color (for example "/linux/")
     docs   the path of the documentation page, for example "/docs/linux/tools/crontab_calculator"
 */ -}}
-{{- /* The shell (sidebar, toolbar, footer, scripts) is tools/page.html; the
+{{- /* The shell (sidebar, toolbar, footer, scripts) is section/page.html; the
   content of the page is the template below. */ -}}
-{{ partial "tools/page.html" (dict "page" . "class" "tool-page" "body" (partial "inline/tool-body.html" .)) }}
+{{ partial "section/page.html" (dict "page" . "sidebar" "tools/sidebar.html" "class" "tool-page" "body" (partial "inline/tool-body.html" .)) }}
 
 {{- define "_partials/inline/tool-body.html" -}}
     {{- $tile := partial "docs/tile-color.html" (dict "topic" .Params.topic) }}

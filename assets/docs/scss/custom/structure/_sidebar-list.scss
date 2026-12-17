@@ -155,6 +155,13 @@
     font-weight: 600;
   }
 
+  // The section of the current page in the rows below the topics
+  // (sidebar/extra.html): bold on a quiet fill, so only the page has the accent.
+  li.current-section > a.sidebar-row {
+    background: var(--color-neutral-muted);
+    font-weight: 600;
+  }
+
   // The current page: an accent fill with white text.
   li.current > a.sidebar-row {
     background: var(--color-accent-emphasis);

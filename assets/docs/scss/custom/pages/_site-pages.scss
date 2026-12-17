@@ -117,10 +117,11 @@
 }
 
 // Shared page parts: large title, lead, headings, and buttons. The tool pages
-// have the sidebar layout of the docs (layouts/_partials/tools/page.html) but
-// the same page parts.
+// have the sidebar layout of the docs (layouts/_partials/section/page.html)
+// with the same page parts in their centered column; /tools/ and /links/ use
+// the head of the docs home instead.
 .site-page,
-.tools-page {
+.section-page .site-page-main {
   .content-title {
     margin: 0 0 0.5rem;
     font-size: clamp(2rem, 1.6rem + 1.4vw, 2.5rem);
@@ -189,24 +190,6 @@
 }
 
 // Links page
-.links-header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-
-  .lead {
-    margin-inline: auto;
-  }
-}
-
-.links-logo svg {
-  display: block;
-  width: 72px;
-  height: 72px;
-  margin-bottom: 1rem;
-}
-
 .links-section .docs-card-meta {
   overflow-wrap: anywhere;
 }
@@ -293,9 +276,8 @@ footer.site-footer {
   }
 }
 
-// Tool pages and /tools/ (layouts/_partials/tools/page.html): the content sits
-// in the docs layout, whose .layout-spacing already leaves room for the
-// toolbar.
-.tools-page .site-page-main {
+// Tool pages (layouts/_partials/section/page.html): the content sits in the
+// docs layout, whose .layout-spacing already leaves room for the toolbar.
+.section-page .site-page-main {
   padding-block: 0 2rem;
 }

@@ -1,52 +1,35 @@
-<!DOCTYPE html>
 {{- /*
-  Link page at /links/ (content/<language>/links.md), in the new design: the site header,
-  the logo and title, a section of cards per group from content/<language>/links.yml, and
-  the site footer. External links open in a new tab; links to this site do not. It uses the docs head and the card style of the docs lists.
+  Link page at /links/ (content/<language>/links.md), in the layout of the docs
+  home: the links sidebar, the title and description, a section of cards per
+  group from content/<language>/links.yml, and the site footer. External links
+  open in a new tab; links to this site do not.
 */ -}}
-{{ $.Scratch.Set "pathName" (printf "%s" (.Site.Params.docs.pathName | default "docs")) }}
-<html lang="{{ .Site.Language.Lang }}" dir="{{ .Site.Language.Direction | default "ltr" }}">
-    {{- partial (printf "%s/%s" ($.Scratch.Get "pathName") "head.html") . -}}
-    <body class="site-page">
-        {{ partial "skip-link.html" . }}
-        {{ partial "site-header.html" . }}
-        <main id="main" tabindex="-1" class="site-page-main container">
-            <header class="links-header">
-                <span class="links-logo" aria-hidden="true">
-                    {{ with resources.Get "images/logos/logo.svg" }}{{ .Content | safeHTML }}{{ end }}
-                </span>
-                <h1 class="content-title">{{ .Title }}</h1>
-                <p class="lead">{{ .Description }}</p>
-            </header>
+{{- /* The shell (sidebar, toolbar, head of the docs home, footer, scripts) is
+  section/page.html; the content of the page is the template below. */ -}}
+{{ partial "section/page.html" (dict "page" . "sidebar" "links/sidebar.html" "overview" true "body" (partial "inline/links-body.html" .)) }}
 
-            {{ range (partial "data.html" "links").sections }}
-            <section class="links-section" aria-labelledby="links-{{ .title | urlize }}">
-                <h2 id="links-{{ .title | urlize }}" class="docs-list-heading">{{ .title }}</h2>
-                <ul class="docs-list list-unstyled">
-                    {{ range .links }}
-                    <li>
-                        {{- /* A site link such as /crontab-calculator/ stays in this tab and gets the language prefix. */}}
-                        {{- $external := strings.HasPrefix .url "http" }}
-                        {{- $href := cond $external .url (relLangURL .url) }}
-                        <a class="docs-card" href="{{ $href }}"{{ if $external }} rel="noopener noreferrer" target="_blank"{{ end }}>
-                            {{- $tile := partial "docs/tile-color.html" (dict "color" .color "topic" .topic) }}
-                            <span class="docs-card-tile{{ with $tile }} tile-{{ . }}{{ end }}" aria-hidden="true">
-                                {{ partial "svg-icon.html" (dict "name" (.icon | default "link") "tag" "span" "class" "docs-card-icon") }}
-                            </span>
-                            <span class="docs-card-title">{{ .title }}</span>
-                            <span class="docs-card-text">{{ .description }}</span>
-                            <span class="docs-card-meta">{{ replaceRE "^https?://(www\\.)?" "" (cond $external .url (absLangURL .url)) | strings.TrimSuffix "/" }}</span>
-                        </a>
-                    </li>
-                    {{ end }}
-                </ul>
-            </section>
-            {{ end }}
-        </main>
-        {{ partial "site-footer.html" (dict) }}
-        {{ if eq .Site.Params.docs.darkMode true -}}
-            {{ partial "docs/script.html" (dict "res" (partial "docs/ts.html" (dict "name" "site/darkmode_switch"))) }}
-        {{ end -}}
-        {{ partial "docs/script.html" (dict "res" (partial "docs/ts.html" (dict "name" "site/toolbar_menus"))) }}
-    </body>
-</html>
+{{- define "_partials/inline/links-body.html" -}}
+    {{- range (partial "data.html" "links").sections }}
+    <section class="links-section" aria-labelledby="links-{{ .id }}">
+        <h2 id="links-{{ .id }}" class="docs-list-heading">{{ .title }}</h2>
+        <ul class="docs-list list-unstyled">
+            {{- range .links }}
+            <li>
+                {{- /* A site link such as /crontab-calculator/ stays in this tab and gets the language prefix. */}}
+                {{- $external := strings.HasPrefix .url "http" }}
+                {{- $href := cond $external .url (relLangURL .url) }}
+                <a class="docs-card" href="{{ $href }}"{{ if $external }} rel="noopener noreferrer" target="_blank"{{ end }}>
+                    {{- $tile := partial "docs/tile-color.html" (dict "color" .color "topic" .topic) }}
+                    <span class="docs-card-tile{{ with $tile }} tile-{{ . }}{{ end }}" aria-hidden="true">
+                        {{ partial "svg-icon.html" (dict "name" (.icon | default "link") "tag" "span" "class" "docs-card-icon") }}
+                    </span>
+                    <span class="docs-card-title">{{ .title }}{{ if $external }}<span class="visually-hidden"> ({{ i18n "opens_new_tab" }})</span>{{ end }}</span>
+                    <span class="docs-card-text">{{ .description }}</span>
+                    <span class="docs-card-meta">{{ replaceRE "^https?://(www\\.)?" "" (cond $external .url (absLangURL .url)) | strings.TrimSuffix "/" }}</span>
+                </a>
+            </li>
+            {{- end }}
+        </ul>
+    </section>
+    {{- end }}
+{{- end -}}
