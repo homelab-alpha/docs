@@ -65,6 +65,11 @@ actionlint, Gitleaks, Checkov, and the other linters. For one file,
 - The site is built with Hugo. The versions of Hugo and Dart Sass are set in
   `.github/workflows/hugo.yml` (`HUGO_VERSION` and `DART_SASS_VERSION`). Run the
   site locally with `hugo server`.
+- Dart Sass 2: Bootstrap 5.3 still uses color functions that Dart Sass 2
+  removed. `assets/scss/bootstrap/_functions.scss` replaces the file from the
+  Hugo module: Bootstrap's own file with only the changes marked "Dart Sass 2".
+  When Bootstrap in `go.mod` changes, update it from that version; remove it
+  once a Bootstrap release works with Dart Sass 2. Do not format it.
 - Pages are in `content/<language>/docs/<section>/`, layouts in `layouts/`,
   configuration in `config/_default/`, and translations in `i18n/`. A pull
   request builds the site; a push to `main` also deploys it to GitHub Pages.
