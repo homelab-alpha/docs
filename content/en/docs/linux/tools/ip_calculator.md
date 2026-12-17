@@ -4,7 +4,7 @@ description:
   "How the IP Calculator works: CIDR prefixes and netmasks, special IPv4 ranges,
   IPv6 address types and notation, and tips for subnetting."
 url: "linux/tools/ip-calculator"
-lastmod: "2026-12-17T13:00:00+00:00"
+lastmod: "2026-12-17T12:40:00+00:00"
 aliases: ""
 icon: "public"
 
