@@ -1,11 +1,11 @@
 ---
 title: "Hulpmiddelen"
 description:
-  "Interactieve hulpmiddelen voor Linux: een crontab-rekenhulp voor
-  cron-schema's, een chmod-rekenhulp voor bestandsrechten en een IP-rekenhulp
-  voor subnetten."
+  "Interactieve hulpmiddelen: een crontab-rekenhulp voor cron-schema's, een
+  chmod-rekenhulp voor bestandsrechten, een IP-rekenhulp voor subnetten en een
+  case-converter."
 url: "linux/hulpmiddelen"
-lastmod: "2026-12-08T12:00:00+00:00"
+lastmod: "2026-12-17T08:00:00+00:00"
 aliases:
   - "/linux/tools/"
 icon: "tools_wrench"
@@ -27,3 +27,6 @@ Deze pagina's leggen de hulpmiddelen uit die in je browser werken:
 - [IP-rekenhulp](ip_calculator.md): de subnetten en adressoorten achter de
   [IP-rekenhulp](../../../ip_calculator.md), die het netwerk en de hosts van een
   IPv4- of IPv6-adres berekent.
+- [Case-converter](case_converter.md): de notaties achter de
+  [case-converter](../../../case_converter.md), die een tekst in 19 notaties
+  schrijft, zoals camelCase, snake_case en kebab-case.

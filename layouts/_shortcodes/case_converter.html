@@ -1,0 +1,71 @@
+{{- /*
+  case_converter shortcode: an interactive case converter. It writes a text in
+  19 case formats, in four groups, each with a copy button. The script is
+  assets/docs/ts/tools/case-converter/; the styles are in
+  assets/docs/scss/custom/components/_calculators.scss. The e-reader version is
+  case_converter.ereader.html.
+
+  Usage: {{< case_converter >}} or {{< case_converter text="userAccountId" >}}
+
+  The order of the groups and formats is GROUPS in case.ts; keep both the same.
+  The texts come from i18n (keys case_*), passed to the script as JSON in a
+  data attribute, so the page has no inline script.
+*/ -}}
+{{- $text := .Get "text" | default "lorem ipsum dolor sit amet" -}}
+{{- $id := printf "case-conv-%d" .Ordinal -}}
+{{- $strings := dict "copied" (i18n "copied") "copy_failed" (i18n "copy_failed") -}}
+{{- $groups := slice
+  (dict "key" "text" "cases" (slice "lower" "upper" "sentence" "capital" "title" "no"))
+  (dict "key" "code" "cases" (slice "camel" "pascal" "flat"))
+  (dict "key" "separated" "cases" (slice "snake" "constant" "param" "header" "cobol" "dot" "path"))
+  (dict "key" "playful" "cases" (slice "inverse" "mocking" "reverse"))
+-}}
+{{- $examples := slice "lorem ipsum dolor sit amet" "a guide to the linux file system" "userAccountId" "MAX_RETRY_COUNT" "docker-compose.yml" "HTTPServerError" -}}
+<div class="tool-calc case-conv" data-i18n="{{ $strings | jsonify }}" hidden>
+  <label class="tool-calc-label" for="{{ $id }}-input">{{ i18n "case_label" }}</label>
+  {{- /* The clear button empties the input (Escape does the same). */}}
+  <div class="tool-calc-field">
+    <input class="tool-calc-input" id="{{ $id }}-input" type="text" maxlength="1000" value="{{ $text }}" placeholder="{{ i18n "case_placeholder" }}" spellcheck="false" autocomplete="off" autocapitalize="off">
+    <button class="tool-calc-clear" type="button" aria-label="{{ i18n "tool_clear" }}" aria-controls="{{ $id }}-input" hidden>
+      {{- partial "svg-icon.html" (dict "name" "close" "tag" "span") -}}
+    </button>
+  </div>
+  <div class="tool-calc-group">
+    <p class="tool-calc-heading">{{ i18n "tool_examples" }}</p>
+    <div class="tool-calc-chips">
+      {{- range $examples }}
+      <button class="tool-calc-chip" type="button" data-value="{{ . }}">{{ . }}</button>
+      {{- end }}
+    </div>
+  </div>
+  {{- range $groups }}
+  {{- $group := printf "%s-%s" $id .key }}
+  <div class="tool-calc-group" role="group" aria-labelledby="{{ $group }}">
+    <p class="tool-calc-heading" id="{{ $group }}">{{ i18n (printf "case_group_%s" .key) }}</p>
+    {{- range .cases }}
+    {{- $name := i18n (printf "case_name_%s" .) }}
+    <div class="case-conv-row">
+      <span class="case-conv-name">{{ $name }}</span>
+      <div class="tool-calc-command">
+        <code data-case="{{ . }}"></code>
+        {{- /* The copy button of the code blocks (_code.scss); code-copy.js
+          only handles the buttons inside a .code-block. */}}
+        <button class="code-copy tool-calc-copy" type="button" aria-label="{{ i18n "tool_copy" }}: {{ $name }}">
+          {{- partial "svg-icon.html" (dict "name" "content_copy" "tag" "span" "class" "code-copy-icon") -}}
+          {{- partial "svg-icon.html" (dict "name" "check" "tag" "span" "class" "code-copied-icon") -}}
+          <span class="code-copy-status" role="status" aria-live="polite"></span>
+        </button>
+      </div>
+    </div>
+    {{- end }}
+  </div>
+  {{- end }}
+</div>
+<noscript><p class="tool-calc-noscript">{{ i18n "tool_noscript" }}</p></noscript>
+{{- if not (.Page.Store.Get "case_converter_script") }}
+{{- .Page.Store.Set "case_converter_script" true }}
+{{- /* esbuild turns newer syntax (such as ??) into ES2017 for older browsers. */}}
+{{- /* Without defer, right after the converter: it fills the converter before
+  the browser lays out the content below it, so nothing shifts (CLS). */}}
+{{ partial "docs/script.html" (dict "res" (partial "docs/ts.html" (dict "name" "tools/case-converter/case_converter")) "sync" true) }}
+{{- end }}

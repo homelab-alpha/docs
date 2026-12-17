@@ -1,6 +1,6 @@
 //
-// _calculators.scss: the calculator shortcodes (layouts/_shortcodes/
-// cron_calculator.html and chmod_calculator.html). A grouped panel in the
+// _calculators.scss: the tool shortcodes (layouts/_shortcodes/
+// *_calculator.html and case_converter.html). A grouped panel in the
 // Apple HIG style, in the colors of the tokens (structure/_tokens.scss), for
 // light and dark. The copy buttons use .code-copy from _code.scss.
 //
@@ -319,6 +319,38 @@
   li + li {
     margin-top: 2px;
   }
+}
+
+// Case converter: a row per format, the name beside the result; on a narrow
+// screen the name goes above it.
+.case-conv-row {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 12px;
+
+  & + & {
+    margin-top: 8px;
+  }
+
+  .tool-calc-command {
+    margin-top: 0;
+  }
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// The text starts at the left, with room for the clear button on the right.
+.case-conv .tool-calc-field .tool-calc-input {
+  padding-left: 12px;
+}
+
+.case-conv-name {
+  color: var(--color-fg-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
 }
 
 // Tool pages (layouts/tool.html): one column, the tool in the middle, with the

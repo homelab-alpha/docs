@@ -1,10 +1,11 @@
 ---
 title: "Tools"
 description:
-  "Interactive tools for Linux: a crontab calculator for cron schedules, a chmod
-  calculator for file permissions, and an IP calculator for subnets."
+  "Interactive tools: a crontab calculator for cron schedules, a chmod
+  calculator for file permissions, an IP calculator for subnets, and a case
+  converter."
 url: "linux/tools"
-lastmod: "2026-12-08T12:00:00+00:00"
+lastmod: "2026-12-17T08:00:00+00:00"
 icon: "tools_wrench"
 
 weight: 8200
@@ -21,3 +22,6 @@ These pages explain the tools that run in your browser:
 - [IP Calculator](ip_calculator.md): subnets and address types behind the
   [IP Calculator](../../../ip_calculator.md), which works out the network and
   hosts of an IPv4 or IPv6 address.
+- [Case Converter](case_converter.md): the case formats behind the
+  [Case Converter](../../../case_converter.md), which writes a text in 19 case
+  formats, such as camelCase, snake_case, and kebab-case.

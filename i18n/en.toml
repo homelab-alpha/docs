@@ -732,3 +732,78 @@
 
 [menu]
     other = "Menu"
+
+[case_label]
+    other = "Your text"
+
+[case_placeholder]
+    other = "Type or paste a text"
+
+[case_group_text]
+    other = "Text"
+
+[case_group_code]
+    other = "Code"
+
+[case_group_separated]
+    other = "With a separator"
+
+[case_group_playful]
+    other = "Playful"
+
+[case_name_lower]
+    other = "Lowercase"
+
+[case_name_upper]
+    other = "Uppercase"
+
+[case_name_sentence]
+    other = "Sentencecase"
+
+[case_name_capital]
+    other = "Capitalcase"
+
+[case_name_title]
+    other = "Titlecase"
+
+[case_name_no]
+    other = "Nocase"
+
+[case_name_camel]
+    other = "Camelcase"
+
+[case_name_pascal]
+    other = "Pascalcase"
+
+[case_name_flat]
+    other = "Flatcase"
+
+[case_name_snake]
+    other = "Snakecase"
+
+[case_name_constant]
+    other = "Constantcase"
+
+[case_name_param]
+    other = "Paramcase"
+
+[case_name_header]
+    other = "Headercase"
+
+[case_name_cobol]
+    other = "Cobolcase"
+
+[case_name_dot]
+    other = "Dotcase"
+
+[case_name_path]
+    other = "Pathcase"
+
+[case_name_inverse]
+    other = "Inversecase"
+
+[case_name_mocking]
+    other = "Mockingcase"
+
+[case_name_reverse]
+    other = "Reversecase"
