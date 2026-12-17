@@ -819,3 +819,177 @@
 
 [tools_category_text]
     other = "Text"
+
+[diff_original]
+    other = "Original"
+
+[diff_changed]
+    other = "Changed"
+
+[diff_placeholder]
+    other = "Type or paste a text"
+
+[diff_swap]
+    other = "Swap"
+
+[diff_statistics]
+    other = "Statistics"
+
+[diff_difference]
+    other = "Difference"
+
+[diff_stat_characters]
+    other = "Characters"
+
+[diff_stat_words]
+    other = "Words"
+
+[diff_stat_lines]
+    other = "Lines"
+
+[diff_stat_bytes]
+    other = "Size"
+
+[diff_differences]
+    other = "Differences"
+
+[diff_view]
+    other = "View"
+
+[diff_view_split]
+    other = "Split"
+
+[diff_view_unified]
+    other = "Unified"
+
+[diff_ignore_whitespace]
+    other = "Ignore whitespace"
+
+[diff_summary]
+    other = "{added} lines added, {removed} removed"
+
+[diff_same]
+    other = "The texts are the same."
+
+[diff_empty]
+    other = "Type or paste a text in both fields."
+
+[diff_show_unchanged]
+    other = "Show {0} unchanged lines"
+
+[diff_removed]
+    other = "Removed"
+
+[diff_added]
+    other = "Added"
+
+[diff_detected]
+    other = "Detected language: {0}"
+
+[diff_error_json]
+    other = "This is not valid JSON."
+
+[diff_error_yaml]
+    other = "This YAML cannot be read. The converter reads mappings, lists, and values, but not anchors or block text (| and >)."
+
+[diff_error_base64]
+    other = "This is not valid Base64 of a UTF-8 text."
+
+[diff_error_url]
+    other = "This is not a valid URL-encoded text."
+
+[diff_convert]
+    other = "Convert"
+
+[diff_source]
+    other = "Text"
+
+[diff_conversion]
+    other = "Conversion"
+
+[diff_group_markup]
+    other = "Markdown and HTML"
+
+[diff_group_data]
+    other = "JSON and YAML"
+
+[diff_group_encoding]
+    other = "Encoding"
+
+[diff_conv_md_html]
+    other = "Markdown → HTML"
+
+[diff_conv_md_text]
+    other = "Markdown → Plain text"
+
+[diff_conv_html_md]
+    other = "HTML → Markdown"
+
+[diff_conv_html_text]
+    other = "HTML → Plain text"
+
+[diff_conv_json_yaml]
+    other = "JSON → YAML"
+
+[diff_conv_yaml_json]
+    other = "YAML → JSON"
+
+[diff_conv_json_format]
+    other = "JSON → Formatted JSON"
+
+[diff_conv_json_minify]
+    other = "JSON → Minified JSON"
+
+[diff_conv_base64_encode]
+    other = "Text → Base64"
+
+[diff_conv_base64_decode]
+    other = "Base64 → Text"
+
+[diff_conv_url_encode]
+    other = "Text → URL encoded"
+
+[diff_conv_url_decode]
+    other = "URL encoded → Text"
+
+[diff_lang_markdown]
+    other = "Markdown"
+
+[diff_lang_html]
+    other = "HTML"
+
+[diff_lang_json]
+    other = "JSON"
+
+[diff_lang_yaml]
+    other = "YAML"
+
+[diff_lang_toml]
+    other = "TOML / INI"
+
+[diff_lang_bash]
+    other = "Bash"
+
+[diff_lang_python]
+    other = "Python"
+
+[diff_lang_javascript]
+    other = "JavaScript"
+
+[diff_lang_css]
+    other = "CSS"
+
+[diff_lang_sql]
+    other = "SQL"
+
+[diff_lang_dockerfile]
+    other = "Dockerfile"
+
+[diff_lang_plain]
+    other = "Plain text"
+
+[diff_too_long]
+    other = "The diff compares texts of up to {max} lines; the longest text has {lines} lines. The statistics and conversions still work."
+
+[diff_limited]
+    other = "More than {max} lines changed, so the changed part shows as one block."

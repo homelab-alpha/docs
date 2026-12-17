@@ -353,6 +353,402 @@
   font-weight: 500;
 }
 
+// Text diff: two inputs side by side, statistics, the diff, and a converter.
+// The syntax colors are those of GitHub Light and GitHub Dark (Primer), and
+// follow the site theme, not the code block theme, because the diff sits on
+// the light or dark page. Added and removed lines are tinted green and red.
+.text-diff {
+  --syntax-keyword: #a40e26;
+  --syntax-string: #0a3069;
+  --syntax-number: #0550ae;
+  --syntax-comment: #59636e;
+  --syntax-name: #116329;
+  --syntax-heading: #0550ae;
+
+  --diff-add: rgba(46, 160, 67, 0.15);
+  --diff-del: rgba(248, 81, 73, 0.15);
+  --diff-add-word: rgba(46, 160, 67, 0.3);
+  --diff-del-word: rgba(248, 81, 73, 0.3);
+
+  @supports (color: color-mix(in srgb, red, blue)) {
+    --diff-add: color-mix(in srgb, var(--color-success-fg) 15%, transparent);
+    --diff-del: color-mix(in srgb, var(--color-danger-fg) 15%, transparent);
+    --diff-add-word: color-mix(
+      in srgb,
+      var(--color-success-fg) 30%,
+      transparent
+    );
+    --diff-del-word: color-mix(
+      in srgb,
+      var(--color-danger-fg) 30%,
+      transparent
+    );
+  }
+
+  .text-diff-examples {
+    margin-bottom: 16px;
+  }
+
+  .hl-keyword {
+    color: var(--syntax-keyword);
+  }
+
+  .hl-string {
+    color: var(--syntax-string);
+  }
+
+  .hl-number {
+    color: var(--syntax-number);
+  }
+
+  .hl-comment {
+    color: var(--syntax-comment);
+    font-style: italic;
+  }
+
+  .hl-name {
+    color: var(--syntax-name);
+  }
+
+  .hl-heading {
+    color: var(--syntax-heading);
+    font-weight: 600;
+  }
+}
+
+[data-dark-mode] .text-diff {
+  --syntax-keyword: #ff7b72;
+  --syntax-string: #a5d6ff;
+  --syntax-number: #79c0ff;
+  --syntax-comment: #9198a1;
+  --syntax-name: #7ee787;
+  --syntax-heading: #79c0ff;
+}
+
+.text-diff-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.text-diff-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.text-diff-lang {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--color-accent-subtle);
+  color: var(--color-accent-fg);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tool-calc-input.text-diff-text {
+  min-height: 12rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  resize: vertical;
+  white-space: pre;
+  overflow-wrap: normal;
+  overflow-x: auto;
+}
+
+.text-diff-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+// Two classes, so these rules win over those of .tool-calc-table below.
+.tool-calc-table.text-diff-stats {
+  font-variant-numeric: tabular-nums;
+
+  // On a phone: smaller text and cells, so the four columns fit.
+  @media (max-width: 575.98px) {
+    font-size: 0.8125rem;
+
+    .docs-content .main-content & th,
+    .docs-content .main-content & td,
+    th,
+    td {
+      padding: 6px;
+    }
+  }
+
+  // More specific than the column widths of .tool-calc-table.
+  .docs-content .main-content & tbody th,
+  tbody th {
+    width: auto;
+  }
+
+  // More specific than the left-aligned cells of .tool-calc-table.
+  .docs-content .main-content & td,
+  .docs-content .main-content & thead th,
+  td,
+  thead th {
+    text-align: right;
+  }
+
+  .text-diff-plus {
+    color: var(--color-success-fg);
+  }
+
+  .text-diff-minus {
+    color: var(--color-danger-fg);
+  }
+}
+
+.text-diff-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 10px;
+
+  .tool-calc-heading {
+    margin: 0;
+  }
+}
+
+// Split or unified: a segmented control of two radio buttons.
+.docs-content .main-content .text-diff-view,
+.text-diff-view {
+  display: inline-flex;
+  margin: 0;
+  padding: 2px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--color-neutral-muted);
+}
+
+.text-diff-segment {
+  position: relative;
+  margin: 0;
+
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  span {
+    display: block;
+    padding: 4px 12px;
+    border-radius: 7px;
+    color: var(--color-fg-default);
+    font-size: 0.8125rem;
+    cursor: pointer;
+  }
+
+  input:checked + span {
+    background: var(--color-canvas-default);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    font-weight: 600;
+  }
+
+  input:focus-visible + span {
+    outline: 2px solid var(--color-accent-emphasis);
+    outline-offset: 1px;
+  }
+}
+
+.text-diff-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--hig-hit-target, 44px);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.text-diff-summary {
+  margin-left: auto;
+  color: var(--color-fg-muted);
+  font-size: 0.875rem;
+}
+
+.text-diff-output {
+  max-height: 32rem;
+  border: 1px solid var(--color-border-default);
+  border-radius: 10px;
+  background: var(--color-canvas-default);
+  overflow: auto;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent-emphasis);
+    outline-offset: 2px;
+  }
+}
+
+.docs-content .main-content .text-diff-table,
+.text-diff-table {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-collapse: collapse;
+  font-family: var(--bs-font-monospace);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  table-layout: fixed;
+
+  td {
+    padding: 0 8px;
+    border: 0;
+    vertical-align: top;
+  }
+
+  .text-diff-number,
+  .text-diff-sign {
+    width: 3.25rem;
+    color: var(--color-fg-muted);
+    text-align: right;
+    user-select: none;
+  }
+
+  .text-diff-sign {
+    width: 1.5rem;
+    padding: 0 4px;
+    text-align: center;
+  }
+
+  .text-diff-line {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  &.text-diff-split .text-diff-number:nth-child(3) {
+    border-left: 1px solid var(--color-border-muted);
+  }
+
+  .text-diff-delete {
+    background: var(--diff-del);
+  }
+
+  .text-diff-insert {
+    background: var(--diff-add);
+  }
+
+  .text-diff-empty {
+    background: var(--color-canvas-subtle);
+  }
+
+  // A changed word in the text color: its tinted background is the mark, and
+  // the syntax colors would not keep enough contrast on it.
+  .text-diff-word {
+    padding: 0;
+    border-radius: 3px;
+    color: inherit;
+
+    [class^="hl-"] {
+      color: inherit;
+    }
+  }
+
+  .text-diff-delete .text-diff-word {
+    background: var(--diff-del-word);
+  }
+
+  .text-diff-insert .text-diff-word {
+    background: var(--diff-add-word);
+  }
+
+  .text-diff-fold td {
+    padding: 2px 8px;
+    background: var(--color-accent-subtle);
+    text-align: center;
+  }
+}
+
+.text-diff-fold-button {
+  min-height: 28px;
+  padding: 2px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-accent-fg);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--color-neutral-muted);
+  }
+
+  @media (pointer: coarse) {
+    min-height: var(--hig-hit-target, 44px);
+  }
+}
+
+// The column widths of the unified view: two line numbers and a sign.
+.text-diff-unified {
+  .text-diff-number {
+    width: 3rem;
+  }
+}
+
+// On a phone: narrower line numbers, so the text has room.
+@media (max-width: 575.98px) {
+  .docs-content .main-content .text-diff-table,
+  .text-diff-table {
+    font-size: 0.75rem;
+
+    .text-diff-number,
+    .text-diff-unified & .text-diff-number {
+      width: 2.25rem;
+      padding: 0 4px;
+    }
+  }
+}
+
+.text-diff-convert {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.tool-calc-input.text-diff-select {
+  font-family: inherit;
+  appearance: auto;
+}
+
+.text-diff-result {
+  align-items: flex-start;
+  margin-top: 12px;
+
+  pre {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-height: 24rem;
+    margin: 0;
+    padding: 8px 0;
+    background: none;
+    font-size: 0.875rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow: auto;
+  }
+
+  // More specific than the inline code of the content (_content-hig.scss).
+  .docs-content .main-content & code,
+  code {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-fg-default);
+    white-space: inherit;
+  }
+}
+
 // Tool pages (layouts/tool.html): one column, the tool in the middle, with the
 // header of the links page.
 .tool-page {
