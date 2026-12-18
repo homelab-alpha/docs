@@ -4,7 +4,7 @@ description:
   "How the Bcrypt tool works: what a bcrypt hash holds, how to choose the cost,
   the 72-byte limit, the $2a$, $2b$, and $2y$ versions, and how to check one."
 url: "linux/tools/bcrypt"
-lastmod: "2026-12-18T07:10:00+00:00"
+lastmod: "2026-12-18T07:55:00+00:00"
 aliases: ""
 icon: "lock"
 
@@ -42,7 +42,8 @@ information here with caution and verify it if necessary. {{% /alert %}}
 The [Bcrypt](../../../bcrypt.md) tool makes a bcrypt hash of a password, checks
 a password against a bcrypt hash, and takes a hash apart. bcrypt is slow on
 purpose, so the work runs in a background worker: the page stays responsive,
-**Cancel** stops it, and the tool shows how long it took.
+**Cancel** stops it, and the tool shows how long it took. It can also give the
+hash as an htpasswd line or for Docker Compose.
 
 ## What a bcrypt Hash Holds
 
@@ -86,14 +87,33 @@ as Argon2id.
 
 ## Versions
 
-| Version | Meaning                                                              |
-| ------- | -------------------------------------------------------------------- |
-| `$2a$`  | The original; older libraries                                        |
-| `$2b$`  | OpenBSD's fix for passwords over 255 bytes (2014); the tool makes it |
-| `$2y$`  | PHP's name for a correct `$2a$` (crypt_blowfish, 2011)               |
+| Version | Meaning                                                                  |
+| ------- | ------------------------------------------------------------------------ |
+| `$2a$`  | The original; older libraries                                            |
+| `$2b$`  | OpenBSD's fix for passwords over 255 bytes (2014); the tool's default    |
+| `$2y$`  | PHP's name for a correct `$2a$` (crypt_blowfish, 2011); also in the tool |
 
 For passwords up to 72 bytes the three give the same hash, so the tool checks
 all three.
+
+## htpasswd and Docker Compose
+
+**Output** shows the same hash in three forms; changing it does not make a new
+hash.
+
+| Output         | Example               | For                                                 |
+| -------------- | --------------------- | --------------------------------------------------- |
+| Hash only      | `$2b$10$...`          | A configuration file or a database                  |
+| htpasswd line  | `admin:$2b$10$...`    | An `.htpasswd` file (Apache, Nginx, Traefik)        |
+| Docker Compose | `admin:$$2b$$10$$...` | A Compose file, such as Traefik's `basicauth.users` |
+
+The htpasswd forms need a **username** without a colon or spaces. In a Compose
+file, Compose reads `$` as the start of a variable, so every `$` is written
+`$$`.
+
+`htpasswd -nbB admin 'password'` gives the same line with `$2y$` and cost 5.
+Choose **Version** `$2y$` for Apache; Nginx and Traefik accept both. For a
+password up to 72 bytes, the two versions give the same hash.
 
 ## Privacy and Safety
 

@@ -1485,6 +1485,14 @@
     }
   }
 
+  .bcrypt-choices {
+    margin-top: 12px;
+
+    .tool-calc-chips {
+      margin-top: 6px;
+    }
+  }
+
   .bcrypt-stored {
     width: 100%;
     font-family: var(--bs-font-monospace);

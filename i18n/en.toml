@@ -1513,6 +1513,45 @@
 [bcrypt_error_worker]
     other = "The calculation could not run in this browser."
 
+[bcrypt_username]
+    other = "Username (for the htpasswd line)"
+
+[bcrypt_username_note]
+    other = "Not needed for the hash alone. No colon or spaces."
+
+[bcrypt_version]
+    other = "Version"
+
+[bcrypt_version_2b]
+    other = "$2b$ (default)"
+
+[bcrypt_version_2y]
+    other = "$2y$ (Apache, htpasswd)"
+
+[bcrypt_output]
+    other = "Output"
+
+[bcrypt_output_hash]
+    other = "Hash only"
+
+[bcrypt_output_htpasswd]
+    other = "htpasswd line"
+
+[bcrypt_output_compose]
+    other = "Docker Compose ($$)"
+
+[bcrypt_output_note_hash]
+    other = "The hash alone, such as for a configuration file or a database."
+
+[bcrypt_output_note_htpasswd]
+    other = "Paste into an .htpasswd file (Apache, Nginx, or the Traefik file provider)."
+
+[bcrypt_output_note_compose]
+    other = "For a Docker Compose file, such as a Traefik basicauth.users label: every $ is $$."
+
+[bcrypt_error_username]
+    other = "Enter a username without a colon or spaces for the htpasswd line."
+
 [strength_password]
     other = "Password"
 
