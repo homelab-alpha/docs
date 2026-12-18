@@ -16,6 +16,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - feat(tools): add the password strength checker [f9368de](https://github.com/homelab-alpha/docs/commit/f9368deadcb7ccd5419710cf5daf0caadce75f1c) by [@homelab-alpha](https://github.com/homelab-alpha)
 - feat(bcrypt): add htpasswd and compose output [a3581cf](https://github.com/homelab-alpha/docs/commit/a3581cfa43c091869683aa34dcfdf69667760341) by [@homelab-alpha](https://github.com/homelab-alpha)
 
+### Security
+
+- fix(security): address the security audit [47a0a9e](https://github.com/homelab-alpha/docs/commit/47a0a9e36c13e22a5ff3c4bf46436806e971637d) by [@homelab-alpha](https://github.com/homelab-alpha)
+
 ## [1.14.0] - 2026-12-17
 
 ### Added
