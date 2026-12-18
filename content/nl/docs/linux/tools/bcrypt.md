@@ -4,7 +4,7 @@ description:
   "Hoe de Bcrypt-tool werkt: wat een bcrypt-hash bevat, hoe je de cost kiest, de
   grens van 72 bytes, de versies $2a$, $2b$ en $2y$, en hoe je controleert."
 url: "linux/hulpmiddelen/bcrypt"
-lastmod: "2026-12-18T07:10:00+00:00"
+lastmod: "2026-12-18T07:55:00+00:00"
 aliases:
   - "/linux/tools/bcrypt/"
 icon: "lock"
@@ -47,7 +47,7 @@ De [Bcrypt](../../../bcrypt.md)-tool maakt een bcrypt-hash van een wachtwoord,
 controleert een wachtwoord tegen een bcrypt-hash en ontleedt een hash. bcrypt is
 met opzet traag, dus het werk draait in een achtergrondproces (worker): de
 pagina blijft reageren, **Annuleren** stopt het, en de tool toont hoe lang het
-duurde.
+duurde. De tool kan de hash ook geven als htpasswd-regel of voor Docker Compose.
 
 ## Wat een bcrypt-hash bevat
 
@@ -91,14 +91,32 @@ wachtwoordhash zonder deze grens, zoals Argon2id.
 
 ## Versies
 
-| Versie | Betekenis                                                                       |
-| ------ | ------------------------------------------------------------------------------- |
-| `$2a$` | Het origineel; oudere bibliotheken                                              |
-| `$2b$` | De fix van OpenBSD voor wachtwoorden boven 255 bytes (2014); de tool maakt deze |
-| `$2y$` | De naam van PHP voor een correcte `$2a$` (crypt_blowfish, 2011)                 |
+| Versie | Betekenis                                                                             |
+| ------ | ------------------------------------------------------------------------------------- |
+| `$2a$` | Het origineel; oudere bibliotheken                                                    |
+| `$2b$` | De fix van OpenBSD voor wachtwoorden boven 255 bytes (2014); de standaard van de tool |
+| `$2y$` | De naam van PHP voor een correcte `$2a$` (crypt_blowfish, 2011); ook in de tool       |
 
 Voor wachtwoorden tot 72 bytes geven de drie dezelfde hash, dus de tool
 controleert alle drie.
+
+## htpasswd en Docker Compose
+
+**Uitvoer** toont dezelfde hash in drie vormen; wisselen maakt geen nieuwe hash.
+
+| Uitvoer        | Voorbeeld             | Voor                                                     |
+| -------------- | --------------------- | -------------------------------------------------------- |
+| Alleen de hash | `$2b$10$...`          | Een configuratiebestand of een database                  |
+| htpasswd-regel | `admin:$2b$10$...`    | Een `.htpasswd`-bestand (Apache, Nginx, Traefik)         |
+| Docker Compose | `admin:$$2b$$10$$...` | Een Compose-bestand, zoals `basicauth.users` van Traefik |
+
+De htpasswd-vormen hebben een **gebruikersnaam** nodig zonder dubbele punt of
+spaties. Compose leest `$` als het begin van een variabele, dus in een
+Compose-bestand is elke `$` geschreven als `$$`.
+
+`htpasswd -nbB admin 'wachtwoord'` geeft dezelfde regel met `$2y$` en cost 5.
+Kies **Versie** `$2y$` voor Apache; Nginx en Traefik accepteren beide. Voor een
+wachtwoord tot 72 bytes geven de twee versies dezelfde hash.
 
 ## Privacy en veiligheid
 

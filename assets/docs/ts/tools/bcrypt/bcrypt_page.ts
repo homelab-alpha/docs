@@ -1,5 +1,7 @@
 // Bcrypt tool (layouts/_shortcodes/bcrypt.html): make a bcrypt hash, check a
-// password against one, and take a hash apart. The work runs in a Web Worker
+// password against one, and take a hash apart. The hash can be shown as an
+// htpasswd line or for Docker Compose, as $2b$ or $2y$ (htpasswd.ts): those
+// change only the text, so they need no new hash. The work runs in a Web Worker
 // (bcrypt_worker.ts, its URL in the data-worker attribute), so the page stays
 // responsive and "Cancel" can end it. The texts come from the data-i18n
 // attribute (i18n keys bcrypt_*). Every value goes into the page as text,
@@ -8,6 +10,7 @@ import { copyButton, required, texts } from "../../lib/dom.ts";
 import { fill } from "../../lib/text.ts";
 import { parse, tooLong } from "../security-shared/bcrypt.ts";
 import { startSecurityTool } from "../security-shared/guard.ts";
+import { format, validUsername, withVersion, type Output, type Version } from "./htpasswd.ts";
 import type { Answer, Job } from "./bcrypt_worker.ts";
 
 export const DEFAULT_COST = 10;
@@ -28,7 +31,10 @@ document.querySelectorAll<HTMLElement>(".bcrypt-tool").forEach((root) => {
   const text = (key: string) => t[key] ?? key;
   const labels = { copied: text("copied"), failed: text("copy_failed") };
   const workerUrl = root.dataset["worker"] ?? "";
+  const username = required<HTMLInputElement>(root, ".bcrypt-username");
   const password = required<HTMLInputElement>(root, ".bcrypt-password");
+  const radios = [...root.querySelectorAll<HTMLInputElement>('.bcrypt-choices input[type="radio"]')];
+  const outputNote = required(root, ".bcrypt-output-note");
   const cost = required<HTMLInputElement>(root, ".bcrypt-cost");
   const costValue = required(root, ".bcrypt-cost-value");
   const costNote = required(root, ".bcrypt-cost-note");
@@ -49,7 +55,28 @@ document.querySelectorAll<HTMLElement>(".bcrypt-tool").forEach((root) => {
 
   let worker: Worker | null = null;
   let job = 0;
+  // The newest hash as made ($2b$), and the text shown and copied.
+  let made = "";
   let current = "";
+
+  const choice = (name: string) => radios.find((r) => r.name.endsWith(`-${name}`) && r.checked)?.value ?? "";
+
+  // Shows the newest hash in the chosen version and output form; with an
+  // htpasswd form and no valid username, it shows the error instead.
+  function showResult(): void {
+    if (made === "") return;
+    const version = (choice("version") || "2b") as Version;
+    const output = (choice("output") || "hash") as Output;
+    const hashed = withVersion(made, version);
+    const name = username.value.trim();
+    const needsName = output !== "hash";
+    showError(needsName && !validUsername(name) ? "bcrypt_error_username" : "");
+    current = needsName && !validUsername(name) ? "" : format(hashed, name, output);
+    resultCode.textContent = current;
+    outputNote.textContent = text(`bcrypt_output_note_${output}`);
+    stored.value = hashed;
+    showParts();
+  }
 
   const rounds = (n: number) => numberFormat.format(2 ** n);
 
@@ -128,13 +155,11 @@ document.querySelectorAll<HTMLElement>(".bcrypt-tool").forEach((root) => {
         showError("bcrypt_error_worker");
         return;
       }
-      current = answer.hash;
-      resultCode.textContent = current;
+      made = answer.hash;
       result.hidden = false;
       took.textContent = fill(text("bcrypt_took"), { 0: numberFormat.format(Math.round(answer.ms)) });
-      stored.value = current;
       verdict.hidden = true;
-      showParts();
+      showResult();
     });
   });
 
@@ -159,6 +184,8 @@ document.querySelectorAll<HTMLElement>(".bcrypt-tool").forEach((root) => {
   });
 
   cancel.addEventListener("click", stop);
+  username.addEventListener("input", showResult);
+  radios.forEach((radio) => radio.addEventListener("change", showResult));
   cost.addEventListener("input", showCost);
   password.addEventListener("input", showLength);
   checkPassword.addEventListener("input", showLength);
@@ -178,8 +205,9 @@ document.querySelectorAll<HTMLElement>(".bcrypt-tool").forEach((root) => {
 
   function clear(): void {
     stop();
+    made = "";
     current = "";
-    for (const field of [password, checkPassword, stored]) field.value = "";
+    for (const field of [username, password, checkPassword, stored]) field.value = "";
     resultCode.textContent = "";
     result.hidden = true;
     verdict.hidden = true;
@@ -191,6 +219,7 @@ document.querySelectorAll<HTMLElement>(".bcrypt-tool").forEach((root) => {
   function start(): void {
     clear();
     cost.value = String(DEFAULT_COST);
+    radios.forEach((radio) => (radio.checked = radio.defaultChecked));
     root.querySelectorAll<HTMLElement>(".bcrypt-show").forEach((button) => {
       button.setAttribute("aria-pressed", "false");
       const field = root.querySelector<HTMLInputElement>(`#${button.getAttribute("aria-controls") ?? ""}`);

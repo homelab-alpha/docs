@@ -131,7 +131,7 @@ sections:
         icon: "tag"
         category: "security"
       - title: "Bcrypt"
-        description: "Maakt en controleert bcrypt-wachtwoordhashes, met de cost en de tijd, in een achtergrondproces."
+        description: "Maakt en controleert bcrypt-wachtwoordhashes, ook als htpasswd-regel of voor Docker Compose."
         url: "/bcrypt/"
         topic: "/linux/"
         icon: "lock"

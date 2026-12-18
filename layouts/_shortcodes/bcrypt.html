@@ -1,6 +1,7 @@
 {{- /*
-  bcrypt shortcode: make a bcrypt hash ($2b$), check a password against a
-  $2a$, $2b$, or $2y$ hash, and take a hash apart. The page script is
+  bcrypt shortcode: make a bcrypt hash ($2b$, or $2y$ for Apache) as the hash
+  alone, an htpasswd line, or that line for Docker Compose ($$), check a
+  password against a $2a$, $2b$, or $2y$ hash, and take a hash apart. The page script is
   assets/docs/ts/tools/bcrypt/bcrypt_page.ts; the work runs in the Web Worker
   bcrypt_worker.ts, whose URL is in data-worker (the CSP allows worker-src
   'self'). The styles are in assets/docs/scss/custom/components/_calculators.scss.
@@ -14,12 +15,13 @@
   checks it), nothing goes into the address bar, and the tool does not start
   inside a frame of another site.
 
-  The cost range (4 to 15, default 10) matches bcrypt_page.ts. The texts come
+  The cost range (4 to 15, default 10) matches bcrypt_page.ts; the output
+  forms are in htpasswd.ts. The texts come
   from i18n (keys bcrypt_*), passed to the script as JSON in a data attribute,
   so the page has no inline script.
 */ -}}
 {{- $id := printf "bcrypt-%d" .Ordinal -}}
-{{- $keys := slice "copied" "copy_failed" "bcrypt_cost_value" "bcrypt_cost_slow" "bcrypt_cost_weak" "bcrypt_took" "bcrypt_match" "bcrypt_no_match" "bcrypt_error_empty" "bcrypt_error_hash" "bcrypt_error_worker" -}}
+{{- $keys := slice "copied" "copy_failed" "bcrypt_cost_value" "bcrypt_cost_slow" "bcrypt_cost_weak" "bcrypt_took" "bcrypt_match" "bcrypt_no_match" "bcrypt_error_empty" "bcrypt_error_hash" "bcrypt_error_worker" "bcrypt_error_username" "bcrypt_output_note_hash" "bcrypt_output_note_htpasswd" "bcrypt_output_note_compose" -}}
 {{- $strings := dict -}}
 {{- range $keys }}{{ $strings = merge $strings (dict . (i18n .)) }}{{ end -}}
 {{- $worker := partial "docs/ts.html" (dict "name" "tools/bcrypt/bcrypt_worker") -}}
@@ -28,6 +30,9 @@
 <div class="tool-calc bcrypt-tool" data-i18n="{{ $strings | jsonify }}" data-worker="{{ $worker.RelPermalink }}" hidden>
   <div class="tool-calc-group">
     <p class="tool-calc-heading">{{ i18n "bcrypt_make" }}</p>
+    <label class="tool-calc-note" for="{{ $id }}-username">{{ i18n "bcrypt_username" }}</label>
+    <input class="tool-calc-input bcrypt-username" id="{{ $id }}-username" type="text" maxlength="255" placeholder="admin" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">
+    <p class="tool-calc-note">{{ i18n "bcrypt_username_note" }}</p>
     <label class="tool-calc-note" for="{{ $id }}-password">{{ i18n "bcrypt_password" }}</label>
     <div class="bcrypt-field">
       <input class="tool-calc-input bcrypt-password" id="{{ $id }}-password" type="password" maxlength="1024" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">
@@ -42,6 +47,30 @@
       <span class="bcrypt-cost-value" aria-live="polite"></span>
     </div>
     <p class="tool-calc-note bcrypt-warning bcrypt-cost-note" hidden></p>
+    <div class="bcrypt-choices" role="radiogroup" aria-labelledby="{{ $id }}-version">
+      <p class="tool-calc-note" id="{{ $id }}-version">{{ i18n "bcrypt_version" }}</p>
+      <div class="tool-calc-chips">
+        {{- range slice "2b" "2y" }}
+        <label class="tool-calc-chip tool-calc-choice">
+          <input class="visually-hidden" type="radio" name="{{ $id }}-version" value="{{ . }}"{{ if eq . "2b" }} checked{{ end }}>
+          {{- partial "svg-icon.html" (dict "name" "check" "tag" "span" "class" "tool-calc-toggle-icon") -}}
+          {{ i18n (printf "bcrypt_version_%s" .) }}
+        </label>
+        {{- end }}
+      </div>
+    </div>
+    <div class="bcrypt-choices" role="radiogroup" aria-labelledby="{{ $id }}-output">
+      <p class="tool-calc-note" id="{{ $id }}-output">{{ i18n "bcrypt_output" }}</p>
+      <div class="tool-calc-chips">
+        {{- range slice "hash" "htpasswd" "compose" }}
+        <label class="tool-calc-chip tool-calc-choice">
+          <input class="visually-hidden" type="radio" name="{{ $id }}-output" value="{{ . }}"{{ if eq . "hash" }} checked{{ end }}>
+          {{- partial "svg-icon.html" (dict "name" "check" "tag" "span" "class" "tool-calc-toggle-icon") -}}
+          {{ i18n (printf "bcrypt_output_%s" .) }}
+        </label>
+        {{- end }}
+      </div>
+    </div>
     <div class="bcrypt-actions">
       <button class="tool-calc-chip bcrypt-button bcrypt-hash" type="button">
         {{- partial "svg-icon.html" (dict "name" "key" "tag" "span") -}} {{ i18n "bcrypt_hash" }}
@@ -60,6 +89,7 @@
           <span class="code-copy-status" role="status" aria-live="polite"></span>
         </button>
       </div>
+      <p class="tool-calc-note bcrypt-output-note"></p>
       <p class="tool-calc-note bcrypt-took" aria-live="polite"></p>
     </div>
   </div>

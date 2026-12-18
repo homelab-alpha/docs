@@ -127,7 +127,7 @@ sections:
         icon: "tag"
         category: "security"
       - title: "Bcrypt"
-        description: "Makes and checks bcrypt password hashes, with the cost and its time, in a background worker."
+        description: "Makes and checks bcrypt password hashes, also as an htpasswd line or for Docker Compose."
         url: "/bcrypt/"
         topic: "/linux/"
         icon: "lock"

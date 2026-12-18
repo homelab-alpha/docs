@@ -1516,6 +1516,45 @@
 [bcrypt_error_worker]
     other = "De berekening kon niet draaien in deze browser."
 
+[bcrypt_username]
+    other = "Gebruikersnaam (voor de htpasswd-regel)"
+
+[bcrypt_username_note]
+    other = "Niet nodig voor alleen de hash. Geen dubbele punt of spaties."
+
+[bcrypt_version]
+    other = "Versie"
+
+[bcrypt_version_2b]
+    other = "$2b$ (standaard)"
+
+[bcrypt_version_2y]
+    other = "$2y$ (Apache, htpasswd)"
+
+[bcrypt_output]
+    other = "Uitvoer"
+
+[bcrypt_output_hash]
+    other = "Alleen de hash"
+
+[bcrypt_output_htpasswd]
+    other = "htpasswd-regel"
+
+[bcrypt_output_compose]
+    other = "Docker Compose ($$)"
+
+[bcrypt_output_note_hash]
+    other = "Alleen de hash, bijvoorbeeld voor een configuratiebestand of een database."
+
+[bcrypt_output_note_htpasswd]
+    other = "Plak in een .htpasswd-bestand (Apache, Nginx of de file provider van Traefik)."
+
+[bcrypt_output_note_compose]
+    other = "Voor een Docker Compose-bestand, zoals een Traefik-label basicauth.users: elke $ is $$."
+
+[bcrypt_error_username]
+    other = "Vul voor de htpasswd-regel een gebruikersnaam in zonder dubbele punt of spaties."
+
 [strength_password]
     other = "Wachtwoord"
 
