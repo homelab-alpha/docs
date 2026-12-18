@@ -144,6 +144,7 @@ a push, and screenshots.
 | `/ulid-generator/`                             | Security tool page: toggles and decoder       |
 | `/hash-text/`                                  | Security tool page: table with badges         |
 | `/bcrypt/`                                     | Security tool page: Web Worker, cancel        |
+| `/password-strength/`                          | Security tool page: meter, marked patterns    |
 | `/terms-of-homelab-alpha/`                     | Long text, many headings                      |
 
 ### Manual, by Claude, every phase

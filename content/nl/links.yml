@@ -136,6 +136,12 @@ sections:
         topic: "/linux/"
         icon: "lock"
         category: "security"
+      - title: "Password Strength"
+        description: "Test een wachtwoord: de gevonden patronen, de entropie en de kraaktijd voor vier aanvallen."
+        url: "/password-strength/"
+        topic: "/linux/"
+        icon: "password"
+        category: "security"
 
   - id: "community"
     title: "Community"

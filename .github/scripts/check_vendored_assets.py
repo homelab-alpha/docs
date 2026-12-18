@@ -28,7 +28,8 @@ def main():
     problems = []
     count = 0
     for name, pkg in manifest["packages"].items():
-        label = f"{name}@{pkg['version']}"
+        # An npm package has a version; a GitHub source has a commit.
+        label = f"{name}@{pkg.get('version') or pkg.get('commit', '?')[:12]}"
         for target, entry in pkg["files"].items():
             expected = entry.get("sha256")
             if not expected:

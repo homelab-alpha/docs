@@ -2,10 +2,10 @@
 title: "Hulpmiddelen"
 description:
   "Interactieve hulpmiddelen: rekenhulpen voor cron, bestandsrechten en
-  subnetten, een case-converter, tekst vergelijken en omzetten, tokens, ID's en
-  hashes."
+  subnetten, een case-converter, tekst vergelijken en omzetten, tokens, ID's,
+  hashes en wachtwoordsterkte."
 url: "linux/hulpmiddelen"
-lastmod: "2026-12-18T07:10:00+00:00"
+lastmod: "2026-12-18T07:25:00+00:00"
 aliases:
   - "/linux/tools/"
 icon: "tools_wrench"
@@ -49,3 +49,6 @@ Deze pagina's leggen de hulpmiddelen uit die in je browser werken:
   kwantumkolom achter [Tekst hashen](../../../hash_text.md).
 - [Bcrypt](bcrypt.md): wat een bcrypt-hash bevat, de cost, de grens van 72 bytes
   en de versies achter de [Bcrypt](../../../bcrypt.md)-tool.
+- [Password Strength](password_strength.md): de patronen, entropie, aanvallen en
+  woordenlijst achter de
+  [Password Strength](../../../password_strength.md)-tool.

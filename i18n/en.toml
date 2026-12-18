@@ -1512,3 +1512,213 @@
 
 [bcrypt_error_worker]
     other = "The calculation could not run in this browser."
+
+[strength_password]
+    other = "Password"
+
+[strength_placeholder]
+    other = "Type a password to test"
+
+[strength_show]
+    other = "Show password"
+
+[strength_note]
+    other = "The password stays in this page: it is not sent, saved, or logged. Still, do not test a password you use for something important."
+
+[strength_chars]
+    other = "{0} characters"
+
+[strength_verdict]
+    other = "Strength"
+
+[strength_score_0]
+    other = "Very weak"
+
+[strength_score_1]
+    other = "Weak"
+
+[strength_score_2]
+    other = "Fair"
+
+[strength_score_3]
+    other = "Strong"
+
+[strength_score_4]
+    other = "Very strong"
+
+[strength_empty]
+    other = "Type a password to see its strength."
+
+[strength_entropy]
+    other = "Entropy"
+
+[strength_bits_patterns]
+    other = "After patterns"
+
+[strength_bits_random]
+    other = "As random characters"
+
+[strength_bits_grover]
+    other = "After Grover (quantum computer)"
+
+[strength_bits]
+    other = "{0} bits"
+
+[strength_quantum_yes]
+    other = "Quantum resistant: {0} bits or more after patterns."
+
+[strength_quantum_no]
+    other = "Not quantum resistant: below {0} bits after patterns."
+
+[strength_times]
+    other = "Time to try every guess"
+
+[strength_attack]
+    other = "Attack"
+
+[strength_time]
+    other = "Time"
+
+[strength_attack_online_limited]
+    other = "Online, limited (100 guesses per hour)"
+
+[strength_attack_online]
+    other = "Online (10 guesses per second)"
+
+[strength_attack_offline_slow]
+    other = "Offline, slow hash such as bcrypt (10,000 per second)"
+
+[strength_attack_offline_fast]
+    other = "Offline, fast hash such as MD5 (10 billion per second)"
+
+[strength_times_note]
+    other = "The worst case: on average, an attacker needs half this time."
+
+[strength_sets]
+    other = "Character sets"
+
+[strength_set_lower]
+    other = "Lowercase"
+
+[strength_set_upper]
+    other = "Uppercase"
+
+[strength_set_digits]
+    other = "Digits"
+
+[strength_set_symbols]
+    other = "Symbols"
+
+[strength_set_other]
+    other = "Other characters"
+
+[strength_pool]
+    other = "{0} characters to choose from per position"
+
+[strength_patterns]
+    other = "Patterns found"
+
+[strength_patterns_none]
+    other = "No patterns found: every character counts as random."
+
+[strength_patterns_hidden]
+    other = "Press Show password to see the marked characters."
+
+[strength_kind_common]
+    other = "Common password"
+
+[strength_kind_year]
+    other = "Year"
+
+[strength_kind_repeat]
+    other = "Repeat"
+
+[strength_kind_sequence]
+    other = "Sequence"
+
+[strength_kind_keyboard]
+    other = "Keyboard row"
+
+[strength_kind_random]
+    other = "Random"
+
+[strength_rank]
+    other = "number {0} of the 10,000 most common passwords"
+
+[strength_l33t]
+    other = "with letters replaced by digits or symbols"
+
+[strength_tips]
+    other = "Tips"
+
+[strength_tip_common]
+    other = "Avoid common passwords and words, also with capitals or with letters replaced by digits (p@ssw0rd)."
+
+[strength_tip_year]
+    other = "Avoid years and dates: they are among the first things an attacker tries."
+
+[strength_tip_sequence]
+    other = "Avoid sequences and keyboard rows, such as abc, 123, or qwerty."
+
+[strength_tip_repeat]
+    other = "Avoid repeated characters and repeated parts."
+
+[strength_tip_length]
+    other = "Use at least 12 characters; length adds more strength than symbols."
+
+[strength_tip_generator]
+    other = "Let a generator choose: random characters have no patterns to guess."
+
+[strength_generator]
+    other = "Open the Token Generator"
+
+[strength_list_note]
+    other = "The common passwords are the 10,000 most common passwords of SecLists (MIT license). A word that is not in that list counts as random characters, so a password made of other words can be weaker than shown."
+
+[time_instant]
+    other = "less than a second"
+
+[time_forever]
+    other = "more than 10,000 years"
+
+[time_second_one]
+    other = "{0} second"
+
+[time_second_other]
+    other = "{0} seconds"
+
+[time_minute_one]
+    other = "{0} minute"
+
+[time_minute_other]
+    other = "{0} minutes"
+
+[time_hour_one]
+    other = "{0} hour"
+
+[time_hour_other]
+    other = "{0} hours"
+
+[time_day_one]
+    other = "{0} day"
+
+[time_day_other]
+    other = "{0} days"
+
+[time_month_one]
+    other = "{0} month"
+
+[time_month_other]
+    other = "{0} months"
+
+[time_year_one]
+    other = "{0} year"
+
+[time_year_other]
+    other = "{0} years"
+
+[time_century_one]
+    other = "{0} century"
+
+[time_century_other]
+    other = "{0} centuries"

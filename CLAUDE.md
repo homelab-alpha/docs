@@ -30,7 +30,7 @@ npm test                        # links, accessibility, Lighthouse on a built si
 npm run test:screenshots -- x   # screenshots to tests/output/screenshots/x/
 npm run test:csp                # inline scripts match the Content Security Policy
 npm run vendor:check            # third-party files match .github/vendored_assets.json
-npm run vendor:update           # fetch the third-party files from npm
+npm run vendor:update           # fetch the third-party files from npm or GitHub
 ```
 
 The tests need a built site (`SITE_DIR`, default `public/`) and Chrome or
@@ -116,7 +116,9 @@ actionlint, Gitleaks, Checkov, and the other linters. For one file,
 - Third-party JavaScript and the KaTeX fonts come unchanged from npm (except the
   KaTeX patches listed there) and are listed in `.github/vendored_assets.json`.
   Do not edit or format them; after Renovate updates a version, run
-  `npm run vendor:update` and commit the files.
+  `npm run vendor:update` and commit the files. The SecLists word list of
+  Password Strength (`assets/docs/data/seclists/`) has `"source": "github"`: a
+  fixed commit that Renovate does not track; change it by hand.
 - Mermaid 13: diagrams are `<pre class="mermaid-diagram">`, not `mermaid`,
   because the bundle renders every `.mermaid` element itself before the loader's
   `initialize()` (`assets/docs/ts/site/mermaid_loader.ts`). The colors are

@@ -1515,3 +1515,213 @@
 
 [bcrypt_error_worker]
     other = "De berekening kon niet draaien in deze browser."
+
+[strength_password]
+    other = "Wachtwoord"
+
+[strength_placeholder]
+    other = "Typ een wachtwoord om te testen"
+
+[strength_show]
+    other = "Wachtwoord tonen"
+
+[strength_note]
+    other = "Het wachtwoord blijft in deze pagina: het wordt niet verstuurd, opgeslagen of gelogd. Test toch geen wachtwoord dat je voor iets belangrijks gebruikt."
+
+[strength_chars]
+    other = "{0} tekens"
+
+[strength_verdict]
+    other = "Sterkte"
+
+[strength_score_0]
+    other = "Zeer zwak"
+
+[strength_score_1]
+    other = "Zwak"
+
+[strength_score_2]
+    other = "Redelijk"
+
+[strength_score_3]
+    other = "Sterk"
+
+[strength_score_4]
+    other = "Zeer sterk"
+
+[strength_empty]
+    other = "Typ een wachtwoord om de sterkte te zien."
+
+[strength_entropy]
+    other = "Entropie"
+
+[strength_bits_patterns]
+    other = "Na patronen"
+
+[strength_bits_random]
+    other = "Als willekeurige tekens"
+
+[strength_bits_grover]
+    other = "Na Grover (kwantumcomputer)"
+
+[strength_bits]
+    other = "{0} bits"
+
+[strength_quantum_yes]
+    other = "Kwantumbestendig: {0} bits of meer na patronen."
+
+[strength_quantum_no]
+    other = "Niet kwantumbestendig: minder dan {0} bits na patronen."
+
+[strength_times]
+    other = "Tijd om elke gok te proberen"
+
+[strength_attack]
+    other = "Aanval"
+
+[strength_time]
+    other = "Tijd"
+
+[strength_attack_online_limited]
+    other = "Online, beperkt (100 gokken per uur)"
+
+[strength_attack_online]
+    other = "Online (10 gokken per seconde)"
+
+[strength_attack_offline_slow]
+    other = "Offline, trage hash zoals bcrypt (10.000 per seconde)"
+
+[strength_attack_offline_fast]
+    other = "Offline, snelle hash zoals MD5 (10 miljard per seconde)"
+
+[strength_times_note]
+    other = "Het slechtste geval: gemiddeld heeft een aanvaller de helft van deze tijd nodig."
+
+[strength_sets]
+    other = "Tekensets"
+
+[strength_set_lower]
+    other = "Kleine letters"
+
+[strength_set_upper]
+    other = "Hoofdletters"
+
+[strength_set_digits]
+    other = "Cijfers"
+
+[strength_set_symbols]
+    other = "Symbolen"
+
+[strength_set_other]
+    other = "Andere tekens"
+
+[strength_pool]
+    other = "{0} tekens om uit te kiezen per positie"
+
+[strength_patterns]
+    other = "Gevonden patronen"
+
+[strength_patterns_none]
+    other = "Geen patronen gevonden: elk teken telt als willekeurig."
+
+[strength_patterns_hidden]
+    other = "Druk op Wachtwoord tonen om de gemarkeerde tekens te zien."
+
+[strength_kind_common]
+    other = "Veelgebruikt wachtwoord"
+
+[strength_kind_year]
+    other = "Jaartal"
+
+[strength_kind_repeat]
+    other = "Herhaling"
+
+[strength_kind_sequence]
+    other = "Reeks"
+
+[strength_kind_keyboard]
+    other = "Toetsenbordrij"
+
+[strength_kind_random]
+    other = "Willekeurig"
+
+[strength_rank]
+    other = "nummer {0} van de 10.000 meest gebruikte wachtwoorden"
+
+[strength_l33t]
+    other = "met letters vervangen door cijfers of symbolen"
+
+[strength_tips]
+    other = "Tips"
+
+[strength_tip_common]
+    other = "Vermijd veelgebruikte wachtwoorden en woorden, ook met hoofdletters of met letters vervangen door cijfers (p@ssw0rd)."
+
+[strength_tip_year]
+    other = "Vermijd jaartallen en datums: die probeert een aanvaller als eerste."
+
+[strength_tip_sequence]
+    other = "Vermijd reeksen en toetsenbordrijen, zoals abc, 123 of qwerty."
+
+[strength_tip_repeat]
+    other = "Vermijd herhaalde tekens en herhaalde delen."
+
+[strength_tip_length]
+    other = "Gebruik minstens 12 tekens; lengte geeft meer sterkte dan symbolen."
+
+[strength_tip_generator]
+    other = "Laat een generator kiezen: willekeurige tekens hebben geen patronen om te raden."
+
+[strength_generator]
+    other = "Open de Token Generator"
+
+[strength_list_note]
+    other = "De veelgebruikte wachtwoorden zijn de 10.000 meest gebruikte wachtwoorden van SecLists (MIT-licentie). Een woord dat niet in die lijst staat, telt als willekeurige tekens, dus een wachtwoord van andere woorden kan zwakker zijn dan getoond."
+
+[time_instant]
+    other = "minder dan een seconde"
+
+[time_forever]
+    other = "meer dan 10.000 jaar"
+
+[time_second_one]
+    other = "{0} seconde"
+
+[time_second_other]
+    other = "{0} seconden"
+
+[time_minute_one]
+    other = "{0} minuut"
+
+[time_minute_other]
+    other = "{0} minuten"
+
+[time_hour_one]
+    other = "{0} uur"
+
+[time_hour_other]
+    other = "{0} uur"
+
+[time_day_one]
+    other = "{0} dag"
+
+[time_day_other]
+    other = "{0} dagen"
+
+[time_month_one]
+    other = "{0} maand"
+
+[time_month_other]
+    other = "{0} maanden"
+
+[time_year_one]
+    other = "{0} jaar"
+
+[time_year_other]
+    other = "{0} jaar"
+
+[time_century_one]
+    other = "{0} eeuw"
+
+[time_century_other]
+    other = "{0} eeuwen"
