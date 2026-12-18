@@ -112,6 +112,12 @@ sections:
         topic: "/linux/"
         icon: "key"
         category: "security"
+      - title: "UUID-generator"
+        description: "Maakt UUID's van versie 1 tot 7, NIL en Max als tekst, JSON of YAML, en ontleedt een UUID."
+        url: "/uuid-generator/"
+        topic: "/linux/"
+        icon: "fingerprint"
+        category: "security"
 
   - id: "community"
     title: "Community"

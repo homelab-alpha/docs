@@ -1,11 +1,10 @@
 ---
 title: "Tools"
 description:
-  "Interactive tools: calculators for cron schedules, file permissions, and
-  subnets, a case converter, a text diff, a text converter, and a token
-  generator."
+  "Interactive tools: calculators for cron, file permissions, and subnets, text
+  tools for case, diff, and conversion, and token and UUID generators."
 url: "linux/tools"
-lastmod: "2026-12-17T13:20:00+00:00"
+lastmod: "2026-12-18T06:10:00+00:00"
 icon: "tools_wrench"
 
 weight: 8200
@@ -34,3 +33,6 @@ These pages explain the tools that run in your browser:
 - [Token Generator](token_generator.md): the randomness, entropy, and quantum
   resistance behind the [Token Generator](../../../token_generator.md), which
   makes random tokens and passwords.
+- [UUID Generator](uuid_generator.md): the UUID versions, namespaces, and
+  decoder behind the [UUID Generator](../../../uuid_generator.md), which makes
+  UUIDs as RFC 9562 describes them.

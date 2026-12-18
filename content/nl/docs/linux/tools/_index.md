@@ -2,9 +2,10 @@
 title: "Hulpmiddelen"
 description:
   "Interactieve hulpmiddelen: rekenhulpen voor cron, bestandsrechten en
-  subnetten, een case-converter, tekst vergelijken en omzetten, en tokens."
+  subnetten, een case-converter, tekst vergelijken en omzetten, tokens en
+  UUID's."
 url: "linux/hulpmiddelen"
-lastmod: "2026-12-17T13:20:00+00:00"
+lastmod: "2026-12-18T06:10:00+00:00"
 aliases:
   - "/linux/tools/"
 icon: "tools_wrench"
@@ -39,3 +40,6 @@ Deze pagina's leggen de hulpmiddelen uit die in je browser werken:
 - [Tokengenerator](token_generator.md): de willekeur, entropie en
   kwantumbestendigheid achter de [tokengenerator](../../../token_generator.md),
   die willekeurige tokens en wachtwoorden maakt.
+- [UUID-generator](uuid_generator.md): de UUID-versies, namespaces en de
+  ontleder achter de [UUID-generator](../../../uuid_generator.md), die UUID's
+  maakt zoals RFC 9562 ze beschrijft.

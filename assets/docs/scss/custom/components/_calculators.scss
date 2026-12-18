@@ -1212,3 +1212,123 @@
     font-family: var(--bs-font-monospace);
   }
 }
+
+// One-of-many chips: a radio button inside a chip, such as the UUID version.
+// The radio stays in the page for the keyboard and screen readers; the chip
+// shows its state with the same check mark as the on/off chips.
+.tool-calc-chip.tool-calc-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-family: inherit;
+
+  .tool-calc-toggle-icon {
+    display: none;
+  }
+
+  &:has(input:checked) {
+    background: var(--color-accent-subtle);
+    box-shadow: inset 0 0 0 1px var(--color-accent-muted);
+    color: var(--color-accent-fg);
+
+    .tool-calc-toggle-icon {
+      display: inline-flex;
+    }
+  }
+
+  &:has(input:focus-visible) {
+    outline: 2px solid var(--color-accent-emphasis);
+    outline-offset: 2px;
+  }
+}
+
+// UUID generator: the version, the name fields of versions 3 and 5, the
+// format, the UUIDs, the statistics, and the decoder.
+.uuid-gen {
+  > .tool-calc-group:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .uuid-gen-about {
+    margin: 8px 0 0;
+  }
+
+  .uuid-gen-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 12px;
+
+    .tool-calc-input {
+      width: 100%;
+    }
+  }
+
+  .uuid-gen-mono {
+    font-family: var(--bs-font-monospace);
+  }
+
+  .uuid-gen-row,
+  .uuid-gen-quantity {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+  }
+
+  .uuid-gen-row {
+    justify-content: space-between;
+  }
+
+  .tool-calc-input.uuid-gen-number {
+    width: 6.5rem;
+  }
+
+  .uuid-gen-spacer {
+    flex: 1 1 auto;
+  }
+
+  .uuid-gen-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: inherit;
+  }
+
+  .uuid-gen-output {
+    max-height: 24rem;
+    margin: 0;
+    padding: 12px 14px;
+    overflow: auto;
+    border-radius: 8px;
+    background: var(--color-canvas-subtle);
+    box-shadow: inset 0 0 0 1px var(--color-border-default);
+    font-size: 0.875rem;
+
+    &:focus-visible {
+      outline: 2px solid var(--color-accent-emphasis);
+      outline-offset: 2px;
+    }
+
+    // A UUID (36 characters) fits on one line of a phone.
+    @media (max-width: 420px) {
+      padding: 10px;
+      font-size: 0.75rem;
+    }
+  }
+
+  .uuid-gen-decode {
+    width: 100%;
+  }
+
+  .uuid-gen-decoded {
+    margin-top: 12px;
+
+    td {
+      font-family: var(--bs-font-monospace);
+      word-break: break-all;
+    }
+  }
+}

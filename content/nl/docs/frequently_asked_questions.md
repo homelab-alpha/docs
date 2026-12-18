@@ -4,7 +4,7 @@ description:
   "Antwoorden op veelgestelde vragen over Homelab-Alpha: de website, het gebruik
   van de documentatie, ondersteuning en meer."
 url: "veelgestelde-vragen"
-lastmod: "2026-12-17T14:00:00+00:00"
+lastmod: "2026-12-18T06:10:00+00:00"
 aliases:
   - "/faq/"
 icon: "quiz"
@@ -80,7 +80,8 @@ browser werken, in vier groepen:
 - **Netwerk:** een IP-rekenhulp voor IPv4- en IPv6-netwerken en subnetten.
 - **Tekst:** een case-converter, een tekstvergelijker en een tekstconverter voor
   Markdown, HTML, JSON, YAML, Base64 en URL's.
-- **Beveiliging:** een tokengenerator voor willekeurige tokens en wachtwoorden.
+- **Beveiliging:** een tokengenerator voor willekeurige tokens en wachtwoorden,
+  en een UUID-generator.
 
 Elk hulpmiddel heeft een pagina met uitleg onder Linux, Hulpmiddelen.
 {{< /faq >}}

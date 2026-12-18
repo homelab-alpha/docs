@@ -73,11 +73,12 @@ basics, and how to contribute.
   and IPv6 calculator (`/ip-calculator/`), a case converter
   (`/case-converter/`), a text diff with syntax colors, statistics, and a full
   screen view (`/text-diff/`), and a text converter for Markdown, HTML, JSON,
-  YAML, Base64, and URLs (`/text-converter/`), and a token generator
-  (`/token-generator/`). `/tools/` lists them all. A result can be shared with a
-  link, such as `/ip-calculator/#192.168.1.0/24`; the security tools never put a
-  value in a link. The chmod calculator also works in the e-reader version,
-  without a script.
+  YAML, Base64, and URLs (`/text-converter/`), a token generator
+  (`/token-generator/`), and a UUID generator (`/uuid-generator/`). `/tools/`
+  lists them all. A result can be shared with a link, such as
+  `/ip-calculator/#192.168.1.0/24`; the security tools never put a value in a
+  link. The chmod calculator also works in the e-reader version, without a
+  script.
 - **Hugo site** — Layouts, shortcodes, styles, and configuration for the site.
   The design follows the Apple Human Interface Guidelines in the GitHub Primer
   colors. Code is highlighted at build time. Docs, Tools, and Links share one
