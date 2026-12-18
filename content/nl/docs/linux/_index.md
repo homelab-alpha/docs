@@ -4,7 +4,7 @@ description:
   "Handleidingen voor werken op Linux: de belangrijkste commando's, logs en
   logrotate, en pakketbeheer met DNF op Fedora."
 url: "linux"
-lastmod: "2026-12-18T06:30:00+00:00"
+lastmod: "2026-12-18T06:45:00+00:00"
 icon: "code"
 color: "indigo"
 
@@ -18,4 +18,5 @@ Deze handleidingen gaan over werken op een Linux-systeem: de belangrijkste
 commando's, en logbestanden beheren met logrotate. De sectie Fedora legt
 pakketbeheer met DNF uit. De sectie Hulpmiddelen beschrijft de hulpmiddelen van
 de site: de crontab-, chmod- en IP-rekenhulp, de case-converter, de
-tekstvergelijker, de tekstconverter en de token-, UUID- en ULID-generator.
+tekstvergelijker, de tekstconverter, de token-, UUID- en ULID-generator en Tekst
+hashen.

@@ -142,6 +142,7 @@ a push, and screenshots.
 | `/token-generator/`                            | Security tool page: chips and hidden tokens   |
 | `/uuid-generator/`                             | Security tool page: radio chips and decoder   |
 | `/ulid-generator/`                             | Security tool page: toggles and decoder       |
+| `/hash-text/`                                  | Security tool page: table with badges         |
 | `/terms-of-homelab-alpha/`                     | Long text, many headings                      |
 
 ### Manual, by Claude, every phase

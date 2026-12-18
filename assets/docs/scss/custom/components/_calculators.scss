@@ -1333,3 +1333,126 @@
     }
   }
 }
+
+// Hash Text: the text, the HMAC key, the encodings, and a table of digests
+// with their strength against a quantum computer.
+.hash-text {
+  > .tool-calc-group:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .hash-text-input {
+    width: 100%;
+    min-height: 6rem;
+    font-family: var(--bs-font-monospace);
+    resize: vertical;
+  }
+
+  .hash-text-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    align-items: center;
+
+    .tool-calc-input {
+      flex: 1 1 16rem;
+      font-family: var(--bs-font-monospace);
+    }
+
+    .tool-calc-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+    }
+  }
+
+  .hash-text-table {
+    overflow-x: auto;
+
+    th[scope="row"] {
+      white-space: nowrap;
+    }
+
+    // On a phone, each row stacks: the algorithm and its strength on one
+    // line, the digest below them over the full width.
+    @media (max-width: 575.98px) {
+      thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+
+      table,
+      tbody {
+        display: block;
+      }
+
+      tr {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 4px 8px;
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--color-border-muted);
+      }
+
+      tr > * {
+        padding: 0;
+        border: 0;
+      }
+
+      td:nth-child(2) {
+        grid-row: 2;
+        grid-column: 1 / -1;
+      }
+    }
+  }
+
+  .hash-text-digest {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+
+    code {
+      flex: 1 1 auto;
+      font-family: var(--bs-font-monospace);
+      font-size: 0.8125rem;
+      word-break: break-all;
+    }
+  }
+
+  // The color is in the tint and the ring; the text keeps the normal text
+  // color, so it meets the contrast rules in light and dark.
+  .hash-text-strength {
+    display: inline-block;
+    color: var(--color-fg-default);
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+
+    &.is-strong {
+      background: color-mix(in srgb, var(--color-success-fg) 14%, transparent);
+      box-shadow: inset 0 0 0 1px var(--color-success-fg);
+    }
+
+    &.is-weak {
+      background: color-mix(
+        in srgb,
+        var(--color-attention-fg) 14%,
+        transparent
+      );
+      box-shadow: inset 0 0 0 1px var(--color-attention-fg);
+    }
+
+    &.is-broken {
+      background: color-mix(in srgb, var(--color-danger-fg) 14%, transparent);
+      box-shadow: inset 0 0 0 1px var(--color-danger-fg);
+    }
+  }
+}

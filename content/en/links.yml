@@ -120,6 +120,12 @@ sections:
         topic: "/linux/"
         icon: "schedule"
         category: "security"
+      - title: "Hash Text"
+        description: "Hashes a text with MD5, SHA-1, SHA-2, SHA-3, RIPEMD-160, BLAKE2, and CRC-32, or as HMAC."
+        url: "/hash-text/"
+        topic: "/linux/"
+        icon: "tag"
+        category: "security"
 
   - id: "community"
     title: "Community"

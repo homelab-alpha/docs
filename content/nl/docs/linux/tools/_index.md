@@ -2,10 +2,10 @@
 title: "Hulpmiddelen"
 description:
   "Interactieve hulpmiddelen: rekenhulpen voor cron, bestandsrechten en
-  subnetten, een case-converter, tekst vergelijken en omzetten, tokens, UUID's
-  en ULID's."
+  subnetten, een case-converter, tekst vergelijken en omzetten, tokens, ID's en
+  hashes."
 url: "linux/hulpmiddelen"
-lastmod: "2026-12-18T06:30:00+00:00"
+lastmod: "2026-12-18T06:45:00+00:00"
 aliases:
   - "/linux/tools/"
 icon: "tools_wrench"
@@ -45,3 +45,5 @@ Deze pagina's leggen de hulpmiddelen uit die in je browser werken:
   maakt zoals RFC 9562 ze beschrijft.
 - [ULID-generator](ulid_generator.md): wat een ULID bevat, monotone ULID's en de
   ontleder achter de [ULID-generator](../../../ulid_generator.md).
+- [Tekst hashen](hash_text.md): de algoritmes, HMAC, coderingen en de
+  kwantumkolom achter [Tekst hashen](../../../hash_text.md).

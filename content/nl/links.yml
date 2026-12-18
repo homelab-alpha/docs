@@ -124,6 +124,12 @@ sections:
         topic: "/linux/"
         icon: "schedule"
         category: "security"
+      - title: "Tekst hashen"
+        description: "Hasht een tekst met MD5, SHA-1, SHA-2, SHA-3, RIPEMD-160, BLAKE2 en CRC-32, of als HMAC."
+        url: "/hash-text/"
+        topic: "/linux/"
+        icon: "tag"
+        category: "security"
 
   - id: "community"
     title: "Community"

@@ -1,0 +1,95 @@
+{{- /*
+  hash_text shortcode: every hash of a text (MD5, SHA-1, SHA-2, SHA-3,
+  RIPEMD-160, BLAKE2, CRC-32), optionally as HMAC with a key, in five
+  encodings, with the strength of each hash against a quantum computer. Text
+  only: there is no file upload. The script is
+  assets/docs/ts/tools/hash-text/; the styles are in
+  assets/docs/scss/custom/components/_calculators.scss. The e-reader version
+  is hash_text.ereader.html.
+
+  Usage: {{< hash_text >}}
+
+  A security tool: see "Security tools" in README.md. Every text field has
+  spellcheck, autocomplete, autocapitalize, and autocorrect off
+  (tests/unit/security_tools.test.ts checks it), the key is a password field,
+  nothing goes into the address bar, and the tool does not start inside a
+  frame of another site.
+
+  The texts come from i18n (keys hash_*), passed to the script as JSON in a
+  data attribute, so the page has no inline script.
+*/ -}}
+{{- $id := printf "hash-text-%d" .Ordinal -}}
+{{- $keys := slice "copied" "copy_failed" "tool_copy" "hash_error_too_long" "hash_error_key_too_long" "hash_broken" "hash_checksum" "hash_bits" "hash_chars" "hash_bytes" "hash_hmac" -}}
+{{- $strings := dict -}}
+{{- range $keys }}{{ $strings = merge $strings (dict . (i18n .)) }}{{ end -}}
+<p class="tool-calc-error security-framed" hidden>{{ i18n "security_framed" }}</p>
+<div class="tool-calc hash-text" data-i18n="{{ $strings | jsonify }}" hidden>
+  <div class="tool-calc-group">
+    <label class="tool-calc-heading" for="{{ $id }}-text">{{ i18n "hash_text" }}</label>
+    <textarea class="tool-calc-input hash-text-input" id="{{ $id }}-text" rows="4" placeholder="{{ i18n "hash_placeholder" }}" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">homelab-alpha</textarea>
+    <p class="tool-calc-note hash-text-stats" aria-live="polite"></p>
+  </div>
+  <div class="tool-calc-group">
+    <label class="tool-calc-heading" for="{{ $id }}-key">{{ i18n "hash_key" }}</label>
+    <div class="hash-text-key">
+      <input class="tool-calc-input" id="{{ $id }}-key" type="password" maxlength="4096" placeholder="{{ i18n "hash_key_placeholder" }}" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">
+      <button class="tool-calc-chip tool-calc-toggle hash-text-show" type="button" aria-pressed="false" aria-controls="{{ $id }}-key">
+        {{- partial "svg-icon.html" (dict "name" "visibility" "tag" "span") -}} {{ i18n "hash_show_key" }}
+      </button>
+    </div>
+    <p class="tool-calc-note">{{ i18n "hash_key_note" }}</p>
+  </div>
+  <div class="tool-calc-group" role="radiogroup" aria-labelledby="{{ $id }}-encoding">
+    <p class="tool-calc-heading" id="{{ $id }}-encoding">{{ i18n "hash_encoding" }}</p>
+    <div class="tool-calc-chips">
+      {{- range slice "hex" "HEX" "base64" "base64url" "binary" }}
+      <label class="tool-calc-chip tool-calc-choice">
+        <input class="visually-hidden" type="radio" name="{{ $id }}-encoding" value="{{ . }}"{{ if eq . "hex" }} checked{{ end }}>
+        {{- partial "svg-icon.html" (dict "name" "check" "tag" "span" "class" "tool-calc-toggle-icon") -}}
+        {{ i18n (printf "hash_encoding_%s" (lower .)) }}{{ if eq . "HEX" }} {{ i18n "hash_uppercase" }}{{ end }}
+      </label>
+      {{- end }}
+    </div>
+  </div>
+  <p class="tool-calc-error hash-text-error" aria-live="polite" hidden></p>
+  <div class="tool-calc-group">
+    <p class="tool-calc-heading" id="{{ $id }}-digests">{{ i18n "hash_digests" }}</p>
+    <div class="hash-text-table">
+      <table class="tool-calc-table" aria-labelledby="{{ $id }}-digests">
+        <thead>
+          <tr>
+            <th scope="col">{{ i18n "hash_algorithm" }}</th>
+            <th scope="col">{{ i18n "hash_digest" }}</th>
+            <th scope="col">{{ i18n "hash_quantum" }}</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <template class="hash-text-row">
+      <tr>
+        <th scope="row"></th>
+        <td>
+          <div class="hash-text-digest">
+            <code></code>
+            <button class="code-copy tool-calc-copy" type="button">
+              {{- partial "svg-icon.html" (dict "name" "content_copy" "tag" "span" "class" "code-copy-icon") -}}
+              {{- partial "svg-icon.html" (dict "name" "check" "tag" "span" "class" "code-copied-icon") -}}
+              <span class="code-copy-status" role="status" aria-live="polite"></span>
+            </button>
+          </div>
+        </td>
+        <td><span class="hash-text-strength"></span></td>
+      </tr>
+    </template>
+    <p class="tool-calc-note">{{ i18n "hash_quantum_note" }}</p>
+    <p class="tool-calc-note">{{ i18n "hash_password_note" }}</p>
+  </div>
+</div>
+<noscript><p class="tool-calc-noscript">{{ i18n "tool_noscript" }}</p></noscript>
+{{- if not (.Page.Store.Get "hash_text_script") }}
+{{- .Page.Store.Set "hash_text_script" true }}
+{{- /* Without defer, right after the tool: it fills the tool before the
+  browser lays out the content below it, so nothing shifts (CLS). */}}
+{{ partial "docs/script.html" (dict "res" (partial "docs/ts.html" (dict "name" "tools/hash-text/hash_text")) "sync" true) }}
+{{- end }}
