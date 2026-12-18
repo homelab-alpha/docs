@@ -35,10 +35,10 @@
       </label>
       {{- end }}
     </div>
-    <p class="tool-calc-note uuid-gen-about" aria-live="polite"></p>
+    <p class="tool-calc-note id-gen-about" aria-live="polite"></p>
   </div>
-  <div class="tool-calc-group uuid-gen-names" hidden>
-    <div class="uuid-gen-fields">
+  <div class="tool-calc-group id-gen-names" hidden>
+    <div class="id-gen-fields">
       <div>
         <label class="tool-calc-note" for="{{ $id }}-namespace">{{ i18n "uuid_namespace" }}</label>
         <select class="tool-calc-input" id="{{ $id }}-namespace">
@@ -47,19 +47,19 @@
           {{- end }}
         </select>
       </div>
-      <div class="uuid-gen-custom" hidden>
+      <div class="id-gen-custom" hidden>
         <label class="tool-calc-note" for="{{ $id }}-custom">{{ i18n "uuid_namespace_uuid" }}</label>
-        <input class="tool-calc-input uuid-gen-mono" id="{{ $id }}-custom" type="text" maxlength="45" placeholder="6ba7b810-9dad-11d1-80b4-00c04fd430c8" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">
+        <input class="tool-calc-input id-gen-mono" id="{{ $id }}-custom" type="text" maxlength="45" placeholder="6ba7b810-9dad-11d1-80b4-00c04fd430c8" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">
       </div>
-      <div class="uuid-gen-name">
+      <div class="id-gen-name">
         <label class="tool-calc-note" for="{{ $id }}-name">{{ i18n "uuid_name" }}</label>
-        <input class="tool-calc-input uuid-gen-mono" id="{{ $id }}-name" type="text" maxlength="1024" value="homelab-alpha.nl" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">
+        <input class="tool-calc-input id-gen-mono" id="{{ $id }}-name" type="text" maxlength="1024" value="homelab-alpha.nl" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">
       </div>
     </div>
   </div>
   <div class="tool-calc-group">
     <p class="tool-calc-heading" id="{{ $id }}-format">{{ i18n "uuid_format" }}</p>
-    <div class="uuid-gen-row">
+    <div class="id-gen-row">
       <div class="tool-calc-chips" role="group" aria-labelledby="{{ $id }}-format">
         {{- range slice "uppercase" "nohyphens" "braces" }}
         <button class="tool-calc-chip tool-calc-toggle" type="button" data-option="{{ . }}" aria-pressed="false">
@@ -81,25 +81,25 @@
   </div>
   <div class="tool-calc-group">
     <label class="tool-calc-heading" for="{{ $id }}-quantity">{{ i18n "uuid_quantity" }}</label>
-    <div class="uuid-gen-row">
-      <span class="uuid-gen-quantity">
-        <input class="tool-calc-input uuid-gen-number" id="{{ $id }}-quantity" type="number" min="1" max="500" step="1" value="5" inputmode="numeric" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">
+    <div class="id-gen-row">
+      <span class="id-gen-quantity">
+        <input class="tool-calc-input id-gen-number" id="{{ $id }}-quantity" type="number" min="1" max="500" step="1" value="5" inputmode="numeric" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">
         <span class="tool-calc-note">{{ i18n "uuid_quantity_hint" }}</span>
       </span>
-      <span class="uuid-gen-spacer"></span>
-      <button class="tool-calc-chip uuid-gen-button uuid-gen-generate" type="button">
+      <span class="id-gen-spacer"></span>
+      <button class="tool-calc-chip id-gen-button id-gen-generate" type="button">
         {{- partial "svg-icon.html" (dict "name" "refresh" "tag" "span") -}} {{ i18n "uuid_generate" }}
       </button>
-      <button class="tool-calc-chip uuid-gen-button uuid-gen-copy" type="button">
+      <button class="tool-calc-chip id-gen-button id-gen-copy" type="button">
         {{- partial "svg-icon.html" (dict "name" "content_copy" "tag" "span") -}} {{ i18n "uuid_copy" }}
         <span class="code-copy-status visually-hidden" role="status" aria-live="polite"></span>
       </button>
     </div>
   </div>
-  <p class="tool-calc-error uuid-gen-error" aria-live="polite" hidden></p>
+  <p class="tool-calc-error id-gen-error" aria-live="polite" hidden></p>
   <div class="tool-calc-group">
     <p class="tool-calc-heading" id="{{ $id }}-uuids">{{ i18n "uuid_uuids" }}</p>
-    <pre class="uuid-gen-output" role="region" aria-labelledby="{{ $id }}-uuids" tabindex="0"><code></code></pre>
+    <pre class="id-gen-output" role="region" aria-labelledby="{{ $id }}-uuids" tabindex="0"><code></code></pre>
   </div>
   <div class="tool-calc-group">
     <p class="tool-calc-heading" id="{{ $id }}-stats">{{ i18n "uuid_statistics" }}</p>
@@ -113,9 +113,9 @@
   </div>
   <div class="tool-calc-group">
     <label class="tool-calc-heading" for="{{ $id }}-decode">{{ i18n "uuid_decode" }}</label>
-    <input class="tool-calc-input uuid-gen-mono uuid-gen-decode" id="{{ $id }}-decode" type="text" maxlength="64" placeholder="{{ i18n "uuid_decode_placeholder" }}" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">
-    <p class="tool-calc-error uuid-gen-decode-error" aria-live="polite" hidden></p>
-    <table class="tool-calc-table uuid-gen-decoded" hidden>
+    <input class="tool-calc-input id-gen-mono id-gen-decode" id="{{ $id }}-decode" type="text" maxlength="64" placeholder="{{ i18n "uuid_decode_placeholder" }}" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">
+    <p class="tool-calc-error id-gen-decode-error" aria-live="polite" hidden></p>
+    <table class="tool-calc-table id-gen-decoded" hidden>
       <tbody>
         {{- range slice "uuid" "version" "variant" "time" }}
         <tr data-row="{{ . }}"><th scope="row">{{ i18n (printf "uuid_decoded_%s" .) }}</th><td></td></tr>

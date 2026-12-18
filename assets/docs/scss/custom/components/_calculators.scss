@@ -1243,20 +1243,21 @@
   }
 }
 
-// UUID generator: the version, the name fields of versions 3 and 5, the
-// format, the UUIDs, the statistics, and the decoder.
-.uuid-gen {
+// UUID and ULID generators: the options, the IDs, the statistics, and the
+// decoder. The shared parts have the prefix id-gen-.
+.uuid-gen,
+.ulid-gen {
   > .tool-calc-group:first-child {
     margin-top: 0;
     padding-top: 0;
     border-top: 0;
   }
 
-  .uuid-gen-about {
+  .id-gen-about {
     margin: 8px 0 0;
   }
 
-  .uuid-gen-fields {
+  .id-gen-fields {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
     gap: 12px;
@@ -1266,38 +1267,38 @@
     }
   }
 
-  .uuid-gen-mono {
+  .id-gen-mono {
     font-family: var(--bs-font-monospace);
   }
 
-  .uuid-gen-row,
-  .uuid-gen-quantity {
+  .id-gen-row,
+  .id-gen-quantity {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 8px 12px;
   }
 
-  .uuid-gen-row {
+  .id-gen-row {
     justify-content: space-between;
   }
 
-  .tool-calc-input.uuid-gen-number {
+  .tool-calc-input.id-gen-number {
     width: 6.5rem;
   }
 
-  .uuid-gen-spacer {
+  .id-gen-spacer {
     flex: 1 1 auto;
   }
 
-  .uuid-gen-button {
+  .id-gen-button {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     font-family: inherit;
   }
 
-  .uuid-gen-output {
+  .id-gen-output {
     max-height: 24rem;
     margin: 0;
     padding: 12px 14px;
@@ -1319,11 +1320,11 @@
     }
   }
 
-  .uuid-gen-decode {
+  .id-gen-decode {
     width: 100%;
   }
 
-  .uuid-gen-decoded {
+  .id-gen-decoded {
     margin-top: 12px;
 
     td {

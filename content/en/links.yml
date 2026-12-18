@@ -114,6 +114,12 @@ sections:
         topic: "/linux/"
         icon: "fingerprint"
         category: "security"
+      - title: "ULID Generator"
+        description: "Makes monotonic ULIDs that sort by time, as text, JSON, or YAML, and decodes a ULID."
+        url: "/ulid-generator/"
+        topic: "/linux/"
+        icon: "schedule"
+        category: "security"
 
   - id: "community"
     title: "Community"
