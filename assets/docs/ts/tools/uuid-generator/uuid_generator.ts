@@ -42,21 +42,24 @@ document.querySelectorAll<HTMLElement>(".uuid-gen").forEach((root) => {
     ...root.querySelectorAll<HTMLInputElement>(`input[type="radio"][name$="-${name}"]`),
   ];
   const checked = (name: string) => radios(name).find((input) => input.checked)?.value ?? "";
-  const about = required(root, ".uuid-gen-about");
-  const names = required(root, ".uuid-gen-names");
-  const namespace = required<HTMLSelectElement>(root, ".uuid-gen-names select");
-  const customBox = required(root, ".uuid-gen-custom");
-  const custom = required<HTMLInputElement>(root, ".uuid-gen-custom input");
-  const name = required<HTMLInputElement>(root, ".uuid-gen-name input");
-  const quantityBox = required(root, ".uuid-gen-quantity");
-  const quantity = required<HTMLInputElement>(root, ".uuid-gen-number");
-  const error = required(root, ".uuid-gen-error");
-  const code = required(root, ".uuid-gen-output code");
+  const about = required(root, ".id-gen-about");
+  const names = required(root, ".id-gen-names");
+  const namespace = required<HTMLSelectElement>(root, ".id-gen-names select");
+  const customBox = required(root, ".id-gen-custom");
+  const custom = required<HTMLInputElement>(root, ".id-gen-custom input");
+  const name = required<HTMLInputElement>(root, ".id-gen-name input");
+  const quantityBox = required(root, ".id-gen-quantity");
+  const quantity = required<HTMLInputElement>(root, ".id-gen-number");
+  // The heading of the quantity field, hidden with the field for the versions
+  // that always give one UUID.
+  const quantityLabel = required(root, `label[for="${quantity.id}"]`);
+  const error = required(root, ".id-gen-error");
+  const code = required(root, ".id-gen-output code");
   const stat = (key: string) => required(root, `[data-stat="${key}"]`);
-  const decodeInput = required<HTMLInputElement>(root, ".uuid-gen-decode");
-  const decodeError = required(root, ".uuid-gen-decode-error");
-  const decoded = required(root, ".uuid-gen-decoded");
-  const decodedCell = (key: string) => required(root, `.uuid-gen-decoded [data-row="${key}"] td`);
+  const decodeInput = required<HTMLInputElement>(root, ".id-gen-decode");
+  const decodeError = required(root, ".id-gen-decode-error");
+  const decoded = required(root, ".id-gen-decoded");
+  const decodedCell = (key: string) => required(root, `.id-gen-decoded [data-row="${key}"] td`);
 
   // The shown text, which the copy button copies; only kept here and on the
   // page.
@@ -73,6 +76,7 @@ document.querySelectorAll<HTMLElement>(".uuid-gen").forEach((root) => {
     names.hidden = !nameBased;
     customBox.hidden = namespace.value !== "custom";
     quantityBox.hidden = isFixed(version);
+    quantityLabel.hidden = isFixed(version);
     about.textContent = text(`uuid_about_${version}`);
     const space = namespace.value === "custom" ? custom.value : NAMESPACES[namespace.value as keyof typeof NAMESPACES];
     const current = ++run;
@@ -150,8 +154,8 @@ document.querySelectorAll<HTMLElement>(".uuid-gen").forEach((root) => {
     quantity.value = String(clampQuantity(quantity.value || String(DEFAULT_QUANTITY)));
     update();
   });
-  required(root, ".uuid-gen-generate").addEventListener("click", update);
-  copyButton(required(root, ".uuid-gen-copy"), () => shown, labels);
+  required(root, ".id-gen-generate").addEventListener("click", update);
+  copyButton(required(root, ".id-gen-copy"), () => shown, labels);
   decodeInput.addEventListener("input", showDecoded);
 
   // Start from the defaults of the page, not from what a browser restores.

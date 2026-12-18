@@ -1293,3 +1293,69 @@
 
 [uuid_error_decode]
     other = "This is not a UUID."
+
+[ulid_options]
+    other = "Options"
+
+[ulid_monotonic]
+    other = "Monotonic"
+
+[ulid_lowercase]
+    other = "Lowercase"
+
+[ulid_output]
+    other = "Output"
+
+[ulid_about]
+    other = "A ULID holds the time in milliseconds and 80 random bits. Monotonic ULIDs made in the same millisecond count up, so they sort in the order they were made."
+
+[ulid_quantity]
+    other = "Quantity"
+
+[ulid_ulids]
+    other = "ULIDs"
+
+[ulid_stat_count]
+    other = "ULIDs"
+
+[ulid_stat_random]
+    other = "Random bits per ULID"
+
+[ulid_stat_monotonic]
+    other = "Monotonic"
+
+[ulid_stat_time]
+    other = "Contains the time"
+
+[ulid_count]
+    other = "{0}"
+
+[ulid_bits]
+    other = "{0} bits"
+
+[ulid_yes]
+    other = "Yes"
+
+[ulid_no]
+    other = "No"
+
+[ulid_decode]
+    other = "Decode a ULID"
+
+[ulid_decode_placeholder]
+    other = "Paste a ULID"
+
+[ulid_decoded_ulid]
+    other = "ULID"
+
+[ulid_decoded_time]
+    other = "Time"
+
+[ulid_decoded_random]
+    other = "Random part"
+
+[ulid_decoded_uuid]
+    other = "As UUID"
+
+[ulid_error_decode]
+    other = "This is not a ULID: 26 characters of Crockford's Base32, starting with 0 to 7."

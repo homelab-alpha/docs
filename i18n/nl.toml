@@ -1296,3 +1296,69 @@
 
 [uuid_error_decode]
     other = "Dit is geen UUID."
+
+[ulid_options]
+    other = "Opties"
+
+[ulid_monotonic]
+    other = "Monotoon"
+
+[ulid_lowercase]
+    other = "Kleine letters"
+
+[ulid_output]
+    other = "Uitvoer"
+
+[ulid_about]
+    other = "Een ULID bevat de tijd in milliseconden en 80 willekeurige bits. Monotone ULID's uit dezelfde milliseconde tellen op, zodat ze sorteren in de volgorde waarin ze zijn gemaakt."
+
+[ulid_quantity]
+    other = "Aantal"
+
+[ulid_ulids]
+    other = "ULID's"
+
+[ulid_stat_count]
+    other = "ULID's"
+
+[ulid_stat_random]
+    other = "Willekeurige bits per ULID"
+
+[ulid_stat_monotonic]
+    other = "Monotoon"
+
+[ulid_stat_time]
+    other = "Bevat de tijd"
+
+[ulid_count]
+    other = "{0}"
+
+[ulid_bits]
+    other = "{0} bits"
+
+[ulid_yes]
+    other = "Ja"
+
+[ulid_no]
+    other = "Nee"
+
+[ulid_decode]
+    other = "ULID ontleden"
+
+[ulid_decode_placeholder]
+    other = "Plak een ULID"
+
+[ulid_decoded_ulid]
+    other = "ULID"
+
+[ulid_decoded_time]
+    other = "Tijd"
+
+[ulid_decoded_random]
+    other = "Willekeurig deel"
+
+[ulid_decoded_uuid]
+    other = "Als UUID"
+
+[ulid_error_decode]
+    other = "Dit is geen ULID: 26 tekens van Crockford's Base32, beginnend met 0 tot 7."

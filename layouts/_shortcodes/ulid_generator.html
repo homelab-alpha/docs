@@ -1,0 +1,97 @@
+{{- /*
+  ulid_generator shortcode: ULIDs (github.com/ulid/spec), monotonic by
+  default, as raw text, JSON, or YAML, with a decoder. The script is
+  assets/docs/ts/tools/ulid-generator/; the styles are shared with the UUID
+  generator (.id-gen-* in assets/docs/scss/custom/components/_calculators.scss).
+  The e-reader version is ulid_generator.ereader.html.
+
+  Usage: {{< ulid_generator >}}
+
+  A security tool: see "Security tools" in README.md. Every text field has
+  spellcheck, autocomplete, autocapitalize, and autocorrect off
+  (tests/unit/security_tools.test.ts checks it), nothing goes into the address
+  bar, and the tool does not start inside a frame of another site.
+
+  The texts come from i18n (keys ulid_*), passed to the script as JSON in a
+  data attribute, so the page has no inline script.
+*/ -}}
+{{- $id := printf "ulid-gen-%d" .Ordinal -}}
+{{- $keys := slice "copied" "copy_failed" "ulid_error_decode" "ulid_yes" "ulid_no" "ulid_bits" "ulid_count" -}}
+{{- $strings := dict -}}
+{{- range $keys }}{{ $strings = merge $strings (dict . (i18n .)) }}{{ end -}}
+<p class="tool-calc-error security-framed" hidden>{{ i18n "security_framed" }}</p>
+<div class="tool-calc ulid-gen" data-i18n="{{ $strings | jsonify }}" hidden>
+  <div class="tool-calc-group">
+    <p class="tool-calc-heading" id="{{ $id }}-options">{{ i18n "ulid_options" }}</p>
+    <div class="id-gen-row">
+      <div class="tool-calc-chips" role="group" aria-labelledby="{{ $id }}-options">
+        {{- range slice (dict "key" "monotonic" "on" true) (dict "key" "lowercase" "on" false) }}
+        <button class="tool-calc-chip tool-calc-toggle" type="button" data-option="{{ .key }}" aria-pressed="{{ .on }}">
+          {{- partial "svg-icon.html" (dict "name" "check" "tag" "span" "class" "tool-calc-toggle-icon") -}}
+          {{ i18n (printf "ulid_%s" .key) }}
+        </button>
+        {{- end }}
+      </div>
+      <div class="tool-calc-chips" role="radiogroup" aria-label="{{ i18n "ulid_output" }}">
+        {{- range slice "raw" "json" "yaml" }}
+        <label class="tool-calc-chip tool-calc-choice">
+          <input class="visually-hidden" type="radio" name="{{ $id }}-output" value="{{ . }}"{{ if eq . "raw" }} checked{{ end }}>
+          {{- partial "svg-icon.html" (dict "name" "check" "tag" "span" "class" "tool-calc-toggle-icon") -}}
+          {{ i18n (printf "uuid_output_%s" .) }}
+        </label>
+        {{- end }}
+      </div>
+    </div>
+    <p class="tool-calc-note id-gen-about">{{ i18n "ulid_about" }}</p>
+  </div>
+  <div class="tool-calc-group">
+    <label class="tool-calc-heading" for="{{ $id }}-quantity">{{ i18n "ulid_quantity" }}</label>
+    <div class="id-gen-row">
+      <span class="id-gen-quantity">
+        <input class="tool-calc-input id-gen-number" id="{{ $id }}-quantity" type="number" min="1" max="500" step="1" value="5" inputmode="numeric" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">
+        <span class="tool-calc-note">{{ i18n "uuid_quantity_hint" }}</span>
+      </span>
+      <span class="id-gen-spacer"></span>
+      <button class="tool-calc-chip id-gen-button id-gen-generate" type="button">
+        {{- partial "svg-icon.html" (dict "name" "refresh" "tag" "span") -}} {{ i18n "uuid_generate" }}
+      </button>
+      <button class="tool-calc-chip id-gen-button id-gen-copy" type="button">
+        {{- partial "svg-icon.html" (dict "name" "content_copy" "tag" "span") -}} {{ i18n "uuid_copy" }}
+        <span class="code-copy-status visually-hidden" role="status" aria-live="polite"></span>
+      </button>
+    </div>
+  </div>
+  <div class="tool-calc-group">
+    <p class="tool-calc-heading" id="{{ $id }}-ulids">{{ i18n "ulid_ulids" }}</p>
+    <pre class="id-gen-output" role="region" aria-labelledby="{{ $id }}-ulids" tabindex="0"><code></code></pre>
+  </div>
+  <div class="tool-calc-group">
+    <p class="tool-calc-heading" id="{{ $id }}-stats">{{ i18n "uuid_statistics" }}</p>
+    <table class="tool-calc-table" aria-labelledby="{{ $id }}-stats">
+      <tbody>
+        {{- range slice "count" "random" "monotonic" "time" }}
+        <tr><th scope="row">{{ i18n (printf "ulid_stat_%s" .) }}</th><td data-stat="{{ . }}"></td></tr>
+        {{- end }}
+      </tbody>
+    </table>
+  </div>
+  <div class="tool-calc-group">
+    <label class="tool-calc-heading" for="{{ $id }}-decode">{{ i18n "ulid_decode" }}</label>
+    <input class="tool-calc-input id-gen-mono id-gen-decode" id="{{ $id }}-decode" type="text" maxlength="40" placeholder="{{ i18n "ulid_decode_placeholder" }}" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">
+    <p class="tool-calc-error id-gen-decode-error" aria-live="polite" hidden></p>
+    <table class="tool-calc-table id-gen-decoded" hidden>
+      <tbody>
+        {{- range slice "ulid" "time" "random" "uuid" }}
+        <tr data-row="{{ . }}"><th scope="row">{{ i18n (printf "ulid_decoded_%s" .) }}</th><td></td></tr>
+        {{- end }}
+      </tbody>
+    </table>
+  </div>
+</div>
+<noscript><p class="tool-calc-noscript">{{ i18n "tool_noscript" }}</p></noscript>
+{{- if not (.Page.Store.Get "ulid_generator_script") }}
+{{- .Page.Store.Set "ulid_generator_script" true }}
+{{- /* Without defer, right after the generator: it fills the generator before
+  the browser lays out the content below it, so nothing shifts (CLS). */}}
+{{ partial "docs/script.html" (dict "res" (partial "docs/ts.html" (dict "name" "tools/ulid-generator/ulid_generator")) "sync" true) }}
+{{- end }}
