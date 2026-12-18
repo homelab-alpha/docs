@@ -28,6 +28,12 @@
    and is managed automatically by Renovate
    (<https://docs.renovatebot.com/>).
 
+   The Password Strength tool includes the list of the 10,000 most
+   common passwords of SecLists
+   (<https://github.com/danielmiessler/SecLists>), Copyright (c) 2018
+   Daniel Miessler, MIT License. The list and its license are in
+   assets/docs/data/seclists/.
+
    ATTRIBUTION
 
    If you share this product or an adapted version of it, you must

@@ -49,6 +49,7 @@ export const PAGES: TestPage[] = [
   { name: "ulid_generator", path: "/ulid-generator/" },
   { name: "hash_text", path: "/hash-text/" },
   { name: "bcrypt", path: "/bcrypt/" },
+  { name: "password_strength", path: "/password-strength/" },
   { name: "terms", path: "/terms-of-homelab-alpha/" },
 ];
 

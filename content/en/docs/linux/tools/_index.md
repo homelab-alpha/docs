@@ -2,10 +2,10 @@
 title: "Tools"
 description:
   "Interactive tools: calculators for cron, file permissions, and subnets, text
-  tools for case, diff, and conversion, token and ID generators, hashes, and
-  bcrypt."
+  tools for case, diff, and conversion, token and ID generators, hashes, bcrypt,
+  and password strength."
 url: "linux/tools"
-lastmod: "2026-12-18T07:10:00+00:00"
+lastmod: "2026-12-18T07:25:00+00:00"
 icon: "tools_wrench"
 
 weight: 8200
@@ -43,3 +43,5 @@ These pages explain the tools that run in your browser:
   behind [Hash Text](../../../hash_text.md).
 - [Bcrypt](bcrypt.md): what a bcrypt hash holds, the cost, the 72-byte limit,
   and the versions behind the [Bcrypt](../../../bcrypt.md) tool.
+- [Password Strength](password_strength.md): the patterns, entropy, attacks, and
+  word list behind the [Password Strength](../../../password_strength.md) tool.

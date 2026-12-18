@@ -132,6 +132,12 @@ sections:
         topic: "/linux/"
         icon: "lock"
         category: "security"
+      - title: "Password Strength"
+        description: "Tests a password: the patterns found, the entropy, and the crack time for four attacks."
+        url: "/password-strength/"
+        topic: "/linux/"
+        icon: "password"
+        category: "security"
 
   - id: "community"
     title: "Community"

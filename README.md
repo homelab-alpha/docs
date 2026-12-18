@@ -75,11 +75,11 @@ basics, and how to contribute.
   screen view (`/text-diff/`), and a text converter for Markdown, HTML, JSON,
   YAML, Base64, and URLs (`/text-converter/`), a token generator
   (`/token-generator/`), a UUID generator (`/uuid-generator/`), a ULID generator
-  (`/ulid-generator/`), Hash Text (`/hash-text/`), and Bcrypt (`/bcrypt/`).
-  `/tools/` lists them all. A result can be shared with a link, such as
-  `/ip-calculator/#192.168.1.0/24`; the security tools never put a value in a
-  link. The chmod calculator also works in the e-reader version, without a
-  script.
+  (`/ulid-generator/`), Hash Text (`/hash-text/`), Bcrypt (`/bcrypt/`), and
+  Password Strength (`/password-strength/`). `/tools/` lists them all. A result
+  can be shared with a link, such as `/ip-calculator/#192.168.1.0/24`; the
+  security tools never put a value in a link. The chmod calculator also works in
+  the e-reader version, without a script.
 - **Hugo site** — Layouts, shortcodes, styles, and configuration for the site.
   The design follows the Apple Human Interface Guidelines in the GitHub Primer
   colors. Code is highlighted at build time. Docs, Tools, and Links share one
@@ -307,7 +307,10 @@ checks the rules that a test can check.
 - `startSecurityTool` (`guard.ts`) starts a tool: not inside a frame of another
   site, with the fields hardened, and with every value cleared on `pagehide`.
 - No file uploads, and no third-party code: the algorithms are this site's own
-  TypeScript, tested against the official test vectors.
+  TypeScript, tested against the official test vectors. Third-party data is
+  allowed when it is vendored and checked, such as the SecLists word list of
+  Password Strength (`assets/docs/data/seclists/`), which goes into the script
+  through the `params` of `js.Build`.
 - The documentation page says what a website cannot prevent (the clipboard,
   memory, browser extensions) and gives a command-line alternative.
 
@@ -377,7 +380,7 @@ docs/
 │   │   ├── lint.sh                             # Local lint (Prettier, type check, textlint, lastmod, conflict markers)
 │   │   ├── pull_request_body.py                # Builds a pull request description from the template
 │   │   ├── setup_signing.sh                    # Configures API or GPG signing for Git operations
-│   │   ├── update_vendored_assets.ts           # Fetches the third-party files from npm
+│   │   ├── update_vendored_assets.ts           # Fetches the third-party files from npm or GitHub
 │   │   └── verify_signatures.sh                # Verifies commit and tag signatures
 │   ├── workflows/                              # GitHub Actions workflows
 │   │   ├── badges.yml                          # Self-hosted README badges
@@ -408,7 +411,7 @@ docs/
 │   ├── pull_request_template.md                # Pull request template
 │   ├── renovate.json                           # Renovate dependency automation
 │   ├── super_linter.env                        # Super Linter environment configuration
-│   └── vendored_assets.json                    # Third-party files from npm and their versions
+│   └── vendored_assets.json                    # Third-party files from npm or GitHub, with their checksums
 ├── archetypes/                                 # Templates for new content (1 file)
 ├── assets/                                     # Images, styles, and TypeScript (194 files)
 ├── config/                                     # Hugo configuration (5 files)
