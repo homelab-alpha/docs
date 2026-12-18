@@ -1440,3 +1440,78 @@
 
 [hash_error_key_too_long]
     other = "De sleutel is langer dan 1 MiB."
+
+[bcrypt_make]
+    other = "Hash maken"
+
+[bcrypt_password]
+    other = "Wachtwoord"
+
+[bcrypt_show]
+    other = "Tonen"
+
+[bcrypt_length]
+    other = "bcrypt gebruikt alleen de eerste 72 bytes van een wachtwoord; de rest telt niet mee."
+
+[bcrypt_cost]
+    other = "Cost"
+
+[bcrypt_cost_value]
+    other = "{0} ({1} rondes)"
+
+[bcrypt_cost_slow]
+    other = "Deze cost duurt seconden in een browser; op een server vertraagt hij elke aanmelding net zo veel."
+
+[bcrypt_cost_weak]
+    other = "Onder cost 10 is een hash te snel om wachtwoorden vandaag te beschermen."
+
+[bcrypt_hash]
+    other = "Hashen"
+
+[bcrypt_cancel]
+    other = "Annuleren"
+
+[bcrypt_busy]
+    other = "Bezig…"
+
+[bcrypt_took]
+    other = "Duurde {0} ms in je browser."
+
+[bcrypt_check_heading]
+    other = "Wachtwoord controleren"
+
+[bcrypt_stored]
+    other = "bcrypt-hash"
+
+[bcrypt_check]
+    other = "Controleren"
+
+[bcrypt_match]
+    other = "Klopt ({0} ms)"
+
+[bcrypt_no_match]
+    other = "Klopt niet ({0} ms)"
+
+[bcrypt_parts]
+    other = "Onderdelen van de hash"
+
+[bcrypt_part_version]
+    other = "Versie"
+
+[bcrypt_part_cost]
+    other = "Cost"
+
+[bcrypt_part_salt]
+    other = "Salt (22 tekens)"
+
+[bcrypt_part_hash]
+    other = "Hash (31 tekens)"
+
+[bcrypt_error_empty]
+    other = "Vul een wachtwoord in."
+
+[bcrypt_error_hash]
+    other = "Vul een bcrypt-hash in: $2a$, $2b$ of $2y$, een cost en 53 tekens."
+
+[bcrypt_error_worker]
+    other = "De berekening kon niet draaien in deze browser."

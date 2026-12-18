@@ -143,6 +143,7 @@ a push, and screenshots.
 | `/uuid-generator/`                             | Security tool page: radio chips and decoder   |
 | `/ulid-generator/`                             | Security tool page: toggles and decoder       |
 | `/hash-text/`                                  | Security tool page: table with badges         |
+| `/bcrypt/`                                     | Security tool page: Web Worker, cancel        |
 | `/terms-of-homelab-alpha/`                     | Long text, many headings                      |
 
 ### Manual, by Claude, every phase

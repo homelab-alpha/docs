@@ -1437,3 +1437,78 @@
 
 [hash_error_key_too_long]
     other = "The key is longer than 1 MiB."
+
+[bcrypt_make]
+    other = "Make a hash"
+
+[bcrypt_password]
+    other = "Password"
+
+[bcrypt_show]
+    other = "Show"
+
+[bcrypt_length]
+    other = "bcrypt uses only the first 72 bytes of a password; the rest does not count."
+
+[bcrypt_cost]
+    other = "Cost"
+
+[bcrypt_cost_value]
+    other = "{0} ({1} rounds)"
+
+[bcrypt_cost_slow]
+    other = "This cost takes seconds in a browser; on a server it slows every login just as much."
+
+[bcrypt_cost_weak]
+    other = "Below cost 10 a hash is too fast to protect passwords today."
+
+[bcrypt_hash]
+    other = "Hash"
+
+[bcrypt_cancel]
+    other = "Cancel"
+
+[bcrypt_busy]
+    other = "Working…"
+
+[bcrypt_took]
+    other = "Took {0} ms in your browser."
+
+[bcrypt_check_heading]
+    other = "Check a password"
+
+[bcrypt_stored]
+    other = "bcrypt hash"
+
+[bcrypt_check]
+    other = "Check"
+
+[bcrypt_match]
+    other = "Matches ({0} ms)"
+
+[bcrypt_no_match]
+    other = "Does not match ({0} ms)"
+
+[bcrypt_parts]
+    other = "Parts of the hash"
+
+[bcrypt_part_version]
+    other = "Version"
+
+[bcrypt_part_cost]
+    other = "Cost"
+
+[bcrypt_part_salt]
+    other = "Salt (22 characters)"
+
+[bcrypt_part_hash]
+    other = "Hash (31 characters)"
+
+[bcrypt_error_empty]
+    other = "Enter a password."
+
+[bcrypt_error_hash]
+    other = "Enter a bcrypt hash: $2a$, $2b$, or $2y$, a cost, and 53 characters."
+
+[bcrypt_error_worker]
+    other = "The calculation could not run in this browser."

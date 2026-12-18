@@ -75,10 +75,11 @@ basics, and how to contribute.
   screen view (`/text-diff/`), and a text converter for Markdown, HTML, JSON,
   YAML, Base64, and URLs (`/text-converter/`), a token generator
   (`/token-generator/`), a UUID generator (`/uuid-generator/`), a ULID generator
-  (`/ulid-generator/`), and Hash Text (`/hash-text/`). `/tools/` lists them all.
-  A result can be shared with a link, such as `/ip-calculator/#192.168.1.0/24`;
-  the security tools never put a value in a link. The chmod calculator also
-  works in the e-reader version, without a script.
+  (`/ulid-generator/`), Hash Text (`/hash-text/`), and Bcrypt (`/bcrypt/`).
+  `/tools/` lists them all. A result can be shared with a link, such as
+  `/ip-calculator/#192.168.1.0/24`; the security tools never put a value in a
+  link. The chmod calculator also works in the e-reader version, without a
+  script.
 - **Hugo site** — Layouts, shortcodes, styles, and configuration for the site.
   The design follows the Apple Human Interface Guidelines in the GitHub Primer
   colors. Code is highlighted at build time. Docs, Tools, and Links share one
