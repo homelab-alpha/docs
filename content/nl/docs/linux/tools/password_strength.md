@@ -4,7 +4,7 @@ description:
   "Hoe de Password Strength-tool werkt: de patronen die hij vindt, entropie na
   patronen en na Grover, de vier aanvallen en de SecLists-woordenlijst."
 url: "linux/hulpmiddelen/password-strength"
-lastmod: "2026-12-18T07:25:00+00:00"
+lastmod: "2026-12-18T09:15:00+00:00"
 aliases:
   - "/linux/tools/password-strength/"
 icon: "password"
@@ -117,6 +117,13 @@ wachtwoordveld; de gemarkeerde tekens verschijnen pas na **Wachtwoord tonen**.
 
 Typ toch geen wachtwoord dat je voor iets belangrijks gebruikt in een website.
 Test in plaats daarvan een wachtwoord van dezelfde soort.
+
+Wat een website niet kan voorkomen: een waarde die je kopieert, blijft op het
+klembord en in een klembordgeschiedenis staan; een waarde blijft in het geheugen
+van de browser tot het wordt opgeruimd; en een browserextensie kan elke pagina
+lezen. Wachtwoordmanagers wordt gevraagd de wachtwoordvelden niet in te vullen
+of op te slaan, maar het eigen wachtwoordbeheer van de browser kan het toch
+aanbieden: weiger dat.
 
 ## In een terminal
 

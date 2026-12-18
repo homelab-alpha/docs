@@ -47,6 +47,27 @@ describe("password strength: patterns", () => {
     assert.ok(has("Kq#poiuy", "keyboard"));
   });
 
+  it("finds repeats of long parts, not only up to 8 characters (security audit)", () => {
+    for (const [password, most] of [
+      ["qwerty1234".repeat(25), 20],
+      ["abcdefghi".repeat(28), 20],
+      ["Summer2024!Summer2024!", 30],
+      ["Password1Password1", 20],
+    ] as const) {
+      const a = analyse(password, words);
+      assert.ok(a.bits < most, `${password}: ${a.bits}`);
+      assert.ok(
+        a.cover.some((m) => m.kind === "repeat"),
+        password,
+      );
+    }
+  });
+
+  it("keeps positions in UTF-16 units for every pattern", () => {
+    const a = analyse("🙂🙂🙂x1987", words);
+    assert.equal(a.cover.map((m) => m.token).join(""), "🙂🙂🙂x1987");
+  });
+
   it("covers the whole password, patterns and random parts", () => {
     const a = analyse("Summer2024!x", words);
     assert.equal(a.cover.map((m) => m.token).join(""), "Summer2024!x");

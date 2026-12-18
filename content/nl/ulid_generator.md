@@ -6,6 +6,7 @@ description:
 url: "ulid-generator"
 lastmod: "2026-12-18T06:30:00+00:00"
 layout: "tool"
+trustedTypes: true
 icon: "schedule"
 topic: "/linux/"
 docs: "/docs/linux/tools/ulid_generator"

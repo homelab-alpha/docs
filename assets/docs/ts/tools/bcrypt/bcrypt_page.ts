@@ -7,6 +7,7 @@
 // attribute (i18n keys bcrypt_*). Every value goes into the page as text,
 // never as HTML. The shared safety rules are in security-shared/guard.ts.
 import { copyButton, required, texts } from "../../lib/dom.ts";
+import { startWorker } from "../../lib/trusted_worker.ts";
 import { fill } from "../../lib/text.ts";
 import { parse, tooLong } from "../security-shared/bcrypt.ts";
 import { startSecurityTool } from "../security-shared/guard.ts";
@@ -125,7 +126,7 @@ document.querySelectorAll<HTMLElement>(".bcrypt-tool").forEach((root) => {
   function run(message: Message, done: (answer: Answer) => void): void {
     stop();
     try {
-      worker = new Worker(workerUrl);
+      worker = startWorker(workerUrl);
     } catch {
       showError("bcrypt_error_worker");
       return;

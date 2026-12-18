@@ -1,13 +1,17 @@
 // Hash Text (layouts/_shortcodes/hash_text.html). Every change hashes the text
-// again, after a short pause while typing; WebCrypto hashes are asynchronous,
-// so only the newest result is shown. The texts come from the data-i18n
+// again, after a short pause while typing. The hashing runs in a Web Worker
+// (hash_worker.ts, its URL in the data-worker attribute), so a long text does
+// not freeze the page; a newer change ends the running job. Without a worker
+// the page hashes itself. The texts come from the data-i18n
 // attribute (i18n keys hash_*). Every value goes into the page as text, never
 // as HTML. The logic is in hash.ts; the shared safety rules are in
 // security-shared/guard.ts.
 import { copyButton, required, texts } from "../../lib/dom.ts";
+import { startWorker } from "../../lib/trusted_worker.ts";
 import { fill } from "../../lib/text.ts";
 import { startSecurityTool } from "../security-shared/guard.ts";
-import { HashError, QUANTUM_BITS, encode, hashAll, type Encoding, type Row } from "./hash.ts";
+import { ALGORITHMS, HashError, QUANTUM_BITS, encode, hashAll, strength, type Encoding, type Row } from "./hash.ts";
+import type { HashAnswer, HashJob } from "./hash_worker.ts";
 
 const numberFormat = new Intl.NumberFormat(document.documentElement.lang || "en");
 
@@ -29,6 +33,70 @@ document.querySelectorAll<HTMLElement>(".hash-text").forEach((root) => {
   // The number of the newest run, so an older (slower) result is dropped.
   let run = 0;
   let timer = 0;
+  const workerUrl = root.dataset["worker"] ?? "";
+  let worker: Worker | null = null;
+  // Ends the waiting job, when a newer one replaces it or the page clears.
+  let cancel: (() => void) | null = null;
+  // Set when the worker could not load or run: the page then hashes itself.
+  let broken = false;
+
+  function stopWorker(): void {
+    worker?.terminate();
+    worker = null;
+    cancel?.();
+    cancel = null;
+  }
+
+  // The rows of a text and key: in the worker, or here when there is none.
+  function compute(text: string, keyText: string, id: number): Promise<Row[]> {
+    if (cancel) stopWorker();
+    if (!worker && workerUrl && !broken) {
+      try {
+        worker = startWorker(workerUrl);
+      } catch {
+        worker = null;
+      }
+    }
+    const current = worker;
+    if (!current) return hashAll(text, keyText);
+    return new Promise((resolve, reject) => {
+      const finish = () => {
+        current.removeEventListener("message", done);
+        current.removeEventListener("error", failed);
+        cancel = null;
+      };
+      // The worker failed to load or run: report it, and hash here next time.
+      const failed = () => {
+        finish();
+        stopWorker();
+        broken = true;
+        reject(new HashError("hash_error_worker"));
+      };
+      const done = (event: MessageEvent<HashAnswer>) => {
+        if (event.data.id !== id) return;
+        finish();
+        const answer = event.data;
+        if ("error" in answer) {
+          reject(new HashError(answer.error));
+          return;
+        }
+        const keyed = keyText !== "";
+        resolve(
+          answer.rows.flatMap((row) => {
+            const algorithm = ALGORITHMS.find((a) => a.id === row.algorithm);
+            return algorithm ? [{ algorithm, bytes: row.bytes, strength: strength(algorithm, keyed) }] : [];
+          }),
+        );
+      };
+      cancel = () => {
+        finish();
+        reject(new HashError("hash_stale"));
+      };
+      current.addEventListener("message", done);
+      current.addEventListener("error", failed);
+      current.postMessage({ id, text, key: keyText } satisfies HashJob);
+    });
+  }
 
   const encoding = () => (radios.find((r) => r.checked)?.value ?? "hex") as Encoding;
 
@@ -71,11 +139,12 @@ document.querySelectorAll<HTMLElement>(".hash-text").forEach((root) => {
     let next: Row[] = [];
     let message = "";
     try {
-      next = await hashAll(input.value, key.value);
+      next = await compute(input.value, key.value, current);
     } catch (e) {
       if (!(e instanceof HashError)) throw e;
       message = text(e.key);
     }
+    // A newer run replaced this one (its job was ended): show nothing.
     if (current !== run) return;
     rows = next;
     error.textContent = message;
@@ -91,6 +160,7 @@ document.querySelectorAll<HTMLElement>(".hash-text").forEach((root) => {
   function clear(): void {
     run++;
     window.clearTimeout(timer);
+    stopWorker();
     rows = [];
     input.value = "";
     key.value = "";

@@ -4,7 +4,7 @@ description:
   "How Hash Text works: the hash algorithms, HMAC, the digest encodings, what
   the quantum column means, and why a plain hash is not for passwords."
 url: "linux/tools/hash-text"
-lastmod: "2026-12-18T06:45:00+00:00"
+lastmod: "2026-12-18T09:15:00+00:00"
 aliases: ""
 icon: "tag"
 
@@ -101,8 +101,16 @@ password hash, such as bcrypt or Argon2, which also adds a salt.
 The tool follows the rules of the security tools: it runs in your browser, sends
 nothing, saves nothing, puts nothing in the address bar, clears the text and the
 key when you leave the page, and does not start inside a frame of another
-website. The text and the key are limited to 1 MiB each, so a paste cannot
-freeze the page.
+website. The text and the key are limited to 1 MiB each, and the hashing runs in
+a background worker (a file of this site), so a long paste does not freeze the
+page.
+
+What a website cannot prevent: a value you copy stays on the clipboard and in a
+clipboard history; a value stays in the memory of the browser until it is
+cleaned up; and a browser extension can read every page. Password managers are
+asked not to fill in or save the password fields, but the browser's own password
+manager may still offer it: decline. For a production secret, use the terminal
+commands below.
 
 ## In a Terminal
 

@@ -122,6 +122,18 @@ describe("security bcrypt: hashes", () => {
       assert.ok(!verify("same", text));
     }
   });
+
+  it("checks costs up to 31 and refuses a salt that is not canonical (security audit)", () => {
+    const b = hash("same", new Uint8Array(16).fill(1), 4);
+    assert.equal(parse(b.replace("$04$", "$31$"))?.cost, 31);
+    assert.equal(parse(b.replace("$04$", "$32$")), null);
+    // The 22nd salt character ("O") with its low 4 bits set ("P") is the same
+    // salt to a lenient reader, but not canonical.
+    assert.equal(b.charAt(28), "O");
+    const loose = b.slice(0, 28) + "P" + b.slice(29);
+    assert.equal(parse(loose), null);
+    assert.ok(!verify("same", loose));
+  });
 });
 
 describe("security bcrypt: Base64", () => {
