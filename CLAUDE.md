@@ -163,7 +163,8 @@ actionlint, Gitleaks, Checkov, and the other linters. For one file,
   stricter rules: see "Security tools" in `README.md`. Shared code is in
   `assets/docs/ts/tools/security-shared/`; `tests/unit/security_tools.test.ts`
   checks them. No `Math.random`, storage, URL state, network requests, file
-  uploads, or third-party code.
+  uploads, or third-party code. Their pages have `trustedTypes: true` (Trusted
+  Types in the CSP); start a worker with `lib/trusted_worker.ts`.
 - Sidebars: Docs, Tools, and Links follow one standard. Each has collapsible
   groups for its section (docs topics, the tool categories, or the sections of
   `links.yml`) and below them the same rows Docs, Tools, Links, E-reader, and

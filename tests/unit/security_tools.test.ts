@@ -28,6 +28,27 @@ function scripts(dir: string): string[] {
     .map((name) => path.join(dir, name));
 }
 
+// Every module that the scripts of a tool reach through relative imports, the
+// scripts included, so a rule also holds for a shared helper that a tool
+// imports from elsewhere (such as lib/), not only for its own folder
+// (security audit).
+function reachable(entries: string[]): string[] {
+  const seen = new Set<string>();
+  const queue = [...entries];
+  while (queue.length > 0) {
+    const file = queue.pop() ?? "";
+    if (seen.has(file)) continue;
+    seen.add(file);
+    const source = readFileSync(file, "utf8");
+    for (const m of source.matchAll(/(?:from|import)\s*["'](\.{1,2}\/[^"']+)["']/g)) {
+      const target = path.normalize(path.join(path.dirname(file), m[1] ?? ""));
+      assert.ok(existsSync(target), `${file}: import ${m[1]} not found`);
+      queue.push(target);
+    }
+  }
+  return [...seen].sort();
+}
+
 // The code without its comments, so a comment may name what the code must
 // not use.
 function code(file: string): string {
@@ -35,6 +56,15 @@ function code(file: string): string {
     .replace(/\/\*[\s\S]*?\*\//g, "")
     .replace(/(^|[^:])\/\/.*$/gm, "$1");
 }
+
+// The opt-outs of 1Password, LastPass, Bitwarden, Proton Pass, and Dashlane.
+const PASSWORD_MANAGER_IGNORE = [
+  "data-1p-ignore",
+  'data-lpignore="true"',
+  'data-bwignore="true"',
+  'data-protonpass-ignore="true"',
+  'data-form-type="other"',
+];
 
 const FORBIDDEN: [RegExp, string][] = [
   [/Math\.random/, "Math.random (use security-shared/random.ts)"],
@@ -45,6 +75,7 @@ const FORBIDDEN: [RegExp, string][] = [
   [/location\.(hash|search|href\s*=)|history\.(pushState|replaceState)/, "the address bar"],
   [/\beval\s*\(|new\s+Function\b|\bimport\s*\(/, "code from a string"],
   [/window\.open\b/, "a new window"],
+  [/new\s+Worker\s*\(/, "a worker without lib/trusted_worker.ts"],
 ];
 
 describe("security tools", () => {
@@ -64,9 +95,25 @@ describe("security tools", () => {
     });
 
     it(`${tool}: uses none of the forbidden APIs`, () => {
-      for (const file of [...scripts(dir), ...scripts(SHARED_DIR)]) {
+      const files = reachable([...scripts(dir), ...scripts(SHARED_DIR)]);
+      assert.ok(
+        files.some((file) => file.includes(`${path.sep}lib${path.sep}`)),
+        "follows imports into lib/",
+      );
+      for (const file of files) {
         const source = code(file);
-        for (const [pattern, what] of FORBIDDEN) assert.doesNotMatch(source, pattern, `${file}: ${what}`);
+        for (const [pattern, what] of FORBIDDEN) {
+          // The one place that may start a worker, through its Trusted Types policy.
+          if (what.startsWith("a worker") && file.endsWith(path.join("lib", "trusted_worker.ts"))) continue;
+          assert.doesNotMatch(source, pattern, `${file}: ${what}`);
+        }
+      }
+    });
+
+    it(`${tool}: has Trusted Types on its pages, in English and Dutch`, () => {
+      for (const lang of ["en", "nl"]) {
+        const page = path.join("content", lang, `${tool.replace(/-/g, "_")}.md`);
+        assert.match(readFileSync(page, "utf8"), /\ntrustedTypes: true\n/, page);
       }
     });
 
@@ -90,6 +137,14 @@ describe("security tools", () => {
           'autocorrect="off"',
         ]) {
           assert.ok(field.includes(attribute), `${shortcode}: ${field} needs ${attribute}`);
+        }
+        // Browsers ignore autocomplete="off" on a password field, so password
+        // managers get their own opt-out: they must not offer to save a test
+        // password or fill in a real one (security audit).
+        if (field.includes('type="password"')) {
+          for (const attribute of PASSWORD_MANAGER_IGNORE) {
+            assert.ok(field.includes(attribute), `${shortcode}: ${field} needs ${attribute}`);
+          }
         }
       }
     });

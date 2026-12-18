@@ -136,19 +136,34 @@ function yearMatches(password: string): Match[] {
   return matches;
 }
 
-function repeatMatches(password: string, words: Dictionary): Match[] {
+// Whether a text is a repeat of a shorter part, such as "abab".
+const isRepeat = (text: string) => /^(.+?)\1+$/s.test(text);
+
+function repeatMatches(password: string, words: Dictionary, units: Map<string, number>): Match[] {
   const matches: Match[] = [];
-  // A unit of 1 to 8 characters, repeated at least twice (three times for one
-  // character).
-  for (const m of password.matchAll(/(.{1,8}?)\1+/gs)) {
-    const token = m[0];
-    const unit = m[1] ?? "";
-    const count = token.length / unit.length;
-    if (unit.length === 1 ? count < 3 : count < 2) continue;
-    const start = m.index ?? 0;
-    // The unit is guessed as a password of its own (zxcvbn), then the count.
-    const unitLog2 = analyse(unit, words).bits;
-    matches.push({ kind: "repeat", start, end: start + token.length, token, log2: unitLog2 + Math.log2(count) });
+  // Positions are UTF-16 indices, as in the other patterns.
+  const n = password.length;
+  // A unit of any length up to half the password, repeated at least twice
+  // (three times for one character). Only the longest run from a start that
+  // does not continue an earlier run of the same unit, and only a unit that is
+  // not itself a repeat ("abab" is "ab" twice), so the number of matches stays
+  // small.
+  for (let i = 0; i < n; i++) {
+    for (let length = 1; i + 2 * length <= n; length++) {
+      const unit = password.slice(i, i + length);
+      if (i >= length && password.slice(i - length, i) === unit) continue;
+      let count = 1;
+      while (password.startsWith(unit, i + count * length)) count++;
+      if (count < (length === 1 ? 3 : 2) || (length > 1 && isRepeat(unit))) continue;
+      // The unit is guessed as a password of its own (zxcvbn), then the count.
+      let unitLog2 = units.get(unit);
+      if (unitLog2 === undefined) {
+        unitLog2 = analyse(unit, words, units).bits;
+        units.set(unit, unitLog2);
+      }
+      const end = i + count * length;
+      matches.push({ kind: "repeat", start: i, end, token: password.slice(i, end), log2: unitLog2 + Math.log2(count) });
+    }
   }
   return matches;
 }
@@ -194,11 +209,11 @@ function keyboardMatches(password: string): Match[] {
   return runs(password, ROWS, 4, "keyboard", () => 40);
 }
 
-export function patterns(password: string, words: Dictionary): Match[] {
+export function patterns(password: string, words: Dictionary, units: Map<string, number> = new Map()): Match[] {
   return [
     ...commonMatches(password, words),
     ...yearMatches(password),
-    ...repeatMatches(password, words),
+    ...repeatMatches(password, words, units),
     ...sequenceMatches(password),
     ...keyboardMatches(password),
   ];
@@ -221,12 +236,13 @@ export interface Analysis {
 // Dynamic programming over the positions: best[i] is the cheapest way to
 // cover the first i characters, with one random character costing log2(pool)
 // bits. The order of the patterns adds log2(n!) for n patterns, as zxcvbn does.
-export function analyse(password: string, words: Dictionary): Analysis {
+// units: the analysed repeat units of this call, shared with the nested calls.
+export function analyse(password: string, words: Dictionary, units: Map<string, number> = new Map()): Analysis {
   const text = [...password].slice(0, MAX_LENGTH).join("");
   const n = text.length;
   const p = pool(text);
   const charBits = Math.log2(p);
-  const found = patterns(text, words);
+  const found = patterns(text, words, units);
   const best: { log2: number; count: number; matches: Match[] }[] = [{ log2: 0, count: 0, matches: [] }];
   for (let i = 1; i <= n; i++) {
     const prev = best[i - 1] ?? { log2: 0, count: 0, matches: [] };

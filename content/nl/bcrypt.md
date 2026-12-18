@@ -6,6 +6,7 @@ description:
 url: "bcrypt"
 lastmod: "2026-12-18T07:10:00+00:00"
 layout: "tool"
+trustedTypes: true
 icon: "lock"
 topic: "/linux/"
 docs: "/docs/linux/tools/bcrypt"

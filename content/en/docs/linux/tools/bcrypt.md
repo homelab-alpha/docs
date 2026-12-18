@@ -4,7 +4,7 @@ description:
   "How the Bcrypt tool works: what a bcrypt hash holds, how to choose the cost,
   the 72-byte limit, the $2a$, $2b$, and $2y$ versions, and how to check one."
 url: "linux/tools/bcrypt"
-lastmod: "2026-12-18T07:55:00+00:00"
+lastmod: "2026-12-18T09:15:00+00:00"
 aliases: ""
 icon: "lock"
 
@@ -125,6 +125,13 @@ worker is a file of this site, and the content security policy allows no other.
 
 bcrypt and Blowfish are the site's own code, tested against the OpenBSD and
 OpenWall test vectors and against hashes made with the Python `bcrypt` package.
+
+What a website cannot prevent: a value you copy stays on the clipboard and in a
+clipboard history; a value stays in the memory of the browser until it is
+cleaned up; and a browser extension can read every page. Password managers are
+asked not to fill in or save the password fields, but the browser's own password
+manager may still offer it: decline. For a production secret, use the terminal
+commands below.
 
 ## In a Terminal
 

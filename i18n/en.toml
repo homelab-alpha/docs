@@ -1438,6 +1438,9 @@
 [hash_error_key_too_long]
     other = "The key is longer than 1 MiB."
 
+[hash_error_worker]
+    other = "The hashes could not be calculated in this browser."
+
 [bcrypt_make]
     other = "Make a hash"
 

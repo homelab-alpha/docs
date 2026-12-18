@@ -14,6 +14,11 @@
   - Analytics hosts are added only when Plausible or Google Analytics is set.
     Hugo's Google Analytics template has an inline script: add its hash to
     the list before you turn it on.
+  - Trusted Types on pages with "trustedTypes: true" in their front matter
+    (the security tools): no script may write HTML or load a script from a
+    string (require-trusted-types-for 'script'). The one policy,
+    "site-worker" (assets/docs/ts/lib/trusted_worker.ts), allows only a worker
+    script of this site; the site's own scripts write text only.
   - Not under "hugo server": its live reload injects a script and a WebSocket.
     frame-ancestors does not work in a meta tag.
 
@@ -50,5 +55,8 @@
     "worker-src 'self'"
     "manifest-src 'self'"
   -}}
+  {{- if .Params.trustedTypes -}}
+    {{- $policy = $policy | append "require-trusted-types-for 'script'" "trusted-types site-worker" -}}
+  {{- end -}}
 <meta http-equiv="Content-Security-Policy" content="{{ delimit $policy "; " }}">
 {{- end -}}

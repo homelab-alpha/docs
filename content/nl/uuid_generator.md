@@ -6,6 +6,7 @@ description:
 url: "uuid-generator"
 lastmod: "2026-12-18T06:10:00+00:00"
 layout: "tool"
+trustedTypes: true
 icon: "fingerprint"
 topic: "/linux/"
 docs: "/docs/linux/tools/uuid_generator"

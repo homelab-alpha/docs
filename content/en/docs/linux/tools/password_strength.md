@@ -4,7 +4,7 @@ description:
   "How the Password Strength tool works: the patterns it finds, entropy after
   patterns and after Grover, the four attacks, and the SecLists word list."
 url: "linux/tools/password-strength"
-lastmod: "2026-12-18T07:25:00+00:00"
+lastmod: "2026-12-18T09:15:00+00:00"
 aliases: ""
 icon: "password"
 
@@ -112,6 +112,12 @@ password field; the marked characters appear only after **Show password**.
 
 Still, do not type a password you use for something important into any website.
 Test a password of the same kind instead.
+
+What a website cannot prevent: a value you copy stays on the clipboard and in a
+clipboard history; a value stays in the memory of the browser until it is
+cleaned up; and a browser extension can read every page. Password managers are
+asked not to fill in or save the password fields, but the browser's own password
+manager may still offer it: decline.
 
 ## In a Terminal
 

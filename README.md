@@ -293,7 +293,7 @@ name of its own, such as `case_converter` or `text_diff`:
 The tools of the `security` category (such as the Token Generator) handle
 secrets, so they follow stricter rules. The shared code is in
 `assets/docs/ts/tools/security-shared/`, and `tests/unit/security_tools.test.ts`
-checks the rules that a test can check.
+checks the rules that a test can check, in every module that a tool imports.
 
 - Randomness comes only from `crypto.getRandomValues` (`random.ts`), with
   rejection sampling so there is no bias. `Math.random` is not allowed.
@@ -303,7 +303,15 @@ checks the rules that a test can check.
   never logged.
 - Every field has `spellcheck="false"`, `autocomplete="off"`,
   `autocapitalize="off"`, and `autocorrect="off"`: an enhanced spell checker
-  sends what you type to a server.
+  sends what you type to a server. Browsers ignore `autocomplete="off"` on a
+  password field, so a password field also has the opt-outs of the password
+  managers (`data-1p-ignore`, `data-lpignore`, `data-bwignore`,
+  `data-protonpass-ignore`, `data-form-type="other"`).
+- The page has Trusted Types (`trustedTypes: true` in its front matter): no
+  script may write HTML or load a script from a string. The one policy,
+  `site-worker` (`assets/docs/ts/lib/trusted_worker.ts`), starts only a worker
+  script of this site. Slow work (bcrypt, Hash Text) runs in such a worker, so
+  the page does not freeze.
 - `startSecurityTool` (`guard.ts`) starts a tool: not inside a frame of another
   site, with the fields hardened, and with every value cleared on `pagehide`.
 - No file uploads, and no third-party code: the algorithms are this site's own

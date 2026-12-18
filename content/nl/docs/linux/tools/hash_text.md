@@ -4,7 +4,7 @@ description:
   "Hoe Tekst hashen werkt: de hash-algoritmes, HMAC, de coderingen, wat de
   kwantumkolom betekent en waarom een gewone hash niet voor wachtwoorden is."
 url: "linux/hulpmiddelen/tekst-hashen"
-lastmod: "2026-12-18T06:45:00+00:00"
+lastmod: "2026-12-18T09:15:00+00:00"
 aliases:
   - "/linux/tools/hash-text/"
 icon: "tag"
@@ -108,8 +108,17 @@ Argon2, die ook een salt toevoegt.
 Het hulpmiddel volgt de regels van de beveiligingshulpmiddelen: het draait in je
 browser, verstuurt niets, slaat niets op, zet niets in de adresbalk, wist de
 tekst en de sleutel als je de pagina verlaat en start niet binnen een frame van
-een andere website. De tekst en de sleutel zijn elk beperkt tot 1 MiB, zodat
-plakken de pagina niet kan laten vastlopen.
+een andere website. De tekst en de sleutel zijn elk beperkt tot 1 MiB, en het
+hashen draait in een achtergrondproces (een bestand van deze site), zodat een
+lange tekst de pagina niet laat vastlopen.
+
+Wat een website niet kan voorkomen: een waarde die je kopieert, blijft op het
+klembord en in een klembordgeschiedenis staan; een waarde blijft in het geheugen
+van de browser tot het wordt opgeruimd; en een browserextensie kan elke pagina
+lezen. Wachtwoordmanagers wordt gevraagd de wachtwoordvelden niet in te vullen
+of op te slaan, maar het eigen wachtwoordbeheer van de browser kan het toch
+aanbieden: weiger dat. Gebruik voor een productiegeheim de terminalopdrachten
+hieronder.
 
 ## In een terminal
 

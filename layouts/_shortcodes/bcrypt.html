@@ -35,7 +35,7 @@
     <p class="tool-calc-note">{{ i18n "bcrypt_username_note" }}</p>
     <label class="tool-calc-note" for="{{ $id }}-password">{{ i18n "bcrypt_password" }}</label>
     <div class="bcrypt-field">
-      <input class="tool-calc-input bcrypt-password" id="{{ $id }}-password" type="password" maxlength="1024" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">
+      <input class="tool-calc-input bcrypt-password" id="{{ $id }}-password" type="password" maxlength="1024" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" data-1p-ignore data-lpignore="true" data-bwignore="true" data-protonpass-ignore="true" data-form-type="other">
       <button class="tool-calc-chip tool-calc-toggle bcrypt-show" type="button" aria-pressed="false" aria-controls="{{ $id }}-password">
         {{- partial "svg-icon.html" (dict "name" "visibility" "tag" "span") -}} {{ i18n "bcrypt_show" }}
       </button>
@@ -97,7 +97,7 @@
     <p class="tool-calc-heading">{{ i18n "bcrypt_check_heading" }}</p>
     <label class="tool-calc-note" for="{{ $id }}-check-password">{{ i18n "bcrypt_password" }}</label>
     <div class="bcrypt-field">
-      <input class="tool-calc-input bcrypt-check-password" id="{{ $id }}-check-password" type="password" maxlength="1024" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">
+      <input class="tool-calc-input bcrypt-check-password" id="{{ $id }}-check-password" type="password" maxlength="1024" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" data-1p-ignore data-lpignore="true" data-bwignore="true" data-protonpass-ignore="true" data-form-type="other">
       <button class="tool-calc-chip tool-calc-toggle bcrypt-show" type="button" aria-pressed="false" aria-controls="{{ $id }}-check-password">
         {{- partial "svg-icon.html" (dict "name" "visibility" "tag" "span") -}} {{ i18n "bcrypt_show" }}
       </button>

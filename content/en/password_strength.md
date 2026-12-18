@@ -6,6 +6,7 @@ description:
 url: "/password-strength/"
 lastmod: "2026-12-18T07:25:00+00:00"
 layout: "tool"
+trustedTypes: true
 icon: "password"
 topic: "/linux/"
 docs: "/docs/linux/tools/password_strength"

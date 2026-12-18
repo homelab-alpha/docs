@@ -4,7 +4,7 @@ description:
   "Hoe de Bcrypt-tool werkt: wat een bcrypt-hash bevat, hoe je de cost kiest, de
   grens van 72 bytes, de versies $2a$, $2b$ en $2y$, en hoe je controleert."
 url: "linux/hulpmiddelen/bcrypt"
-lastmod: "2026-12-18T07:55:00+00:00"
+lastmod: "2026-12-18T09:15:00+00:00"
 aliases:
   - "/linux/tools/bcrypt/"
 icon: "lock"
@@ -129,6 +129,14 @@ policy staat geen ander toe.
 
 bcrypt en Blowfish zijn eigen code van de site, getest tegen de testvectoren van
 OpenBSD en OpenWall en tegen hashes van het Python-pakket `bcrypt`.
+
+Wat een website niet kan voorkomen: een waarde die je kopieert, blijft op het
+klembord en in een klembordgeschiedenis staan; een waarde blijft in het geheugen
+van de browser tot het wordt opgeruimd; en een browserextensie kan elke pagina
+lezen. Wachtwoordmanagers wordt gevraagd de wachtwoordvelden niet in te vullen
+of op te slaan, maar het eigen wachtwoordbeheer van de browser kan het toch
+aanbieden: weiger dat. Gebruik voor een productiegeheim de terminalopdrachten
+hieronder.
 
 ## In een terminal
 

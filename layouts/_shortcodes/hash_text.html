@@ -16,14 +16,18 @@
   frame of another site.
 
   The texts come from i18n (keys hash_*), passed to the script as JSON in a
-  data attribute, so the page has no inline script.
+  data attribute, so the page has no inline script. The hashing runs in the
+  Web Worker hash_worker.ts, whose URL is in data-worker (the CSP allows
+  worker-src 'self'), so a long text does not freeze the page.
 */ -}}
 {{- $id := printf "hash-text-%d" .Ordinal -}}
-{{- $keys := slice "copied" "copy_failed" "tool_copy" "hash_error_too_long" "hash_error_key_too_long" "hash_broken" "hash_checksum" "hash_bits" "hash_chars" "hash_bytes" "hash_hmac" -}}
+{{- $keys := slice "copied" "copy_failed" "tool_copy" "hash_error_too_long" "hash_error_key_too_long" "hash_error_worker" "hash_broken" "hash_checksum" "hash_bits" "hash_chars" "hash_bytes" "hash_hmac" -}}
 {{- $strings := dict -}}
+{{- $worker := partial "docs/ts.html" (dict "name" "tools/hash-text/hash_worker") -}}
+{{- if not hugo.IsServer }}{{ $worker = $worker | minify | fingerprint "sha384" }}{{ end -}}
 {{- range $keys }}{{ $strings = merge $strings (dict . (i18n .)) }}{{ end -}}
 <p class="tool-calc-error security-framed" hidden>{{ i18n "security_framed" }}</p>
-<div class="tool-calc hash-text" data-i18n="{{ $strings | jsonify }}" hidden>
+<div class="tool-calc hash-text" data-i18n="{{ $strings | jsonify }}" data-worker="{{ $worker.RelPermalink }}" hidden>
   <div class="tool-calc-group">
     <label class="tool-calc-heading" for="{{ $id }}-text">{{ i18n "hash_text" }}</label>
     <textarea class="tool-calc-input hash-text-input" id="{{ $id }}-text" rows="4" placeholder="{{ i18n "hash_placeholder" }}" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">homelab-alpha</textarea>
@@ -32,7 +36,7 @@
   <div class="tool-calc-group">
     <label class="tool-calc-heading" for="{{ $id }}-key">{{ i18n "hash_key" }}</label>
     <div class="hash-text-key">
-      <input class="tool-calc-input" id="{{ $id }}-key" type="password" maxlength="4096" placeholder="{{ i18n "hash_key_placeholder" }}" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">
+      <input class="tool-calc-input" id="{{ $id }}-key" type="password" maxlength="4096" placeholder="{{ i18n "hash_key_placeholder" }}" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" data-1p-ignore data-lpignore="true" data-bwignore="true" data-protonpass-ignore="true" data-form-type="other">
       <button class="tool-calc-chip tool-calc-toggle hash-text-show" type="button" aria-pressed="false" aria-controls="{{ $id }}-key">
         {{- partial "svg-icon.html" (dict "name" "visibility" "tag" "span") -}} {{ i18n "hash_show_key" }}
       </button>

@@ -165,13 +165,20 @@ export interface Parts {
   hash: string;
 }
 
-// The parts of a bcrypt hash, or null when it is not one.
+const SHAPE = /^\$(2[aby])\$(\d{2})\$([./A-Za-z0-9]{22})([./A-Za-z0-9]{31})$/;
+
+// The parts of a bcrypt hash, or null when it is not one, has a cost outside 4
+// to 31, or has a salt that is not canonical: the 22nd salt character holds
+// only 2 bits, so its other 4 bits must be 0 (Python's bcrypt refuses such a
+// salt too).
 export function parse(text: string): Parts | null {
-  const m = /^\$(2[aby])\$(\d{2})\$([./A-Za-z0-9]{22})([./A-Za-z0-9]{31})$/.exec(text.trim());
+  const m = SHAPE.exec(text.trim());
   if (!m) return null;
   const cost = Number(m[2]);
   if (cost < MIN_COST || cost > MAX_COST) return null;
-  return { version: m[1] as Parts["version"], cost, salt: m[3] ?? "", hash: m[4] ?? "" };
+  const salt = m[3] ?? "";
+  if (ALPHABET.indexOf(salt.charAt(21)) % 16 !== 0) return null;
+  return { version: m[1] as Parts["version"], cost, salt, hash: m[4] ?? "" };
 }
 
 // A bcrypt hash of a password with a salt of 16 bytes.

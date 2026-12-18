@@ -7,6 +7,7 @@ description:
 url: "/hash-text/"
 lastmod: "2026-12-18T06:45:00+00:00"
 layout: "tool"
+trustedTypes: true
 icon: "tag"
 topic: "/linux/"
 docs: "/docs/linux/tools/hash_text"
