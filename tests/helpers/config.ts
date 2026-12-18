@@ -47,6 +47,7 @@ export const PAGES: TestPage[] = [
   { name: "token_generator", path: "/token-generator/" },
   { name: "uuid_generator", path: "/uuid-generator/" },
   { name: "ulid_generator", path: "/ulid-generator/" },
+  { name: "hash_text", path: "/hash-text/" },
   { name: "terms", path: "/terms-of-homelab-alpha/" },
 ];
 

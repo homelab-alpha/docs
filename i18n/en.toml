@@ -1359,3 +1359,81 @@
 
 [ulid_error_decode]
     other = "This is not a ULID: 26 characters of Crockford's Base32, starting with 0 to 7."
+
+[hash_text]
+    other = "Text"
+
+[hash_placeholder]
+    other = "Type or paste the text to hash"
+
+[hash_key]
+    other = "HMAC key (optional)"
+
+[hash_key_placeholder]
+    other = "Empty gives a plain hash"
+
+[hash_show_key]
+    other = "Show key"
+
+[hash_key_note]
+    other = "With a key, every hash becomes an HMAC; CRC-32 has no HMAC and is left out."
+
+[hash_encoding]
+    other = "Digest encoding"
+
+[hash_encoding_hex]
+    other = "Hex"
+
+[hash_encoding_base64]
+    other = "Base64"
+
+[hash_encoding_base64url]
+    other = "Base64URL"
+
+[hash_encoding_binary]
+    other = "Binary"
+
+[hash_uppercase]
+    other = "(uppercase)"
+
+[hash_digests]
+    other = "Digests"
+
+[hash_algorithm]
+    other = "Algorithm"
+
+[hash_digest]
+    other = "Digest"
+
+[hash_quantum]
+    other = "Quantum (Grover)"
+
+[hash_broken]
+    other = "Broken today"
+
+[hash_checksum]
+    other = "No security"
+
+[hash_bits]
+    other = "{0} bits"
+
+[hash_hmac]
+    other = "HMAC-{0}"
+
+[hash_chars]
+    other = "{0} characters"
+
+[hash_bytes]
+    other = "{0} bytes (UTF-8)"
+
+[hash_quantum_note]
+    other = "Quantum: the strength left against Grover's algorithm (half the bits of the digest). Green from 128 bits."
+
+[hash_password_note]
+    other = "A plain hash is not for storing passwords: it is too fast to guess. Use a password hash such as bcrypt."
+
+[hash_error_too_long]
+    other = "The text is longer than 1 MiB; hash a shorter text."
+
+[hash_error_key_too_long]
+    other = "The key is longer than 1 MiB."

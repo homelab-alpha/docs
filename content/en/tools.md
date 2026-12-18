@@ -2,10 +2,10 @@
 title: "Tools"
 description:
   "Tools for your homelab, right in your browser: crontab schedules, chmod
-  permissions, IP subnets, text cases, text diff and conversion, tokens, and
-  IDs."
+  permissions, IP subnets, text cases, text diff and conversion, tokens, IDs,
+  and hashes."
 url: "/tools/"
-lastmod: "2026-12-18T06:30:00+00:00"
+lastmod: "2026-12-18T06:45:00+00:00"
 layout: "tools"
 icon: "tools_wrench"
 topic: "/linux/"

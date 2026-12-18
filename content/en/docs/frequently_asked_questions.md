@@ -4,7 +4,7 @@ description:
   "Answers to common questions about Homelab-Alpha: the website, using the
   documentation, support, and more."
 url: "faq"
-lastmod: "2026-12-18T06:30:00+00:00"
+lastmod: "2026-12-18T06:45:00+00:00"
 aliases: ""
 icon: "quiz"
 
@@ -77,8 +77,8 @@ groups:
 - **Network:** an IP calculator for IPv4 and IPv6 networks and subnets.
 - **Text:** a case converter, a text diff, and a text converter for Markdown,
   HTML, JSON, YAML, Base64, and URLs.
-- **Security:** a token generator for random tokens and passwords, and UUID and
-  ULID generators.
+- **Security:** a token generator for random tokens and passwords, UUID and ULID
+  generators, and Hash Text for hashes and HMACs.
 
 Each tool has a page with its documentation under Linux, Tools.
 {{< /faq >}}

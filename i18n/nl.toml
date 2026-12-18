@@ -1362,3 +1362,81 @@
 
 [ulid_error_decode]
     other = "Dit is geen ULID: 26 tekens van Crockford's Base32, beginnend met 0 tot 7."
+
+[hash_text]
+    other = "Tekst"
+
+[hash_placeholder]
+    other = "Typ of plak de tekst om te hashen"
+
+[hash_key]
+    other = "HMAC-sleutel (optioneel)"
+
+[hash_key_placeholder]
+    other = "Leeg geeft een gewone hash"
+
+[hash_show_key]
+    other = "Sleutel tonen"
+
+[hash_key_note]
+    other = "Met een sleutel wordt elke hash een HMAC; CRC-32 heeft geen HMAC en valt weg."
+
+[hash_encoding]
+    other = "Codering van de hash"
+
+[hash_encoding_hex]
+    other = "Hex"
+
+[hash_encoding_base64]
+    other = "Base64"
+
+[hash_encoding_base64url]
+    other = "Base64URL"
+
+[hash_encoding_binary]
+    other = "Binair"
+
+[hash_uppercase]
+    other = "(hoofdletters)"
+
+[hash_digests]
+    other = "Hashes"
+
+[hash_algorithm]
+    other = "Algoritme"
+
+[hash_digest]
+    other = "Hash"
+
+[hash_quantum]
+    other = "Kwantum (Grover)"
+
+[hash_broken]
+    other = "Nu al gebroken"
+
+[hash_checksum]
+    other = "Geen beveiliging"
+
+[hash_bits]
+    other = "{0} bits"
+
+[hash_hmac]
+    other = "HMAC-{0}"
+
+[hash_chars]
+    other = "{0} tekens"
+
+[hash_bytes]
+    other = "{0} bytes (UTF-8)"
+
+[hash_quantum_note]
+    other = "Kwantum: de sterkte die overblijft tegen het algoritme van Grover (de helft van de bits van de hash). Groen vanaf 128 bits."
+
+[hash_password_note]
+    other = "Een gewone hash is niet geschikt om wachtwoorden op te slaan: hij is te snel te raden. Gebruik een wachtwoordhash zoals bcrypt."
+
+[hash_error_too_long]
+    other = "De tekst is langer dan 1 MiB; hash een kortere tekst."
+
+[hash_error_key_too_long]
+    other = "De sleutel is langer dan 1 MiB."

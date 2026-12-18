@@ -2,9 +2,9 @@
 title: "Tools"
 description:
   "Interactive tools: calculators for cron, file permissions, and subnets, text
-  tools for case, diff, and conversion, and token, UUID, and ULID generators."
+  tools for case, diff, and conversion, token and ID generators, and hashes."
 url: "linux/tools"
-lastmod: "2026-12-18T06:30:00+00:00"
+lastmod: "2026-12-18T06:45:00+00:00"
 icon: "tools_wrench"
 
 weight: 8200
@@ -38,3 +38,5 @@ These pages explain the tools that run in your browser:
   UUIDs as RFC 9562 describes them.
 - [ULID Generator](ulid_generator.md): what a ULID holds, monotonic ULIDs, and
   the decoder behind the [ULID Generator](../../../ulid_generator.md).
+- [Hash Text](hash_text.md): the algorithms, HMAC, encodings, and quantum column
+  behind [Hash Text](../../../hash_text.md).
