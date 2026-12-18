@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- feat(tools): add the uuid generator [a9f51e3](https://github.com/homelab-alpha/docs/commit/a9f51e37debd9d0f002f41a6978442b204d0584e) by [@homelab-alpha](https://github.com/homelab-alpha)
+- feat(tools): add the ulid generator [d4fe52c](https://github.com/homelab-alpha/docs/commit/d4fe52cead8aa52568aa01f9c03fcc2092022749) by [@homelab-alpha](https://github.com/homelab-alpha)
+- feat(tools): add hash text [6447ad5](https://github.com/homelab-alpha/docs/commit/6447ad5dd7c9e2d5c043aa8c07d0f655f3047cce) by [@homelab-alpha](https://github.com/homelab-alpha)
+- feat(tools): add the bcrypt tool [860dedb](https://github.com/homelab-alpha/docs/commit/860dedbf27d7220d5e5623635524de7f2b24026f) by [@homelab-alpha](https://github.com/homelab-alpha)
+- feat(tools): add the password strength checker [f9368de](https://github.com/homelab-alpha/docs/commit/f9368deadcb7ccd5419710cf5daf0caadce75f1c) by [@homelab-alpha](https://github.com/homelab-alpha)
+- feat(bcrypt): add htpasswd and compose output [a3581cf](https://github.com/homelab-alpha/docs/commit/a3581cfa43c091869683aa34dcfdf69667760341) by [@homelab-alpha](https://github.com/homelab-alpha)
+
 ## [1.14.0] - 2026-12-17
 
 ### Added
