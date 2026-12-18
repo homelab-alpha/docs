@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.15.0] - 2026-12-18
+
 ### Added
 
 - feat(tools): add the uuid generator [a9f51e3](https://github.com/homelab-alpha/docs/commit/a9f51e37debd9d0f002f41a6978442b204d0584e) by [@homelab-alpha](https://github.com/homelab-alpha)
