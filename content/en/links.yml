@@ -126,6 +126,12 @@ sections:
         topic: "/linux/"
         icon: "tag"
         category: "security"
+      - title: "Bcrypt"
+        description: "Makes and checks bcrypt password hashes, with the cost and its time, in a background worker."
+        url: "/bcrypt/"
+        topic: "/linux/"
+        icon: "lock"
+        category: "security"
 
   - id: "community"
     title: "Community"

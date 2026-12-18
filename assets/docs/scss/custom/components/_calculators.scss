@@ -1456,3 +1456,117 @@
     }
   }
 }
+
+// Bcrypt: make a hash (password, cost, result), check a password against a
+// hash, and the parts of the hash.
+.bcrypt-tool {
+  > .tool-calc-group:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .tool-calc-note + .bcrypt-field,
+  .tool-calc-note + .bcrypt-cost-row,
+  .tool-calc-note + .tool-calc-input {
+    margin-top: 6px;
+  }
+
+  .bcrypt-field {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    align-items: center;
+    margin-bottom: 12px;
+
+    .tool-calc-input {
+      flex: 1 1 16rem;
+      font-family: var(--bs-font-monospace);
+    }
+  }
+
+  .bcrypt-stored {
+    width: 100%;
+    font-family: var(--bs-font-monospace);
+  }
+
+  .bcrypt-cost-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .bcrypt-cost {
+    flex: 1 1 auto;
+    accent-color: var(--color-accent-emphasis);
+  }
+
+  .bcrypt-cost-value {
+    min-width: 9rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bcrypt-warning {
+    color: var(--color-attention-fg);
+  }
+
+  .bcrypt-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-top: 12px;
+  }
+
+  .bcrypt-field .tool-calc-chip,
+  .bcrypt-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: inherit;
+  }
+
+  .bcrypt-button:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+
+  .bcrypt-result {
+    margin-top: 12px;
+
+    code {
+      word-break: break-all;
+    }
+  }
+
+  .bcrypt-verdict {
+    margin: 0;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-danger-fg) 14%, transparent);
+    box-shadow: inset 0 0 0 1px var(--color-danger-fg);
+    color: var(--color-fg-default);
+    font-size: 0.875rem;
+
+    &.is-match {
+      background: color-mix(in srgb, var(--color-success-fg) 14%, transparent);
+      box-shadow: inset 0 0 0 1px var(--color-success-fg);
+    }
+  }
+
+  .bcrypt-parts {
+    margin-top: 12px;
+
+    caption {
+      caption-side: top;
+      padding: 0 0 6px;
+      color: var(--color-fg-muted);
+      font-size: 0.875rem;
+    }
+
+    td {
+      font-family: var(--bs-font-monospace);
+      word-break: break-all;
+    }
+  }
+}

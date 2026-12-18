@@ -2,9 +2,10 @@
 title: "Tools"
 description:
   "Interactive tools: calculators for cron, file permissions, and subnets, text
-  tools for case, diff, and conversion, token and ID generators, and hashes."
+  tools for case, diff, and conversion, token and ID generators, hashes, and
+  bcrypt."
 url: "linux/tools"
-lastmod: "2026-12-18T06:45:00+00:00"
+lastmod: "2026-12-18T07:10:00+00:00"
 icon: "tools_wrench"
 
 weight: 8200
@@ -40,3 +41,5 @@ These pages explain the tools that run in your browser:
   the decoder behind the [ULID Generator](../../../ulid_generator.md).
 - [Hash Text](hash_text.md): the algorithms, HMAC, encodings, and quantum column
   behind [Hash Text](../../../hash_text.md).
+- [Bcrypt](bcrypt.md): what a bcrypt hash holds, the cost, the 72-byte limit,
+  and the versions behind the [Bcrypt](../../../bcrypt.md) tool.

@@ -130,6 +130,12 @@ sections:
         topic: "/linux/"
         icon: "tag"
         category: "security"
+      - title: "Bcrypt"
+        description: "Maakt en controleert bcrypt-wachtwoordhashes, met de cost en de tijd, in een achtergrondproces."
+        url: "/bcrypt/"
+        topic: "/linux/"
+        icon: "lock"
+        category: "security"
 
   - id: "community"
     title: "Community"

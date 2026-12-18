@@ -1,0 +1,100 @@
+{{- /*
+  bcrypt shortcode: make a bcrypt hash ($2b$), check a password against a
+  $2a$, $2b$, or $2y$ hash, and take a hash apart. The page script is
+  assets/docs/ts/tools/bcrypt/bcrypt_page.ts; the work runs in the Web Worker
+  bcrypt_worker.ts, whose URL is in data-worker (the CSP allows worker-src
+  'self'). The styles are in assets/docs/scss/custom/components/_calculators.scss.
+  The e-reader version is bcrypt.ereader.html.
+
+  Usage: {{< bcrypt >}}
+
+  A security tool: see "Security tools" in README.md. The passwords are
+  password fields, every text field has spellcheck, autocomplete,
+  autocapitalize, and autocorrect off (tests/unit/security_tools.test.ts
+  checks it), nothing goes into the address bar, and the tool does not start
+  inside a frame of another site.
+
+  The cost range (4 to 15, default 10) matches bcrypt_page.ts. The texts come
+  from i18n (keys bcrypt_*), passed to the script as JSON in a data attribute,
+  so the page has no inline script.
+*/ -}}
+{{- $id := printf "bcrypt-%d" .Ordinal -}}
+{{- $keys := slice "copied" "copy_failed" "bcrypt_cost_value" "bcrypt_cost_slow" "bcrypt_cost_weak" "bcrypt_took" "bcrypt_match" "bcrypt_no_match" "bcrypt_error_empty" "bcrypt_error_hash" "bcrypt_error_worker" -}}
+{{- $strings := dict -}}
+{{- range $keys }}{{ $strings = merge $strings (dict . (i18n .)) }}{{ end -}}
+{{- $worker := partial "docs/ts.html" (dict "name" "tools/bcrypt/bcrypt_worker") -}}
+{{- if not hugo.IsServer }}{{ $worker = $worker | minify | fingerprint "sha384" }}{{ end -}}
+<p class="tool-calc-error security-framed" hidden>{{ i18n "security_framed" }}</p>
+<div class="tool-calc bcrypt-tool" data-i18n="{{ $strings | jsonify }}" data-worker="{{ $worker.RelPermalink }}" hidden>
+  <div class="tool-calc-group">
+    <p class="tool-calc-heading">{{ i18n "bcrypt_make" }}</p>
+    <label class="tool-calc-note" for="{{ $id }}-password">{{ i18n "bcrypt_password" }}</label>
+    <div class="bcrypt-field">
+      <input class="tool-calc-input bcrypt-password" id="{{ $id }}-password" type="password" maxlength="1024" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">
+      <button class="tool-calc-chip tool-calc-toggle bcrypt-show" type="button" aria-pressed="false" aria-controls="{{ $id }}-password">
+        {{- partial "svg-icon.html" (dict "name" "visibility" "tag" "span") -}} {{ i18n "bcrypt_show" }}
+      </button>
+    </div>
+    <p class="tool-calc-note bcrypt-warning bcrypt-length-note" hidden>{{ i18n "bcrypt_length" }}</p>
+    <label class="tool-calc-note" for="{{ $id }}-cost">{{ i18n "bcrypt_cost" }}</label>
+    <div class="bcrypt-cost-row">
+      <input class="bcrypt-cost" id="{{ $id }}-cost" type="range" min="4" max="15" step="1" value="10">
+      <span class="bcrypt-cost-value" aria-live="polite"></span>
+    </div>
+    <p class="tool-calc-note bcrypt-warning bcrypt-cost-note" hidden></p>
+    <div class="bcrypt-actions">
+      <button class="tool-calc-chip bcrypt-button bcrypt-hash" type="button">
+        {{- partial "svg-icon.html" (dict "name" "key" "tag" "span") -}} {{ i18n "bcrypt_hash" }}
+      </button>
+      <button class="tool-calc-chip bcrypt-button bcrypt-cancel" type="button" hidden>
+        {{- partial "svg-icon.html" (dict "name" "close" "tag" "span") -}} {{ i18n "bcrypt_cancel" }}
+      </button>
+      <span class="tool-calc-note bcrypt-busy" role="status" hidden>{{ i18n "bcrypt_busy" }}</span>
+    </div>
+    <div class="bcrypt-result" hidden>
+      <div class="tool-calc-command">
+        <code></code>
+        <button class="code-copy tool-calc-copy" type="button" aria-label="{{ i18n "tool_copy" }}">
+          {{- partial "svg-icon.html" (dict "name" "content_copy" "tag" "span" "class" "code-copy-icon") -}}
+          {{- partial "svg-icon.html" (dict "name" "check" "tag" "span" "class" "code-copied-icon") -}}
+          <span class="code-copy-status" role="status" aria-live="polite"></span>
+        </button>
+      </div>
+      <p class="tool-calc-note bcrypt-took" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="tool-calc-group">
+    <p class="tool-calc-heading">{{ i18n "bcrypt_check_heading" }}</p>
+    <label class="tool-calc-note" for="{{ $id }}-check-password">{{ i18n "bcrypt_password" }}</label>
+    <div class="bcrypt-field">
+      <input class="tool-calc-input bcrypt-check-password" id="{{ $id }}-check-password" type="password" maxlength="1024" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">
+      <button class="tool-calc-chip tool-calc-toggle bcrypt-show" type="button" aria-pressed="false" aria-controls="{{ $id }}-check-password">
+        {{- partial "svg-icon.html" (dict "name" "visibility" "tag" "span") -}} {{ i18n "bcrypt_show" }}
+      </button>
+    </div>
+    <label class="tool-calc-note" for="{{ $id }}-stored">{{ i18n "bcrypt_stored" }}</label>
+    <input class="tool-calc-input bcrypt-stored" id="{{ $id }}-stored" type="text" maxlength="80" placeholder="$2b$10$…" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">
+    <div class="bcrypt-actions">
+      <button class="tool-calc-chip bcrypt-button bcrypt-check" type="button">
+        {{- partial "svg-icon.html" (dict "name" "check" "tag" "span") -}} {{ i18n "bcrypt_check" }}
+      </button>
+      <p class="bcrypt-verdict" role="status" hidden></p>
+    </div>
+    <table class="tool-calc-table bcrypt-parts" hidden>
+      <caption>{{ i18n "bcrypt_parts" }}</caption>
+      <tbody>
+        {{- range slice "version" "cost" "salt" "hash" }}
+        <tr data-part="{{ . }}"><th scope="row">{{ i18n (printf "bcrypt_part_%s" .) }}</th><td></td></tr>
+        {{- end }}
+      </tbody>
+    </table>
+  </div>
+  <p class="tool-calc-error bcrypt-error" aria-live="polite" hidden></p>
+</div>
+<noscript><p class="tool-calc-noscript">{{ i18n "tool_noscript" }}</p></noscript>
+{{- if not (.Page.Store.Get "bcrypt_script") }}
+{{- .Page.Store.Set "bcrypt_script" true }}
+{{- /* Without defer, right after the tool: it fills the tool before the
+  browser lays out the content below it, so nothing shifts (CLS). */}}
+{{ partial "docs/script.html" (dict "res" (partial "docs/ts.html" (dict "name" "tools/bcrypt/bcrypt_page")) "sync" true) }}
+{{- end }}

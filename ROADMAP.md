@@ -47,13 +47,11 @@ The following items are under consideration but not yet scheduled for a specific
 milestone. Community feedback on priority is welcome via
 [GitHub Discussions](https://github.com/homelab-alpha/docs/discussions/categories/feature-request).
 
-- **Security tools** — The Token, UUID, and ULID Generators and Hash Text are
-  the first tools of the Security category. The next two follow, each in its own
-  pull request and under the same rules (see "Security tools" in
+- **Security tools** — The Token, UUID, and ULID Generators, Hash Text, and
+  Bcrypt are the first tools of the Security category. The last one follows in
+  its own pull request, under the same rules (see "Security tools" in
   [README.md](./README.md#security-tools)):
-  1. Bcrypt: make, check, and take apart a bcrypt hash, with cost 4 to 15, in a
-     Web Worker.
-  2. Password Strength: entropy, crack times for four kinds of attack, the
+  1. Password Strength: entropy, crack times for four kinds of attack, the
      strength after Grover, and the patterns found, with the 10,000 most common
      passwords of SecLists.
 
