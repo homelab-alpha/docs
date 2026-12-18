@@ -1110,3 +1110,189 @@
 
 [token_error_symbols]
     other = "Vul minstens één symbool in, of zet Symbolen uit."
+
+[uuid_version]
+    other = "Versie"
+
+[uuid_version_v1]
+    other = "v1"
+
+[uuid_version_v3]
+    other = "v3"
+
+[uuid_version_v4]
+    other = "v4"
+
+[uuid_version_v5]
+    other = "v5"
+
+[uuid_version_v6]
+    other = "v6"
+
+[uuid_version_v7]
+    other = "v7"
+
+[uuid_version_nil]
+    other = "NIL"
+
+[uuid_version_max]
+    other = "Max"
+
+[uuid_about_v1]
+    other = "Versie 1: de tijd en een willekeurige node. Sorteert slecht; kies versie 7 voor nieuwe systemen."
+
+[uuid_about_v3]
+    other = "Versie 3: MD5 van een namespace en een naam. Dezelfde invoer geeft altijd dezelfde UUID; kies liever versie 5."
+
+[uuid_about_v4]
+    other = "Versie 4: 122 willekeurige bits. De gebruikelijke keuze voor een ID."
+
+[uuid_about_v5]
+    other = "Versie 5: SHA-1 van een namespace en een naam. Dezelfde invoer geeft altijd dezelfde UUID."
+
+[uuid_about_v6]
+    other = "Versie 6: zoals versie 1, maar met de tijd vooraan, zodat de UUID's op tijd sorteren."
+
+[uuid_about_v7]
+    other = "Versie 7: de Unix-tijd in milliseconden en willekeurige bits. Sorteert op tijd; goed voor databasesleutels."
+
+[uuid_about_nil]
+    other = "De NIL-UUID: alleen nullen, voor \"geen waarde\"."
+
+[uuid_about_max]
+    other = "De Max-UUID: alleen enen (f), als bovengrens."
+
+[uuid_namespace]
+    other = "Namespace"
+
+[uuid_namespace_dns]
+    other = "DNS"
+
+[uuid_namespace_url]
+    other = "URL"
+
+[uuid_namespace_oid]
+    other = "OID"
+
+[uuid_namespace_x500]
+    other = "X.500"
+
+[uuid_namespace_custom]
+    other = "Eigen UUID"
+
+[uuid_namespace_uuid]
+    other = "Namespace-UUID"
+
+[uuid_name]
+    other = "Naam"
+
+[uuid_format]
+    other = "Opmaak"
+
+[uuid_uppercase]
+    other = "Hoofdletters"
+
+[uuid_nohyphens]
+    other = "Zonder streepjes"
+
+[uuid_braces]
+    other = "Accolades { }"
+
+[uuid_output]
+    other = "Uitvoer"
+
+[uuid_output_raw]
+    other = "RAW"
+
+[uuid_output_json]
+    other = "JSON"
+
+[uuid_output_yaml]
+    other = "YAML"
+
+[uuid_quantity]
+    other = "Aantal"
+
+[uuid_quantity_hint]
+    other = "1 tot 500"
+
+[uuid_generate]
+    other = "Opnieuw genereren"
+
+[uuid_copy]
+    other = "Kopiëren"
+
+[uuid_uuids]
+    other = "UUID's"
+
+[uuid_statistics]
+    other = "Statistieken"
+
+[uuid_stat_count]
+    other = "UUID's"
+
+[uuid_stat_version]
+    other = "Versie"
+
+[uuid_stat_random]
+    other = "Willekeurige bits per UUID"
+
+[uuid_stat_time]
+    other = "Bevat de tijd"
+
+[uuid_count]
+    other = "{0}"
+
+[uuid_bits]
+    other = "{0} bits"
+
+[uuid_yes]
+    other = "Ja"
+
+[uuid_no]
+    other = "Nee"
+
+[uuid_decode]
+    other = "UUID ontleden"
+
+[uuid_decode_placeholder]
+    other = "Plak een UUID"
+
+[uuid_decoded_uuid]
+    other = "UUID"
+
+[uuid_decoded_version]
+    other = "Versie"
+
+[uuid_decoded_variant]
+    other = "Variant"
+
+[uuid_decoded_time]
+    other = "Tijd"
+
+[uuid_variant_ncs]
+    other = "NCS (gereserveerd)"
+
+[uuid_variant_rfc]
+    other = "RFC 9562"
+
+[uuid_variant_microsoft]
+    other = "Microsoft (gereserveerd)"
+
+[uuid_variant_future]
+    other = "Gereserveerd voor later"
+
+[uuid_special_nil]
+    other = "NIL"
+
+[uuid_special_max]
+    other = "Max"
+
+[uuid_error_namespace]
+    other = "Vul een geldige namespace-UUID in."
+
+[uuid_error_name_length]
+    other = "De naam mag hoogstens 1.024 tekens hebben."
+
+[uuid_error_decode]
+    other = "Dit is geen UUID."

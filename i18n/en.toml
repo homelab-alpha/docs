@@ -1107,3 +1107,189 @@
 
 [token_error_symbols]
     other = "Enter at least one symbol, or turn Symbols off."
+
+[uuid_version]
+    other = "Version"
+
+[uuid_version_v1]
+    other = "v1"
+
+[uuid_version_v3]
+    other = "v3"
+
+[uuid_version_v4]
+    other = "v4"
+
+[uuid_version_v5]
+    other = "v5"
+
+[uuid_version_v6]
+    other = "v6"
+
+[uuid_version_v7]
+    other = "v7"
+
+[uuid_version_nil]
+    other = "NIL"
+
+[uuid_version_max]
+    other = "Max"
+
+[uuid_about_v1]
+    other = "Version 1: the time and a random node. It sorts badly; prefer version 7 for new systems."
+
+[uuid_about_v3]
+    other = "Version 3: MD5 of a namespace and a name. The same input always gives the same UUID; prefer version 5."
+
+[uuid_about_v4]
+    other = "Version 4: 122 random bits. The usual choice for an ID."
+
+[uuid_about_v5]
+    other = "Version 5: SHA-1 of a namespace and a name. The same input always gives the same UUID."
+
+[uuid_about_v6]
+    other = "Version 6: like version 1, but with the time first, so the UUIDs sort by time."
+
+[uuid_about_v7]
+    other = "Version 7: the Unix time in milliseconds and random bits. It sorts by time; good for database keys."
+
+[uuid_about_nil]
+    other = "The NIL UUID: all zeros, for \"no value\"."
+
+[uuid_about_max]
+    other = "The Max UUID: all ones (f), as an upper bound."
+
+[uuid_namespace]
+    other = "Namespace"
+
+[uuid_namespace_dns]
+    other = "DNS"
+
+[uuid_namespace_url]
+    other = "URL"
+
+[uuid_namespace_oid]
+    other = "OID"
+
+[uuid_namespace_x500]
+    other = "X.500"
+
+[uuid_namespace_custom]
+    other = "Your own UUID"
+
+[uuid_namespace_uuid]
+    other = "Namespace UUID"
+
+[uuid_name]
+    other = "Name"
+
+[uuid_format]
+    other = "Format"
+
+[uuid_uppercase]
+    other = "Uppercase"
+
+[uuid_nohyphens]
+    other = "No hyphens"
+
+[uuid_braces]
+    other = "Braces { }"
+
+[uuid_output]
+    other = "Output"
+
+[uuid_output_raw]
+    other = "RAW"
+
+[uuid_output_json]
+    other = "JSON"
+
+[uuid_output_yaml]
+    other = "YAML"
+
+[uuid_quantity]
+    other = "Quantity"
+
+[uuid_quantity_hint]
+    other = "1 to 500"
+
+[uuid_generate]
+    other = "Generate again"
+
+[uuid_copy]
+    other = "Copy"
+
+[uuid_uuids]
+    other = "UUIDs"
+
+[uuid_statistics]
+    other = "Statistics"
+
+[uuid_stat_count]
+    other = "UUIDs"
+
+[uuid_stat_version]
+    other = "Version"
+
+[uuid_stat_random]
+    other = "Random bits per UUID"
+
+[uuid_stat_time]
+    other = "Contains the time"
+
+[uuid_count]
+    other = "{0}"
+
+[uuid_bits]
+    other = "{0} bits"
+
+[uuid_yes]
+    other = "Yes"
+
+[uuid_no]
+    other = "No"
+
+[uuid_decode]
+    other = "Decode a UUID"
+
+[uuid_decode_placeholder]
+    other = "Paste a UUID"
+
+[uuid_decoded_uuid]
+    other = "UUID"
+
+[uuid_decoded_version]
+    other = "Version"
+
+[uuid_decoded_variant]
+    other = "Variant"
+
+[uuid_decoded_time]
+    other = "Time"
+
+[uuid_variant_ncs]
+    other = "NCS (reserved)"
+
+[uuid_variant_rfc]
+    other = "RFC 9562"
+
+[uuid_variant_microsoft]
+    other = "Microsoft (reserved)"
+
+[uuid_variant_future]
+    other = "Reserved for the future"
+
+[uuid_special_nil]
+    other = "NIL"
+
+[uuid_special_max]
+    other = "Max"
+
+[uuid_error_namespace]
+    other = "Enter a valid namespace UUID."
+
+[uuid_error_name_length]
+    other = "The name can have at most 1,024 characters."
+
+[uuid_error_decode]
+    other = "This is not a UUID."

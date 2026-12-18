@@ -1,0 +1,133 @@
+{{- /*
+  uuid_generator shortcode: UUIDs of versions 1, 3, 4, 5, 6, and 7, and the
+  NIL and Max UUIDs (RFC 9562), with a decoder. The script is
+  assets/docs/ts/tools/uuid-generator/; the styles are in
+  assets/docs/scss/custom/components/_calculators.scss. The e-reader version
+  is uuid_generator.ereader.html.
+
+  Usage: {{< uuid_generator >}}
+
+  A security tool: see "Security tools" in README.md. Every text field has
+  spellcheck, autocomplete, autocapitalize, and autocorrect off
+  (tests/unit/security_tools.test.ts checks it), nothing goes into the address
+  bar, and the tool does not start inside a frame of another site.
+
+  Version and output are radio buttons shown as chips; the format options are
+  on/off chips (aria-pressed). The texts come from i18n (keys uuid_*), passed
+  to the script as JSON in a data attribute, so the page has no inline script.
+*/ -}}
+{{- $id := printf "uuid-gen-%d" .Ordinal -}}
+{{- $versions := slice "v1" "v3" "v4" "v5" "v6" "v7" "nil" "max" -}}
+{{- $keys := slice "copied" "copy_failed" "uuid_error_namespace" "uuid_error_name_length" "uuid_error_decode" "uuid_yes" "uuid_no" "uuid_bits" "uuid_count" "uuid_variant_ncs" "uuid_variant_rfc" "uuid_variant_microsoft" "uuid_variant_future" "uuid_special_nil" "uuid_special_max" -}}
+{{- range $versions }}{{ $keys = $keys | append (printf "uuid_version_%s" .) (printf "uuid_about_%s" .) }}{{ end -}}
+{{- $strings := dict -}}
+{{- range $keys }}{{ $strings = merge $strings (dict . (i18n .)) }}{{ end -}}
+<p class="tool-calc-error security-framed" hidden>{{ i18n "security_framed" }}</p>
+<div class="tool-calc uuid-gen" data-i18n="{{ $strings | jsonify }}" hidden>
+  <div class="tool-calc-group" role="radiogroup" aria-labelledby="{{ $id }}-version">
+    <p class="tool-calc-heading" id="{{ $id }}-version">{{ i18n "uuid_version" }}</p>
+    <div class="tool-calc-chips">
+      {{- range $versions }}
+      <label class="tool-calc-chip tool-calc-choice">
+        <input class="visually-hidden" type="radio" name="{{ $id }}-version" value="{{ . }}"{{ if eq . "v4" }} checked{{ end }}>
+        {{- partial "svg-icon.html" (dict "name" "check" "tag" "span" "class" "tool-calc-toggle-icon") -}}
+        {{ i18n (printf "uuid_version_%s" .) }}
+      </label>
+      {{- end }}
+    </div>
+    <p class="tool-calc-note uuid-gen-about" aria-live="polite"></p>
+  </div>
+  <div class="tool-calc-group uuid-gen-names" hidden>
+    <div class="uuid-gen-fields">
+      <div>
+        <label class="tool-calc-note" for="{{ $id }}-namespace">{{ i18n "uuid_namespace" }}</label>
+        <select class="tool-calc-input" id="{{ $id }}-namespace">
+          {{- range slice "dns" "url" "oid" "x500" "custom" }}
+          <option value="{{ . }}">{{ i18n (printf "uuid_namespace_%s" .) }}</option>
+          {{- end }}
+        </select>
+      </div>
+      <div class="uuid-gen-custom" hidden>
+        <label class="tool-calc-note" for="{{ $id }}-custom">{{ i18n "uuid_namespace_uuid" }}</label>
+        <input class="tool-calc-input uuid-gen-mono" id="{{ $id }}-custom" type="text" maxlength="45" placeholder="6ba7b810-9dad-11d1-80b4-00c04fd430c8" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">
+      </div>
+      <div class="uuid-gen-name">
+        <label class="tool-calc-note" for="{{ $id }}-name">{{ i18n "uuid_name" }}</label>
+        <input class="tool-calc-input uuid-gen-mono" id="{{ $id }}-name" type="text" maxlength="1024" value="homelab-alpha.nl" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">
+      </div>
+    </div>
+  </div>
+  <div class="tool-calc-group">
+    <p class="tool-calc-heading" id="{{ $id }}-format">{{ i18n "uuid_format" }}</p>
+    <div class="uuid-gen-row">
+      <div class="tool-calc-chips" role="group" aria-labelledby="{{ $id }}-format">
+        {{- range slice "uppercase" "nohyphens" "braces" }}
+        <button class="tool-calc-chip tool-calc-toggle" type="button" data-option="{{ . }}" aria-pressed="false">
+          {{- partial "svg-icon.html" (dict "name" "check" "tag" "span" "class" "tool-calc-toggle-icon") -}}
+          {{ i18n (printf "uuid_%s" .) }}
+        </button>
+        {{- end }}
+      </div>
+      <div class="tool-calc-chips" role="radiogroup" aria-label="{{ i18n "uuid_output" }}">
+        {{- range slice "raw" "json" "yaml" }}
+        <label class="tool-calc-chip tool-calc-choice">
+          <input class="visually-hidden" type="radio" name="{{ $id }}-output" value="{{ . }}"{{ if eq . "raw" }} checked{{ end }}>
+          {{- partial "svg-icon.html" (dict "name" "check" "tag" "span" "class" "tool-calc-toggle-icon") -}}
+          {{ i18n (printf "uuid_output_%s" .) }}
+        </label>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+  <div class="tool-calc-group">
+    <label class="tool-calc-heading" for="{{ $id }}-quantity">{{ i18n "uuid_quantity" }}</label>
+    <div class="uuid-gen-row">
+      <span class="uuid-gen-quantity">
+        <input class="tool-calc-input uuid-gen-number" id="{{ $id }}-quantity" type="number" min="1" max="500" step="1" value="5" inputmode="numeric" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">
+        <span class="tool-calc-note">{{ i18n "uuid_quantity_hint" }}</span>
+      </span>
+      <span class="uuid-gen-spacer"></span>
+      <button class="tool-calc-chip uuid-gen-button uuid-gen-generate" type="button">
+        {{- partial "svg-icon.html" (dict "name" "refresh" "tag" "span") -}} {{ i18n "uuid_generate" }}
+      </button>
+      <button class="tool-calc-chip uuid-gen-button uuid-gen-copy" type="button">
+        {{- partial "svg-icon.html" (dict "name" "content_copy" "tag" "span") -}} {{ i18n "uuid_copy" }}
+        <span class="code-copy-status visually-hidden" role="status" aria-live="polite"></span>
+      </button>
+    </div>
+  </div>
+  <p class="tool-calc-error uuid-gen-error" aria-live="polite" hidden></p>
+  <div class="tool-calc-group">
+    <p class="tool-calc-heading" id="{{ $id }}-uuids">{{ i18n "uuid_uuids" }}</p>
+    <pre class="uuid-gen-output" role="region" aria-labelledby="{{ $id }}-uuids" tabindex="0"><code></code></pre>
+  </div>
+  <div class="tool-calc-group">
+    <p class="tool-calc-heading" id="{{ $id }}-stats">{{ i18n "uuid_statistics" }}</p>
+    <table class="tool-calc-table" aria-labelledby="{{ $id }}-stats">
+      <tbody>
+        {{- range slice "count" "version" "random" "time" }}
+        <tr><th scope="row">{{ i18n (printf "uuid_stat_%s" .) }}</th><td data-stat="{{ . }}"></td></tr>
+        {{- end }}
+      </tbody>
+    </table>
+  </div>
+  <div class="tool-calc-group">
+    <label class="tool-calc-heading" for="{{ $id }}-decode">{{ i18n "uuid_decode" }}</label>
+    <input class="tool-calc-input uuid-gen-mono uuid-gen-decode" id="{{ $id }}-decode" type="text" maxlength="64" placeholder="{{ i18n "uuid_decode_placeholder" }}" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">
+    <p class="tool-calc-error uuid-gen-decode-error" aria-live="polite" hidden></p>
+    <table class="tool-calc-table uuid-gen-decoded" hidden>
+      <tbody>
+        {{- range slice "uuid" "version" "variant" "time" }}
+        <tr data-row="{{ . }}"><th scope="row">{{ i18n (printf "uuid_decoded_%s" .) }}</th><td></td></tr>
+        {{- end }}
+      </tbody>
+    </table>
+  </div>
+</div>
+<noscript><p class="tool-calc-noscript">{{ i18n "tool_noscript" }}</p></noscript>
+{{- if not (.Page.Store.Get "uuid_generator_script") }}
+{{- .Page.Store.Set "uuid_generator_script" true }}
+{{- /* Without defer, right after the generator: it fills the generator before
+  the browser lays out the content below it, so nothing shifts (CLS). */}}
+{{ partial "docs/script.html" (dict "res" (partial "docs/ts.html" (dict "name" "tools/uuid-generator/uuid_generator")) "sync" true) }}
+{{- end }}
