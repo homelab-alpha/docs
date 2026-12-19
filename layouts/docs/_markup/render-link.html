@@ -120,12 +120,23 @@ either of these shortcodes in conjunction with this render hook.
   {{- end }}
 {{- end }}
 
+{{- /* A full URL of this site (such as https://homelab-alpha.nl/license/ on a
+  Dutch page, which points on purpose to the English version) is a link of this
+  site: it keeps its path, without target="_blank", rel="external", or the
+  external icon. */}}
+{{- $sameSite := and $u.IsAbs (eq $u.Host (urls.Parse site.BaseURL).Host) }}
+
 {{- /* Set common message. */}}
 {{- $msg := printf "The %q render hook was unable to resolve the destination %q in %s" $renderHookName $u.String $contentPath }}
 
 {{- /* Set attributes for anchor element. */}}
 {{- $attrs := dict "href" $u.String }}
-{{- if $u.IsAbs }}
+{{- if $sameSite }}
+  {{- $href := or $u.Path "/" }}
+  {{- with $u.RawQuery }}{{ $href = printf "%s?%s" $href . }}{{ end }}
+  {{- with $u.Fragment }}{{ $href = printf "%s#%s" $href . }}{{ end }}
+  {{- $attrs = dict "href" $href }}
+{{- else if $u.IsAbs }}
   {{- /* Destination is a remote resource. */}}
   {{- with .Page.Site.Params.docs.extLinkNewTab | default true }}
     {{- $attrs = merge $attrs (dict "rel" "external noopener noreferrer" "target" "_blank") }}
@@ -217,7 +228,7 @@ either of these shortcodes in conjunction with this render hook.
 {{- end -}}
 
 {{- /* Render anchor element. */ -}}
-<a{{ partial "docs/html-attributes.html" (dict "attrs" $attrs "page" .Page) | safeHTMLAttr }}>{{ .Text | safeHTML }}{{- if $u.IsAbs }}{{ with .Page.Site.Params.docs.extLinkNewTab | default true }}<svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M14 5c-.552 0-1-.448-1-1s.448-1 1-1h6c.552 0 1 .448 1 1v6c0 .552-.448 1-1 1s-1-.448-1-1v-3.586l-7.293 7.293c-.391.39-1.024.39-1.414 0-.391-.391-.391-1.024 0-1.414l7.293-7.293h-3.586zm-9 2c-.552 0-1 .448-1 1v11c0 .552.448 1 1 1h11c.552 0 1-.448 1-1v-4.563c0-.552.448-1 1-1s1 .448 1 1v4.563c0 1.657-1.343 3-3 3h-11c-1.657 0-3-1.343-3-3v-11c0-1.657 1.343-3 3-3h4.563c.552 0 1 .448 1 1s-.448 1-1 1h-4.563z"/></svg>{{ end }}{{ end }}</a>
+<a{{ partial "docs/html-attributes.html" (dict "attrs" $attrs "page" .Page) | safeHTMLAttr }}>{{ .Text | safeHTML }}{{- if and $u.IsAbs (not $sameSite) }}{{ with .Page.Site.Params.docs.extLinkNewTab | default true }}<svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M14 5c-.552 0-1-.448-1-1s.448-1 1-1h6c.552 0 1 .448 1 1v6c0 .552-.448 1-1 1s-1-.448-1-1v-3.586l-7.293 7.293c-.391.39-1.024.39-1.414 0-.391-.391-.391-1.024 0-1.414l7.293-7.293h-3.586zm-9 2c-.552 0-1 .448-1 1v11c0 .552.448 1 1 1h11c.552 0 1-.448 1-1v-4.563c0-.552.448-1 1-1s1 .448 1 1v4.563c0 1.657-1.343 3-3 3h-11c-1.657 0-3-1.343-3-3v-11c0-1.657 1.343-3 3-3h4.563c.552 0 1 .448 1 1s-.448 1-1 1h-4.563z"/></svg>{{ end }}{{ end }}</a>
 
 {{- define "_partials/inline/h-rh-l/validate-fragment.html" }}
   {{- /*
