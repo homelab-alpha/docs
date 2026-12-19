@@ -1,6 +1,7 @@
 // Site behavior of the docs pages, in this order: the sidebar (toggle and its
 // saved state, the mobile menu, keyboard use, and groups), the back-to-top
 // button, the relative date of the last change, and the Bootstrap tooltips.
+import { relativeTime } from "../lib/relative_time.ts";
 
 const DESKTOP = "(min-width: 1025px)";
 const NARROW = "(max-width: 1024px)";
@@ -113,12 +114,17 @@ if (backToTop) {
   });
 }
 
-// Date of the last change of the page, as a relative time ("3 days ago").
-// The security tool pages leave Day.js out of their bundle.
-const relativeTime = document.getElementById("relativetime");
-if (relativeTime && typeof dayjs === "function") {
-  dayjs.extend(window.dayjs_plugin_relativeTime);
-  relativeTime.textContent = dayjs(relativeTime.getAttribute("data-authdate")).fromNow();
+// Date of the last change of the page, as a relative time in the language of
+// the page ("9 days ago", "9 dagen geleden"); without a script the full date
+// stays.
+const lastChange = document.getElementById("relativetime");
+if (lastChange) {
+  const text = relativeTime(
+    new Date(lastChange.getAttribute("data-authdate") ?? ""),
+    new Date(),
+    document.documentElement.lang,
+  );
+  if (text) lastChange.textContent = text;
 }
 
 // Bootstrap tooltips (bootstrap.ts puts Tooltip on window).

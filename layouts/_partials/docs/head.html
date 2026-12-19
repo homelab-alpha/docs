@@ -112,8 +112,7 @@
     {{- end -}}
     <!-- Scripts (defer): in the head, so the browser finds and downloads them
          early; they still run after the page is parsed, in this order. -->
-    {{- /* Cached per variant: the security tool pages get a bundle without Day.js. */ -}}
-    {{- partialCached (printf "%s/%s" ($.Scratch.Get "pathName") "footer/footer-scripts.html") . (.Params.trustedTypes | default false) -}}
+    {{- partialCached (printf "%s/%s" ($.Scratch.Get "pathName") "footer/footer-scripts.html") . -}}
     <!-- KaTeX JavaScript: after the other scripts, so code highlighting does not wait for it. -->
     {{- if $needsKatex -}}
     {{ $katex := resources.Get (printf "/%s/%s" ($.Scratch.Get "pathName") "js/katex.js") }}

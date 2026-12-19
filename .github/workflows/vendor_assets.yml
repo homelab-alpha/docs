@@ -1,7 +1,7 @@
 ---
 name: 📦 Update Vendored Assets
 
-# Fetches the third-party files in .github/vendored_assets.json from npm (Mermaid, KaTeX, FlexSearch, Day.js,
+# Fetches the third-party files in .github/vendored_assets.json from npm (Mermaid, KaTeX, FlexSearch,
 # simple-scrollspy, and the fonts) and commits them to a pull request. It runs by hand only, with the pull request
 # number. The pull request must be open and come from a branch in this repository.
 #

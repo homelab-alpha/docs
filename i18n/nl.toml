@@ -262,6 +262,9 @@
 [ereader]
     other = "E-reader"
 
+[edit_page]
+    other = "Deze pagina bewerken"
+
 [ereader_version]
     other = "E-readerversie"
 

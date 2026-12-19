@@ -1,4 +1,6 @@
-{{- /* The repository is on GitHub: the "Edit this page" link opens the file there. */ -}}
+{{- /* The repository is on GitHub: the "Edit this page" link (i18n edit_page)
+  opens the file there. The date of the last change is in the language of the
+  page; site/app.ts replaces it with a relative time ("9 days ago"). */ -}}
 {{ $repoURL := slice .Site.Params.docs.repoURL "blob" (.Site.Params.docs.repoBranch | default "main") }}
 {{ $filePath := replace .File.Path "\\" "/" }}
 
@@ -11,7 +13,7 @@
     <div id="edit-this-page" class="mt-1">
         <a href="{{ $editPageURL }}" alt="{{ .Title }}" rel="noopener noreferrer" target="_blank">
             {{ partial "svg-icon.html" (dict "name" "github" "tag" "span" "class" "size-20 align-text-bottom me-1") }}
-            Edit this page
+            {{ i18n "edit_page" }}
         </a>
     </div>
     {{ end }}
@@ -25,21 +27,21 @@
     {{ end }}
     {{ if .Site.Params.docs.lastMod | default false -}}
     <div id="last-modified" class="mt-1">
-        <p class="mb-0 fw-semibold">Last updated <span
+        <p class="mb-0 fw-semibold">{{ i18n "last_updated" }} <span
                 {{- if .Site.Params.docs.lastModRelative | default true }} id="relativetime"{{ end }}
                 {{- if .Lastmod }}
-                    data-authdate="{{ dateFormat "2006-01-02T15:04:05Z" .Lastmod }}"
+                    data-authdate="{{ .Lastmod.UTC.Format "2006-01-02T15:04:05Z" }}"
                 {{- else if and (.Site.Params.docs.GitLastmodTime | default false) (.Lastmod) }}
-                    data-authdate="{{ dateFormat "2006-01-02T15:04:05Z" .Lastmod }}"
+                    data-authdate="{{ .Lastmod.UTC.Format "2006-01-02T15:04:05Z" }}"
                 {{- else }}
-                    data-authdate="{{ dateFormat "2006-01-02T15:04:05Z" .GitInfo.AuthorDate }}"
+                    data-authdate="{{ .GitInfo.AuthorDate.UTC.Format "2006-01-02T15:04:05Z" }}"
                 {{- end }}>
                 {{- if .Lastmod -}}
-                    {{ dateFormat "January 02, 2006 15:04 UTC" .Lastmod }}
+                    {{ .Lastmod | time.Format ":date_long" }} {{ .Lastmod.UTC.Format "15:04" }} UTC
                 {{- else if and (.Site.Params.docs.GitLastmodTime | default false) (.Lastmod) -}}
-                    {{ dateFormat "January 02, 2006 15:04 UTC" .Lastmod }}
+                    {{ .Lastmod | time.Format ":date_long" }} {{ .Lastmod.UTC.Format "15:04" }} UTC
                 {{- else -}}
-                    {{ dateFormat "January 02, 2006 15:04 UTC" .GitInfo.AuthorDate }}
+                    {{ .GitInfo.AuthorDate | time.Format ":date_long" }} {{ .GitInfo.AuthorDate.UTC.Format "15:04" }} UTC
                 {{- end -}}
             </span>. {{ partial "svg-icon.html" (dict "name" "history" "tag" "span" "class" "size-20 align-text-bottom opacity-75") }}
         </p>

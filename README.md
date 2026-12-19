@@ -314,8 +314,7 @@ checks the rules that a test can check, in every module that a tool imports.
   a worker, so the page does not freeze. A worker does not get the policy of the
   page (a meta tag), so it first removes `fetch`, `XMLHttpRequest`, and the
   other ways to reach the network or load code from its own scope
-  (`security-shared/worker_lockdown.ts`). The page leaves out Day.js, which only
-  the docs pages need.
+  (`security-shared/worker_lockdown.ts`).
 - When the page is left, every field and option goes back to its default.
 - `startSecurityTool` (`guard.ts`) starts a tool: not inside a frame of another
   site, with the fields hardened, and with every value cleared on `pagehide`.

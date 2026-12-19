@@ -115,19 +115,6 @@
         }
       }
     },
-    "dayjs": {
-      "version": "1.11.23",
-      "files": {
-        "assets/docs/js/dayjs.min.js": {
-          "from": "dayjs.min.js",
-          "sha256": "0198dd0b1f760cded169c7e7ff7eaf56bc36c4c22c7c9b7c683e59437ed8700e"
-        },
-        "assets/docs/js/relativeTime.min.js": {
-          "from": "plugin/relativeTime.js",
-          "sha256": "9aeaf25ce3c591525c24ed5816686e2b25d89860d3d93615c62bc6d0c0a04738"
-        }
-      }
-    },
     "simple-scrollspy": {
       "version": "2.5.3",
       "files": {

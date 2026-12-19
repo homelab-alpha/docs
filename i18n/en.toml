@@ -259,6 +259,9 @@
 [ereader]
     other = "E-reader"
 
+[edit_page]
+    other = "Edit this page"
+
 [ereader_version]
     other = "E-reader version"
 
