@@ -105,9 +105,22 @@ document.querySelectorAll<HTMLElement>(".token-gen").forEach((root) => {
     showStats(current);
   }
 
+  // The options as the page has them, before any change: restored on every
+  // start and when the page is left, so no choice stays behind (security audit).
+  const defaults = new Map<HTMLElement, string>();
+  [...toggles.values(), hide].forEach((button) => defaults.set(button, button.getAttribute("aria-pressed") ?? "false"));
+
+  function reset(): void {
+    root.querySelectorAll<HTMLInputElement>("input").forEach((input) => {
+      input.value = input.defaultValue;
+    });
+    defaults.forEach((value, button) => button.setAttribute("aria-pressed", value));
+  }
+
   function clear(): void {
     tokens = [];
     list.replaceChildren();
+    reset();
   }
 
   toggles.forEach((button) =>
@@ -151,8 +164,11 @@ document.querySelectorAll<HTMLElement>(".token-gen").forEach((root) => {
   copyButton(required(root, ".token-gen-copy-all"), () => tokens.join("\n"), labels);
 
   // Start from the defaults of the page, not from what a browser restores.
-  root.querySelectorAll<HTMLInputElement>("input").forEach((input) => {
-    input.value = input.defaultValue;
+  startSecurityTool(root, {
+    start: () => {
+      reset();
+      render();
+    },
+    clear,
   });
-  startSecurityTool(root, { start: render, clear });
 });

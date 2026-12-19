@@ -3,6 +3,8 @@
 // can cancel it by ending the worker. The page sends a job, the worker answers
 // with the result and the time it took. The worker is a file of this site
 // (the CSP allows worker-src 'self' only) and keeps nothing between jobs.
+// First: remove the network and code loading from this worker (worker_lockdown.ts).
+import "../security-shared/worker_lockdown.ts";
 import { hash, verify } from "../security-shared/bcrypt.ts";
 import { randomBytes } from "../security-shared/random.ts";
 

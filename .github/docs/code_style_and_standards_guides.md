@@ -295,7 +295,9 @@ not edit or format them.
   imported from `"@params"` (typed in `assets/docs/ts/types/params.d.ts`). Never
   write JavaScript in a Go template.
 - **Text, not HTML**: put values into the page with `textContent` or DOM nodes,
-  never with `innerHTML`.
+  never with `innerHTML`. The security tool pages enforce this with Trusted
+  Types; start a worker there with `startWorker` from
+  `assets/docs/ts/lib/trusted_worker.ts`, never with `new Worker`.
 - **No `any`** and no `@ts-ignore` without a comment that says why.
 - **Tools** keep their logic in a file without the DOM (for example `cron.ts`),
   with unit tests in `tests/unit/`.

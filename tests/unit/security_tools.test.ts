@@ -66,6 +66,14 @@ const PASSWORD_MANAGER_IGNORE = [
   'data-form-type="other"',
 ];
 
+// The two exceptions, each for one rule in one file: trusted_worker.ts is the one
+// place that may start a worker (through its Trusted Types policy), and
+// worker_lockdown.ts names the network APIs only to remove them.
+const ALLOWED = new Map([
+  ["trusted_worker.ts", "a worker without lib/trusted_worker.ts"],
+  ["worker_lockdown.ts", "a network request"],
+]);
+
 const FORBIDDEN: [RegExp, string][] = [
   [/Math\.random/, "Math.random (use security-shared/random.ts)"],
   [/localStorage|sessionStorage|indexedDB|document\.cookie/, "storage"],
@@ -103,8 +111,7 @@ describe("security tools", () => {
       for (const file of files) {
         const source = code(file);
         for (const [pattern, what] of FORBIDDEN) {
-          // The one place that may start a worker, through its Trusted Types policy.
-          if (what.startsWith("a worker") && file.endsWith(path.join("lib", "trusted_worker.ts"))) continue;
+          if (ALLOWED.get(path.basename(file)) === what) continue;
           assert.doesNotMatch(source, pattern, `${file}: ${what}`);
         }
       }
@@ -114,6 +121,13 @@ describe("security tools", () => {
       for (const lang of ["en", "nl"]) {
         const page = path.join("content", lang, `${tool.replace(/-/g, "_")}.md`);
         assert.match(readFileSync(page, "utf8"), /\ntrustedTypes: true\n/, page);
+      }
+    });
+
+    it(`${tool}: a worker removes the network first (worker_lockdown.ts)`, () => {
+      for (const file of scripts(dir).filter((f) => f.endsWith("_worker.ts"))) {
+        const first = /^import\s+[^;]*;/m.exec(readFileSync(file, "utf8"))?.[0] ?? "";
+        assert.match(first, /security-shared\/worker_lockdown\.ts/, `${file}: first import`);
       }
     });
 

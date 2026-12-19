@@ -12,16 +12,21 @@ are TypeScript; Node.js runs them directly.
 `i18n/en.toml` (`tests/helpers/i18n.ts`). They need no built site and no
 browser, and they run on every pull request (`lint_pull_request.yml`).
 
-Two of them guard the security tools (see "Security tools" in the root
+Three of them guard the security tools (see "Security tools" in the root
 `README.md`). `security_random.test.ts` tests the shared randomness: the range,
 the rejection of biased values, and a rough check that it is uniform.
 `security_tools.test.ts` reads every tool of the `security` category in
-`content/en/links.yml` and fails when its script or the shared code uses
-`Math.random`, storage, a network request, logging, HTML from a string, or the
-address bar, when it does not start through `startSecurityTool`, or when a field
-of its shortcode lacks `spellcheck="false"`, `autocomplete="off"`,
-`autocapitalize="off"`, or `autocorrect="off"`. A new security tool is checked
-without a change to the test.
+`content/en/links.yml` and follows every relative import of its scripts and the
+shared code. It fails when one of those modules uses `Math.random`, storage, a
+network request, logging, HTML from a string, the address bar, or a worker other
+than through `lib/trusted_worker.ts`; when the tool does not start through
+`startSecurityTool`; when a field of its shortcode lacks `spellcheck="false"`,
+`autocomplete="off"`, `autocapitalize="off"`, or `autocorrect="off"`, or a
+password field lacks the opt-outs of the password managers; when its pages lack
+`trustedTypes: true`; or when a worker of the tool does not first import
+`worker_lockdown.ts`. A new security tool is checked without a change to the
+test. `trusted_worker.test.ts` checks that the Trusted Types policy starts only
+a worker script of this site.
 
 ## Site tests
 

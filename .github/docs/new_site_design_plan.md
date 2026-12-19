@@ -304,12 +304,14 @@ parts:
    scripts are files with SRI; the three scripts that must run before the first
    paint are inline with their SHA-256 hash; no inline event handlers. The
    e-reader pages, the alias redirects, and the redirect home page have a policy
-   without scripts. `.github/scripts/check_csp.py` checks every built page, and
-   the Build & Deploy workflow fails on a mismatch.
+   without scripts. The security tool pages also have Trusted Types
+   (`require-trusted-types-for 'script'`). `.github/scripts/check_csp.py` checks
+   every built page, and the Build & Deploy workflow fails on a mismatch.
 3. Supply chain and review: `/.well-known/security.txt` (RFC 9116, made on every
    build). The third-party files (Mermaid, KaTeX with its fonts and three
-   patches, FlexSearch, Day.js, Simple Scrollspy) are listed with their SHA-256
-   in `.github/vendored_assets.json`; Renovate tracks their versions,
+   patches, FlexSearch, Day.js, Simple Scrollspy, and later the SecLists word
+   list from GitHub at a fixed commit) are listed with their SHA-256 in
+   `.github/vendored_assets.json`; Renovate tracks the npm versions,
    `npm run vendor:update` fetches them, and Build & Deploy checks them.
    Markdown attributes and link URLs are escaped, without event handlers or
    `javascript:` URLs. The review policy asks to review raw HTML in Markdown.
@@ -411,6 +413,17 @@ first):
   checkers, values cleared on `pagehide`, and no start inside a frame of another
   site. The token generator starts with symbols on, look-alikes left out, and
   the tokens hidden.
+- Bcrypt also gives an htpasswd line or the line for Docker Compose (`$$`), as
+  `$2b$` or `$2y$` for Apache.
+- A second security audit, after all six tools: Password Strength finds repeats
+  up to half the password; password fields have the opt-outs of the password
+  managers; Hash Text hashes in a Web Worker; bcrypt refuses a salt that is not
+  canonical; the security pages have Trusted Types, with one policy
+  (`site-worker`) that starts only a worker script of this site; and the rules
+  test follows every import. A follow-up audit: the workers remove the network
+  APIs from their own scope (a worker does not get the meta CSP), the worker URL
+  check allows only `/docs/js/<name>.js`, the Token Generator restores its
+  options when the page is left, and the security pages leave out Day.js.
 
 ## Open questions for the end
 

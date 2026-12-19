@@ -1,10 +1,10 @@
 ---
 title: "Bcrypt"
 description:
-  "Maak een bcrypt-wachtwoordhash, controleer een wachtwoord ertegen en ontleed
-  een hash, in je browser in een achtergrondproces dat je kunt stoppen."
+  "Maak een bcrypt-wachtwoordhash, ook als htpasswd-regel of voor Docker
+  Compose, controleer een wachtwoord ertegen en ontleed een hash in je browser."
 url: "bcrypt"
-lastmod: "2026-12-18T07:10:00+00:00"
+lastmod: "2026-12-19T06:00:00+00:00"
 layout: "tool"
 trustedTypes: true
 icon: "lock"

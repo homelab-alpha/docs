@@ -1,7 +1,8 @@
 {{- /*
   The scripts of every docs page (deferred, in this order): Bootstrap, then one
   bundle of Day.js, the site behavior, ScrollSpy, the mobile bar, and the copy
-  buttons. The scripts of this site are built from assets/docs/ts/
+  buttons. The security tool pages (trustedTypes: true) show no relative date,
+  so their bundle leaves Day.js out: less third-party code next to a secret. The scripts of this site are built from assets/docs/ts/
   (layouts/_partials/docs/ts.html); Day.js and simple-scrollspy are vendored.
 */ -}}
 {{ $dayjs := resources.Get (printf "/%s/%s" ($.Scratch.Get "pathName") "js/dayjs.min.js") }}
@@ -9,6 +10,11 @@
 {{ $app := partial "docs/ts.html" (dict "name" "site/app") -}}
 
 {{ $slice := slice $dayjs $relativeTime $app -}}
+{{ $bundleName := "js/bundle.js" -}}
+{{ if .Params.trustedTypes -}}
+    {{ $slice = slice $app -}}
+    {{ $bundleName = "js/bundle-security.js" -}}
+{{ end -}}
 
 {{ if and (site.Params.docs.toc | default true) (eq .Site.Params.docs.scrollSpy true) -}}
     {{ $simplescrollspy := resources.Get (printf "/%s/%s" ($.Scratch.Get "pathName") "js/simple-scrollspy.min.js") }}
@@ -25,7 +31,7 @@
 <!-- Bootstrap JS -->
 {{ partial "docs/script.html" (dict "res" (partial "docs/ts.html" (dict "name" "site/bootstrap" "target" "es2018"))) }}
 
-{{ $js := $slice | resources.Concat (printf "/%s/%s" ($.Scratch.Get "pathName") "js/bundle.js") -}}
+{{ $js := $slice | resources.Concat (printf "/%s/%s" ($.Scratch.Get "pathName") $bundleName) -}}
 
 {{- if not hugo.IsServer }}
     {{- $js := $js | minify | fingerprint "sha384" }}
