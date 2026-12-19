@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- fix(i18n): translate the page footer, drop Day.js [70a5caf](https://github.com/homelab-alpha/docs/commit/70a5caf2ba34557b4815952ea755611f7cf425a2) by [@homelab-alpha](https://github.com/homelab-alpha)
+- fix(links): treat full URLs of this site as internal [6b64777](https://github.com/homelab-alpha/docs/commit/6b64777842f968642d2f6c9a7c8b8f34d8275778) by [@homelab-alpha](https://github.com/homelab-alpha)
+
+### Security
+
+- fix(security): follow up on the security audit [0115723](https://github.com/homelab-alpha/docs/commit/011572301e2aad0f2d49216f323fc95cf4ff2693) by [@homelab-alpha](https://github.com/homelab-alpha)
+
 ## [1.15.0] - 2026-12-18
 
 ### Added
