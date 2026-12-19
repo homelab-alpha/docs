@@ -424,6 +424,11 @@ first):
   APIs from their own scope (a worker does not get the meta CSP), the worker URL
   check allows only `/docs/js/<name>.js`, the Token Generator restores its
   options when the page is left, and the security pages leave out Day.js.
+- The date of the last change at the bottom of a docs page is translated (i18n
+  `edit_page` and `last_updated`, the date in the language of the page), and the
+  relative time ("9 days ago", "9 dagen geleden") comes from the browser's
+  `Intl.RelativeTimeFormat` (`assets/docs/ts/lib/relative_time.ts`). Day.js and
+  its relativeTime plugin are removed: two third-party files fewer.
 
 ## Open questions for the end
 

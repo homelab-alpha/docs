@@ -12,15 +12,6 @@ interface BootstrapComponentConstructor {
   new (element: Element, config?: Record<string, unknown>): BootstrapComponent;
 }
 
-interface DayjsDate {
-  fromNow(): string;
-}
-
-interface Dayjs {
-  (date?: string | null): DayjsDate;
-  extend(plugin: unknown): void;
-}
-
 interface FlexSearchResult<T> {
   field: string;
   result: { id: number; doc: T }[];
@@ -47,11 +38,8 @@ interface Window {
   Collapse: BootstrapComponentConstructor;
   Tooltip: BootstrapComponentConstructor;
   FlexSearch?: FlexSearchStatic;
-  dayjs_plugin_relativeTime: unknown;
   plausible?: ((...args: unknown[]) => void) & { q?: unknown[] };
 }
-
-declare const dayjs: Dayjs;
 
 declare const mermaid: {
   initialize(config: Record<string, unknown>): void;
