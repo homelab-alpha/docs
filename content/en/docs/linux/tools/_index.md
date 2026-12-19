@@ -5,7 +5,7 @@ description:
   tools for case, diff, and conversion, token and ID generators, hashes, bcrypt,
   and password strength."
 url: "linux/tools"
-lastmod: "2026-12-18T07:25:00+00:00"
+lastmod: "2026-12-19T06:00:00+00:00"
 icon: "tools_wrench"
 
 weight: 8200
@@ -42,6 +42,7 @@ These pages explain the tools that run in your browser:
 - [Hash Text](hash_text.md): the algorithms, HMAC, encodings, and quantum column
   behind [Hash Text](../../../hash_text.md).
 - [Bcrypt](bcrypt.md): what a bcrypt hash holds, the cost, the 72-byte limit,
-  and the versions behind the [Bcrypt](../../../bcrypt.md) tool.
+  the versions, and the htpasswd and Docker Compose output behind the
+  [Bcrypt](../../../bcrypt.md) tool.
 - [Password Strength](password_strength.md): the patterns, entropy, attacks, and
   word list behind the [Password Strength](../../../password_strength.md) tool.

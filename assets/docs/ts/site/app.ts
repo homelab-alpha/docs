@@ -114,8 +114,9 @@ if (backToTop) {
 }
 
 // Date of the last change of the page, as a relative time ("3 days ago").
+// The security tool pages leave Day.js out of their bundle.
 const relativeTime = document.getElementById("relativetime");
-if (relativeTime) {
+if (relativeTime && typeof dayjs === "function") {
   dayjs.extend(window.dayjs_plugin_relativeTime);
   relativeTime.textContent = dayjs(relativeTime.getAttribute("data-authdate")).fromNow();
 }

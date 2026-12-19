@@ -3,6 +3,8 @@
 // freeze the page, and the page ends a job that a newer text replaced. The
 // worker is a file of this site (the CSP allows worker-src 'self' only) and
 // keeps nothing between jobs.
+// First: remove the network and code loading from this worker (worker_lockdown.ts).
+import "../security-shared/worker_lockdown.ts";
 import { HashError, hashAll } from "./hash.ts";
 
 export interface HashJob {

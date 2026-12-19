@@ -1,10 +1,10 @@
 ---
 title: "Bcrypt"
 description:
-  "Make a bcrypt password hash, check a password against one, and take a hash
-  apart, in your browser in a background worker that you can cancel."
+  "Make a bcrypt password hash, also as an htpasswd line or for Docker Compose,
+  check a password against one, and take a hash apart in your browser."
 url: "/bcrypt/"
-lastmod: "2026-12-18T07:10:00+00:00"
+lastmod: "2026-12-19T06:00:00+00:00"
 layout: "tool"
 trustedTypes: true
 icon: "lock"

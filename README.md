@@ -184,7 +184,7 @@ JavaScript in a Go template.
 
 | Folder in `assets/docs/ts/` | Contents                                                                                                    |
 | :-------------------------- | :---------------------------------------------------------------------------------------------------------- |
-| `lib/`                      | Shared helpers: DOM, settings in localStorage, text                                                         |
+| `lib/`                      | Shared helpers: DOM, settings in localStorage, text, workers under Trusted Types                            |
 | `site/`                     | Site behavior: menus, sidebar, search, code blocks, Mermaid                                                 |
 | `inline/`                   | Scripts that run inline before the first paint (CSP hash)                                                   |
 | `tools/`                    | The tools, with their logic in a file without the DOM; shared code in `text-shared/` and `security-shared/` |
@@ -309,9 +309,14 @@ checks the rules that a test can check, in every module that a tool imports.
   `data-protonpass-ignore`, `data-form-type="other"`).
 - The page has Trusted Types (`trustedTypes: true` in its front matter): no
   script may write HTML or load a script from a string. The one policy,
-  `site-worker` (`assets/docs/ts/lib/trusted_worker.ts`), starts only a worker
-  script of this site. Slow work (bcrypt, Hash Text) runs in such a worker, so
-  the page does not freeze.
+  `site-worker` (`assets/docs/ts/lib/trusted_worker.ts`), starts only
+  `/docs/js/<name>.js` of this site. Slow work (bcrypt, Hash Text) runs in such
+  a worker, so the page does not freeze. A worker does not get the policy of the
+  page (a meta tag), so it first removes `fetch`, `XMLHttpRequest`, and the
+  other ways to reach the network or load code from its own scope
+  (`security-shared/worker_lockdown.ts`). The page leaves out Day.js, which only
+  the docs pages need.
+- When the page is left, every field and option goes back to its default.
 - `startSecurityTool` (`guard.ts`) starts a tool: not inside a frame of another
   site, with the fields hardened, and with every value cleared on `pagehide`.
 - No file uploads, and no third-party code: the algorithms are this site's own
@@ -319,8 +324,10 @@ checks the rules that a test can check, in every module that a tool imports.
   allowed when it is vendored and checked, such as the SecLists word list of
   Password Strength (`assets/docs/data/seclists/`), which goes into the script
   through the `params` of `js.Build`.
-- The documentation page says what a website cannot prevent (the clipboard,
-  memory, browser extensions) and gives a command-line alternative.
+- A tool that handles secrets (the Token Generator, Hash Text, Bcrypt, and
+  Password Strength) says on its documentation page what a website cannot
+  prevent (the clipboard, memory, browser extensions, the browser's own password
+  manager) and gives a command-line alternative.
 
 ## Project Structure
 
@@ -421,13 +428,13 @@ docs/
 │   ├── super_linter.env                        # Super Linter environment configuration
 │   └── vendored_assets.json                    # Third-party files from npm or GitHub, with their checksums
 ├── archetypes/                                 # Templates for new content (1 file)
-├── assets/                                     # Images, styles, and TypeScript (194 files)
+├── assets/                                     # Images, styles, and TypeScript (222 files)
 ├── config/                                     # Hugo configuration (5 files)
-├── content/                                    # Documentation and tool pages (388 files)
+├── content/                                    # Documentation and tool pages (408 files)
 ├── i18n/                                       # Translations (2 files)
-├── layouts/                                    # Hugo layouts, partials, and shortcodes (109 files)
+├── layouts/                                    # Hugo layouts, partials, and shortcodes (119 files)
 ├── static/                                     # Static files such as fonts, images, and robots.txt (86 files)
-├── tests/                                      # Unit tests and development tests for the built site (17 files)
+├── tests/                                      # Unit tests and development tests for the built site (26 files)
 ├── .editorconfig                               # Editor settings (indent, line endings)
 ├── .gitignore                                  # Git ignore rules
 ├── .gitleaksignore                             # Gitleaks secret scanning allowlist
