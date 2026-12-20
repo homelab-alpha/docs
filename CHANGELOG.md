@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.16.0] - 2026-12-20
+
 ### Changed
 
 - docs(openssl): add dev docs for v1.0.0 [5155856](https://github.com/homelab-alpha/docs/commit/51558567d50e861556fddf632f408b74a0c915b2) by [@homelab-alpha](https://github.com/homelab-alpha)
