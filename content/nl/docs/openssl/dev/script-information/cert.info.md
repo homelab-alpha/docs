@@ -5,7 +5,7 @@ description:
   "Het script dat elk server- en clientcertificaat uitgeeft, met een ML-DSA-65-
   sleutel, ondertekend door de tussenliggende certificaatautoriteit."
 url: "openssl/dev/script-info/cert"
-lastmod: "2026-12-20T10:00:00+01:00"
+lastmod: "2026-12-20T08:58:00+00:00"
 aliases: ""
 icon: "code"
 

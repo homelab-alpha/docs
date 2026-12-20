@@ -5,7 +5,7 @@ description:
   "Maak de vertrouwde identiteit, het zelfondertekende ML-DSA-87-certificaat
   bovenaan je eigen certificaatketen."
 url: "openssl/dev/script-info/trusted-id"
-lastmod: "2026-12-20T10:00:00+01:00"
+lastmod: "2026-12-20T08:58:00+00:00"
 aliases: ""
 icon: "code"
 

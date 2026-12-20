@@ -5,7 +5,7 @@ description:
   "The unreleased v1.0.0 of the Homelab-Alpha OpenSSL scripts: post-quantum
   ML-DSA keys, OpenSSL 3.5 or newer, and only the name tls."
 url: "openssl/dev"
-lastmod: "2026-12-20T10:00:00+01:00"
+lastmod: "2026-12-20T08:58:00+00:00"
 icon: "deployed_code"
 
 weight: 9500

@@ -5,7 +5,7 @@ description:
   "De gedeelde functies van de OpenSSL-scripts: meldingen, de basismap,
   controles van invoer, wachtwoordzinnen, de vergrendeling en het archief."
 url: "openssl/dev/script-info/common"
-lastmod: "2026-12-20T10:00:00+01:00"
+lastmod: "2026-12-20T08:58:00+00:00"
 aliases: ""
 icon: "code"
 

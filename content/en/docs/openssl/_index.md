@@ -4,7 +4,7 @@ description:
   "Generate self-signed certificates suitable for your homelab environment,
   primarily for testing purposes. Avoid for production use."
 url: "openssl"
-lastmod: "2026-12-20T10:00:00+01:00"
+lastmod: "2026-12-20T08:58:00+00:00"
 icon: "shield_locked"
 color: "red"
 

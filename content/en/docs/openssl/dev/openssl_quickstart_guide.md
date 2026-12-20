@@ -4,7 +4,7 @@ description:
   "Install the Homelab-Alpha OpenSSL scripts and build your own PKI step by
   step: root CA, intermediate CA, and certificates for your homelab."
 url: "openssl/dev/quickstart-guide"
-lastmod: "2026-12-20T10:00:00+01:00"
+lastmod: "2026-12-20T08:58:00+00:00"
 aliases: ""
 icon: "rocket_launch"
 

@@ -5,7 +5,7 @@ description:
   "Een script dat TLS-certificaten controleert met OpenSSL, met de hele
   vertrouwensketen van de root tot elk certificaat."
 url: "openssl/dev/script-info/verify-tls-certificates"
-lastmod: "2026-12-20T10:00:00+01:00"
+lastmod: "2026-12-20T08:58:00+00:00"
 aliases: ""
 icon: "code"
 

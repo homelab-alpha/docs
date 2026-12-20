@@ -4,7 +4,7 @@ description:
   "Maak zelfondertekende certificaten voor je homelab, vooral om te testen. Niet
   bedoeld voor productie."
 url: "openssl"
-lastmod: "2026-12-20T10:00:00+01:00"
+lastmod: "2026-12-20T08:58:00+00:00"
 icon: "shield_locked"
 color: "red"
 
