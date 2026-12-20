@@ -5,7 +5,7 @@ description:
   "A script that creates an ML-DSA-65 client certificate: key, CSR, issuance,
   chain bundle, and verification, for mutual TLS (mTLS)."
 url: "openssl/dev/script-info/cert-client"
-lastmod: "2026-12-20T10:00:00+01:00"
+lastmod: "2026-12-20T08:58:00+00:00"
 aliases: ""
 icon: "code"
 

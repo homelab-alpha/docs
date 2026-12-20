@@ -5,7 +5,7 @@ description:
   "Create an ML-DSA-65 server certificate for localhost from your own
   certificate authority, with a chain bundle and a bundle for HAProxy."
 url: "openssl/dev/script-info/cert-localhost"
-lastmod: "2026-12-20T10:00:00+01:00"
+lastmod: "2026-12-20T08:58:00+00:00"
 aliases: ""
 icon: "code"
 

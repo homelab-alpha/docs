@@ -4,7 +4,7 @@ description:
   "Installeer de OpenSSL-scripts van Homelab-Alpha en bouw stap voor stap je
   eigen PKI: root-CA, tussenliggende CA en certificaten voor je homelab."
 url: "openssl/dev/snelstart"
-lastmod: "2026-12-20T10:00:00+01:00"
+lastmod: "2026-12-20T08:58:00+00:00"
 aliases: ""
 icon: "rocket_launch"
 

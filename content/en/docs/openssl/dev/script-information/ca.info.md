@@ -5,7 +5,7 @@ description:
   "A script that runs an intermediate certificate authority with OpenSSL: key
   generation, CSR creation, certificate issuance, and verification."
 url: "openssl/dev/script-info/ca"
-lastmod: "2026-12-20T10:00:00+01:00"
+lastmod: "2026-12-20T08:58:00+00:00"
 aliases: ""
 icon: "code"
 

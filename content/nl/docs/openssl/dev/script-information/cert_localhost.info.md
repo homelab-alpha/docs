@@ -5,7 +5,7 @@ description:
   "Maak een ML-DSA-65-servercertificaat voor localhost vanuit je eigen
   certificaatautoriteit, met een ketenbundel en een bundel voor HAProxy."
 url: "openssl/dev/script-info/cert-localhost"
-lastmod: "2026-12-20T10:00:00+01:00"
+lastmod: "2026-12-20T08:58:00+00:00"
 aliases: ""
 icon: "code"
 

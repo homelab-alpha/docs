@@ -6,7 +6,7 @@ description:
   "Toon de vervaldatum en het aantal resterende dagen van alle certificaten in
   de TLS-map, met afsluitcodes voor gebruik in cron of een systemd-timer."
 url: "openssl/dev/script-info/tls-certificate-status"
-lastmod: "2026-12-20T10:00:00+01:00"
+lastmod: "2026-12-20T08:58:00+00:00"
 aliases: ""
 icon: "code"
 

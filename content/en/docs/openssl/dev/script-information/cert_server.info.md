@@ -5,7 +5,7 @@ description:
   "A script that creates an ML-DSA-65 server certificate: key, CSR, issuance,
   verification, and conversion to formats for other applications."
 url: "openssl/dev/script-info/cert-server"
-lastmod: "2026-12-20T10:00:00+01:00"
+lastmod: "2026-12-20T08:58:00+00:00"
 aliases: ""
 icon: "code"
 

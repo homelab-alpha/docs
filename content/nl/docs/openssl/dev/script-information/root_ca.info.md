@@ -5,7 +5,7 @@ description:
   "Maak een root-certificaatautoriteit met een versleutelde ML-DSA-87-sleutel,
   ondertekend door je vertrouwde identiteit."
 url: "openssl/dev/script-info/root-ca"
-lastmod: "2026-12-20T10:00:00+01:00"
+lastmod: "2026-12-20T08:58:00+00:00"
 aliases: ""
 icon: "code"
 
