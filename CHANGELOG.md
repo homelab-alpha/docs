@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - docs(openssl): add dev docs for v1.0.0 [5155856](https://github.com/homelab-alpha/docs/commit/51558567d50e861556fddf632f408b74a0c915b2) by [@homelab-alpha](https://github.com/homelab-alpha)
 
+### Fixed
+
+- fix(openssl): set a past lastmod on the dev docs [72a0391](https://github.com/homelab-alpha/docs/commit/72a03915fc92072b22850ce1016607b549154b05) by [@homelab-alpha](https://github.com/homelab-alpha)
+
 ## [1.15.1] - 2026-12-19
 
 ### Fixed
