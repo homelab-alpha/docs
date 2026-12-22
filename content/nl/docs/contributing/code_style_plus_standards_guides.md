@@ -4,7 +4,7 @@ description:
   "Lees de afspraken over codestijl en standaarden, voor consistente en
   duidelijke ontwikkeling van het project."
 url: "bijdragen/codestijl-en-standaarden"
-lastmod: "2026-12-14T10:00:00+01:00"
+lastmod: "2026-12-22T10:00:00+01:00"
 aliases:
   - "/contributing/code-style-plus-standards-guides/"
 icon: "handshake"
@@ -439,9 +439,12 @@ Afhankelijkheden worden automatisch beheerd door **Renovate** (zie
   npm-updates komen in één pull request `npm (non-major)`, en alle niet-grote
   updates van Docker Compose-images in één pull request
   `docker compose (non-major)`. Grote updates blijven apart.
-- Renovate wacht tot een release 3 dagen oud is (`minimumReleaseAge`). Het opent
-  de pull request voor de nieuwste versie direct, met een check die nog wacht,
-  zodat het niet door oudere releases heen stapt (`internalChecksFilter: none`).
+- Renovate wacht tot een release 3 dagen oud is (`minimumReleaseAge`). Het stelt
+  de nieuwste versie voor die oud genoeg is en opent tot die tijd geen pull
+  request (`internalChecksFilter: strict`). Beveiligingsupdates wachten niet.
+- Renovate voert `npm install` twee keer uit (`npmInstallTwice`), omdat er na
+  één keer packages van de npm-`overrides` in `package-lock.json` kunnen
+  ontbreken, waarna `npm ci` faalt.
 - Renovate merget nooit automatisch. Een beheerder bekijkt en merget elke
   update.
 - Pull Request Automation zet de pull requests van Renovate niet terug naar

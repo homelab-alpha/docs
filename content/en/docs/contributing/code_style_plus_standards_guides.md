@@ -4,7 +4,7 @@ description:
   "Explore the code style of conduct and standards guides to maintain
   consistency and clarity in project development."
 url: "contributing/code-style-plus-standards-guides"
-lastmod: "2026-12-14T10:00:00+01:00"
+lastmod: "2026-12-22T10:00:00+01:00"
 aliases: ""
 icon: "handshake"
 
@@ -427,9 +427,12 @@ Dependencies are managed automatically by **Renovate** (see
   one `npm (non-major)` pull request, and all non-major Docker Compose image
   updates in one `docker compose (non-major)` pull request. Major updates stay
   separate.
-- Renovate waits until a release is 3 days old (`minimumReleaseAge`). It opens
-  the pull request for the newest version at once, with a pending check, so it
-  does not step through older releases (`internalChecksFilter: none`).
+- Renovate waits until a release is 3 days old (`minimumReleaseAge`). It
+  proposes the newest version that is old enough and opens no pull request
+  before that (`internalChecksFilter: strict`). Security updates do not wait.
+- Renovate runs `npm install` twice (`npmInstallTwice`), because one run can
+  leave packages of the npm `overrides` out of `package-lock.json`, and then
+  `npm ci` fails.
 - Renovate never automerges. A maintainer reviews and merges every update.
 - The pull requests of Renovate are not put back to draft by Pull Request
   Automation.
