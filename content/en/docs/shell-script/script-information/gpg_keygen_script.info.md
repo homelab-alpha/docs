@@ -5,7 +5,7 @@ description:
   "A shell script that generates a GPG key pair, with software checks, logging,
   verbose output, and a choice of GPG directory."
 url: "shell-script/script-info/gpg-keygen-script"
-lastmod: "2026-12-04T07:42:19+00:00"
+lastmod: "2026-12-22T09:19:39+00:00"
 aliases: ""
 icon: "code"
 
@@ -54,8 +54,8 @@ existing one.
 
 - **Filename**: `gpg_keygen_script.sh`
 - **Author**: GJS (homelab-alpha)
-- **Date**: December 07, 2024
-- **Version**: 1.0.1
+- **Date**: December 4, 2026
+- **Version**: 1.0.2
 - **Description**: This script generates a GPG key pair for secure
   communication. It checks for required software, generates the key pair, and
   logs the actions. The script also provides options for verbose output and

@@ -5,7 +5,7 @@ description:
   "Schrijf openstaande gegevens naar de schijf en leeg de page cache van Linux,
   met een logbestand. Draait als root."
 url: "shell-script/script-info/clearcache"
-lastmod: "2026-12-04T07:42:19+00:00"
+lastmod: "2026-12-22T09:19:40+00:00"
 aliases: ""
 icon: "code"
 
@@ -62,8 +62,8 @@ van bestanden trager.
 
 - **Bestandsnaam**: `clearcache.sh`
 - **Auteur**: GJS (homelab-alpha)
-- **Datum**: 18 mei 2024
-- **Versie**: 1.0
+- **Datum**: 4 december 2026
+- **Versie**: 1.0.1
 - **Beschrijving**: dit script schrijft de buffers van het bestandssysteem naar
   de schijf (sync) en leegt daarna de schone paginacache.
 - **RAW-script**: [clearcache.sh]

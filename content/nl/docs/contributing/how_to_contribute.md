@@ -4,7 +4,7 @@ description:
   "Leer hoe je code bijdraagt, de documentatie verbetert en de community van
   Homelab-Alpha steunt."
 url: "bijdragen/hoe-je-bijdraagt"
-lastmod: "2026-11-26T10:49:22+01:00"
+lastmod: "2026-12-22T09:19:39+00:00"
 aliases:
   - "/contributing/contribute/"
 icon: "volunteer_activism"
@@ -91,8 +91,12 @@ Zorg dat je het volgende hebt ingericht voordat je bijdraagt:
 
 - **Git**: voor versiebeheer.
 - **Node.js** (de versie in `engines` in `package.json`) en **Bash 4 of hoger**:
-  om `npm run lint` uit te voeren. Installeer op macOS een nieuwere Bash met
-  `brew install bash`.
+  om `npm run lint` (inclusief de typecontrole van TypeScript) en
+  `npm run test:unit` uit te voeren. Installeer op macOS een nieuwere Bash met
+  `brew install bash`. Op Linux hebben de officiële binaries van Node.js sinds
+  versie 25 libatomic nodig; sommige distributies installeren dat apart
+  (bijvoorbeeld met `sudo dnf install libatomic` of
+  `sudo apt install libatomic1`).
 - Een **GitHub-account**: nodig om issues en pull requests in te sturen.
 - Kennis van het doel van het project: lees de
   [README](https://github.com/homelab-alpha/docs/blob/main/README.md) om te
@@ -105,7 +109,7 @@ Zorg dat je het volgende hebt ingericht voordat je bijdraagt:
 2. Kloon je fork naar je computer:
 
    ```bash
-   git clone https://github.com/ < your-username > /docs.git
+   git clone https://github.com/<your-username>/docs.git
    cd docs
    ```
 
@@ -142,6 +146,17 @@ Een goede bugmelding bevat:
 - Gegevens over je omgeving (besturingssysteem, softwareversie, runtime
   enzovoort).
 
+### Toegankelijkheidsproblemen melden {#reporting-accessibility-barriers}
+
+Is iets moeilijk of niet te gebruiken, bijvoorbeeld met een toetsenbord of een
+schermlezer,
+[open dan een issue over toegankelijkheid](https://github.com/homelab-alpha/docs/issues/new?template=accessibility_report.yml).
+Je hoeft nooit een diagnose of andere medische informatie te delen.
+
+Zie de
+[toegankelijkheidsverklaring](https://github.com/homelab-alpha/docs/blob/main/ACCESSIBILITY.md)
+voor onze doelen, de bekende beperkingen en wat we van bijdragen verwachten.
+
 ### Beveiligingslekken melden {#reporting-security-vulnerabilities}
 
 {{% alert context="warning" %}}
@@ -172,6 +187,12 @@ Verbeteringen aan de documentatie worden altijd gewaardeerd. Denk aan typfouten
 verbeteren, bestaande tekst verduidelijken of ontbrekende informatie toevoegen.
 Volg dezelfde afspraken voor branches en commits als hieronder, en gebruik het
 committype `docs`.
+
+Zie voor een pagina van de site "Languages" in de
+[README](https://github.com/homelab-alpha/docs/blob/main/README.md): werk de
+Nederlandse pagina samen met de Engelse bij, houd `description` binnen 160
+tekens, en geef een pagina waarvan de titel, de beschrijving of de tekst
+verandert een nieuwe `lastmod`.
 
 ### Codewijzigingen insturen {#submitting-code-changes}
 
@@ -340,8 +361,9 @@ de code te bewaken. Deze linters staan aan:
 
 Voer `npm ci` en `npm run lint` lokaal uit voordat je een pull request instuurt,
 zodat je problemen vroeg vindt. Pull requests naar `main` voeren automatisch
-`npm run lint` uit (Prettier, textlint-terminologie en markeringen van
-mergeconflicten). De volledige Super Linter draait bij elke push naar `main`.
+`npm run lint` uit (Prettier, textlint-terminologie, de lastmod van gewijzigde
+pagina's en markeringen van mergeconflicten). De volledige Super Linter draait
+bij elke push naar `main`.
 
 ### Changelog
 

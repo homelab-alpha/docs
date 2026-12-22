@@ -5,7 +5,7 @@ description:
   "Een sjabloonscript voor een cronjob die pings voor de controle van de
   systeemgezondheid naar een monitoringserver stuurt."
 url: "shell-script/script-info/cronjob-template"
-lastmod: "2026-12-04T07:42:19+00:00"
+lastmod: "2026-12-22T09:19:41+00:00"
 aliases: ""
 icon: "code"
 
@@ -56,8 +56,8 @@ het script in; het moet als root draaien en heeft `curl` nodig.
 
 - **Bestandsnaam**: `cronjob_template.sh`
 - **Auteur**: GJS (homelab-alpha)
-- **Datum**: 28 oktober 2026
-- **Versie**: 1.0.2
+- **Datum**: 4 december 2026
+- **Versie**: 1.0.3
 - **Beschrijving**: dit script is een sjabloon voor een cronjob die een ping
   naar een monitoringserver stuurt om de systeemgezondheid te controleren.
 - **Gebruik**: voer het script met rootrechten uit via `sudo`.

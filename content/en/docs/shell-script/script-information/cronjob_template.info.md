@@ -5,7 +5,7 @@ description:
   "Template script for setting up a cron job to send system health check pings
   to a monitoring server."
 url: "shell-script/script-info/cronjob-template"
-lastmod: "2026-12-04T07:42:19+00:00"
+lastmod: "2026-12-22T09:19:39+00:00"
 aliases: ""
 icon: "code"
 
@@ -53,8 +53,8 @@ the script first; it must run as root and needs `curl`.
 
 - **Filename**: `cronjob_template.sh`
 - **Author**: GJS (homelab-alpha)
-- **Date**: October 28, 2026
-- **Version**: 1.0.2
+- **Date**: December 4, 2026
+- **Version**: 1.0.3
 - **Description**: This script serves as a cron job template that sends a ping
   to a monitoring server to check system health.
 - **Usage**: The script should be executed with root privileges using `sudo`.

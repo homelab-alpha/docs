@@ -5,7 +5,7 @@ description:
   "Retrieve and organize detailed information about system and normal user
   accounts, categorizing them based on UID and GID values."
 url: "shell-script/script-info/user-accounts-info"
-lastmod: "2026-12-04T07:42:19+00:00"
+lastmod: "2026-12-22T09:19:39+00:00"
 aliases: ""
 icon: "code"
 
@@ -59,8 +59,8 @@ changes nothing.
 
 - **Filename**: `user_accounts_info.sh`
 - **Author**: GJS (homelab-alpha)
-- **Date**: December 1, 2026
-- **Version**: 1.0.2
+- **Date**: December 4, 2026
+- **Version**: 1.0.3
 - **Description**: The script retrieves information about system user accounts
   and organizes them into system and normal user categories.
 - **RAW Script**: [user_accounts_info.sh]

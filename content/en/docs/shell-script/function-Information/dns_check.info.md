@@ -5,7 +5,7 @@ description:
   "The dns_check shell function tests network connectivity and DNS server
   availability, to find the cause of network problems."
 url: "shell-script/function-info/dns-check"
-lastmod: "2026-12-04T07:20:20+00:00"
+lastmod: "2026-12-22T09:19:38+00:00"
 aliases: ""
 icon: "code"
 
@@ -57,8 +57,8 @@ addresses of your own DNS servers in the function first.
 
 - **Filename**: `dns_check.sh`
 - **Author**: GJS (homelab-alpha)
-- **Date**: May 26, 2024
-- **Version**: 1.0
+- **Date**: December 4, 2026
+- **Version**: 1.0.1
 - **Description**: The script checks network connectivity and DNS server
   availability, aiding in troubleshooting network problems.
 - **RAW Script**: [dns_check.sh]

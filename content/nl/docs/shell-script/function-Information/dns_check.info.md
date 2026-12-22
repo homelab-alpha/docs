@@ -5,7 +5,7 @@ description:
   "De shellfunctie dns_check test de netwerkverbinding en de bereikbaarheid van
   DNS-servers, om de oorzaak van netwerkproblemen te vinden."
 url: "shell-script/functie-info/dns-check"
-lastmod: "2026-12-04T07:20:20+00:00"
+lastmod: "2026-12-22T09:19:40+00:00"
 aliases:
   - "/shell-script/function-info/dns-check/"
 icon: "code"
@@ -61,8 +61,8 @@ Vul eerst de IP-adressen van je eigen DNS-servers in de functie in.
 
 - **Bestandsnaam**: `dns_check.sh`
 - **Auteur**: GJS (homelab-alpha)
-- **Datum**: 26 mei 2024
-- **Versie**: 1.0
+- **Datum**: 4 december 2026
+- **Versie**: 1.0.1
 - **Beschrijving**: het script controleert de netwerkverbinding en de
   bereikbaarheid van DNS-servers, als hulp bij het oplossen van
   netwerkproblemen.

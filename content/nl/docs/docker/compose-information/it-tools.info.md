@@ -5,7 +5,7 @@ description:
   "Rol IT-Tools uit, handige online hulpmiddelen voor ontwikkelaars, met Docker
   Compose: netwerk, configuratie, beveiliging en poorten."
 url: "docker/compose-info/it-tools"
-lastmod: "2026-12-02T12:09:58+00:00"
+lastmod: "2026-12-22T09:19:39+00:00"
 aliases: ""
 icon: "code"
 
@@ -46,6 +46,14 @@ toc: true
 
 <!-- textlint-disable terminology -->
 <!-- The terminology rules are for English; this page is Dutch. -->
+
+{{% alert context="danger" %}}
+**Verouderd (deprecated).** Het team van Homelab-Alpha heeft IT-Tools als
+verouderd aangemerkt, omdat het
+[officiële project](https://github.com/CorentinTh/it-tools) niet meer goed wordt
+onderhouden. Het kan onopgeloste problemen, bugs of beveiligingslekken bevatten.
+Wees voorzichtig; gebruik is op eigen risico.
+{{% /alert %}}
 
 {{% alert context="primary" %}}
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
