@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- fix(renovate): prevent broken npm lockfiles [1c74a1f](https://github.com/homelab-alpha/docs/commit/1c74a1fd8b12143e5dcaba7021adfce569e46f08) by [@homelab-alpha](https://github.com/homelab-alpha)
+
 ## [1.16.0] - 2026-12-20
 
 ### Changed
