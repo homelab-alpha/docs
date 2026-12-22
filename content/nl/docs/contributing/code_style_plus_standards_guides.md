@@ -4,7 +4,7 @@ description:
   "Lees de afspraken over codestijl en standaarden, voor consistente en
   duidelijke ontwikkeling van het project."
 url: "bijdragen/codestijl-en-standaarden"
-lastmod: "2026-12-22T10:00:00+01:00"
+lastmod: "2026-12-22T09:19:39+00:00"
 aliases:
   - "/contributing/code-style-plus-standards-guides/"
 icon: "handshake"
@@ -246,6 +246,10 @@ Markdown wordt gebruikt voor alle documentatie, beleidsbestanden en sjablonen.
 - Spring geneste lijsten in met **2 spaties**.
 - Gebruik omheinde codeblokken (` ``` `) met een taalaanduiding.
 - Gebruik geen kale URL's, maar altijd beschrijvende linktekst.
+- Gebruik koppen in een logische volgorde en sla geen niveaus over.
+- Geef elke afbeelding een alternatieve tekst met dezelfde informatie. Zet bij
+  een badge met een vaste waarde die waarde erin.
+- Gebruik kleur niet als enige manier om informatie over te brengen.
 - Gebruik waar het past de meldingskaders van GitHub:
 
   ```markdown
@@ -293,6 +297,44 @@ JSON wordt gebruikt voor de configuratie van Renovate en van linters, zoals
 - Bestanden moeten geldige JSON zijn; controleer dat met een linter of formatter
   voordat je commit.
 
+### TypeScript
+
+Alle scripts van de site, de tests en de scripts van de repository zijn
+TypeScript. Alleen de bibliotheken van derden in `assets/docs/js/` blijven
+JavaScript; bewerk die niet en maak ze niet op.
+
+- **Waar:** de scripts van de site staan in `assets/docs/ts/` (`lib/` gedeelde
+  hulpfuncties, `site/` het gedrag van de site, `inline/` de inline scripts,
+  `tools/` de tools, `types/` declaraties). De tests staan in `tests/`, de
+  unittests in `tests/unit/` en de scripts van de repository in
+  `.github/scripts/`.
+- **Build:** `js.Build` van Hugo verwijdert de types en bundelt de imports
+  (`layouts/_partials/docs/ts.html`). Node.js voert de tests en de scripts van
+  de repository direct uit, zonder build. Geen van beide controleert de types:
+  voer daarvoor `npm run typecheck` uit, dat ook onderdeel is van
+  `npm run lint`.
+- **Configuratie:** `tsconfig.json` (de site) en `tsconfig.node.json` (de tests
+  en de scripts van de repository), allebei `strict` met `noEmit`.
+- **Alleen syntaxis die verwijderd kan worden** (`erasableSyntaxOnly`): geen
+  `enum`, `namespace` of parameter properties. Gebruik een union van string
+  literals of een object `as const` in plaats van een `enum`.
+- **Imports** gebruiken de extensie `.ts`
+  (`import { fill } from "../lib/text.ts"`), en `import type` voor een type
+  (`verbatimModuleSyntax`).
+- **Geen framework**: gewone DOM-code met Bootstrap.
+- **Waarden uit een template** gaan via de `params` van `js.Build` en worden
+  geïmporteerd uit `"@params"` (met types in
+  `assets/docs/ts/types/params.d.ts`). Schrijf nooit JavaScript in een
+  Go-template.
+- **Tekst, geen HTML**: zet waarden in de pagina met `textContent` of DOM-nodes,
+  nooit met `innerHTML`. De pagina's van de beveiligingstools dwingen dit af met
+  Trusted Types; start een worker daar met `startWorker` uit
+  `assets/docs/ts/lib/trusted_worker.ts`, nooit met `new Worker`.
+- **Geen `any`** en geen `@ts-ignore` zonder opmerking die uitlegt waarom.
+- **Tools** houden hun logica in een bestand zonder de DOM (bijvoorbeeld
+  `cron.ts`), met unittests in `tests/unit/`.
+- Prettier maakt `*.ts` op met regels tot 120 tekens.
+
 ### Shellscripts {#shell-scripts}
 
 Shellscripts worden gebruikt in workflows van GitHub Actions en als hulpmiddelen
@@ -304,6 +346,9 @@ afspraken.
 - Gebruik `$()` voor commandovervanging in plaats van backticks.
 - Zet alle variabelen tussen aanhalingstekens: `"$VARIABLE"`, niet `$VARIABLE`.
 - Gebruik `[[ ]]` voor voorwaarden in Bash.
+- Gebruik geen kleur in de uitvoer als `NO_COLOR` een niet-lege waarde heeft
+  (zie [no-color.org](https://no-color.org)), en houd naast elke kleur een
+  tekstlabel.
 - Gebruik liever benoemde variabelen dan positionele parameters, voor de
   duidelijkheid.
 - Schrijf zinnige loguitvoer met `echo "::notice ..."`, `echo "::warning ..."`
@@ -349,8 +394,10 @@ Deze repository lint in twee stappen.
 
 - **Pull requests** voeren `npm run lint` uit (`lint_pull_request.yml`,
   `.github/scripts/lint.sh`) op de gewijzigde bestanden: Prettier,
-  textlint-terminologie en markeringen van mergeconflicten. Met
-  `npm run lint:fix` herstel je opmaak en terminologie lokaal.
+  textlint-terminologie, de lastmod van gewijzigde pagina's en markeringen van
+  mergeconflicten, plus de typecontrole van TypeScript van het hele project.
+  Daarna draaien ze de unittests (`npm run test:unit`). Met `npm run lint:fix`
+  herstel je opmaak en terminologie lokaal.
 - **Pushes naar `main`** voeren
   [Super Linter](https://github.com/super-linter/super-linter) uit op alle
   bestandstypen. Dat voegt actionlint, zizmor, Gitleaks, Checkov en de andere
@@ -373,6 +420,7 @@ Deze linters staan nu aan (ingesteld in `.github/super_linter.env`):
 | Natural Language           | Controle van terminologie en grammatica           |
 | Pre-commit                 | Controle van de configuratie van pre-commit-hooks |
 | Renovate                   | Controle van de configuratie van afhankelijkheden |
+| TypeScript (Prettier)      | Opmaak van TypeScript                             |
 | YAML (Prettier)            | Opmaak van YAML                                   |
 
 De configuratiebestanden van de linters staan in `.github/linters/`:
@@ -453,6 +501,8 @@ Afhankelijkheden worden automatisch beheerd door **Renovate** (zie
   `go.mod` en `go.sum` actueel blijven.
 - Containerimages zijn vastgezet op een digest (`docker:pinDigests`). De eerste
   digests van alle images komen in één pull request.
+- Node.js (`engines` in `package.json`) en `@types/node` blijven op de huidige
+  LTS-hoofdversie (26): Renovate stelt de volgende hoofdversie niet voor.
 - De hookversies in `.pre-commit-config.yaml` zijn vastgezet op een volledige
   commit-SHA, met de versie in een opmerking `# frozen:`. Renovate houdt beide
   gelijk (`:enablePreCommit`).
@@ -494,14 +544,16 @@ en voor pull requests van een bot. Alle regels van één run gaan in één commi
 
 **Categorieën (in deze volgorde):**
 
-| Categorie    | Wanneer                                            |
-| :----------- | :------------------------------------------------- |
-| `Added`      | Nieuwe functies of mogelijkheden                   |
-| `Changed`    | Wijzigingen in bestaande functies                  |
-| `Deprecated` | Functies die in een toekomstige release verdwijnen |
-| `Removed`    | Functies die in deze release zijn verwijderd       |
-| `Fixed`      | Bugfixes                                           |
-| `Security`   | Beveiligingsfixes of meldingen van kwetsbaarheden  |
+| Categorie          | Wanneer                                            |
+| :----------------- | :------------------------------------------------- |
+| `Breaking Changes` | Wijzigingen waarvoor de gebruiker iets moet doen   |
+| `Added`            | Nieuwe functies of mogelijkheden                   |
+| `Changed`          | Wijzigingen in bestaande functies                  |
+| `Deprecated`       | Functies die in een toekomstige release verdwijnen |
+| `Removed`          | Functies die in deze release zijn verwijderd       |
+| `Hotfixes`         | Dringende fixes uit een branch `hotfix/`           |
+| `Fixed`            | Bugfixes                                           |
+| `Security`         | Beveiligingsfixes of meldingen van kwetsbaarheden  |
 
 **Regels:**
 
@@ -536,9 +588,13 @@ type bepaalt de categorie:
 
 De laatste drie rijen gelden alleen voor pull requests van een persoon. Pull
 requests van een bot (de release, de lijst met bijdragers, updates van
-afhankelijkheden) worden weggelaten. Een `!` na het type markeert een brekende
-wijziging. Een commit die zonder pull request naar `main` is gepusht, wordt
-apart vermeld, onder `Changed` als het onderwerp geen type heeft.
+afhankelijkheden) worden weggelaten. Een `!` direct voor de dubbele punt, of een
+footer `BREAKING CHANGE:` in de beschrijving, markeert een brekende wijziging:
+die komt onder `Breaking Changes`, ongeacht het type, met de tekst van de footer
+eronder. Elke andere pull request uit een branch `hotfix/` komt onder
+`Hotfixes`. Update Changelog gebruikt dezelfde regels. Een commit die zonder
+pull request naar `main` is gepusht, wordt apart vermeld, onder `Changed` als
+het onderwerp geen type heeft.
 
 De lijst met pull requests wordt alleen gebruikt als er onder `[Unreleased]`
 geen regels staan. Tekst die je zelf onder `[Unreleased]` schrijft, vervangt die

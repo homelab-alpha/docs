@@ -4,7 +4,7 @@ description:
   "Learn how to contribute code, improve documentation, and support the
   Homelab-Alpha community."
 url: "contributing/contribute"
-lastmod: "2026-11-25T16:29:56+01:00"
+lastmod: "2026-12-22T09:19:37+00:00"
 aliases: ""
 icon: "volunteer_activism"
 
@@ -86,8 +86,11 @@ Before contributing, make sure you have the following set up:
 
 - **Git**: For version control.
 - **Node.js** (the version in `engines` in `package.json`) and **Bash 4 or
-  higher**: To run `npm run lint`. On macOS, install a newer Bash with
-  `brew install bash`.
+  higher**: To run `npm run lint` (which includes the TypeScript type check) and
+  `npm run test:unit`. On macOS, install a newer Bash with `brew install bash`.
+  On Linux, the official Node.js binaries since version 25 need libatomic; some
+  distributions install it separately (for example `sudo dnf install libatomic`
+  or `sudo apt install libatomic1`).
 - A **GitHub account**: Required to submit issues and pull requests.
 - Familiarity with the project's purpose — read the
   [README](https://github.com/homelab-alpha/docs/blob/main/README.md) to
@@ -100,7 +103,7 @@ Before contributing, make sure you have the following set up:
 2. Clone your fork locally:
 
    ```bash
-   git clone https://github.com/ < your-username > /docs.git
+   git clone https://github.com/<your-username>/docs.git
    cd docs
    ```
 
@@ -136,6 +139,17 @@ A good bug report includes:
 - Relevant logs or error messages.
 - Your environment details (OS, software version, runtime, etc.).
 
+### Reporting Accessibility Barriers
+
+If something is hard or impossible to use, for example with a keyboard or a
+screen reader, please
+[open an Accessibility Barrier issue](https://github.com/homelab-alpha/docs/issues/new?template=accessibility_report.yml).
+You never need to share a diagnosis or other medical information.
+
+See the
+[Accessibility Statement](https://github.com/homelab-alpha/docs/blob/main/ACCESSIBILITY.md)
+for our goals, the known limitations, and what to expect from contributions.
+
 ### Reporting Security Vulnerabilities
 
 {{% alert context="warning" %}}
@@ -165,6 +179,11 @@ any alternatives you have considered.
 Documentation improvements are always appreciated. This includes fixing typos,
 clarifying existing content, or adding missing information. Follow the same
 branch and commit conventions described below, and use the `docs` commit type.
+
+For a page of the site, see "Languages" in the
+[README](https://github.com/homelab-alpha/docs/blob/main/README.md): update the
+Dutch page with the English one, keep `description` within 160 characters, and
+give a page whose title, description, or text changes a new `lastmod`.
 
 ### Submitting Code Changes
 
@@ -330,8 +349,8 @@ quality. The following linters are active:
 
 Run `npm ci` and `npm run lint` locally before submitting a pull request to
 catch issues early. Pull requests targeting `main` run `npm run lint` (Prettier,
-textlint terminology, and merge conflict markers) automatically. The full Super
-Linter runs on every push to `main`.
+textlint terminology, the lastmod of changed pages, and merge conflict markers)
+automatically. The full Super Linter runs on every push to `main`.
 
 ### Changelog
 

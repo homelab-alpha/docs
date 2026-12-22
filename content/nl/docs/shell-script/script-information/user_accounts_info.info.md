@@ -6,7 +6,7 @@ description:
   "Haal uitgebreide informatie op over systeemaccounts en gewone
   gebruikersaccounts en deel ze in op basis van de waarden van UID en GID."
 url: "shell-script/script-info/user-accounts-info"
-lastmod: "2026-12-04T07:42:19+00:00"
+lastmod: "2026-12-22T09:19:41+00:00"
 aliases: ""
 icon: "code"
 
@@ -62,8 +62,8 @@ verwijderd. Het leest alleen gegevens en verandert niets.
 
 - **Bestandsnaam**: `user_accounts_info.sh`
 - **Auteur**: GJS (homelab-alpha)
-- **Datum**: 1 december 2026
-- **Versie**: 1.0.2
+- **Datum**: 4 december 2026
+- **Versie**: 1.0.3
 - **Beschrijving**: het script haalt informatie op over de gebruikersaccounts
   van het systeem en deelt ze in als systeemaccounts en gewone gebruikers.
 - **RAW-script**: [user_accounts_info.sh]

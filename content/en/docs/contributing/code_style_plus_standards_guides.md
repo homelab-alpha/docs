@@ -4,7 +4,7 @@ description:
   "Explore the code style of conduct and standards guides to maintain
   consistency and clarity in project development."
 url: "contributing/code-style-plus-standards-guides"
-lastmod: "2026-12-22T10:00:00+01:00"
+lastmod: "2026-12-22T09:19:37+00:00"
 aliases: ""
 icon: "handshake"
 
@@ -237,6 +237,10 @@ Markdown is used for all documentation, policy files, and templates.
 - Use **2-space indentation** for nested lists.
 - Use fenced code blocks (` ``` `) with a language identifier.
 - Do not use bare URLs — always use descriptive link text.
+- Use headings in a logical order and do not skip levels.
+- Give every image alternative text that conveys the same information. For a
+  badge with a fixed value, include the value.
+- Do not use color as the only way to convey information.
 - Use GitHub-flavored callouts where appropriate:
 
   ```markdown
@@ -282,6 +286,40 @@ JSON is used for Renovate configuration and linter configurations such as
 - Files must be valid JSON; use a linter or formatter to verify before
   committing.
 
+### TypeScript
+
+Every script of the site, the tests, and the repository scripts are TypeScript.
+Only the vendored third-party libraries in `assets/docs/js/` stay JavaScript; do
+not edit or format them.
+
+- **Where:** the scripts of the site are in `assets/docs/ts/` (`lib/` shared
+  helpers, `site/` the site behavior, `inline/` the inline scripts, `tools/` the
+  tools, `types/` declarations). The tests are in `tests/`, the unit tests in
+  `tests/unit/`, and the repository scripts in `.github/scripts/`.
+- **Build:** Hugo's `js.Build` removes the types and bundles the imports
+  (`layouts/_partials/docs/ts.html`). Node.js runs the tests and the repository
+  scripts directly, without a build. Neither checks the types: run
+  `npm run typecheck`, which is also part of `npm run lint`.
+- **Configuration:** `tsconfig.json` (the site) and `tsconfig.node.json` (the
+  tests and the repository scripts), both `strict` with `noEmit`.
+- **Only syntax that can be removed** (`erasableSyntaxOnly`): no `enum`,
+  `namespace`, or parameter properties. Use a union of string literals or an
+  object `as const` instead of an `enum`.
+- **Imports** use the `.ts` extension (`import { fill } from "../lib/text.ts"`),
+  and `import type` for a type (`verbatimModuleSyntax`).
+- **No framework**: plain DOM code with Bootstrap.
+- **Values from a template** go through the `params` of `js.Build` and are
+  imported from `"@params"` (typed in `assets/docs/ts/types/params.d.ts`). Never
+  write JavaScript in a Go template.
+- **Text, not HTML**: put values into the page with `textContent` or DOM nodes,
+  never with `innerHTML`. The security tool pages enforce this with Trusted
+  Types; start a worker there with `startWorker` from
+  `assets/docs/ts/lib/trusted_worker.ts`, never with `new Worker`.
+- **No `any`** and no `@ts-ignore` without a comment that says why.
+- **Tools** keep their logic in a file without the DOM (for example `cron.ts`),
+  with unit tests in `tests/unit/`.
+- Prettier formats `*.ts` with lines up to 120 characters.
+
 ### Shell Scripts
 
 Shell scripts are used both inside GitHub Actions workflows and as repository
@@ -292,6 +330,9 @@ tooling (for example, `init.sh`). The same conventions apply in both contexts.
 - Use `$()` for command substitution instead of backticks.
 - Quote all variable expansions: `"$VARIABLE"` not `$VARIABLE`.
 - Use `[[ ]]` for conditionals in Bash.
+- Do not color output when `NO_COLOR` is set to a non-empty value (see
+  [no-color.org](https://no-color.org)), and keep a text label next to every
+  color.
 - Prefer named variables over positional parameters for clarity.
 - Write meaningful log output using `echo "::notice ..."`,
   `echo "::warning ..."`, and `echo "::error ..."` for GitHub Actions
@@ -337,8 +378,10 @@ This repository lints in two stages.
 
 - **Pull requests** run `npm run lint` (`lint_pull_request.yml`,
   `.github/scripts/lint.sh`) on the changed files: Prettier, textlint
-  terminology, and merge conflict markers. Run `npm run lint:fix` to repair
-  formatting and terminology locally.
+  terminology, the lastmod of changed pages, and merge conflict markers, plus
+  the TypeScript type check of the whole project. Then they run the unit tests
+  (`npm run test:unit`). Run `npm run lint:fix` to repair formatting and
+  terminology locally.
 - **Pushes to `main`** run
   [Super Linter](https://github.com/super-linter/super-linter) across all file
   types. It adds actionlint, zizmor, Gitleaks, Checkov, and the other linters.
@@ -361,6 +404,7 @@ The following linters are currently active (configured in
 | Natural Language           | Terminology and grammar checking         |
 | Pre-commit                 | Pre-commit hook configuration validation |
 | Renovate                   | Dependency configuration validation      |
+| TypeScript (Prettier)      | TypeScript formatting                    |
 | YAML (Prettier)            | YAML formatting                          |
 
 Linting configuration files are stored in `.github/linters/`:
@@ -443,6 +487,8 @@ Dependencies are managed automatically by **Renovate** (see
 - The hook revisions in `.pre-commit-config.yaml` are pinned to a full commit
   SHA, with the version in a `# frozen:` comment. Renovate keeps both in sync
   (`:enablePreCommit`).
+- Node.js (`engines` in `package.json`) and `@types/node` stay on the current
+  LTS major version (26): Renovate does not propose the next major version.
 - Security updates are prioritized and labelled automatically.
 - OSV vulnerability alerts are enabled.
 
@@ -479,14 +525,16 @@ bot. All entries of one run go in one commit.
 
 **Categories to use (in order):**
 
-| Category     | When to use                                       |
-| :----------- | :------------------------------------------------ |
-| `Added`      | New features or capabilities                      |
-| `Changed`    | Changes to existing functionality                 |
-| `Deprecated` | Features that will be removed in a future release |
-| `Removed`    | Features removed in this release                  |
-| `Fixed`      | Bugfixes                                          |
-| `Security`   | Security fixes or vulnerability disclosures       |
+| Category           | When to use                                       |
+| :----------------- | :------------------------------------------------ |
+| `Breaking Changes` | Changes that need action from the user            |
+| `Added`            | New features or capabilities                      |
+| `Changed`          | Changes to existing functionality                 |
+| `Deprecated`       | Features that will be removed in a future release |
+| `Removed`          | Features removed in this release                  |
+| `Hotfixes`         | Urgent fixes from a `hotfix/` branch              |
+| `Fixed`            | Bugfixes                                          |
+| `Security`         | Security fixes or vulnerability disclosures       |
 
 **Rules:**
 
@@ -520,9 +568,12 @@ type decides the category:
 
 The last three rows only count for pull requests of a person. Pull requests of a
 bot (the release, the contributors list, dependency updates) are left out. A `!`
-after the type marks a breaking change. A commit that was pushed to `main`
-without a pull request is listed on its own, under `Changed` when its subject
-has no type.
+directly before the colon, or a `BREAKING CHANGE:` footer in the description,
+marks a breaking change: it goes to `Breaking Changes`, whatever its type, with
+the footer text below it. Any other pull request from a `hotfix/` branch goes to
+`Hotfixes`. Update Changelog uses the same rules. A commit that was pushed to
+`main` without a pull request is listed on its own, under `Changed` when its
+subject has no type.
 
 The pull request list is only used when `[Unreleased]` has no entries. Text that
 you write under `[Unreleased]` replaces it, so add every change by hand in that

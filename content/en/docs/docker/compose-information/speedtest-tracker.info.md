@@ -5,7 +5,7 @@ description:
   "Deploy Speedtest Tracker with Docker Compose to monitor your internet speed
   and uptime, with a MariaDB database for persistent data."
 url: "docker/compose-info/speedtest-tracker"
-lastmod: "2026-12-04T07:20:20+00:00"
+lastmod: "2026-12-22T09:19:37+00:00"
 aliases: ""
 icon: "code"
 
@@ -126,7 +126,8 @@ networks:
   - **com.docker.network.driver.mtu: "1500"**: Sets the Maximum Transmission
     Unit size for the network.
 - **labels**: Metadata for the network.
-  - **com.freshrss.network.description**: A description label for the network.
+  - **com.speedtest-tracker.network.description**: A description label for the
+    network.
 
 ## Services Configuration
 

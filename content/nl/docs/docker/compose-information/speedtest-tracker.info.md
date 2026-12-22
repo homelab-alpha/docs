@@ -5,7 +5,7 @@ description:
   "Rol Speedtest Tracker uit met Docker Compose om de snelheid en
   beschikbaarheid van je internet te bewaken, met MariaDB voor blijvende opslag."
 url: "docker/compose-info/speedtest-tracker"
-lastmod: "2026-12-04T07:20:20+00:00"
+lastmod: "2026-12-22T09:19:40+00:00"
 aliases: ""
 icon: "code"
 
@@ -130,8 +130,8 @@ networks:
   - **com.docker.network.driver.mtu: "1500"**: stelt de Maximum Transmission
     Unit (MTU) van het netwerk in.
 - **labels**: metadata van het netwerk.
-  - **com.freshrss.network.description**: een label met een beschrijving van het
-    netwerk.
+  - **com.speedtest-tracker.network.description**: een label met een
+    beschrijving van het netwerk.
 
 ## Configuratie van de services {#services-configuration}
 

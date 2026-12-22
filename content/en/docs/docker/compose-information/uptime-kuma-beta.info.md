@@ -5,7 +5,7 @@ description:
   "Deploy Uptime Kuma Beta, a self-hosted monitoring tool that allows you to
   monitor uptime, status, and notifications for various services and domains."
 url: "docker/compose-info/uptime-kuma-beta"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-22T09:19:37+00:00"
 aliases: ""
 icon: "code"
 
@@ -41,6 +41,14 @@ weight: 4125
 
 toc: true
 ---
+
+{{% alert context="danger" %}}
+**Deprecated.** Uptime Kuma and Uptime Kuma Beta are deprecated by the
+Homelab-Alpha team, because the
+[official project](https://github.com/louislam/uptime-kuma) is no longer
+properly maintained. They may contain unresolved issues, bugs, or security
+vulnerabilities. Proceed with caution and use them at your own risk.
+{{% /alert %}}
 
 {{% alert context="primary" %}}
 Claude has contributed to this document. Therefore, it's advisable to treat the

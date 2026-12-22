@@ -3,7 +3,7 @@ title: "Kairos configureren"
 description:
   "Alle opties van de Kairos-kaart, gegroepeerd zoals in de visuele editor"
 url: "kairos/configuratie"
-lastmod: "2026-12-15T10:59:20+00:00"
+lastmod: "2026-12-22T09:19:40+00:00"
 aliases:
   - "/kairos/configuration/"
 icon: "tune"
@@ -132,18 +132,18 @@ die je instelt. Het lezen van ENTSO-E-gegevens valt buiten de scope (zie de
 
 ## Secties en bediening {#sections-and-controls}
 
-| Optie                    | Standaard | Beschrijving                                                             |
-| :----------------------- | :-------- | :----------------------------------------------------------------------- |
-| `show_stats`             | `true`    | Toon de tegels.                                                          |
-| `show_legend`            | `true`    | Toon de legenda en het overzicht van de goedkoopste blokken.             |
-| `show_controls`          | `true`    | Toon de bediening. De knoppen hieronder hebben dit nodig.                |
-| `show_day_button`        | `true`    | Bediening voor de dag.                                                   |
-| `show_period_button`     | `true`    | Bediening voor de periode.                                               |
-| `show_chart_type_button` | `true`    | Bediening voor het grafiektype.                                          |
-| `show_price_button`      | `true`    | Knop voor de prijsweergave.                                              |
-| `show_heatmap_button`    | `true`    | Knop voor de heatmap.                                                    |
-| `show_breakdown_button`  | `true`    | Knop voor de opbouwweergave.                                             |
-| `show_cheapest_stepper`  | `false`   | Teller voor het aantal goedkoopste blokken (heatmap, vandaag en morgen). |
+| Optie                    | Standaard | Beschrijving                                                                       |
+| :----------------------- | :-------- | :--------------------------------------------------------------------------------- |
+| `show_stats`             | `true`    | Toon de tegels.                                                                    |
+| `show_legend`            | `true`    | Toon de legenda van de opbouwweergave en het overzicht van de goedkoopste blokken. |
+| `show_controls`          | `true`    | Toon de bediening. De knoppen hieronder hebben dit nodig.                          |
+| `show_day_button`        | `true`    | Bediening voor de dag.                                                             |
+| `show_period_button`     | `true`    | Bediening voor de periode.                                                         |
+| `show_chart_type_button` | `true`    | Bediening voor het grafiektype.                                                    |
+| `show_price_button`      | `true`    | Knop voor de prijsweergave.                                                        |
+| `show_heatmap_button`    | `true`    | Knop voor de heatmap.                                                              |
+| `show_breakdown_button`  | `true`    | Knop voor de opbouwweergave.                                                       |
+| `show_cheapest_stepper`  | `false`   | Teller voor het aantal goedkoopste blokken (heatmap, vandaag en morgen).           |
 
 ## Doorzichtigheid {#opacity}
 

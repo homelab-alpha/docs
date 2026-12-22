@@ -5,7 +5,7 @@ description:
   "Deploy IT-Tools, a set of handy online tools for developers, with Docker
   Compose: network setup, service configuration, security, and ports."
 url: "docker/compose-info/it-tools"
-lastmod: "2026-12-02T12:09:56+00:00"
+lastmod: "2026-12-22T09:19:37+00:00"
 aliases: ""
 icon: "code"
 
@@ -43,6 +43,13 @@ weight: 4109
 
 toc: true
 ---
+
+{{% alert context="danger" %}}
+**Deprecated.** IT-Tools is deprecated by the Homelab-Alpha team, because the
+[official project](https://github.com/CorentinTh/it-tools) is no longer properly
+maintained. It may contain unresolved issues, bugs, or security vulnerabilities.
+Proceed with caution and use it at your own risk.
+{{% /alert %}}
 
 {{% alert context="primary" %}}
 Claude has contributed to this document. Therefore, it's advisable to treat the

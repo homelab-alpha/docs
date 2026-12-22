@@ -5,7 +5,7 @@ description:
   "Rol Uptime Kuma uit met MariaDB in Docker Compose om websites te bewaken en
   meldingen te sturen: netwerk, services en configuratiebestanden."
 url: "docker/compose-info/uptime-kuma"
-lastmod: "2026-12-02T12:09:59+00:00"
+lastmod: "2026-12-22T09:19:40+00:00"
 aliases: ""
 icon: "code"
 
@@ -43,6 +43,14 @@ toc: true
 
 <!-- textlint-disable terminology -->
 <!-- The terminology rules are for English; this page is Dutch. -->
+
+{{% alert context="danger" %}}
+**Verouderd (deprecated).** Het team van Homelab-Alpha heeft Uptime Kuma en
+Uptime Kuma Beta als verouderd aangemerkt, omdat het
+[officiële project](https://github.com/louislam/uptime-kuma) niet meer goed
+wordt onderhouden. Ze kunnen onopgeloste problemen, bugs of beveiligingslekken
+bevatten. Wees voorzichtig; gebruik is op eigen risico.
+{{% /alert %}}
 
 {{% alert context="primary" %}}
 Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de

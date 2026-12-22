@@ -5,7 +5,7 @@ description:
   "Deploy Uptime Kuma with MariaDB in Docker Compose to monitor website uptime
   and send alerts: network, services, and configuration files."
 url: "docker/compose-info/uptime-kuma"
-lastmod: "2026-12-02T12:09:56+00:00"
+lastmod: "2026-12-22T09:19:38+00:00"
 aliases: ""
 icon: "code"
 
@@ -40,6 +40,14 @@ weight: 4126
 
 toc: true
 ---
+
+{{% alert context="danger" %}}
+**Deprecated.** Uptime Kuma and Uptime Kuma Beta are deprecated by the
+Homelab-Alpha team, because the
+[official project](https://github.com/louislam/uptime-kuma) is no longer
+properly maintained. They may contain unresolved issues, bugs, or security
+vulnerabilities. Proceed with caution and use them at your own risk.
+{{% /alert %}}
 
 {{% alert context="primary" %}}
 Claude has contributed to this document. Therefore, it's advisable to treat the

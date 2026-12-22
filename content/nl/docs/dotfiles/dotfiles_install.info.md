@@ -7,7 +7,7 @@ description:
   "Een script dat de dotfiles van Homelab-Alpha installeert en verwijdert: het
   maakt een back-up, zet die bij het verwijderen terug en controleert Git."
 url: "dotfiles/installatie"
-lastmod: "2026-12-04T07:42:19+00:00"
+lastmod: "2026-12-22T09:19:40+00:00"
 aliases:
   - "/dotfiles/installer/"
 icon: "code"
@@ -66,8 +66,8 @@ Hier volgt een uitgebreide uitleg:
 
 - **Bestandsnaam**: `dotfiles_installer.sh`
 - **Auteur**: GJS (homelab-alpha)
-- **Datum**: 28 oktober 2024
-- **Versie**: 1.1.0
+- **Datum**: 4 december 2026
+- **Versie**: 1.1.1
 - **Beschrijving**: het script installeert en verwijdert dotfiles, en maakt
   daarbij back-ups en zet die zo nodig terug.
 - **RAW-script**: [dotfiles_installer.sh]

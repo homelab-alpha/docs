@@ -5,7 +5,7 @@ description:
   "Een shellscript dat een GPG-sleutelpaar maakt, met een controle van de
   software, logging, uitgebreide uitvoer en een eigen GPG-map."
 url: "shell-script/script-info/gpg-keygen-script"
-lastmod: "2026-12-04T07:42:19+00:00"
+lastmod: "2026-12-22T09:19:41+00:00"
 aliases: ""
 icon: "code"
 
@@ -57,8 +57,8 @@ bestaande komt.
 
 - **Bestandsnaam**: `gpg_keygen_script.sh`
 - **Auteur**: GJS (homelab-alpha)
-- **Datum**: 7 december 2024
-- **Versie**: 1.0.1
+- **Datum**: 4 december 2026
+- **Versie**: 1.0.2
 - **Beschrijving**: dit script maakt een GPG-sleutelpaar voor veilige
   communicatie. Het controleert de benodigde software, maakt het sleutelpaar en
   logt de acties. Het script heeft ook opties voor uitgebreide uitvoer en voor

@@ -4,7 +4,7 @@ description:
   "Every option of the Kairos card for Home Assistant, grouped as in the visual
   editor, with the default values and a minimal example."
 url: "kairos/configuration"
-lastmod: "2026-12-15T10:59:20+00:00"
+lastmod: "2026-12-22T09:19:38+00:00"
 aliases: ""
 icon: "tune"
 
@@ -131,7 +131,7 @@ you configure. Reading ENTSO-E data is out of scope (see the
 | Option                   | Default | Description                                                                  |
 | :----------------------- | :------ | :--------------------------------------------------------------------------- |
 | `show_stats`             | `true`  | Show the tiles.                                                              |
-| `show_legend`            | `true`  | Show the legend and the cheapest summary.                                    |
+| `show_legend`            | `true`  | Show the breakdown legend and the cheapest summary.                          |
 | `show_controls`          | `true`  | Show the controls. The buttons below need this.                              |
 | `show_day_button`        | `true`  | Day control.                                                                 |
 | `show_period_button`     | `true`  | Period control.                                                              |
