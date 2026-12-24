@@ -5,7 +5,7 @@ description:
   "De shellfunctie mvg verplaatst een bestand of map en gaat naar het doel,
   nadat ze de bron en het doel heeft gecontroleerd."
 url: "shell-script/functie-info/mvg"
-lastmod: "2026-12-04T07:20:20+00:00"
+lastmod: "2026-12-24T06:34:13+00:00"
 aliases:
   - "/shell-script/function-info/mvg/"
 icon: "code"
@@ -59,7 +59,8 @@ typen. Mislukt een stap, dan blijft je shell open.
 - **Datum**: 1 december 2026
 - **Versie**: 1.1
 - **Beschrijving**: dit script verplaatst een bestand of map naar een opgegeven
-  doel en gaat daarna naar de doelmap.
+  map en gaat daarna naar de verplaatste map, of bij een los bestand naar de
+  doelmap.
 - **RAW-script**: [mvg.sh]
 
 ## Functie: `mvg` {#function-mvg}

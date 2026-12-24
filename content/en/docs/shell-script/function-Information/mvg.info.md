@@ -5,7 +5,7 @@ description:
   "The mvg shell function moves a file or directory and changes into the
   destination, after checking the source and the destination."
 url: "shell-script/function-info/mvg"
-lastmod: "2026-12-04T07:20:20+00:00"
+lastmod: "2026-12-24T06:34:12+00:00"
 aliases: ""
 icon: "code"
 
@@ -55,7 +55,8 @@ step fails, your shell stays open.
 - **Date**: December 1, 2026
 - **Version**: 1.1
 - **Description**: This script moves a file or directory to a specified
-  destination and then enters the destination directory.
+  directory and then enters the moved directory, or the destination for a single
+  file.
 - **RAW Script**: [mvg.sh]
 
 ## Function: `mvg`

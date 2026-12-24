@@ -550,9 +550,9 @@ conflict markers, JSON (Prettier), Markdown (Prettier), Natural Language
 (textlint), Pre-commit, Renovate, TypeScript (Prettier), and YAML (Prettier).
 
 Super Linter reads its configuration files from `.github/linters/`: the rules
-for Checkov, Gitleaks, textlint, actionlint, and PowerShell. The same folder
-holds the rules for markdownlint and yamllint, which only the local pre-commit
-hooks use.
+for Checkov, Gitleaks, textlint, actionlint, zizmor, and PowerShell. The same
+folder holds the rules for markdownlint and yamllint, which only the local
+pre-commit hooks use.
 
 ### Dependency Management
 
@@ -560,13 +560,13 @@ Dependency updates are managed by [Renovate](https://github.com/apps/renovate).
 The configuration in `.github/renovate.json` pins GitHub Actions to commit SHAs
 and npm packages to exact versions, pins container images and pre-commit hooks
 to digests or commit SHAs, keeps the indirect Go modules of Hugo current, opens
-a pull request for the newest release at once but waits until it is 3 days old
-before it can be merged, and prioritizes security updates. Renovate groups
-updates by kind, and all non-major npm updates arrive in one pull request, as do
-all non-major Docker Compose image updates. Nothing is automerged; a maintainer
-reviews every update. Pull Request Automation does not put the pull requests of
-Renovate back to draft. Renovate keeps Node.js and `@types/node` on the current
-LTS major version (26). Renovate also keeps a dependency dashboard issue.
+a pull request for the newest release that is at least 3 days old, and
+prioritizes security updates. Renovate groups updates by kind, and all non-major
+npm updates arrive in one pull request, as do all non-major Docker Compose image
+updates. Nothing is automerged; a maintainer reviews every update. Pull Request
+Automation does not put the pull requests of Renovate back to draft. Renovate
+keeps Node.js and `@types/node` on the current LTS major version (26). Renovate
+also keeps a dependency dashboard issue.
 
 ## Policies and Standards
 

@@ -5,7 +5,7 @@ description:
   "Deploy the Portainer Edge Agent with Docker Compose to manage a remote Docker
   host from a central Portainer server, including network and security settings."
 url: "docker/compose-info/portainer-edge-agent"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-24T06:34:12+00:00"
 aliases: ""
 icon: "code"
 
@@ -261,18 +261,16 @@ EDGE_INSECURE_POLL=0
 Requires Docker Compose 2.24.0 or later.
 {{% /alert %}}
 
-1. Change the values in `.env` (Docker Compose CLI) or `stack.env` (Portainer),
-   at least the passwords.
+1. In Portainer, add an Edge Agent environment and copy its Edge ID and Edge key
+   to `PORTAINER_AGENT_ID` and `PORTAINER_AGENT_KEY` in `.env` (Docker Compose
+   CLI) or `stack.env` (Portainer).
 
-2. In Portainer, add an Edge Agent environment and copy its Edge ID and Edge key
-   to `PORTAINER_AGENT_ID` and `PORTAINER_AGENT_KEY`.
-
-3. The agent checks the TLS certificate of the Portainer server
+2. The agent checks the TLS certificate of the Portainer server
    (`EDGE_INSECURE_POLL=0`). If your server still uses the self-signed
    certificate of Portainer, give it a trusted certificate, or set
    `EDGE_INSECURE_POLL=1` in `.env` or `stack.env` at your own risk.
 
-4. Start the stack:
+3. Start the stack:
 
    ```bash
    docker compose up -d

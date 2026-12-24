@@ -5,7 +5,7 @@ description:
   "Rol de Portainer Edge Agent uit met Docker Compose om een externe Docker-host
   vanaf een centrale Portainer-server te beheren."
 url: "docker/compose-info/portainer-edge-agent"
-lastmod: "2026-12-02T12:09:58+00:00"
+lastmod: "2026-12-24T06:34:13+00:00"
 aliases: ""
 icon: "code"
 
@@ -270,18 +270,16 @@ EDGE_INSECURE_POLL=0
 Vereist Docker Compose 2.24.0 of nieuwer.
 {{% /alert %}}
 
-1. Wijzig de waarden in `.env` (Docker Compose-CLI) of `stack.env` (Portainer),
-   in ieder geval de wachtwoorden.
+1. Voeg in Portainer een Edge Agent-omgeving toe en kopieer de Edge-ID en de
+   Edge-sleutel naar `PORTAINER_AGENT_ID` en `PORTAINER_AGENT_KEY` in `.env`
+   (Docker Compose-CLI) of `stack.env` (Portainer).
 
-2. Voeg in Portainer een Edge Agent-omgeving toe en kopieer de Edge-ID en de
-   Edge-sleutel naar `PORTAINER_AGENT_ID` en `PORTAINER_AGENT_KEY`.
-
-3. De agent controleert het TLS-certificaat van de Portainer-server
+2. De agent controleert het TLS-certificaat van de Portainer-server
    (`EDGE_INSECURE_POLL=0`). Gebruikt je server nog het zelfondertekende
    certificaat van Portainer, geef die dan een vertrouwd certificaat, of zet op
    eigen risico `EDGE_INSECURE_POLL=1` in `.env` of `stack.env`.
 
-4. Start de stack:
+3. Start de stack:
 
    ```bash
    docker compose up -d

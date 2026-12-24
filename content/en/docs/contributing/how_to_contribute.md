@@ -4,7 +4,7 @@ description:
   "Learn how to contribute code, improve documentation, and support the
   Homelab-Alpha community."
 url: "contributing/contribute"
-lastmod: "2026-12-22T09:19:37+00:00"
+lastmod: "2026-12-24T06:34:12+00:00"
 aliases: ""
 icon: "volunteer_activism"
 
@@ -345,12 +345,14 @@ quality. The following linters are active:
 - **Natural Language** — terminology and grammar checking
 - **Pre-commit** — pre-commit hook validation
 - **Renovate** — dependency configuration validation
+- **TypeScript** — TypeScript formatting (Prettier)
 - **YAML** — YAML formatting (Prettier)
 
 Run `npm ci` and `npm run lint` locally before submitting a pull request to
 catch issues early. Pull requests targeting `main` run `npm run lint` (Prettier,
-textlint terminology, the lastmod of changed pages, and merge conflict markers)
-automatically. The full Super Linter runs on every push to `main`.
+the TypeScript type check, textlint terminology, the lastmod of changed pages,
+and merge conflict markers) and the unit tests automatically. The full Super
+Linter runs on every push to `main`.
 
 ### Changelog
 

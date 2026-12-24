@@ -4,7 +4,7 @@ description:
   "Leer hoe je code bijdraagt, de documentatie verbetert en de community van
   Homelab-Alpha steunt."
 url: "bijdragen/hoe-je-bijdraagt"
-lastmod: "2026-12-22T09:19:39+00:00"
+lastmod: "2026-12-24T06:34:12+00:00"
 aliases:
   - "/contributing/contribute/"
 icon: "volunteer_activism"
@@ -357,13 +357,15 @@ de code te bewaken. Deze linters staan aan:
 - **Natural Language**: controle van terminologie en grammatica
 - **Pre-commit**: controle van pre-commit-hooks
 - **Renovate**: controle van de configuratie van afhankelijkheden
+- **TypeScript**: opmaak van TypeScript (Prettier)
 - **YAML**: opmaak van YAML (Prettier)
 
 Voer `npm ci` en `npm run lint` lokaal uit voordat je een pull request instuurt,
 zodat je problemen vroeg vindt. Pull requests naar `main` voeren automatisch
-`npm run lint` uit (Prettier, textlint-terminologie, de lastmod van gewijzigde
-pagina's en markeringen van mergeconflicten). De volledige Super Linter draait
-bij elke push naar `main`.
+`npm run lint` uit (Prettier, de typecontrole van TypeScript,
+textlint-terminologie, de lastmod van gewijzigde pagina's en markeringen van
+mergeconflicten) en daarna de unittests. De volledige Super Linter draait bij
+elke push naar `main`.
 
 ### Changelog
 

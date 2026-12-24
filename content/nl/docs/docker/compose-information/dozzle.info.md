@@ -5,7 +5,7 @@ description:
   "Rol Dozzle uit, een webinterface om de logs van Docker live te volgen, met
   Docker Compose: netwerk, configuratie en beveiliging."
 url: "docker/compose-info/dozzle"
-lastmod: "2026-12-02T12:09:58+00:00"
+lastmod: "2026-12-24T06:34:12+00:00"
 aliases: ""
 icon: "code"
 
@@ -334,8 +334,9 @@ http://your-ip-address:3008
 ## Standaard inloggegevens {#default-login-credentials}
 
 {{% alert context="info" %}}
-Heb je gebruikers toegevoegd in het bestand `users.yml`, gebruik dan die
-inloggegevens.
+Authenticatie staat standaard uit (`DOZZLE_AUTH_PROVIDER: "none"` in
+`compose.yml`). Wil je inloggen met de gebruikers in `users.yml`, zet de waarde
+dan op `simple` en start de stack opnieuw.
 {{% /alert %}}
 
 **Gebruikersnaam**: er is geen gebruikersnaam nodig.

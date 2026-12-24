@@ -315,12 +315,14 @@ quality. The following linters are active:
 - **Natural Language** — terminology and grammar checking
 - **Pre-commit** — pre-commit hook validation
 - **Renovate** — dependency configuration validation
+- **TypeScript** — TypeScript formatting (Prettier)
 - **YAML** — YAML formatting (Prettier)
 
 Run `npm ci` and `npm run lint` locally before submitting a pull request to
 catch issues early. Pull requests targeting `main` run `npm run lint` (Prettier,
-textlint terminology, the lastmod of changed pages, and merge conflict markers)
-automatically. The full Super Linter runs on every push to `main`.
+the TypeScript type check, textlint terminology, the lastmod of changed pages,
+and merge conflict markers) and the unit tests automatically. The full Super
+Linter runs on every push to `main`.
 
 ### Changelog
 

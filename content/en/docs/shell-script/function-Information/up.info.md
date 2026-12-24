@@ -5,7 +5,7 @@ description:
   "The up shell function moves up several directory levels at once: give the
   number of levels instead of typing cd ../ again and again."
 url: "shell-script/function-info/up"
-lastmod: "2026-12-04T07:20:20+00:00"
+lastmod: "2026-12-24T06:34:12+00:00"
 aliases: ""
 icon: "code"
 
@@ -57,8 +57,8 @@ level.
 - **Date**: May 26, 2024
 - **Version**: 1.0
 - **Description**: The script defines a function `up` to navigate up a specified
-  number of directory levels in the file system. To use it, you execute the
-  script in a terminal and provide the number of levels to move up.
+  number of directory levels in the file system. To use it, source the file and
+  run `up` with the number of levels to move up.
 - **RAW Script**: [up.sh]
 
 ## Function Definition
