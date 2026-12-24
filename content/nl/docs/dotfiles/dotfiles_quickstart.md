@@ -4,7 +4,7 @@ description:
   "Installeer de dotfiles van Homelab-Alpha: kloon de repository, voer
   dotfiles_installer.sh uit, controleer het resultaat en verwijder ze weer."
 url: "dotfiles/snelstart"
-lastmod: "2026-12-02T12:14:54+00:00"
+lastmod: "2026-12-24T07:34:22+00:00"
 aliases:
   - "/dotfiles/quickstart/"
 icon: "rocket_launch"
@@ -90,6 +90,7 @@ Van de volgende bestanden wordt vóór de installatie een back-up gemaakt:
 ~/.bash-*
 ~/.bashrc
 ~/.gitconfig
+~/.gitignore_global
 ~/.nano
 ~/.nanorc
 ~/.profile
@@ -99,7 +100,10 @@ Van de volgende bestanden wordt vóór de installatie een back-up gemaakt:
 ~/.zshrc
 ```
 
-Je vindt de back-ups in `$HOME/dotfiles-backup/before-installation`.
+Je vindt de back-ups in `$HOME/dotfiles-backup/before-installation`. Een
+volgende installatie bewaart deze eerste back-up en schrijft een nieuwe naar
+`$HOME/dotfiles-backup/before-installation-<datum>-<tijd>`. Het script wijzigt
+`~/.bash_history` nooit.
 
 ### De installatie controleren {#verifying-the-installation}
 
@@ -119,6 +123,7 @@ Net als bij de installatie wordt er een back-up van je bestanden gemaakt:
 ~/.bash-*
 ~/.bashrc
 ~/.gitconfig
+~/.gitignore_global
 ~/.nano
 ~/.nanorc
 ~/.profile
@@ -132,8 +137,9 @@ Deze back-ups staan in `$HOME/dotfiles-backup/before-uninstallation`.
 
 ### Na het verwijderen {#post-deletion-process}
 
-Na het verwijderen worden je dotfiles uit de back-up teruggezet. Het script
-verwijdert ook de map `$HOME/dotfiles`.
+Na het verwijderen worden je dotfiles uit de eerste back-up teruggezet. Het
+script verwijdert ook de map `$HOME/dotfiles`, maar laat die staan na een fout,
+zodat je het opnieuw kunt proberen.
 
 ### Het verwijderen controleren {#verifying-the-uninstallation}
 

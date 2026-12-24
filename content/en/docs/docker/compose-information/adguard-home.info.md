@@ -5,7 +5,7 @@ description:
   "Deploy AdGuard Home, network-wide ad and tracker blocking, with Docker
   Compose: network settings, service configuration, and security."
 url: "docker/compose-info/adguard-home"
-lastmod: "2026-12-24T06:58:47+00:00"
+lastmod: "2026-12-24T07:34:21+00:00"
 aliases: ""
 icon: "code"
 
@@ -48,9 +48,9 @@ AdGuard Home blocks ads and trackers for your whole network by answering DNS
 requests. Devices need no extra software; they only have to use it as their DNS
 server.
 
-Use this `compose.yml` to run it yourself on a Docker host. It publishes plain
-DNS on port 53, the encrypted DNS ports, DHCP, and the web interface, so check
-that these ports are free on the host.
+Use this `compose.yml` to run it yourself on a Docker host. It uses the network
+of the host for plain DNS on port 53, the encrypted DNS ports, DHCP, and the web
+interface, so check that these ports are free on the host.
 
 Here's a detailed explanation:
 
@@ -59,75 +59,17 @@ Here's a detailed explanation:
 - **Filename**: `compose.yml`
 - **Project name**: `adguard-home`, set with the top-level `name:` of the file.
 - **Author**: Homelab-Alpha
-- **Date**: November 19, 2026
-- **Description**: Configures a Docker network and the AdGuard Home service for
-  blocking ads and tracking across a network.
+- **Date**: December 24, 2026
+- **Description**: Configures the AdGuard Home service for blocking ads and
+  tracking across a network.
 - **RAW Compose File**: [compose.yml]
 
-## Networks Configuration
+## Services Configuration
 
 ```yaml
 ---
 name: adguard-home
 
-networks:
-  adguard-home_net:
-    attachable: false
-    internal: false
-    external: false
-    name: adguard-home
-    driver: host
-    ipam:
-      driver: default
-      config:
-        - subnet: 172.20.15.0/24
-          ip_range: 172.20.15.0/24
-          gateway: 172.20.15.1
-    driver_opts:
-      com.docker.network.bridge.default_bridge: "false"
-      com.docker.network.bridge.enable_icc: "true"
-      com.docker.network.bridge.enable_ip_masquerade: "true"
-      com.docker.network.bridge.host_binding_ipv4: "0.0.0.0"
-      com.docker.network.bridge.name: "adguard-home"
-      com.docker.network.driver.mtu: "1500"
-    labels:
-      com.adguard-home.network.description: "is an isolated bridge network."
-```
-
-- **networks**: This section defines a custom network named `adguard-home_net`.
-- **attachable**: Set to `false`, meaning other containers can't attach to this
-  network.
-- **internal: false**: The network is accessible externally.
-- **external: false**: The network is created within this Compose file, not
-  externally defined.
-- **name: adguard-home**: Specifies the name of the network.
-- **driver: host**: Uses the host driver to create an isolated network.
-- **ipam**: Configures IP address management for the network.
-  - **driver: default**: Uses the default IPAM driver.
-  - **config**: Sets up the IP address configuration.
-    - **subnet**: Defines the subnet for the network.
-    - **ip_range**: Restricts the IP range within the subnet.
-    - **gateway**: Sets the gateway for the network.
-- **driver_opts**: Additional options for the network driver.
-  - **com.docker.network.bridge.default_bridge: "false"**: Indicates this is not
-    the default Docker bridge.
-  - **com.docker.network.bridge.enable_icc: "true"**: Enables inter-container
-    communication.
-  - **com.docker.network.bridge.enable_ip_masquerade: "true"**: Allows outbound
-    traffic to appear as if it came from the host.
-  - **com.docker.network.bridge.host_binding_ipv4: "0.0.0.0"**: Binds the bridge
-    to all available IP addresses on the host.
-  - **com.docker.network.bridge.name: "adguard-home"**: Names the bridge
-    network.
-  - **com.docker.network.driver.mtu: "1500"**: Sets the Maximum Transmission
-    Unit size for the network.
-- **labels**: Metadata for the network.
-  - **com.adguard-home.network.description**: A description label for the
-    network.
-
-## Services Configuration
-
-```yaml
 services:
   adguard-home_app:
     deploy:
@@ -153,25 +95,7 @@ services:
       TZ: Europe/Amsterdam # Adjust the timezone to match your local timezone. You can find the full list of timezones here https://en.wikipedia.org/wiki/List_of_tz_database_time_zones.
     domainname: adguard-home.local # Customize this with your own domain, e.g., `adguard-home.local` to `adguard-home.your-fqdn-here.com`.
     hostname: adguard-home
-    networks:
-      adguard-home_net:
-        ipv4_address: 172.20.15.2
-    ports:
-      - "53:53/tcp" # plain DNS
-      - "53:53/udp" # plain DNS
-      - "67:67/udp" # DHCP server
-      - "68:68/udp" # Client DHCP
-      - "80:80/tcp" # HTTP
-      - "443:443/tcp" # HTTPS
-      - "443:443/udp" # HTTPS
-      - "784:784/udp" # DNS over QUIC
-      - "853:853/tcp" # DNS over TLS
-      - "853:853/udp" # DNS over TLS
-      - "3000:3000/tcp" # web admin port
-      - "5443:5443/tcp" # DNSCrypt
-      - "5443:5443/udp" # DNSCrypt
-      # - "6060:6060/tcp" # HTTP (pprof)
-      - "8853:8853/udp" # DNS over QUIC
+    network_mode: host # The container uses the ports of the host directly, so there is no ports section.
     security_opt:
       - no-new-privileges:true
     labels:
@@ -208,20 +132,10 @@ services:
     - **TZ: Europe/Amsterdam**: Sets the timezone to Amsterdam.
   - **domainname: adguard-home.local**: Sets the domain name for the container.
   - **hostname: adguard-home**: Sets the hostname for the container.
-  - **networks**: Connects the service to the `adguard-home_net` network.
-    - **ipv4_address: 172.20.15.2**: Assigns a static IP address to the
-      container.
-  - **ports**: Maps container ports to host ports.
-    - **53:53/tcp**: Maps the DNS port (TCP).
-    - **53:53/udp**: Maps the DNS port (UDP).
-    - **67:67/udp**: Maps the DHCP server port.
-    - **68:68/udp**: Maps the client DHCP port.
-    - **80:80/tcp**: Maps the HTTP port.
-    - **443:443/tcp**: Maps the HTTPS port.
-    - **853:853/tcp**: Maps DNS over TLS (TCP).
-    - **3000:3000/tcp**: Maps the web admin port.
-    - **5443:5443/tcp**: Maps the DNSCrypt port.
-    - **8853:8853/udp**: Maps DNS over QUIC.
+  - **network_mode: host**: Uses the network of the host. AdGuard Home listens
+    on the ports of the host directly, so the file has no network, no fixed IP
+    address, and no `ports` section. AdGuard Home sees the IP addresses of your
+    devices, and its DHCP server can reach them.
   - **security_opt**: Security options for the container.
     - **no-new-privileges:true**: Ensures the container does not gain new
       privileges.
@@ -236,8 +150,9 @@ services:
 Requires Docker Compose 2.24.0 or later.
 {{% /alert %}}
 
-1. Make sure that port 53 on the host is free. On many Linux distributions
-   `systemd-resolved` uses it.
+1. Make sure that ports 53, 80, and 3000 on the host are free. On many Linux
+   distributions `systemd-resolved` uses port 53. If another service uses port
+   80, choose another port in the setup wizard.
 
 2. Start the stack:
 
@@ -307,12 +222,11 @@ and password during the setup.**
 ## Conclusion
 
 This `compose.yml` file sets up a Docker environment for AdGuard Home, a
-network-wide software for blocking ads and tracking. The configuration defines a
-custom bridge network with specific IP settings and security configurations. The
-AdGuard Home service is configured to run continuously, with persistent storage
-for application data. The setup ensures AdGuard Home runs efficiently and
-securely, with appropriate logging and restart policies, making it an excellent
-tool for network-wide ad blocking.
+network-wide software for blocking ads and tracking. The service uses the
+network of the host and runs continuously, with persistent storage for
+application data. The setup ensures AdGuard Home runs efficiently and securely,
+with appropriate logging and restart policies, making it an excellent tool for
+network-wide ad blocking.
 
 [compose.yml]:
   https://raw.githubusercontent.com/homelab-alpha/docker/main/compose-files/adguard-home/compose.yml

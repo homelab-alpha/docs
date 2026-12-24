@@ -7,7 +7,7 @@ description:
   "Een script dat de dotfiles van Homelab-Alpha installeert en verwijdert: het
   maakt een back-up, zet die bij het verwijderen terug en controleert Git."
 url: "dotfiles/installatie"
-lastmod: "2026-12-22T09:19:40+00:00"
+lastmod: "2026-12-24T07:34:22+00:00"
 aliases:
   - "/dotfiles/installer/"
 icon: "code"
@@ -66,8 +66,8 @@ Hier volgt een uitgebreide uitleg:
 
 - **Bestandsnaam**: `dotfiles_installer.sh`
 - **Auteur**: GJS (homelab-alpha)
-- **Datum**: 4 december 2026
-- **Versie**: 1.1.1
+- **Datum**: 24 december 2026
+- **Versie**: 1.2.0
 - **Beschrijving**: het script installeert en verwijdert dotfiles, en maakt
   daarbij back-ups en zet die zo nodig terug.
 - **RAW-script**: [dotfiles_installer.sh]
@@ -91,37 +91,65 @@ script de gebruiker Git te installeren en stopt het.
 ### Een back-up maken van de bestaande dotfiles {#create-a-backup-of-existing-dotfiles}
 
 ```bash
-create_backup() {
-    local backup_dir="$HOME/dotfiles-backup/before-installation"
-    mkdir -p "$backup_dir"
+FIRST_BACKUP="$HOME/dotfiles-backup/before-installation"
 
-    for file in ~/.bash_* ~/.bash-* ~/.bashrc ~/.gitconfig ~/.nano ~/.nanorc ~/.profile ~/.selected_editor ~/.tmux.conf ~/.vimrc ~/.zshrc; do
-        if [ -e "$file" ]; then
+# Dotfiles that the script backs up and removes
+DOTFILES=(~/.bash_* ~/.bash-* ~/.bashrc ~/.gitconfig ~/.gitignore_global ~/.nano ~/.nanorc ~/.profile ~/.selected_editor ~/.tmux.conf ~/.vimrc ~/.zshrc)
+
+copy_to_backup() {
+    local backup_dir="$1"
+    local file
+    mkdir -p "$backup_dir" || return 1
+
+    # Loop through each file and check if it exists before copying
+    for file in "${DOTFILES[@]}"; do
+        if [ "$file" = "$HOME/.bash_history" ]; then
+            continue
+        elif [ -e "$file" ]; then
             cp -r "$file" "$backup_dir" || {
                 echo "Error: Unable to create backup for $file" >&2
-                exit 1
+                return 1
             }
             echo "Backup created for $file"
         else
             echo "Skipping $file as it does not exist"
         fi
     done
+}
+
+create_backup() {
+    local backup_dir="$FIRST_BACKUP"
+
+    # Keep the first backup: it holds the original dotfiles
+    if [ -d "$backup_dir" ]; then
+        backup_dir="$FIRST_BACKUP-$(date '+%Y%m%d-%H%M%S')"
+    fi
+
+    # Use the final name only for a complete backup
+    rm -rf "$FIRST_BACKUP.partial"
+    copy_to_backup "$FIRST_BACKUP.partial" &&
+        mv "$FIRST_BACKUP.partial" "$backup_dir" || return 1
     echo "Backup completed at: $backup_dir"
 }
 ```
 
-Deze functie maakt een back-up van de bestaande dotfiles. Ze maakt een map voor
-de back-ups en kopieert elke dotfile die bestaat. Lukt het kopiëren van een
-bestand niet, dan toont ze een fout en stopt het script.
+De functie `copy_to_backup` kopieert elke dotfile die bestaat naar een map, maar
+nooit `~/.bash_history`. De functie `create_backup` gebruikt haar vóór een
+installatie. De eerste back-up bevat je oorspronkelijke dotfiles en wordt nooit
+overschreven: een volgende installatie schrijft naar een nieuwe map met de datum
+en tijd. Lukt het kopiëren van een bestand niet, dan stopt de installatie.
 
 ### Dotfiles installeren {#install-dotfiles}
 
 ```bash
 install_dotfiles() {
+
     if [ -d "$HOME/dotfiles/dotfiles" ]; then
+
         find "$HOME/dotfiles/dotfiles" -name '.bash_*' -exec cp {} "$HOME" \; &&
             cp "$HOME/dotfiles/dotfiles/.bashrc" "$HOME" &&
             cp "$HOME/dotfiles/dotfiles/.gitconfig" "$HOME" &&
+            cp "$HOME/dotfiles/dotfiles/.gitignore_global" "$HOME" &&
             cp "$HOME/dotfiles/dotfiles/.nanorc" "$HOME" &&
             cp "$HOME/dotfiles/dotfiles/.selected_editor" "$HOME" &&
             cp "$HOME/dotfiles/dotfiles/.tmux.conf" "$HOME" &&
@@ -132,8 +160,11 @@ install_dotfiles() {
             if [ ! -d "$HOME/.versioning" ]; then
                 mkdir "$HOME/.versioning"
             fi
+
         rm -rf "$HOME/dotfiles/.git" "$HOME/dotfiles/.github" "$HOME/dotfiles/.gitignore"
+
         echo "dotfiles successfully installed"
+
     else
         echo "Error: dotfiles directory not found" >&2
         exit 1
@@ -150,59 +181,68 @@ verwijdert ze de mappen en bestanden van Git.
 ```bash
 backup_files() {
     local backup_dir="$HOME/dotfiles-backup/before-uninstallation"
-    mkdir -p "$backup_dir"
-
-    for file in ~/.bash_* ~/.bash-* ~/.bashrc ~/.gitconfig ~/.nano ~/.nanorc ~/.profile ~/.selected_editor ~/.tmux.conf ~/.vimrc ~/.zshrc; do
-        if [ -e "$file" ]; then
-            cp -r "$file" "$backup_dir" || {
-                echo "Error: Unable to create backup for $file" >&2
-                exit 1
-            }
-            echo "Backup created for $file"
-        else
-            echo "Skipping $file as it does not exist"
-        fi
-    done
+    copy_to_backup "$backup_dir" || return 1
     echo "Backup completed at: $backup_dir"
+}
+
+check_backup() {
+    if [ ! -d "$FIRST_BACKUP" ]; then
+        echo "Error: $FIRST_BACKUP not found, nothing was removed" >&2
+        return 1
+    fi
 }
 ```
 
 Deze functie maakt een back-up van de huidige dotfiles voordat ze worden
 verwijderd. Ze lijkt op de functie `create_backup`, maar wordt gebruikt bij het
-verwijderen.
+verwijderen. De functie `check_backup` stopt het verwijderen als er geen back-up
+is om terug te zetten, voordat er iets wordt verwijderd.
 
 ### Dotfiles verwijderen {#remove-dotfiles}
 
 ```bash
 remove_dotfiles() {
-    rm -rf ~/.bash_* ~/.bash-* ~/.bashrc ~/.gitconfig ~/.nano ~/.nanorc ~/.profile ~/.selected_editor ~/.tmux.conf ~/.vimrc ~/.zshrc ||
-        {
-            echo "Error: Unable to remove dotfiles" >&2
+    local file
+    for file in "${DOTFILES[@]}"; do
+        if [ "$file" = "$HOME/.bash_history" ]; then
+            continue
+        fi
+        rm -rf "$file" || {
+            echo "Error: Unable to remove $file" >&2
             return 1
         }
+    done
     echo "dotfiles successfully removed"
 }
 ```
 
-Deze functie verwijdert de dotfiles uit de thuismap. Gaat er iets mis bij het
-verwijderen, dan toont ze een foutmelding.
+Deze functie verwijdert de dotfiles uit de thuismap, behalve `~/.bash_history`.
+Gaat er iets mis bij het verwijderen, dan toont ze een foutmelding.
 
 ### De back-up terugzetten {#restore-backup-files}
 
 ```bash
 restore_backup() {
-    local backup_dir="$HOME/dotfiles-backup/before-installation"
-    cp -a "$backup_dir"/. "$HOME" || {
-        echo "Error: Unable to restore backup" >&2
-        exit 1
-    }
+    local file
+    for file in "$FIRST_BACKUP"/.[!.]*; do
+        # A backup of an older version of this script can hold .bash_history
+        if [ ! -e "$file" ] || [ "${file##*/}" = ".bash_history" ]; then
+            continue
+        fi
+        cp -a "$file" "$HOME" || {
+            echo "Error: Unable to restore $file" >&2
+            return 1
+        }
+    done
+    mv "$FIRST_BACKUP" "$HOME/dotfiles-backup/restored-$(date '+%Y%m%d-%H%M%S')" || return 1
     echo "Backup successfully restored"
 }
 ```
 
 Deze functie zet de back-up terug van de oorspronkelijke dotfiles die vóór de
-installatie is gemaakt. Gaat er iets mis, dan toont ze een foutmelding en stopt
-het script.
+eerste installatie is gemaakt, en hernoemt die back-up daarna naar
+`restored-<datum>-<tijd>`. Gaat er iets mis, dan toont ze een foutmelding en
+stopt het verwijderen.
 
 ### Hoofdfunctie voor de installatie {#main-installation-function}
 
@@ -222,24 +262,27 @@ Deze functie regelt de installatie door de functies `create_backup` en
 
 ```bash
 uninstall() {
-    if backup_files &&
+    if check_backup &&
+        backup_files &&
         remove_dotfiles &&
         sleep 0.5 &&
         restore_backup; then
         echo "$(date '+%Y-%m-%d %H:%M:%S') - dotfiles uninstallation completed" >>"$HOME/dotfiles.log"
         echo "Uninstallation completed. Check ~/dotfiles.log for details."
+        sleep 0.5
+        rm -rf ~/dotfiles
     else
         echo "$(date '+%Y-%m-%d %H:%M:%S') - dotfiles uninstallation encountered errors" >>"$HOME/dotfiles.log"
-        echo "Uninstallation encountered errors. Check ~/dotfiles.log for details."
+        echo "Uninstallation encountered errors, so ~/dotfiles was not removed. Check ~/dotfiles.log for details."
+        return 1
     fi
-    sleep 0.5
-    rm -rf ~/dotfiles
 }
 ```
 
-Deze functie regelt het verwijderen door de functies `backup_files`,
-`remove_dotfiles` en `restore_backup` aan te roepen. Ze legt vast wanneer het
-verwijderen klaar is en verwijdert de map `dotfiles` uit de thuismap.
+Deze functie regelt het verwijderen door de functies `check_backup`,
+`backup_files`, `remove_dotfiles` en `restore_backup` aan te roepen. Ze legt het
+resultaat vast. De map `dotfiles` wordt alleen uit de thuismap verwijderd als
+elke stap is gelukt.
 
 ### Menu om een actie te kiezen {#display-menu-for-action-selection}
 

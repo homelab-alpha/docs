@@ -5,7 +5,7 @@ description:
   "Shell functions that encrypt and decrypt single files with a password, using
   OpenSSL and AES-256."
 url: "shell-script/function-info/encrypt-and-decrypt"
-lastmod: "2026-12-04T07:20:20+00:00"
+lastmod: "2026-12-24T07:34:21+00:00"
 aliases: ""
 icon: "code"
 
@@ -55,8 +55,8 @@ in another way when that matters.
 
 - **Filename**: `encrypt_and_decrypt.sh`
 - **Author**: GJS (homelab-alpha)
-- **Date**: May 26, 2024
-- **Version**: 1.0
+- **Date**: December 24, 2026
+- **Version**: 1.1
 - **Description**: This script provides functions for encrypting and decrypting
   a file using AES-256 encryption with OpenSSL. Put a directory in an archive
   first.
@@ -66,8 +66,8 @@ in another way when that matters.
 
 The script defines two main functions:
 
-1. `file-encrypt`: Encrypts a given file or directory.
-2. `file-decrypt`: Decrypts a previously encrypted file or directory.
+1. `file-encrypt`: Encrypts a given file.
+2. `file-decrypt`: Decrypts a previously encrypted file.
 
 ## Function: file-encrypt
 
@@ -77,17 +77,17 @@ algorithm with OpenSSL.
 ### Usage
 
 ```bash
-file-encrypt <input_file_or_directory>
+file-encrypt <input_file>
 ```
 
-- `<input_file_or_directory>`: The file or directory to be encrypted.
+- `<input_file>`: The file to be encrypted.
 
 ### Code Breakdown
 
 ```bash
 function file-encrypt() {
     if [ -z "$1" ]; then
-        echo "Usage: file-encrypt <input_file_or_directory>"
+        echo "Usage: file-encrypt <input_file>"
         return 1
     fi
 
@@ -111,10 +111,9 @@ function file-encrypt() {
 ```
 
 1. **Parameter Check**: The function first checks if the user provided an input
-   file or directory. If not, it prints the usage message and exits with a
-   status of 1.
+   file. If not, it prints the usage message and exits with a status of 1.
 2. **Variables**:
-   - `input`: Stores the input file or directory name.
+   - `input`: Stores the input filename.
    - `output`: Stores the name of the output encrypted file, which is the input
      name appended with `.aes256`.
 3. **Output File Check**: Checks if a file with the output name already exists.
@@ -157,11 +156,12 @@ function file-decrypt() {
         return 1
     fi
 
-    openssl enc -aes-256-ctr -pbkdf2 -d -salt -in "$input" -out "$output"
+    # The umask keeps the file private while OpenSSL writes it
+    (umask 077 && openssl enc -aes-256-ctr -pbkdf2 -d -salt -in "$input" -out "$output")
     if openssl_exit_code=$? && [ $openssl_exit_code -eq 0 ]; then
         echo ""
         echo "${input} has been successfully decrypted as ${output}."
-        chmod 644 "$output"
+        chmod 600 "$output"
     else
         echo "Decryption failed."
     fi
@@ -177,15 +177,16 @@ function file-decrypt() {
 3. **Output File Check**: Checks if a file with the output name already exists.
    If it does, it prints an error message and exits.
 4. **Decryption**: Uses the OpenSSL command to decrypt the input file with
-   AES-256 in CTR mode, using PBKDF2 for key derivation and adding a salt.
+   AES-256 in CTR mode, using PBKDF2 for key derivation and adding a salt. The
+   `umask` keeps the output file private while OpenSSL writes it.
 5. **Success Message**: If the decryption is successful, it prints a success
-   message and sets the permissions of the output file to `644`. If the
-   decryption fails, it prints an error message.
+   message and sets the permissions of the output file to `600`, so only the
+   owner can read it. If the decryption fails, it prints an error message.
 
 ## Conclusion
 
 By following these steps, the script ensures secure encryption and decryption of
-files and directories, making it useful for protecting sensitive data.
+files, making it useful for protecting sensitive data.
 
 [encrypt_and_decrypt.sh]:
   https://raw.githubusercontent.com/homelab-alpha/shell-script/main/functions/encrypt_and_decrypt.sh

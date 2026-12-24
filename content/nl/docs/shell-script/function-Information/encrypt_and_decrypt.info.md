@@ -6,7 +6,7 @@ description:
   "Shellfuncties die losse bestanden met een wachtwoord versleutelen en
   ontsleutelen, met OpenSSL en AES-256."
 url: "shell-script/functie-info/encrypt-and-decrypt"
-lastmod: "2026-12-04T07:20:20+00:00"
+lastmod: "2026-12-24T07:34:22+00:00"
 aliases:
   - "/shell-script/function-info/encrypt-and-decrypt/"
 icon: "code"
@@ -60,8 +60,8 @@ dus controleer de integriteit op een andere manier als dat belangrijk is.
 
 - **Bestandsnaam**: `encrypt_and_decrypt.sh`
 - **Auteur**: GJS (homelab-alpha)
-- **Datum**: 26 mei 2024
-- **Versie**: 1.0
+- **Datum**: 24 december 2026
+- **Versie**: 1.1
 - **Beschrijving**: dit script biedt functies om een bestand te versleutelen en
   te ontsleutelen met AES-256 en OpenSSL. Zet een map eerst in een archief.
 - **RAW-script**: [encrypt_and_decrypt.sh]
@@ -70,8 +70,8 @@ dus controleer de integriteit op een andere manier als dat belangrijk is.
 
 Het script definieert twee hoofdfuncties:
 
-1. `file-encrypt`: versleutelt een opgegeven bestand of map.
-2. `file-decrypt`: ontsleutelt een eerder versleuteld bestand of map.
+1. `file-encrypt`: versleutelt een opgegeven bestand.
+2. `file-decrypt`: ontsleutelt een eerder versleuteld bestand.
 
 ## Functie: file-encrypt {#function-file-encrypt}
 
@@ -81,17 +81,17 @@ versleutelingsalgoritme AES-256 en OpenSSL.
 ### Gebruik {#usage}
 
 ```bash
-file-encrypt <input_file_or_directory>
+file-encrypt <input_file>
 ```
 
-- `<input_file_or_directory>`: het bestand of de map die wordt versleuteld.
+- `<input_file>`: het bestand dat wordt versleuteld.
 
 ### De code uitgelegd {#code-breakdown}
 
 ```bash
 function file-encrypt() {
     if [ -z "$1" ]; then
-        echo "Usage: file-encrypt <input_file_or_directory>"
+        echo "Usage: file-encrypt <input_file>"
         return 1
     fi
 
@@ -115,10 +115,10 @@ function file-encrypt() {
 ```
 
 1. **Controle van de parameter**: de functie controleert eerst of er een
-   invoerbestand of -map is opgegeven. Zo niet, dan toont ze de gebruiksmelding
-   en stopt ze met status 1.
+   invoerbestand is opgegeven. Zo niet, dan toont ze de gebruiksmelding en stopt
+   ze met status 1.
 2. **Variabelen**:
-   - `input`: de naam van het invoerbestand of de invoermap.
+   - `input`: de naam van het invoerbestand.
    - `output`: de naam van het versleutelde uitvoerbestand, de invoernaam met
      `.aes256` erachter.
 3. **Controle van het uitvoerbestand**: controleert of er al een bestand met de
@@ -161,11 +161,12 @@ function file-decrypt() {
         return 1
     fi
 
-    openssl enc -aes-256-ctr -pbkdf2 -d -salt -in "$input" -out "$output"
+    # The umask keeps the file private while OpenSSL writes it
+    (umask 077 && openssl enc -aes-256-ctr -pbkdf2 -d -salt -in "$input" -out "$output")
     if openssl_exit_code=$? && [ $openssl_exit_code -eq 0 ]; then
         echo ""
         echo "${input} has been successfully decrypted as ${output}."
-        chmod 644 "$output"
+        chmod 600 "$output"
     else
         echo "Decryption failed."
     fi
@@ -182,15 +183,16 @@ function file-decrypt() {
 3. **Controle van het uitvoerbestand**: controleert of er al een bestand met de
    uitvoernaam bestaat. Zo ja, dan toont ze een foutmelding en stopt ze.
 4. **Ontsleutelen**: ontsleutelt het invoerbestand met OpenSSL in AES-256 in
-   CTR-modus, met PBKDF2 voor het afleiden van de sleutel en met een salt.
+   CTR-modus, met PBKDF2 voor het afleiden van de sleutel en met een salt. Door
+   de `umask` blijft het uitvoerbestand privé terwijl OpenSSL het schrijft.
 5. **Melding bij succes**: lukt het ontsleutelen, dan toont ze een melding en
-   zet ze de rechten van het uitvoerbestand op `644`. Mislukt het, dan toont ze
-   een foutmelding.
+   zet ze de rechten van het uitvoerbestand op `600`, zodat alleen de eigenaar
+   het kan lezen. Mislukt het, dan toont ze een foutmelding.
 
 ## Conclusie {#conclusion}
 
-Met deze stappen versleutelt en ontsleutelt het script bestanden en mappen
-veilig, wat handig is om gevoelige gegevens te beschermen.
+Met deze stappen versleutelt en ontsleutelt het script bestanden veilig, wat
+handig is om gevoelige gegevens te beschermen.
 
 [encrypt_and_decrypt.sh]:
   https://raw.githubusercontent.com/homelab-alpha/shell-script/main/functions/encrypt_and_decrypt.sh

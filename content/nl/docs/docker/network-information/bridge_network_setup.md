@@ -4,7 +4,7 @@ description:
   "Zet een Docker-bridgenetwerk op in Compose en met de CLI: de opties van het
   stuurprogramma, IPv6 en het IP-plan van de stacks van Homelab-Alpha."
 url: "docker/netwerk-info/bridge-netwerk-opzetten"
-lastmod: "2026-12-02T12:09:59+00:00"
+lastmod: "2026-12-24T07:34:22+00:00"
 aliases:
   - "/docker/network-info/bridge-network-setup/"
 icon: "code"
@@ -47,7 +47,8 @@ Een `bridge`-netwerk is een privénetwerk op de Docker-host. Containers erop
 krijgen een adres uit het subnet, bereiken elkaar op naam en bereiken het
 internet via de host (IP-masquerading). Vanaf je LAN bereik je een container
 alleen via een poort die de stack publiceert. Elke stack in `compose-files/`
-gebruikt een eigen bridge-netwerk.
+gebruikt een eigen bridge-netwerk, behalve `adguard-home`, dat het netwerk van
+de host gebruikt.
 
 Zie [Een netwerkstuurprogramma kiezen](choosing_a_network_driver.md) voor een
 vergelijking met `ipvlan` en `macvlan`.
@@ -203,7 +204,6 @@ overlappen:
 | `172.20.11.0/24` | `netboot`                                     | `netboot`                   | `172.20.11.1` |
 | `172.20.12.0/24` | `plex`                                        | `plex`                      | `172.20.12.1` |
 | `172.20.14.0/24` | `cloudbeaver`                                 | `cloudbeaver`               | `172.20.14.1` |
-| `172.20.15.0/24` | `adguard-home`                                | `adguard-home`              | `172.20.15.1` |
 | `172.20.16.0/24` | `mariadb`                                     | `mariadb`                   | `172.20.16.1` |
 | `172.20.17.0/24` | `pi-hole`                                     | `pi-hole`                   | `172.20.17.1` |
 | `172.20.18.0/24` | `portainer-edge-agent`                        | `edge-agent`                | `172.20.18.1` |
@@ -218,7 +218,8 @@ overlappen:
 | `172.20.27.0/24` | `harborguard`                                 | `harborguard`               | `172.20.27.1` |
 
 `uptime-kuma` is een uitzondering: die gebruikt `172.19.3.0/24` in plaats van
-`172.20.3.0/24`. De bètastacks gebruiken deze adressen:
+`172.20.3.0/24`. `adguard-home` gebruikt het netwerk van de host en heeft dus
+geen subnet. De bètastacks gebruiken deze adressen:
 
 | Stack                    | Netwerk             | Database      | App           |
 | :----------------------- | :------------------ | :------------ | :------------ |
