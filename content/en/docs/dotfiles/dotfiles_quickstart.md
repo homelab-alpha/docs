@@ -4,7 +4,7 @@ description:
   "Install the Homelab-Alpha dotfiles: clone the repository, run
   dotfiles_installer.sh, check the result, and remove them again."
 url: "dotfiles/quickstart"
-lastmod: "2026-12-02T12:14:54+00:00"
+lastmod: "2026-12-24T07:34:21+00:00"
 aliases: ""
 icon: "rocket_launch"
 
@@ -87,6 +87,7 @@ The following files will be backed up before installation:
 ~/.bash-*
 ~/.bashrc
 ~/.gitconfig
+~/.gitignore_global
 ~/.nano
 ~/.nanorc
 ~/.profile
@@ -96,7 +97,10 @@ The following files will be backed up before installation:
 ~/.zshrc
 ```
 
-You can find the backups in `$HOME/dotfiles-backup/before-installation`
+You can find the backups in `$HOME/dotfiles-backup/before-installation`. A next
+installation keeps this first backup and writes a new one to
+`$HOME/dotfiles-backup/before-installation-<date>-<time>`. The script never
+changes `~/.bash_history`.
 
 ### Verifying the Installation
 
@@ -117,6 +121,7 @@ Similar to pre-installation, your files will be backed up:
 ~/.bash-*
 ~/.bashrc
 ~/.gitconfig
+~/.gitignore_global
 ~/.nano
 ~/.nanorc
 ~/.profile
@@ -130,8 +135,9 @@ These backups are stored in `$HOME/dotfiles-backup/before-uninstallation`
 
 ### Post-deletion Process
 
-Your dotfiles will be restored from the backup after deletion. The script also
-removes the `$HOME/dotfiles` directory.
+Your dotfiles will be restored from the first backup after deletion. The script
+also removes the `$HOME/dotfiles` directory, but keeps it after an error, so you
+can try again.
 
 ### Verifying the Uninstallation
 

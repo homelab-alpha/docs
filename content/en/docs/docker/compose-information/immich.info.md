@@ -5,7 +5,7 @@ description:
   "Deploy Immich, a self-hosted photo and video manager, with Docker Compose:
   PostgreSQL, Redis caching, and machine learning services."
 url: "docker/compose-info/immich"
-lastmod: "2026-12-02T12:09:56+00:00"
+lastmod: "2026-12-24T07:34:21+00:00"
 aliases: ""
 icon: "code"
 
@@ -201,8 +201,6 @@ services:
     pull_policy: if_not_present
     volumes:
       - /docker/immich/production/redis:/data
-      - /docker/immich/production/redis:/usr/local/etc/redis/redis.conf
-      - /docker/immich/production/redis:/var/lib/redis
     environment:
       PUID: "1000"
       PGID: "1000"
@@ -389,10 +387,6 @@ services:
   - **volumes**: Mounts host directories into the container.
     - **/docker/immich/production/redis:/data**: Persists Redis data on the
       host.
-    - **/docker/immich/production/redis:/usr/local/etc/redis/redis.conf**:
-      Mounts Redis configuration file.
-    - **/docker/immich/production/redis:/var/lib/redis**: Mounts Redis library
-      data.
   - **environment**: Sets environment variables.
     - **PUID: "1000"**: Sets the user ID.
     - **PGID: "1000"**: Sets the group ID.

@@ -4,7 +4,7 @@ description:
   "Explore the features and functionalities of AdGuard Home in this
   comprehensive overview."
 url: "adguard-home/overview"
-lastmod: "2026-12-24T06:52:46+00:00"
+lastmod: "2026-12-24T08:14:05+00:00"
 aliases: ""
 icon: "overview"
 
@@ -87,7 +87,15 @@ being blocked, allowed, and/or redirected before using any of them.
   domain names.
 - [**Wildcard:**] Filter consisting of a list that blocks Wildcard DNS records.
 
+The lists are a mix of own rules and rules from lists that others compiled. For
+example, the entries in Bekende Malafide Handelspartijen come from the Dutch
+National Police.
+
 The Cookies and DNS type lists contain only a header and no rules at the moment.
+
+The Cosmetic list is for a browser extension that supports AdGuard filter rules.
+It hides page elements and blocks URL paths, which a DNS server such as AdGuard
+Home cannot do.
 
 ## Contributions to Homelab-Alpha - AdGuard Home
 

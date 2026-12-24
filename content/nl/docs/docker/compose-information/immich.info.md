@@ -5,7 +5,7 @@ description:
   "Rol Immich uit, een foto- en videobeheerder die je zelf host, met Docker
   Compose: PostgreSQL, caching met Redis en machine learning."
 url: "docker/compose-info/immich"
-lastmod: "2026-12-02T12:09:58+00:00"
+lastmod: "2026-12-24T07:34:22+00:00"
 aliases: ""
 icon: "code"
 
@@ -209,8 +209,6 @@ services:
     pull_policy: if_not_present
     volumes:
       - /docker/immich/production/redis:/data
-      - /docker/immich/production/redis:/usr/local/etc/redis/redis.conf
-      - /docker/immich/production/redis:/var/lib/redis
     environment:
       PUID: "1000"
       PGID: "1000"
@@ -403,10 +401,6 @@ services:
   - **volumes**: koppelt mappen van de host in de container.
     - **/docker/immich/production/redis:/data**: bewaart de gegevens van Redis
       op de host.
-    - **/docker/immich/production/redis:/usr/local/etc/redis/redis.conf**:
-      koppelt het configuratiebestand van Redis.
-    - **/docker/immich/production/redis:/var/lib/redis**: koppelt de
-      bibliotheekgegevens van Redis.
   - **environment**: stelt omgevingsvariabelen in.
     - **PUID: "1000"**: stelt de gebruikers-ID in.
     - **PGID: "1000"**: stelt de groeps-ID in.

@@ -5,7 +5,7 @@ description:
   "A script that installs and removes the Homelab-Alpha dotfiles: it backs up
   existing dotfiles, restores them on removal, and checks for Git."
 url: "dotfiles/installer"
-lastmod: "2026-12-22T09:19:38+00:00"
+lastmod: "2026-12-24T07:55:30+00:00"
 aliases: ""
 icon: "code"
 
@@ -60,8 +60,8 @@ Here's a detailed explanation:
 
 - **Filename**: `dotfiles_installer.sh`
 - **Author**: GJS (homelab-alpha)
-- **Date**: December 4, 2026
-- **Version**: 1.1.1
+- **Date**: December 24, 2026
+- **Version**: 1.2.0
 - **Description**: The script provides a function to install and uninstall
   dotfiles, including creating backups and restoring them if necessary.
 - **RAW Script**: [dotfiles_installer.sh]
@@ -85,156 +85,210 @@ user to install Git and exits the script.
 ### Create a Backup of Existing Dotfiles
 
 ```bash
-create_backup() {
-    local backup_dir="$HOME/dotfiles-backup/before-installation"
-    mkdir -p "$backup_dir"
+FIRST_BACKUP="$HOME/dotfiles-backup/before-installation"
 
-    for file in ~/.bash_* ~/.bash-* ~/.bashrc ~/.gitconfig ~/.nano ~/.nanorc ~/.profile ~/.selected_editor ~/.tmux.conf ~/.vimrc ~/.zshrc; do
-        if [ -e "$file" ]; then
+# Dotfiles that the script backs up and removes
+DOTFILES=(~/.bash_* ~/.bash-* ~/.bashrc ~/.gitconfig ~/.gitignore_global ~/.nano ~/.nanorc ~/.profile ~/.selected_editor ~/.tmux.conf ~/.vimrc ~/.zshrc)
+
+copy_to_backup() {
+    local backup_dir="$1"
+    local file
+    mkdir -p "$backup_dir" || return 1
+
+    # Loop through each file and check if it exists before copying
+    for file in "${DOTFILES[@]}"; do
+        if [ "$file" = "$HOME/.bash_history" ]; then
+            continue
+        elif [ -e "$file" ]; then
             cp -r "$file" "$backup_dir" || {
                 echo "Error: Unable to create backup for $file" >&2
-                exit 1
+                return 1
             }
             echo "Backup created for $file"
         else
             echo "Skipping $file as it does not exist"
         fi
     done
+}
+
+create_backup() {
+    local backup_dir="$FIRST_BACKUP"
+
+    # Keep the first backup: it holds the original dotfiles
+    if [ -d "$backup_dir" ]; then
+        backup_dir="$FIRST_BACKUP-$(date '+%Y%m%d-%H%M%S')"
+    fi
+
+    # Use the final name only for a complete backup
+    rm -rf "$FIRST_BACKUP.partial"
+    copy_to_backup "$FIRST_BACKUP.partial" || return 1
+    mv "$FIRST_BACKUP.partial" "$backup_dir" || return 1
     echo "Backup completed at: $backup_dir"
 }
 ```
 
-This function creates a backup of existing dotfiles. It creates a directory for
-backups and copies each dotfile if it exists. If a file cannot be copied, it
-outputs an error and exits the script.
+The function `copy_to_backup` copies each dotfile that exists to a folder, but
+never `~/.bash_history`. The function `create_backup` uses it before an
+installation. The first backup holds your original dotfiles and is never
+overwritten: a next installation writes to a new folder with the date and time.
+If a file cannot be copied, the installation stops.
 
 ### Install Dotfiles
 
 ```bash
 install_dotfiles() {
-    if [ -d "$HOME/dotfiles/dotfiles" ]; then
-        find "$HOME/dotfiles/dotfiles" -name '.bash_*' -exec cp {} "$HOME" \; &&
-            cp "$HOME/dotfiles/dotfiles/.bashrc" "$HOME" &&
-            cp "$HOME/dotfiles/dotfiles/.gitconfig" "$HOME" &&
-            cp "$HOME/dotfiles/dotfiles/.nanorc" "$HOME" &&
-            cp "$HOME/dotfiles/dotfiles/.selected_editor" "$HOME" &&
-            cp "$HOME/dotfiles/dotfiles/.tmux.conf" "$HOME" &&
-            cp "$HOME/dotfiles/dotfiles/.vimrc" "$HOME" &&
-            cp "$HOME/dotfiles/dotfiles/.zshrc" "$HOME" &&
+    local source_dir="$HOME/dotfiles/dotfiles"
+
+    if [ ! -d "$source_dir" ]; then
+        echo "Error: dotfiles directory not found" >&2
+        return 1
+    fi
+
+    if ! {
+        cp "$source_dir"/.bash_* "$HOME" &&
+            cp "$source_dir/.bashrc" "$HOME" &&
+            cp "$source_dir/.gitconfig" "$HOME" &&
+            cp "$source_dir/.gitignore_global" "$HOME" &&
+            cp "$source_dir/.nanorc" "$HOME" &&
+            cp "$source_dir/.selected_editor" "$HOME" &&
+            cp "$source_dir/.tmux.conf" "$HOME" &&
+            cp "$source_dir/.vimrc" "$HOME" &&
+            cp "$source_dir/.zshrc" "$HOME" &&
             cp -r "$HOME/dotfiles/.bash-script" "$HOME" &&
             cp -r "$HOME/dotfiles/.nano" "$HOME" &&
-            if [ ! -d "$HOME/.versioning" ]; then
-                mkdir "$HOME/.versioning"
-            fi
-        rm -rf "$HOME/dotfiles/.git" "$HOME/dotfiles/.github" "$HOME/dotfiles/.gitignore"
-        echo "dotfiles successfully installed"
-    else
-        echo "Error: dotfiles directory not found" >&2
-        exit 1
+            mkdir -p "$HOME/.versioning"
+    }; then
+        echo "Error: Unable to install all dotfiles" >&2
+        return 1
     fi
+
+    # Remove the Git data only after every file is copied
+    rm -rf "$HOME/dotfiles/.git" "$HOME/dotfiles/.github" "$HOME/dotfiles/.gitignore"
+
+    echo "dotfiles successfully installed"
 }
 ```
 
 This function installs new dotfiles. It copies dotfiles from the `dotfiles`
-directory in the user's home directory to the appropriate locations. It also
-removes Git-related directories and files after copying.
+directory in the user's home directory to the appropriate locations. If a file
+cannot be copied, it outputs an error and the installation stops. It removes the
+Git-related directories and files only after every file is copied.
 
 ### Backup Files Before Uninstallation
 
 ```bash
 backup_files() {
     local backup_dir="$HOME/dotfiles-backup/before-uninstallation"
-    mkdir -p "$backup_dir"
-
-    for file in ~/.bash_* ~/.bash-* ~/.bashrc ~/.gitconfig ~/.nano ~/.nanorc ~/.profile ~/.selected_editor ~/.tmux.conf ~/.vimrc ~/.zshrc; do
-        if [ -e "$file" ]; then
-            cp -r "$file" "$backup_dir" || {
-                echo "Error: Unable to create backup for $file" >&2
-                exit 1
-            }
-            echo "Backup created for $file"
-        else
-            echo "Skipping $file as it does not exist"
-        fi
-    done
+    copy_to_backup "$backup_dir" || return 1
     echo "Backup completed at: $backup_dir"
+}
+
+check_backup() {
+    if [ ! -d "$FIRST_BACKUP" ]; then
+        echo "Error: $FIRST_BACKUP not found, nothing was removed" >&2
+        return 1
+    fi
 }
 ```
 
 This function creates a backup of the current dotfiles before uninstallation. It
 is similar to the `create_backup` function but is used during the uninstallation
-process.
+process. The function `check_backup` stops the uninstallation when there is no
+backup to restore, before anything is removed.
 
 ### Remove Dotfiles
 
 ```bash
 remove_dotfiles() {
-    rm -rf ~/.bash_* ~/.bash-* ~/.bashrc ~/.gitconfig ~/.nano ~/.nanorc ~/.profile ~/.selected_editor ~/.tmux.conf ~/.vimrc ~/.zshrc ||
-        {
-            echo "Error: Unable to remove dotfiles" >&2
+    local file
+    for file in "${DOTFILES[@]}"; do
+        if [ "$file" = "$HOME/.bash_history" ]; then
+            continue
+        fi
+        rm -rf "$file" || {
+            echo "Error: Unable to remove $file" >&2
             return 1
         }
+    done
     echo "dotfiles successfully removed"
 }
 ```
 
-This function removes the dotfiles from the home directory. If it encounters an
-error while removing the files, it outputs an error message.
+This function removes the dotfiles from the home directory, except
+`~/.bash_history`. If it encounters an error while removing the files, it
+outputs an error message.
 
 ### Restore Backup Files
 
 ```bash
 restore_backup() {
-    local backup_dir="$HOME/dotfiles-backup/before-installation"
-    cp -a "$backup_dir"/. "$HOME" || {
-        echo "Error: Unable to restore backup" >&2
-        exit 1
-    }
+    local file
+    for file in "$FIRST_BACKUP"/.[!.]*; do
+        # A backup of an older version of this script can hold .bash_history
+        if [ ! -e "$file" ] || [ "${file##*/}" = ".bash_history" ]; then
+            continue
+        fi
+        cp -a "$file" "$HOME" || {
+            echo "Error: Unable to restore $file" >&2
+            return 1
+        }
+    done
+    mv "$FIRST_BACKUP" "$HOME/dotfiles-backup/restored-$(date '+%Y%m%d-%H%M%S')" || return 1
     echo "Backup successfully restored"
 }
 ```
 
-This function restores the backup of the original dotfiles created before
-installation. If it encounters an error, it outputs an error message and exits
-the script.
+This function restores the backup of the original dotfiles created before the
+first installation, and then renames that backup to `restored-<date>-<time>`. If
+it encounters an error, it outputs an error message and the uninstallation
+stops.
 
 ### Main Installation Function
 
 ```bash
 install() {
-    create_backup &&
-        install_dotfiles &&
-        echo "$(date '+%Y-%m-%d %H:%M:%S') - dotfiles installation completed" >>"$HOME/dotfiles.log" &&
+    if create_backup &&
+        install_dotfiles; then
+        echo "$(date '+%Y-%m-%d %H:%M:%S') - dotfiles installation completed" >>"$HOME/dotfiles.log"
         echo "Installation completed. Check ~/dotfiles.log for details."
+    else
+        echo "$(date '+%Y-%m-%d %H:%M:%S') - dotfiles installation encountered errors" >>"$HOME/dotfiles.log"
+        echo "Installation encountered errors, so it is not complete. Your backup is in ~/dotfiles-backup. Check ~/dotfiles.log for details."
+        return 1
+    fi
 }
 ```
 
 This function orchestrates the installation process by calling the
-`create_backup` and `install_dotfiles` functions. It logs the installation
-completion time.
+`create_backup` and `install_dotfiles` functions. It logs the result. After an
+error it says that the installation is not complete, and `~/dotfiles` stays as
+it was, so you can solve the problem and run the script again.
 
 ### Main Uninstallation Function
 
 ```bash
 uninstall() {
-    if backup_files &&
+    if check_backup &&
+        backup_files &&
         remove_dotfiles &&
         sleep 0.5 &&
         restore_backup; then
         echo "$(date '+%Y-%m-%d %H:%M:%S') - dotfiles uninstallation completed" >>"$HOME/dotfiles.log"
         echo "Uninstallation completed. Check ~/dotfiles.log for details."
+        sleep 0.5
+        rm -rf ~/dotfiles
     else
         echo "$(date '+%Y-%m-%d %H:%M:%S') - dotfiles uninstallation encountered errors" >>"$HOME/dotfiles.log"
-        echo "Uninstallation encountered errors. Check ~/dotfiles.log for details."
+        echo "Uninstallation encountered errors, so ~/dotfiles was not removed. Check ~/dotfiles.log for details."
+        return 1
     fi
-    sleep 0.5
-    rm -rf ~/dotfiles
 }
 ```
 
-This function orchestrates the uninstallation process by calling `backup_files`,
-`remove_dotfiles`, and `restore_backup` functions. It logs the uninstallation
-completion time and removes the `dotfiles` directory from the home directory.
+This function orchestrates the uninstallation process by calling the
+`check_backup`, `backup_files`, `remove_dotfiles`, and `restore_backup`
+functions. It logs the result. The `dotfiles` directory is removed from the home
+directory only when every step succeeded.
 
 ### Display Menu for Action Selection
 

@@ -4,7 +4,7 @@ description:
   "Ontdek de functies en mogelijkheden van AdGuard Home in dit uitgebreide
   overzicht."
 url: "adguard-home/overzicht"
-lastmod: "2026-12-24T06:52:46+00:00"
+lastmod: "2026-12-24T08:14:05+00:00"
 aliases:
   - "/adguard-home/overview/"
 icon: "overview"
@@ -92,8 +92,16 @@ geblokkeerd, toegestaan en/of omgeleid, voordat je er een gebruikt.
   doorlaat.
 - [**Wildcard:**] filter met een lijst die wildcard-DNS-records blokkeert.
 
+De lijsten zijn een mix van eigen regels en regels uit lijsten die anderen
+hebben samengesteld. De regels in Bekende Malafide Handelspartijen komen
+bijvoorbeeld van de Nederlandse politie.
+
 De lijsten Cookies en DNS type bevatten op dit moment alleen een header en geen
 regels.
+
+De lijst Cosmetic is voor een browserextensie die AdGuard-filterregels
+ondersteunt. Hij verbergt onderdelen van pagina's en blokkeert URL-paden, wat
+een DNS-server zoals AdGuard Home niet kan.
 
 ## Bijdragen aan Homelab-Alpha - AdGuard Home {#contributions-to-homelab-alpha---adguard-home}
 
