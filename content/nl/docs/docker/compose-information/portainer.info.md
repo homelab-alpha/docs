@@ -6,7 +6,7 @@ description:
   een eigen Docker-netwerk en de service Portainer, voor een goede en veilige
   werking."
 url: "docker/compose-info/portainer"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-24T08:14:05+00:00"
 aliases: ""
 icon: "code"
 
@@ -241,9 +241,16 @@ Poort 8000 is de tunnelserver voor Edge Agents.
 ## Standaard inloggegevens {#default-login-credentials}
 
 {{% alert context="warning" %}}
-Maak het beheerdersaccount binnen **5 minuten** na de eerste start. Daarna stopt
-Portainer om veiligheidsredenen. Start de container opnieuw om het nog eens te
-proberen:
+Maak het beheerdersaccount binnen **5 minuten** na de eerste start. Een nieuwe
+installatie vraagt om een setup token, die in het logboek van de container
+staat:
+
+```bash
+docker logs portainer 2>&1 | grep setup_token
+```
+
+Na 5 minuten stopt Portainer om veiligheidsredenen. Start de container opnieuw
+om het nog eens te proberen, en gebruik de nieuwe token uit het logboek:
 
 ```bash
 docker compose restart

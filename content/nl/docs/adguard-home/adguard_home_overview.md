@@ -4,7 +4,7 @@ description:
   "Ontdek de functies en mogelijkheden van AdGuard Home in dit uitgebreide
   overzicht."
 url: "adguard-home/overzicht"
-lastmod: "2026-12-24T07:34:21+00:00"
+lastmod: "2026-12-24T08:14:05+00:00"
 aliases:
   - "/adguard-home/overview/"
 icon: "overview"
@@ -91,6 +91,10 @@ geblokkeerd, toegestaan en/of omgeleid, voordat je er een gebruikt.
 - [**Whitelist:**] filter met een DNS-toestaanlijst die toegestane domeinnamen
   doorlaat.
 - [**Wildcard:**] filter met een lijst die wildcard-DNS-records blokkeert.
+
+De lijsten zijn een mix van eigen regels en regels uit lijsten die anderen
+hebben samengesteld. De regels in Bekende Malafide Handelspartijen komen
+bijvoorbeeld van de Nederlandse politie.
 
 De lijsten Cookies en DNS type bevatten op dit moment alleen een header en geen
 regels.

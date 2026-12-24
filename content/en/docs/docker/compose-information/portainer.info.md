@@ -5,7 +5,7 @@ description:
   "Deploy Portainer to manage Docker environments, with Docker Compose: a custom
   Docker network and the Portainer service."
 url: "docker/compose-info/portainer"
-lastmod: "2026-12-02T12:09:56+00:00"
+lastmod: "2026-12-24T08:14:05+00:00"
 aliases: ""
 icon: "code"
 
@@ -228,9 +228,15 @@ Port 8000 is the tunnel server for Edge Agents.
 ## Default Login Credentials
 
 {{% alert context="warning" %}}
-Create the administrator account within **5 minutes** after the first start.
-After that, Portainer stops for security reasons. Restart the container to try
-again:
+Create the administrator account within **5 minutes** after the first start. A
+new installation asks for a setup token, which is in the log of the container:
+
+```bash
+docker logs portainer 2>&1 | grep setup_token
+```
+
+After 5 minutes, Portainer stops for security reasons. Restart the container to
+try again, and use the new token from the log:
 
 ```bash
 docker compose restart
