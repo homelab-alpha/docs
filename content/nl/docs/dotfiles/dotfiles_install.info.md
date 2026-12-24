@@ -7,7 +7,7 @@ description:
   "Een script dat de dotfiles van Homelab-Alpha installeert en verwijdert: het
   maakt een back-up, zet die bij het verwijderen terug en controleert Git."
 url: "dotfiles/installatie"
-lastmod: "2026-12-24T07:34:22+00:00"
+lastmod: "2026-12-24T07:55:30+00:00"
 aliases:
   - "/dotfiles/installer/"
 icon: "code"
@@ -127,8 +127,8 @@ create_backup() {
 
     # Use the final name only for a complete backup
     rm -rf "$FIRST_BACKUP.partial"
-    copy_to_backup "$FIRST_BACKUP.partial" &&
-        mv "$FIRST_BACKUP.partial" "$backup_dir" || return 1
+    copy_to_backup "$FIRST_BACKUP.partial" || return 1
+    mv "$FIRST_BACKUP.partial" "$backup_dir" || return 1
     echo "Backup completed at: $backup_dir"
 }
 ```
@@ -143,38 +143,42 @@ en tijd. Lukt het kopiëren van een bestand niet, dan stopt de installatie.
 
 ```bash
 install_dotfiles() {
+    local source_dir="$HOME/dotfiles/dotfiles"
 
-    if [ -d "$HOME/dotfiles/dotfiles" ]; then
+    if [ ! -d "$source_dir" ]; then
+        echo "Error: dotfiles directory not found" >&2
+        return 1
+    fi
 
-        find "$HOME/dotfiles/dotfiles" -name '.bash_*' -exec cp {} "$HOME" \; &&
-            cp "$HOME/dotfiles/dotfiles/.bashrc" "$HOME" &&
-            cp "$HOME/dotfiles/dotfiles/.gitconfig" "$HOME" &&
-            cp "$HOME/dotfiles/dotfiles/.gitignore_global" "$HOME" &&
-            cp "$HOME/dotfiles/dotfiles/.nanorc" "$HOME" &&
-            cp "$HOME/dotfiles/dotfiles/.selected_editor" "$HOME" &&
-            cp "$HOME/dotfiles/dotfiles/.tmux.conf" "$HOME" &&
-            cp "$HOME/dotfiles/dotfiles/.vimrc" "$HOME" &&
-            cp "$HOME/dotfiles/dotfiles/.zshrc" "$HOME" &&
+    if ! {
+        cp "$source_dir"/.bash_* "$HOME" &&
+            cp "$source_dir/.bashrc" "$HOME" &&
+            cp "$source_dir/.gitconfig" "$HOME" &&
+            cp "$source_dir/.gitignore_global" "$HOME" &&
+            cp "$source_dir/.nanorc" "$HOME" &&
+            cp "$source_dir/.selected_editor" "$HOME" &&
+            cp "$source_dir/.tmux.conf" "$HOME" &&
+            cp "$source_dir/.vimrc" "$HOME" &&
+            cp "$source_dir/.zshrc" "$HOME" &&
             cp -r "$HOME/dotfiles/.bash-script" "$HOME" &&
             cp -r "$HOME/dotfiles/.nano" "$HOME" &&
-            if [ ! -d "$HOME/.versioning" ]; then
-                mkdir "$HOME/.versioning"
-            fi
-
-        rm -rf "$HOME/dotfiles/.git" "$HOME/dotfiles/.github" "$HOME/dotfiles/.gitignore"
-
-        echo "dotfiles successfully installed"
-
-    else
-        echo "Error: dotfiles directory not found" >&2
-        exit 1
+            mkdir -p "$HOME/.versioning"
+    }; then
+        echo "Error: Unable to install all dotfiles" >&2
+        return 1
     fi
+
+    # Remove the Git data only after every file is copied
+    rm -rf "$HOME/dotfiles/.git" "$HOME/dotfiles/.github" "$HOME/dotfiles/.gitignore"
+
+    echo "dotfiles successfully installed"
 }
 ```
 
 Deze functie installeert de nieuwe dotfiles. Ze kopieert de dotfiles uit de map
-`dotfiles` in de thuismap van de gebruiker naar de juiste plekken. Daarna
-verwijdert ze de mappen en bestanden van Git.
+`dotfiles` in de thuismap van de gebruiker naar de juiste plekken. Lukt het
+kopiëren van een bestand niet, dan toont ze een fout en stopt de installatie.
+Pas als elk bestand is gekopieerd, verwijdert ze de mappen en bestanden van Git.
 
 ### Back-up maken voor het verwijderen {#backup-files-before-uninstallation}
 
@@ -248,15 +252,22 @@ stopt het verwijderen.
 
 ```bash
 install() {
-    create_backup &&
-        install_dotfiles &&
-        echo "$(date '+%Y-%m-%d %H:%M:%S') - dotfiles installation completed" >>"$HOME/dotfiles.log" &&
+    if create_backup &&
+        install_dotfiles; then
+        echo "$(date '+%Y-%m-%d %H:%M:%S') - dotfiles installation completed" >>"$HOME/dotfiles.log"
         echo "Installation completed. Check ~/dotfiles.log for details."
+    else
+        echo "$(date '+%Y-%m-%d %H:%M:%S') - dotfiles installation encountered errors" >>"$HOME/dotfiles.log"
+        echo "Installation encountered errors, so it is not complete. Your backup is in ~/dotfiles-backup. Check ~/dotfiles.log for details."
+        return 1
+    fi
 }
 ```
 
 Deze functie regelt de installatie door de functies `create_backup` en
-`install_dotfiles` aan te roepen. Ze legt vast wanneer de installatie klaar is.
+`install_dotfiles` aan te roepen. Ze legt het resultaat vast. Na een fout meldt
+ze dat de installatie niet compleet is, en blijft `~/dotfiles` zoals het was. Je
+kunt dan het probleem oplossen en het script opnieuw uitvoeren.
 
 ### Hoofdfunctie voor het verwijderen {#main-uninstallation-function}
 
