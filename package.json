@@ -1,6 +1,6 @@
 {
   "name": "docs",
-  "version": "1.16.2",
+  "version": "1.16.3",
   "private": true,
   "type": "module",
   "description": "Source repository for the Homelab-Alpha documentation site, built with Hugo.",
