@@ -26,7 +26,7 @@ npm run lint -- origin/main     # the same, for the files changed since main
 npm run lint:fix                # repair formatting and terminology, then lint again
 npm run typecheck               # TypeScript type check (also part of npm run lint)
 npm run test:unit               # unit tests of the tools (tests/unit/)
-npm test                        # links, accessibility, Lighthouse on a built site
+npm test                        # CSP, links, accessibility, Lighthouse on a built site
 npm run test:screenshots -- x   # screenshots to tests/output/screenshots/x/
 npm run test:csp                # inline scripts match the Content Security Policy
 npm run vendor:check            # third-party files match .github/vendored_assets.json

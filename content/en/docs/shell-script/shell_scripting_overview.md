@@ -3,7 +3,7 @@ title: "Shell Scripting Overview"
 description:
   "Discover the Fundamentals of Shell Scripting with This Comprehensive Overview"
 url: "shell-script/overview"
-lastmod: "2026-12-04T07:20:20+00:00"
+lastmod: "2026-12-24T06:34:12+00:00"
 aliases: ""
 icon: "overview"
 
@@ -177,11 +177,10 @@ Buffers) from the official GitHub repository, downloads it, installs it to
 
 ### maintain_git_repo.sh
 
-**Description:** This script automates the maintenance process of a Git
-repository. It cleans up unnecessary files and resets the commit history to
-provide a fresh start, improving repository organization and reducing size. This
-can be particularly useful after importing from another version control system
-or to ensure a clean history for better project management and collaboration.\
+**Description:** This script replaces the history of the `main` branch with a
+single new commit and force-pushes it to `origin`, after you confirm. The old
+history is removed from the branch. This can be useful after importing from
+another version control system.\
 **Detailed Explanation:** [maintain_git_repo.info]\
 **RAW Script:** [maintain_git_repo.sh]
 
@@ -264,8 +263,8 @@ network issues. \
 
 ### encrypt_and_decrypt.sh
 
-**Description:** This script provides functions to encrypt and decrypt files or
-directories using AES-256 encryption algorithm with OpenSSL. \
+**Description:** This script provides functions to encrypt and decrypt a file
+with AES-256 through OpenSSL. Put a directory in an archive first.\
 **Detailed Explanation:** [encrypt_and_decrypt.info]\
 **RAW Script:** [encrypt_and_decrypt.sh]
 
@@ -294,8 +293,8 @@ navigates into it.\
 
 ### mvg.sh
 
-**Description:** This script moves a file or directory to a specified
-destination and then enters the destination directory.\
+**Description:** This script moves a file or directory to a specified directory
+and then enters the moved directory, or the destination for a single file.\
 **Detailed Explanation:** [mvg.info]\
 **RAW Script:** [mvg.sh]
 
@@ -308,16 +307,16 @@ compresses it using gzip.\
 
 ### tarzip.sh
 
-**Description:** This script creates a compressed archive (.zip) of a specified
-folder using tar and zip commands.\
+**Description:** This script creates an encrypted .zip archive of a directory,
+using tar and zip.\
 **Detailed Explanation:** [tarzip.info]\
 **RAW Script:** [tarzip.sh]
 
 ### up.sh
 
 **Description:** This script defines a function 'up()' to navigate up a
-specified number of directory levels in the file system. To use it, execute the
-script in a terminal and provide the number of levels to move up.\
+specified number of directory levels in the file system. To use it, source the
+file and run `up` with the number of levels to move up.\
 **Detailed Explanation:** [up.info]\
 **RAW Script:** [up.sh]
 
@@ -442,6 +441,27 @@ directory, input checks, passphrases, the lock, and the archive. The other
 scripts load this file with `source`.\
 **Detailed Explanation:** [common.info]\
 **RAW Script:** [common.sh]
+
+### tls_certificate_status.sh
+
+**Description:** This script reports the expiry date and the days left of all
+certificates. It is read only.\
+**Detailed Explanation:** [tls_certificate_status.info]\
+**RAW Script:** [tls_certificate_status.sh]
+
+### renew_tls_certificates.sh
+
+**Description:** This script renews server and client certificates before they
+expire.\
+**Detailed Explanation:** [renew_tls_certificates.info]\
+**RAW Script:** [renew_tls_certificates.sh]
+
+### revoke_tls_certificates.sh
+
+**Description:** This script revokes a certificate or an authority and generates
+a Certificate Revocation List (CRL).\
+**Detailed Explanation:** [revoke_tls_certificates.info]\
+**RAW Script:** [revoke_tls_certificates.sh]
 
 ### verify_tls_certificates.sh
 
@@ -627,6 +647,18 @@ the attribution requirements.
 [common.info]: docs/../../openssl/script-information/common.info.md
 [common.sh]:
   https://raw.githubusercontent.com/homelab-alpha/openssl/main/scripts/lib/common.sh
+[tls_certificate_status.info]:
+  docs/../../openssl/script-information/tls_certificate_status.info.md
+[tls_certificate_status.sh]:
+  https://raw.githubusercontent.com/homelab-alpha/openssl/main/scripts/tls_certificate_status.sh
+[renew_tls_certificates.info]:
+  docs/../../openssl/script-information/renew_tls_certificates.info.md
+[renew_tls_certificates.sh]:
+  https://raw.githubusercontent.com/homelab-alpha/openssl/main/scripts/renew_tls_certificates.sh
+[revoke_tls_certificates.info]:
+  docs/../../openssl/script-information/revoke_tls_certificates.info.md
+[revoke_tls_certificates.sh]:
+  https://raw.githubusercontent.com/homelab-alpha/openssl/main/scripts/revoke_tls_certificates.sh
 [verify_tls_certificates.info]:
   docs/../../openssl/script-information/verify_tls_certificates.info.md
 [verify_tls_certificates.sh]:

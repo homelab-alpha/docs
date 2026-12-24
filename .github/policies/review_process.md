@@ -1,7 +1,7 @@
 # Review Process
 
 - **Policy ID:** ENG-REVIEW-001
-- **Version:** 1.0.0
+- **Version:** 1.2.0
 - **Status:** Active
 - **Effective Date:** 2026-10-29
 - **Owner:** Homelab-Alpha
@@ -88,14 +88,15 @@ Every pull request targeting `main` triggers the following automated checks. The
 full Super Linter (`lint_repository.yml`) runs on `main` after the merge and
 adds actionlint, zizmor, Gitleaks, Checkov, and the other linters:
 
-| Check               | Workflow                | Purpose                                                                                              |
-| :------------------ | :---------------------- | :--------------------------------------------------------------------------------------------------- |
-| Linting             | `lint_pull_request.yml` | Runs `npm run lint` on the changed files: Prettier, textlint terminology, and merge conflict markers |
-| Pull request checks | `pull_request.yml`      | Validates the title and handles the labels and messages                                              |
-| Merge conflicts     | `merge_conflicts.yml`   | Labels a pull request that has a merge conflict                                                      |
-| Dependency review   | `dependency_review.yml` | Reviews the dependency changes of the pull request                                                   |
-| Code scanning       | `codeql.yml`            | CodeQL analysis of the changes                                                                       |
-| Concurrency control | The checks above        | Cancels duplicate lint, dependency review, and merge conflict runs for the same pull request         |
+| Check               | Workflow                | Purpose                                                                                                                                                       |
+| :------------------ | :---------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Linting             | `lint_pull_request.yml` | Runs `npm run lint` on the changed files (Prettier, textlint terminology, lastmod, and merge conflict markers), the TypeScript type check, and the unit tests |
+| Pull request checks | `pull_request.yml`      | Validates the title and handles the labels and messages                                                                                                       |
+| Merge conflicts     | `merge_conflicts.yml`   | Labels a pull request that has a merge conflict                                                                                                               |
+| Dependency review   | `dependency_review.yml` | Reviews the dependency changes of the pull request                                                                                                            |
+| Code scanning       | `codeql.yml`            | CodeQL analysis of the changes                                                                                                                                |
+| Build & Deploy      | `hugo.yml`              | Builds the site when its files change, and checks the third-party files, the Content Security Policy, and accessibility                                       |
+| Concurrency control | The checks above        | Cancels duplicate lint, dependency review, and merge conflict runs for the same pull request                                                                  |
 
 A workflow that is switched off in the Actions settings does not run, and its
 check does not report. A branch rule must not require a check that is off.
@@ -272,7 +273,8 @@ For the full conflict resolution process, see
 
 ## Revision History
 
-| Version | Date       | Author        | Changes                                                                      |
-| :------ | :--------- | :------------ | :--------------------------------------------------------------------------- |
-| 1.0.0   | 2026-10-29 | Homelab-Alpha | Initial release.                                                             |
-| 1.1.0   | 2026-11-25 | Homelab-Alpha | Review raw HTML in Markdown; fetch third-party files after Renovate updates. |
+| Version | Date       | Author        | Changes                                                                         |
+| :------ | :--------- | :------------ | :------------------------------------------------------------------------------ |
+| 1.0.0   | 2026-10-29 | Homelab-Alpha | Initial release.                                                                |
+| 1.1.0   | 2026-11-25 | Homelab-Alpha | Review raw HTML in Markdown; fetch third-party files after Renovate updates.    |
+| 1.2.0   | 2026-12-24 | Homelab-Alpha | Add Build & Deploy, the type check, and the unit tests to the automated checks. |

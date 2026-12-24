@@ -4,7 +4,7 @@ description:
   "Lees de afspraken over codestijl en standaarden, voor consistente en
   duidelijke ontwikkeling van het project."
 url: "bijdragen/codestijl-en-standaarden"
-lastmod: "2026-12-22T09:19:39+00:00"
+lastmod: "2026-12-24T06:34:12+00:00"
 aliases:
   - "/contributing/code-style-plus-standards-guides/"
 icon: "handshake"
@@ -338,8 +338,8 @@ JavaScript; bewerk die niet en maak ze niet op.
 ### Shellscripts {#shell-scripts}
 
 Shellscripts worden gebruikt in workflows van GitHub Actions en als hulpmiddelen
-in de repository (bijvoorbeeld `init.sh`). In beide gevallen gelden dezelfde
-afspraken.
+in de repository (bijvoorbeeld `.github/scripts/lint.sh`). In beide gevallen
+gelden dezelfde afspraken.
 
 - Gebruik `set -Eeuo pipefail` bovenaan elk script of scriptblok voor strikte
   foutafhandeling.
@@ -355,10 +355,10 @@ afspraken.
   en `echo "::error ..."` voor annotaties in GitHub Actions.
 - Gebruik `::group::` en `::endgroup::` om samenhangende loguitvoer te groeperen
   in workflowruns.
-- **Draagbaarheid**: scripts die op computers van bijdragers draaien (zoals
-  `init.sh`) moeten werken op Linux (GNU) en macOS (BSD). Detecteer de omgeving
-  waar nodig; zo accepteert GNU `sed` het commando `sed -i 'expr'`, terwijl BSD
-  `sed` `sed -i '' 'expr'` vereist.
+- **Draagbaarheid**: scripts die op computers van bijdragers draaien, moeten
+  werken op Linux (GNU) en macOS (BSD). Detecteer de omgeving waar nodig; zo
+  accepteert GNU `sed` het commando `sed -i 'expr'`, terwijl BSD `sed`
+  `sed -i '' 'expr'` vereist.
 - Gebruik in scripts voor bijdragers geen functies die Bash 4+ nodig hebben
   (bijvoorbeeld `mapfile` en associatieve arrays), want macOS levert standaard
   nog Bash 3.2. Workflows op Ubuntu-runners mogen Bash 4+ vrij gebruiken. De

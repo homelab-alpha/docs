@@ -4,7 +4,7 @@ description:
   "Explore the features and functionalities of AdGuard Home in this
   comprehensive overview."
 url: "adguard-home/overview"
-lastmod: "2026-12-01T15:37:02+01:00"
+lastmod: "2026-12-24T06:52:46+00:00"
 aliases: ""
 icon: "overview"
 
@@ -37,8 +37,8 @@ toc: true
 ## Introduction
 
 AdGuard Home is a powerful and versatile Ad Blocker and privacy protection
-software. In this repository, you'll find various subdirectories containing
-specific components of AdGuard Home, including filters and other related files.
+software. The `adguard-home` repository contains filter lists for AdGuard Home
+in the `filters/` folder.
 
 ## Available filters from Homelab-Alpha
 
@@ -86,6 +86,8 @@ being blocked, allowed, and/or redirected before using any of them.
 - [**Whitelist:**] Filter consisting of a DNS whitelist that allows authorized
   domain names.
 - [**Wildcard:**] Filter consisting of a list that blocks Wildcard DNS records.
+
+The Cookies and DNS type lists contain only a header and no rules at the moment.
 
 ## Contributions to Homelab-Alpha - AdGuard Home
 

@@ -5,7 +5,7 @@ description:
   "Deploy Dozzle, a web interface for live Docker logs, with Docker Compose:
   network settings, service configuration, and security."
 url: "docker/compose-info/dozzle"
-lastmod: "2026-12-02T12:09:55+00:00"
+lastmod: "2026-12-24T06:34:12+00:00"
 aliases: ""
 icon: "code"
 
@@ -324,7 +324,9 @@ http://your-ip-address:3008
 ## Default Login Credentials
 
 {{% alert context="info" %}}
-If you have added users in the `users.yml` file, use those credentials instead.
+Authentication is off by default (`DOZZLE_AUTH_PROVIDER: "none"` in
+`compose.yml`). To log in with the users in `users.yml`, set it to `simple` and
+start the stack again.
 {{% /alert %}}
 
 **Username**: No username is required.

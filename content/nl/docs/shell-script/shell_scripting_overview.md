@@ -4,7 +4,7 @@ description:
   "De basis van shellscripts: wat ze zijn, waarvoor je ze gebruikt, en een
   overzicht van de shellscripts en functies van Homelab-Alpha."
 url: "shell-script/overzicht"
-lastmod: "2026-12-04T07:20:20+00:00"
+lastmod: "2026-12-24T06:34:13+00:00"
 aliases:
   - "/shell-script/overview/"
 icon: "overview"
@@ -79,116 +79,127 @@ Shell Script. Bekijk gerust de documentatie van elk script voor meer details.
 
 **Beschrijving:** Dit script zet audiobestanden in verschillende formaten (m4a,
 mp3, wma) om naar MP3 met een bitrate van 128k, een samplefrequentie van 44,1
-kHz en 2 kanalen.\ **Uitgebreide uitleg:** [audio_converter.info]\
+kHz en 2 kanalen.\
+**Uitgebreide uitleg:** [audio_converter.info]\
 **RAW-script:** [audio_converter.sh]
 
 ### check_pi_throttling.sh
 
 **Beschrijving:** Dit script controleert of een Raspberry Pi wordt afgeknepen
-(throttling), met het hulpmiddel vcgencmd.\ **Uitgebreide uitleg:**
-[check_pi_throttling.info]\ **RAW-script:** [check_pi_throttling.sh]
+(throttling), met het hulpmiddel vcgencmd.\
+**Uitgebreide uitleg:** [check_pi_throttling.info]\
+**RAW-script:** [check_pi_throttling.sh]
 
 ### check_system_info.sh
 
 **Beschrijving:** Dit script toont systeeminformatie: uptime, hardware,
 temperatuur, de status van systemctl, het gebruik van RAM en SWAP,
-schijfgebruik, inodes en de laatste herstarts en afsluitingen.\ **Uitgebreide
-uitleg:** [check_system_info.info]\ **RAW-script:** [check_system_info.sh]
+schijfgebruik, inodes en de laatste herstarts en afsluitingen.\
+**Uitgebreide uitleg:** [check_system_info.info]\
+**RAW-script:** [check_system_info.sh]
 
 ### clearcache.sh
 
 **Beschrijving:** Dit script schrijft de buffers van het bestandssysteem naar de
-schijf (sync) en leegt daarna de schone paginacache.\ **Uitgebreide uitleg:**
-[clearcache.info]\ **RAW-script:** [clearcache.sh]
+schijf (sync) en leegt daarna de schone paginacache.\
+**Uitgebreide uitleg:** [clearcache.info]\
+**RAW-script:** [clearcache.sh]
 
 ### cronjob_template.sh
 
 **Beschrijving:** Dit script is een sjabloon voor een cronjob en stuurt een ping
-naar een monitoringserver als controle van de systeemgezondheid.\ **Uitgebreide
-uitleg:** [cronjob_template.info]\ **RAW-script:** [cronjob_template.sh]
+naar een monitoringserver als controle van de systeemgezondheid.\
+**Uitgebreide uitleg:** [cronjob_template.info]\
+**RAW-script:** [cronjob_template.sh]
 
 ### github_pr_inspector.sh
 
 **Beschrijving:** Dit script biedt een interactieve interface om .patch- en
 .diff-links te maken voor pull requests op GitHub. Zo kun je de wijzigingen van
 een PR direct in de terminal bekijken. Het script heeft een interactief menu,
-vaste repository's en eigen invoer.\ **Uitgebreide uitleg:**
-[github_pr_inspector.info]\ **RAW-script:** [github_pr_inspector.sh]
+vaste repository's en eigen invoer.\
+**Uitgebreide uitleg:** [github_pr_inspector.info]\
+**RAW-script:** [github_pr_inspector.sh]
 
 ### gnome_keybindings_backup_restore.sh
 
 **Beschrijving:** Dit script maakt een back-up van de sneltoetsen van GNOME, of
 zet er een terug. Een back-up is een map in `$HOME/Backup/Gnome/` met de datum
-en tijd in de naam.\ **Uitgebreide uitleg:**
-[gnome_keybindings_backup_restore.info]\ **RAW-script:**
-[gnome_keybindings_backup_restore.sh]
+en tijd in de naam.\
+**Uitgebreide uitleg:** [gnome_keybindings_backup_restore.info]\
+**RAW-script:** [gnome_keybindings_backup_restore.sh]
 
 ### gpg_keygen_script.sh
 
 **Beschrijving:** Dit script maakt een GPG-sleutelpaar voor veilige
 communicatie. Het controleert de benodigde software, maakt het sleutelpaar en
 logt de acties. Het script heeft ook opties voor uitgebreide uitvoer en voor de
-GPG-map.\ **Uitgebreide uitleg:** [gpg_keygen_script.info]\ **RAW-script:**
-[gpg_keygen_script.sh]
+GPG-map.\
+**Uitgebreide uitleg:** [gpg_keygen_script.info]\
+**RAW-script:** [gpg_keygen_script.sh]
 
 ### install_latest_dart_sass.sh
 
 **Beschrijving:** Dit script haalt de nieuwste versie van Dart Sass op uit de
 officiële GitHub-repository, downloadt die, installeert die in
-/usr/local/dart-sass en ruimt de gedownloade bestanden op.\ **Uitgebreide
-uitleg:** [install_latest_dart_sass.info]\ **RAW-script:**
-[install_latest_dart_sass.sh]
+/usr/local/dart-sass en ruimt de gedownloade bestanden op.\
+**Uitgebreide uitleg:** [install_latest_dart_sass.info]\
+**RAW-script:** [install_latest_dart_sass.sh]
 
 ### install_latest_go.sh
 
 **Beschrijving:** Dit script haalt de nieuwste versie van Go op van de officiële
 downloadpagina van Go, downloadt die, installeert die in /usr/local/go en ruimt
-de gedownloade bestanden op.\ **Uitgebreide uitleg:** [install_latest_go.info]\
+de gedownloade bestanden op.\
+**Uitgebreide uitleg:** [install_latest_go.info]\
 **RAW-script:** [install_latest_go.sh]
 
 ### install_latest_hugo.sh
 
 **Beschrijving:** Dit script haalt de nieuwste versie van Hugo op uit de
 officiële GitHub-repository, downloadt die, installeert die in
-/usr/local/hugo-extended en ruimt de gedownloade bestanden op.\ **Uitgebreide
-uitleg:** [install_latest_hugo.info]\ **RAW-script:** [install_latest_hugo.sh]
+/usr/local/hugo-extended en ruimt de gedownloade bestanden op.\
+**Uitgebreide uitleg:** [install_latest_hugo.info]\
+**RAW-script:** [install_latest_hugo.sh]
 
 ### install_latest_jetbrains_mono.sh
 
 **Beschrijving:** Het script haalt de nieuwste versie van JetBrains Mono op uit
 de officiële GitHub-repository, downloadt die, installeert die in de
-systeembrede lettertypemap en ruimt de gedownloade bestanden op.\ **Uitgebreide
-uitleg:** [install_latest_jetbrains_mono.info]\ **RAW-script:**
-[install_latest_jetbrains_mono.sh]
+systeembrede lettertypemap en ruimt de gedownloade bestanden op.\
+**Uitgebreide uitleg:** [install_latest_jetbrains_mono.info]\
+**RAW-script:** [install_latest_jetbrains_mono.sh]
 
 ### install_latest_protoc.sh
 
 **Beschrijving:** Dit script haalt de nieuwste versie van protoc (Protocol
 Buffers) op uit de officiële GitHub-repository, downloadt die, installeert die
-in /usr/local/protoc en ruimt de gedownloade bestanden op.\ **Uitgebreide
-uitleg:** [install_latest_protoc.info]\ **RAW-script:**
-[install_latest_protoc.sh]
+in /usr/local/protoc en ruimt de gedownloade bestanden op.\
+**Uitgebreide uitleg:** [install_latest_protoc.info]\
+**RAW-script:** [install_latest_protoc.sh]
 
 ### maintain_git_repo.sh
 
-**Beschrijving:** Dit script automatiseert het onderhoud van een Git-repository.
-Het ruimt overbodige bestanden op en zet de commitgeschiedenis opnieuw in, voor
-een frisse start, een betere ordening en een kleinere repository. Dat is vooral
-handig na een import uit een ander versiebeheersysteem, of voor een schone
-geschiedenis.\ **Uitgebreide uitleg:** [maintain_git_repo.info]\ **RAW-script:**
-[maintain_git_repo.sh]
+**Beschrijving:** Dit script vervangt de geschiedenis van de branch `main` door
+één nieuwe commit en pusht die geforceerd naar `origin`, nadat je dat hebt
+bevestigd. De oude geschiedenis verdwijnt uit de branch. Dat kan handig zijn na
+een import uit een ander versiebeheersysteem.\
+**Uitgebreide uitleg:** [maintain_git_repo.info]\
+**RAW-script:** [maintain_git_repo.sh]
 
 ### new_docker_compose_file.sh
 
 **Beschrijving:** Dit script maakt een nieuw Docker Compose-bestand en
-configuratiebestanden op basis van je invoer.\ **Uitgebreide uitleg:**
-[new_docker_compose_file.info]\ **RAW-script:** [new_docker_compose_file.sh]
+configuratiebestanden op basis van je invoer.\
+**Uitgebreide uitleg:** [new_docker_compose_file.info]\
+**RAW-script:** [new_docker_compose_file.sh]
 
 ### new_docker_project.sh
 
 **Beschrijving:** Dit script maakt een nieuwe mapstructuur voor een
-Docker-container en configuratiebestanden op basis van je invoer.\ **Uitgebreide
-uitleg:** [new_docker_project.info]\ **RAW-script:** [new_docker_project.sh]
+Docker-container en configuratiebestanden op basis van je invoer.\
+**Uitgebreide uitleg:** [new_docker_project.info]\
+**RAW-script:** [new_docker_project.sh]
 
 ### ssh_keygen_script.sh
 
@@ -196,36 +207,39 @@ uitleg:** [new_docker_project.info]\ **RAW-script:** [new_docker_project.sh]
 SSH-sleutelparen voor veilige communicatie. Het ondersteunt ed25519 en RSA; je
 kiest het soort sleutel, de bestandsnaam van het sleutelpaar en de SSH-map. Het
 script logt alle acties en fouten in een logbestand, zodat je ze kunt nalopen.\
-**Uitgebreide uitleg:** [ssh_keygen_script.info]\ **RAW-script:**
-[ssh_keygen_script.sh]
+**Uitgebreide uitleg:** [ssh_keygen_script.info]\
+**RAW-script:** [ssh_keygen_script.sh]
 
 ### super_linter.sh
 
 **Beschrijving:** Dit script maakt lokaal linten van repository's mogelijk met
 GitHub Super Linter. Het start de Docker-container van Super Linter en kan een
-lokale Git-repository of een bepaalde map linten.\ **Uitgebreide uitleg:**
-[super_linter.info]\ **RAW-script:** [super_linter.sh]
+lokale Git-repository of een bepaalde map linten.\
+**Uitgebreide uitleg:** [super_linter.info]\
+**RAW-script:** [super_linter.sh]
 
 ### sync_containers.sh
 
 **Beschrijving:** Dit script synchroniseert Docker-containerimages uit een vaste
 lijst. Het controleert de vrije schijfruimte en het formaat van de labels van de
-containers, en logt alle acties en fouten in een logbestand.\ **Uitgebreide
-uitleg:** [sync_containers.info]\ **RAW-script:** [sync_containers.sh]
+containers, en logt alle acties en fouten in een logbestand.\
+**Uitgebreide uitleg:** [sync_containers.info]\
+**RAW-script:** [sync_containers.sh]
 
 ### uptime_kuma_pr_test_v2.sh
 
 **Beschrijving:** Hiermee kunnen ontwikkelaars pull requests voor Uptime Kuma
 testen, door een Docker-container met de opgegeven image van Uptime Kuma te
-starten op aparte poorten voor de app en de API.\ **Uitgebreide uitleg:**
-[uptime_kuma_pr_test_v2.info]\ **RAW-script:** [uptime_kuma_pr_test_v2.sh]
+starten op aparte poorten voor de app en de API.\
+**Uitgebreide uitleg:** [uptime_kuma_pr_test_v2.info]\
+**RAW-script:** [uptime_kuma_pr_test_v2.sh]
 
 ### user_accounts_info.sh
 
 **Beschrijving:** Dit script haalt informatie op over de gebruikersaccounts van
 het systeem en deelt ze in als systeemaccounts en gewone gebruikers.\
-**Uitgebreide uitleg:** [user_accounts_info.info]\ **RAW-script:**
-[user_accounts_info.sh]
+**Uitgebreide uitleg:** [user_accounts_info.info]\
+**RAW-script:** [user_accounts_info.sh]
 
 ## Functiescripts {#function-scripts}
 
@@ -236,63 +250,76 @@ Homelab-Alpha Shell Script:
 
 **Beschrijving:** Dit script biedt de functie 'cpg' om bestanden of mappen van
 een bron naar een doel te kopiëren. Het werkt met losse bestanden en met mappen,
-ook recursief.\ **Uitgebreide uitleg:** [cpg.info]\ **RAW-script:** [cpg.sh]
+ook recursief.\
+**Uitgebreide uitleg:** [cpg.info]\
+**RAW-script:** [cpg.sh]
 
 ### dns_check.sh
 
 **Beschrijving:** Dit script controleert de netwerkverbinding en of de
 DNS-servers bereikbaar zijn. Het voert geen vaste taak uit, maar helpt bij het
-zoeken naar netwerkproblemen.\ **Uitgebreide uitleg:** [dns_check.info]\
+zoeken naar netwerkproblemen.\
+**Uitgebreide uitleg:** [dns_check.info]\
 **RAW-script:** [dns_check.sh]
 
 ### encrypt_and_decrypt.sh
 
-**Beschrijving:** Dit script biedt functies om bestanden of mappen te
-versleutelen en te ontsleutelen met AES-256 en OpenSSL.\ **Uitgebreide uitleg:**
-[encrypt_and_decrypt.info]\ **RAW-script:** [encrypt_and_decrypt.sh]
+**Beschrijving:** Dit script biedt functies om een bestand te versleutelen en te
+ontsleutelen met AES-256 en OpenSSL. Zet een map eerst in een archief.\
+**Uitgebreide uitleg:** [encrypt_and_decrypt.info]\
+**RAW-script:** [encrypt_and_decrypt.sh]
 
 ### ex.sh
 
 **Beschrijving:** Dit script pakt eenvoudig allerlei archiefformaten uit, zoals
 tar, zip, gzip, bzip2 en rar. Het herkent het formaat zelf en kiest de juiste
-manier van uitpakken.\ **Uitgebreide uitleg:** [ex.info]\ **RAW-script:**
-[ex.sh]
+manier van uitpakken.\
+**Uitgebreide uitleg:** [ex.info]\
+**RAW-script:** [ex.sh]
 
 ### health_check.sh
 
 **Beschrijving:** Dit script controleert of een URL bereikbaar is via HTTP en
-HTTPS.\ **Uitgebreide uitleg:** [health_check.info]\ **RAW-script:**
-[health_check.sh]
+HTTPS.\
+**Uitgebreide uitleg:** [health_check.info]\
+**RAW-script:** [health_check.sh]
 
 ### mkdirg.sh
 
 **Beschrijving:** Dit script maakt een map als die nog niet bestaat en gaat
-erin.\ **Uitgebreide uitleg:** [mkdirg.info]\ **RAW-script:** [mkdirg.sh]
+erin.\
+**Uitgebreide uitleg:** [mkdirg.info]\
+**RAW-script:** [mkdirg.sh]
 
 ### mvg.sh
 
 **Beschrijving:** Dit script verplaatst een bestand of map naar een opgegeven
-doel en gaat daarna naar de doelmap.\ **Uitgebreide uitleg:** [mvg.info]\
+map en gaat daarna naar de verplaatste map, of bij een los bestand naar de
+doelmap.\
+**Uitgebreide uitleg:** [mvg.info]\
 **RAW-script:** [mvg.sh]
 
 ### targzip.sh
 
 **Beschrijving:** Dit script maakt een tar-archief van een map of bestand en
-comprimeert het met gzip.\ **Uitgebreide uitleg:** [targzip.info]\
+comprimeert het met gzip.\
+**Uitgebreide uitleg:** [targzip.info]\
 **RAW-script:** [targzip.sh]
 
 ### tarzip.sh
 
-**Beschrijving:** Dit script maakt een gecomprimeerd archief (.zip) van een
-opgegeven map met tar en zip.\ **Uitgebreide uitleg:** [tarzip.info]\
+**Beschrijving:** Dit script maakt een versleuteld .zip-archief van een map, met
+tar en zip.\
+**Uitgebreide uitleg:** [tarzip.info]\
 **RAW-script:** [tarzip.sh]
 
 ### up.sh
 
 **Beschrijving:** Dit script definieert de functie 'up()' om een opgegeven
-aantal mapniveaus omhoog te gaan. Voer het script uit in een terminal en geef
-het aantal niveaus op.\ **Uitgebreide uitleg:** [up.info]\ **RAW-script:**
-[up.sh]
+aantal mapniveaus omhoog te gaan. Laad het bestand met `source` en voer `up` uit
+met het aantal niveaus.\
+**Uitgebreide uitleg:** [up.info]\
+**RAW-script:** [up.sh]
 
 ## Dotfiles-scripts
 
@@ -302,8 +329,9 @@ Dotfiles:
 ### dotfiles_installer.sh
 
 **Beschrijving:** Het script biedt een functie om dotfiles te installeren en te
-verwijderen, met back-ups en het terugzetten ervan wanneer nodig.\ **Uitgebreide
-uitleg:** [dotfiles_installer.info]\ **RAW-script:** [dotfiles_installer.sh]
+verwijderen, met back-ups en het terugzetten ervan wanneer nodig.\
+**Uitgebreide uitleg:** [dotfiles_installer.info]\
+**RAW-script:** [dotfiles_installer.sh]
 
 ## OpenSSL-scripts
 
@@ -314,93 +342,126 @@ OpenSSL:
 
 **Beschrijving:** Dit script voegt inhoud toe aan het bestand ~/.bashrc zonder
 dubbele items. Het controleert of ~/.bashrc bestaat en voegt de inhoud aan het
-eind toe als die er nog niet staat.\ **Uitgebreide uitleg:**
-[tls_dotfiles_installer.info]\ **RAW-script:** [tls_dotfiles_installer.sh]
+eind toe als die er nog niet staat.\
+**Uitgebreide uitleg:** [tls_dotfiles_installer.info]\
+**RAW-script:** [tls_dotfiles_installer.sh]
 
 ### tls_directory_setup.sh
 
 **Beschrijving:** Zet de mappen voor TLS-certificaatbeheer op, maakt een
 database per autoriteit en kopieert de OpenSSL-configuratiebestanden. Het script
-kan veilig opnieuw worden uitgevoerd.\ **Uitgebreide uitleg:**
-[tls_directory_setup.info]\ **RAW-script:** [tls_directory_setup.sh]
+kan veilig opnieuw worden uitgevoerd.\
+**Uitgebreide uitleg:** [tls_directory_setup.info]\
+**RAW-script:** [tls_directory_setup.sh]
 
 ### tls_directory_migrate.sh
 
 **Beschrijving:** Dit script verplaatst de oude map ~/ssl naar ~/tls, laat een
 symbolische koppeling achter en wijzigt het oude pad in de
-OpenSSL-configuratiebestanden.\ **Uitgebreide uitleg:**
-[tls_directory_migrate.info]\ **RAW-script:** [tls_directory_migrate.sh]
+OpenSSL-configuratiebestanden.\
+**Uitgebreide uitleg:** [tls_directory_migrate.info]\
+**RAW-script:** [tls_directory_migrate.sh]
 
 ### trusted_id.sh
 
 **Beschrijving:** Dit script maakt en beheert een vertrouwd rootcertificaat:
 sleutels maken, het certificaat maken, controleren en formaten omzetten.\
-**Uitgebreide uitleg:** [trusted-id.info]\ **RAW-script:** [trusted_id.sh]
+**Uitgebreide uitleg:** [trusted-id.info]\
+**RAW-script:** [trusted_id.sh]
 
 ### root_ca.sh
 
 **Beschrijving:** Dit script zet een root-certificaatautoriteit op en beheert
 die: sleutels maken, de CSR maken, het certificaat uitgeven en controleren.\
-**Uitgebreide uitleg:** [root_ca.info]\ **RAW-script:** [root_ca.sh]
+**Uitgebreide uitleg:** [root_ca.info]\
+**RAW-script:** [root_ca.sh]
 
 ### ca.sh
 
 **Beschrijving:** Dit script beheert een tussenliggende certificaatautoriteit:
 sleutels maken, de CSR maken, het certificaat uitgeven en controleren.\
-**Uitgebreide uitleg:** [ca.info]\ **RAW-script:** [ca.sh]
+**Uitgebreide uitleg:** [ca.info]\
+**RAW-script:** [ca.sh]
 
 ### cert_ecdsa_localhost.sh
 
 **Beschrijving:** Dit script automatiseert het maken van een ECDSA-certificaat
-voor localhost: sleutel, CSR, uitgifte en controle.\ **Uitgebreide uitleg:**
-[cert_ecdsa_localhost.info]\ **RAW-script:** [cert_ecdsa_localhost.sh]
+voor localhost: sleutel, CSR, uitgifte en controle.\
+**Uitgebreide uitleg:** [cert_ecdsa_localhost.info]\
+**RAW-script:** [cert_ecdsa_localhost.sh]
 
 ### cert_ecdsa_server.sh
 
 **Beschrijving:** Dit script automatiseert het maken van een
-ECDSA-servercertificaat: sleutel, CSR, uitgifte en controle.\ **Uitgebreide
-uitleg:** [cert_ecdsa_server.info]\ **RAW-script:** [cert_ecdsa_server.sh]
+ECDSA-servercertificaat: sleutel, CSR, uitgifte en controle.\
+**Uitgebreide uitleg:** [cert_ecdsa_server.info]\
+**RAW-script:** [cert_ecdsa_server.sh]
 
 ### cert_ecdsa_client.sh
 
 **Beschrijving:** Dit script automatiseert het maken van een
-ECDSA-clientcertificaat: sleutel, CSR, uitgifte en controle.\ **Uitgebreide
-uitleg:** [cert_ecdsa_client.info]\ **RAW-script:** [cert_ecdsa_client.sh]
+ECDSA-clientcertificaat: sleutel, CSR, uitgifte en controle.\
+**Uitgebreide uitleg:** [cert_ecdsa_client.info]\
+**RAW-script:** [cert_ecdsa_client.sh]
 
 ### cert_rsa_server.sh
 
 **Beschrijving:** Dit script automatiseert het maken en beheren van
 RSA-certificaten voor serverauthenticatie: sleutel, CSR, uitgifte, controle en
-het klaarzetten van de ketenbundels.\ **Uitgebreide uitleg:**
-[cert_rsa_server.info]\ **RAW-script:** [cert_rsa_server.sh]
+het klaarzetten van de ketenbundels.\
+**Uitgebreide uitleg:** [cert_rsa_server.info]\
+**RAW-script:** [cert_rsa_server.sh]
 
 ### cert_rsa_client.sh
 
 **Beschrijving:** Automatiseert het maken en beheren van RSA-clientcertificaten:
 sleutel, CSR, uitgifte, controle en het klaarzetten van de ketenbundels.\
-**Uitgebreide uitleg:** [cert_rsa_client.info]\ **RAW-script:**
-[cert_rsa_client.sh]
+**Uitgebreide uitleg:** [cert_rsa_client.info]\
+**RAW-script:** [cert_rsa_client.sh]
 
 ### cert.sh
 
 **Beschrijving:** Dit script geeft elk server- en clientcertificaat uit, met een
 ECDSA- of RSA-sleutel, ondertekend door de tussenliggende certificaatautoriteit.
-De vijf scripts `cert_*.sh` starten het met vaste opties.\ **Uitgebreide
-uitleg:** [cert.info]\ **RAW-script:** [cert.sh]
+De vijf scripts `cert_*.sh` starten het met vaste opties.\
+**Uitgebreide uitleg:** [cert.info]\
+**RAW-script:** [cert.sh]
 
 ### common.sh
 
 **Beschrijving:** De gedeelde functies van de OpenSSL-scripts: meldingen, de
 basismap, invoercontroles, wachtwoordzinnen, de vergrendeling en het archief. De
-andere scripts laden dit bestand met `source`.\ **Uitgebreide uitleg:**
-[common.info]\ **RAW-script:** [common.sh]
+andere scripts laden dit bestand met `source`.\
+**Uitgebreide uitleg:** [common.info]\
+**RAW-script:** [common.sh]
+
+### tls_certificate_status.sh
+
+**Beschrijving:** Dit script toont de vervaldatum en het aantal resterende dagen
+van alle certificaten. Het wijzigt niets.\
+**Uitgebreide uitleg:** [tls_certificate_status.info]\
+**RAW-script:** [tls_certificate_status.sh]
+
+### renew_tls_certificates.sh
+
+**Beschrijving:** Dit script vernieuwt server- en clientcertificaten voordat ze
+verlopen.\
+**Uitgebreide uitleg:** [renew_tls_certificates.info]\
+**RAW-script:** [renew_tls_certificates.sh]
+
+### revoke_tls_certificates.sh
+
+**Beschrijving:** Dit script trekt een certificaat of een autoriteit in en maakt
+een lijst met ingetrokken certificaten (CRL).\
+**Uitgebreide uitleg:** [revoke_tls_certificates.info]\
+**RAW-script:** [revoke_tls_certificates.sh]
 
 ### verify_tls_certificates.sh
 
 **Beschrijving:** Dit script controleert TLS-certificaten tegen hun
 vertrouwensketen. Met een optie toont het uitgebreide uitvoer van de controles.\
-**Uitgebreide uitleg:** [verify_tls_certificates.info]\ **RAW-script:**
-[verify_tls_certificates.sh]
+**Uitgebreide uitleg:** [verify_tls_certificates.info]\
+**RAW-script:** [verify_tls_certificates.sh]
 
 ## Logbestanden {#log-files}
 
@@ -577,6 +638,18 @@ en het bestand [NOTICE] voor de eisen aan de naamsvermelding.
 [common.info]: docs/../../openssl/script-information/common.info.md
 [common.sh]:
   https://raw.githubusercontent.com/homelab-alpha/openssl/main/scripts/lib/common.sh
+[tls_certificate_status.info]:
+  docs/../../openssl/script-information/tls_certificate_status.info.md
+[tls_certificate_status.sh]:
+  https://raw.githubusercontent.com/homelab-alpha/openssl/main/scripts/tls_certificate_status.sh
+[renew_tls_certificates.info]:
+  docs/../../openssl/script-information/renew_tls_certificates.info.md
+[renew_tls_certificates.sh]:
+  https://raw.githubusercontent.com/homelab-alpha/openssl/main/scripts/renew_tls_certificates.sh
+[revoke_tls_certificates.info]:
+  docs/../../openssl/script-information/revoke_tls_certificates.info.md
+[revoke_tls_certificates.sh]:
+  https://raw.githubusercontent.com/homelab-alpha/openssl/main/scripts/revoke_tls_certificates.sh
 [verify_tls_certificates.info]:
   docs/../../openssl/script-information/verify_tls_certificates.info.md
 [verify_tls_certificates.sh]:

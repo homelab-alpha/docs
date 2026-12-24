@@ -69,7 +69,7 @@ npm run test:links              # every internal link and anchor resolves
 npm run test:a11y               # axe-core, WCAG 2.2 A and AA, light and dark
 npm run test:screenshots -- before   # screenshots to tests/output/screenshots/before/
 npm run test:lighthouse         # Lighthouse, mobile and desktop
-npm test                        # links, accessibility, and Lighthouse
+npm test                        # CSP, links, accessibility, and Lighthouse
 ```
 
 ## Settings

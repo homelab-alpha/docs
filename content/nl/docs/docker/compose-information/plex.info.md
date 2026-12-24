@@ -5,7 +5,7 @@ description:
   "Rol Plex Media Server uit met Docker Compose: eigen netwerkinstellingen,
   blijvende opslag, omgevingsvariabelen en beveiliging."
 url: "docker/compose-info/plex"
-lastmod: "2026-12-04T07:20:20+00:00"
+lastmod: "2026-12-24T06:34:12+00:00"
 aliases: ""
 icon: "code"
 
@@ -311,8 +311,8 @@ Vereist Docker Compose 2.24.0 of nieuwer.
 
 1. Zet je media in `/docker/media`. De stack koppelt die map in de container.
 
-2. Wijzig de waarden in `.env` (Docker Compose-CLI) of `stack.env` (Portainer),
-   in ieder geval de wachtwoorden.
+2. Zet `IP_ADDRESS` in `.env` (Docker Compose-CLI) of `stack.env` (Portainer) op
+   het adres van je server.
 
 3. Haal een claimtoken op bij <https://www.plex.tv/claim> en zet het in
    `PLEX_CLAIM_TOKEN`. Het token verloopt na een paar minuten en wordt alleen

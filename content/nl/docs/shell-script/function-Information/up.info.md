@@ -5,7 +5,7 @@ description:
   "De shellfunctie up gaat in één keer meerdere mapniveaus omhoog: geef het
   aantal niveaus op in plaats van steeds cd ../ te typen."
 url: "shell-script/functie-info/up"
-lastmod: "2026-12-04T07:20:20+00:00"
+lastmod: "2026-12-24T06:34:13+00:00"
 aliases:
   - "/shell-script/function-info/up/"
 icon: "code"
@@ -61,8 +61,8 @@ omhoog.
 - **Datum**: 26 mei 2024
 - **Versie**: 1.0
 - **Beschrijving**: het script definieert de functie `up` om een opgegeven
-  aantal mapniveaus omhoog te gaan in het bestandssysteem. Voer het script uit
-  in een terminal en geef het aantal niveaus op.
+  aantal mapniveaus omhoog te gaan in het bestandssysteem. Laad het bestand met
+  `source` en voer `up` uit met het aantal niveaus.
 - **RAW-script**: [up.sh]
 
 ## Definitie van de functie {#function-definition}

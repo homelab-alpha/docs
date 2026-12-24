@@ -5,7 +5,7 @@ description:
   "Deploy Plex Media Server with Docker Compose: custom network settings,
   persistent storage, environment variables, and security."
 url: "docker/compose-info/plex"
-lastmod: "2026-12-04T07:20:20+00:00"
+lastmod: "2026-12-24T06:34:12+00:00"
 aliases: ""
 icon: "code"
 
@@ -301,8 +301,8 @@ Requires Docker Compose 2.24.0 or later.
 
 1. Put your media in `/docker/media`. The stack mounts it in the container.
 
-2. Change the values in `.env` (Docker Compose CLI) or `stack.env` (Portainer),
-   at least the passwords.
+2. Set `IP_ADDRESS` in `.env` (Docker Compose CLI) or `stack.env` (Portainer) to
+   the address of your server.
 
 3. Get a claim token from <https://www.plex.tv/claim> and put it in
    `PLEX_CLAIM_TOKEN`. The token expires after a few minutes and is only used on

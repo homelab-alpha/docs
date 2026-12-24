@@ -4,7 +4,7 @@ description:
   "Ontdek de functies en mogelijkheden van AdGuard Home in dit uitgebreide
   overzicht."
 url: "adguard-home/overzicht"
-lastmod: "2026-12-01T15:37:02+01:00"
+lastmod: "2026-12-24T06:52:46+00:00"
 aliases:
   - "/adguard-home/overview/"
 icon: "overview"
@@ -41,8 +41,8 @@ toc: true
 ## Inleiding {#introduction}
 
 AdGuard Home is krachtige en veelzijdige software die advertenties blokkeert en
-je privacy beschermt. In deze repository vind je verschillende submappen met
-onderdelen voor AdGuard Home, zoals filters en andere bestanden.
+je privacy beschermt. De repository `adguard-home` bevat filterlijsten voor
+AdGuard Home in de map `filters/`.
 
 ## Beschikbare filters van Homelab-Alpha {#available-filters-from-homelab-alpha}
 
@@ -91,6 +91,9 @@ geblokkeerd, toegestaan en/of omgeleid, voordat je er een gebruikt.
 - [**Whitelist:**] filter met een DNS-toestaanlijst die toegestane domeinnamen
   doorlaat.
 - [**Wildcard:**] filter met een lijst die wildcard-DNS-records blokkeert.
+
+De lijsten Cookies en DNS type bevatten op dit moment alleen een header en geen
+regels.
 
 ## Bijdragen aan Homelab-Alpha - AdGuard Home {#contributions-to-homelab-alpha---adguard-home}
 
