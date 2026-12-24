@@ -5,7 +5,7 @@ description:
   "Deploy AdGuard Home, network-wide ad and tracker blocking, with Docker
   Compose: network settings, service configuration, and security."
 url: "docker/compose-info/adguard-home"
-lastmod: "2026-12-02T12:09:55+00:00"
+lastmod: "2026-12-24T06:58:47+00:00"
 aliases: ""
 icon: "code"
 
@@ -145,8 +145,8 @@ services:
     image: docker.io/adguard/adguardhome:<tag> # The current tag is in the RAW compose.yml.
     pull_policy: if_not_present
     volumes:
-      - /docker/adguard-home/production/app:/opt/adguard-home/work
-      - /docker/adguard-home/production/app:/opt/adguard-home/conf
+      - /docker/adguard-home/production/app/work:/opt/adguardhome/work
+      - /docker/adguard-home/production/app/conf:/opt/adguardhome/conf
     environment:
       PUID: "1000"
       PGID: "1000"
@@ -198,10 +198,10 @@ services:
   - **pull_policy: if_not_present**: Pulls the image only if it's not already
     present locally.
   - **volumes**: Mounts host directories or files into the container.
-    - **/docker/adguard-home/production/app:/opt/adguard-home/work**: Mounts the
-      work directory.
-    - **/docker/adguard-home/production/app:/opt/adguard-home/conf**: Mounts the
-      configuration directory.
+    - **/docker/adguard-home/production/app/work:/opt/adguardhome/work**: Mounts
+      the work directory.
+    - **/docker/adguard-home/production/app/conf:/opt/adguardhome/conf**: Mounts
+      the configuration directory.
   - **environment**: Sets environment variables.
     - **PUID: "1000"**: Sets the user ID.
     - **PGID: "1000"**: Sets the group ID.
@@ -244,6 +244,36 @@ Requires Docker Compose 2.24.0 or later.
    ```bash
    docker compose up -d
    ```
+
+## Upgrade From an Older Version
+
+{{% alert context="danger" %}}
+Older versions of this stack mounted the volumes on the wrong paths in the
+container. The settings of AdGuard Home are then only in the container, and are
+lost when the container is recreated. Copy them to the host before you start the
+new `compose.yml`.
+{{% /alert %}}
+
+Stop the container and copy the settings to the host:
+
+```bash
+docker stop adguard-home
+sudo mkdir -p /docker/adguard-home/production/app/{conf,work}
+sudo docker cp adguard-home:/opt/adguardhome/conf/. /docker/adguard-home/production/app/conf/
+sudo docker cp adguard-home:/opt/adguardhome/work/. /docker/adguard-home/production/app/work/
+```
+
+Check that the configuration file is on the host:
+
+```bash
+sudo ls -l /docker/adguard-home/production/app/conf/AdGuardHome.yaml
+```
+
+Then start the stack with the new `compose.yml`:
+
+```bash
+docker compose up -d
+```
 
 ## Default Web Access
 
