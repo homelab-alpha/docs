@@ -1,16 +1,17 @@
 ---
 name: 🧹 Lint Pull Request
 
-# Runs npm run lint on the files that a pull request to main changes: Prettier, textlint
-# terminology, and merge conflict markers, with the same configuration as Super Linter, and the
-# TypeScript type check of the whole project. Then it runs the unit tests (npm run test:unit). First
-# it installs the dev tooling with npm ci and checks it with npm audit and npm audit signatures. The
-# full Super Linter runs on main after the merge (lint_repository.yml).
+# Runs npm run lint on the files that a pull request to main or to a development branch (dev/**)
+# changes: Prettier, textlint terminology, and merge conflict markers, with the same configuration
+# as Super Linter, and the TypeScript type check of the whole project. Then it runs the unit tests
+# (npm run test:unit). First it installs the dev tooling with npm ci and checks it with npm audit
+# and npm audit signatures. The full Super Linter runs on main after the merge (lint_repository.yml).
 
 on:
   pull_request:
     branches:
       - main
+      - "dev/**"
 
   workflow_dispatch:
 
@@ -76,10 +77,11 @@ jobs:
         id: lint
         env:
           EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
         run: |
           set -Eeuo pipefail
           if [ "$EVENT_NAME" = "pull_request" ]; then
-            npm run lint -- origin/main
+            npm run lint -- "origin/${BASE_REF}"
           else
             npm run lint
           fi
@@ -95,6 +97,7 @@ jobs:
         env:
           JOB_STATUS: ${{ job.status }}
           EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref || 'main' }}
         run: |
           set -Eeuo pipefail
           {
@@ -109,5 +112,5 @@ jobs:
           if [ "$JOB_STATUS" = "success" ]; then
             echo "::notice title=Linting::✅ All checks passed"
           else
-            echo "::error title=Linting::❌ Linting failed. See the annotations and the summary. Run 'npm run lint:fix -- origin/main' locally."
+            echo "::error title=Linting::❌ Linting failed. See the annotations and the summary. Run 'npm run lint:fix -- origin/${BASE_REF}' locally."
           fi

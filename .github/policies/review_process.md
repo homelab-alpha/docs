@@ -1,7 +1,7 @@
 # Review Process
 
 - **Policy ID:** ENG-REVIEW-001
-- **Version:** 1.2.0
+- **Version:** 1.3.0
 - **Status:** Active
 - **Effective Date:** 2026-10-29
 - **Owner:** Homelab-Alpha
@@ -84,9 +84,10 @@ the pull request to communicate the delay and an estimated timeline.
 
 ### 1. Automated Checks
 
-Every pull request targeting `main` triggers the following automated checks. The
-full Super Linter (`lint_repository.yml`) runs on `main` after the merge and
-adds actionlint, zizmor, Gitleaks, Checkov, and the other linters:
+Every pull request targeting `main` or a `dev/**` branch triggers the following
+automated checks. The full Super Linter (`lint_repository.yml`) runs on `main`
+after the merge and adds actionlint, zizmor, Gitleaks, Checkov, and the other
+linters:
 
 | Check               | Workflow                | Purpose                                                                                                                                                       |
 | :------------------ | :---------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -278,3 +279,4 @@ For the full conflict resolution process, see
 | 1.0.0   | 2026-10-29 | Homelab-Alpha | Initial release.                                                                |
 | 1.1.0   | 2026-11-25 | Homelab-Alpha | Review raw HTML in Markdown; fetch third-party files after Renovate updates.    |
 | 1.2.0   | 2026-12-24 | Homelab-Alpha | Add Build & Deploy, the type check, and the unit tests to the automated checks. |
+| 1.3.0   | 2026-12-25 | Homelab-Alpha | Add the `dev/**` branches to the automated checks.                              |
