@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- fix(workflows): keep PRs open, check dev branches [3dce25f](https://github.com/homelab-alpha/docs/commit/3dce25f59558c53f29d7fd94cff81d02e4154dc5) by [@homelab-alpha](https://github.com/homelab-alpha)
+- fix(workflows): repair workflows and docs [25f65c7](https://github.com/homelab-alpha/docs/commit/25f65c72360a280b71485bfbe118bed6bcabf2ee) by [@homelab-alpha](https://github.com/homelab-alpha)
+
 ## [1.16.3] - 2026-12-24
 
 ### Changed
