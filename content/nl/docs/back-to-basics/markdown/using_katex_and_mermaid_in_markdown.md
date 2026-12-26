@@ -4,7 +4,7 @@ description:
   "Ontdek hoe je KaTeX gebruikt voor wiskundige formules in LaTeX en Mermaid
   voor allerlei diagrammen in Markdown-documenten."
 url: "terug-naar-de-basis/markdown/katex-en-mermaid"
-lastmod: "2026-12-17T08:15:14+01:00"
+lastmod: "2026-12-26T12:27:40+00:00"
 aliases:
   - "/back-to-basics/markdown/katex-plus-mermaid/"
 icon: "function"
@@ -524,7 +524,7 @@ Rel(SystemAA, SystemC, "Sends e-mails", "SMTP")
 Rel(SystemC, customerA, "Sends e-mails to")
 ```
 
-[KaTeX]: https://khan.github.io/KaTeX
+[KaTeX]: https://katex.org
 [this detailed post]:
   http://meta.math.stackexchange.com/questions/5020/mathjax-basic-tutorial-and-quick-reference
-[Mermaid]: https://mermaidjs.github.io
+[Mermaid]: https://mermaid.js.org

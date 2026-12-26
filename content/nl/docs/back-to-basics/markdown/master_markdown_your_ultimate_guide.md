@@ -4,7 +4,7 @@ description:
   "Een spoedcursus Markdown: koppen, nadruk, lijsten, links, afbeeldingen, code,
   tabellen en meer, met de syntaxis en het resultaat naast elkaar."
 url: "terug-naar-de-basis/markdown/spoedcursus"
-lastmod: "2026-12-04T06:50:16+00:00"
+lastmod: "2026-12-26T12:27:40+00:00"
 aliases:
   - "/back-to-basics/markdown/crash-course/"
 icon: "description"
@@ -382,15 +382,15 @@ Uitvoer:
 Syntaxis:
 
 ```plaintext
-[Semantic description](https://roneo.org/markdown)
+[Semantic description](https://example.com/markdown)
 <address@example.com>
-<https://roneo.org/markdown> works too. Must be used for explicit links.
+<https://example.com/markdown> works too. Must be used for explicit links.
 ```
 
 Uitvoer:
 
-[Semantic description](https://roneo.org/markdown) <address@example.com>
-<https://roneo.org/markdown> works too. Must be used for explicit links.
+[Semantic description](https://example.com/markdown) <address@example.com>
+<https://example.com/markdown> works too. Must be used for explicit links.
 
 ### Links met een tekstverwijzing {#links-using-text-reference}
 
@@ -402,8 +402,8 @@ Syntaxis:
 [This link] will do the same as well. It works as the identifier itself.
 
 
-[reference text]: https://jamstack.club
-[this link]: https://roneo.org/markdown
+[reference text]: https://example.org
+[this link]: https://example.com/markdown
 ```
 
 Uitvoer:
@@ -412,8 +412,8 @@ Uitvoer:
 
 [This link] will do the same as well. It works as the identifier itself.
 
-[reference text]: https://jamstack.club
-[this link]: https://roneo.org/markdown
+[reference text]: https://example.org
+[this link]: https://example.com/markdown
 
 **Let op:** de verwijzingstekst is _niet_ hoofdlettergevoelig
 
@@ -430,7 +430,7 @@ Several syntaxes are accepted:
 [Two](https://example.com 'Second site')
 [Three](https://example.com (Third site))
 
-[random-identifier]: https://roneo.org/markdown "This example has a title"
+[random-identifier]: https://example.com/markdown "This example has a title"
 ```
 
 Uitvoer:
@@ -438,10 +438,10 @@ Uitvoer:
 [Random text][random-identifier]. Hover the mouse over it to see the title.
 
 Several syntaxes are accepted: [One](https://eff.org "First site")
-[Two](https://jamstack.club "Second site")
+[Two](https://example.org "Second site")
 [Three](https://debian.org "Third site")
 
-[random-identifier]: https://roneo.org/markdown "This example has a title"
+[random-identifier]: https://example.com/markdown "This example has a title"
 
 ### Links met Markdown-opmaak {#links-with-markdown-style}
 

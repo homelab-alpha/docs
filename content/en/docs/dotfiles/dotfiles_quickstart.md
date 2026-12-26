@@ -4,7 +4,7 @@ description:
   "Install the Homelab-Alpha dotfiles: clone the repository, run
   dotfiles_installer.sh, check the result, and remove them again."
 url: "dotfiles/quickstart"
-lastmod: "2026-12-24T07:34:21+00:00"
+lastmod: "2026-12-26T12:23:27+00:00"
 aliases: ""
 icon: "rocket_launch"
 
@@ -71,8 +71,9 @@ Once you are in the `dotfiles` folder, run the installation script with:
 ```
 
 The script shows a menu. Enter `1` to install the dotfiles or `2` to uninstall
-them. After the installation, the script removes the `.git`, `.github`, and
-`.gitignore` entries from `$HOME/dotfiles`.
+them. The installation also copies the folders `.bash-script` and `.nano`, and
+creates the folder `~/.versioning`. Afterwards, the script removes the `.git`,
+`.github`, and `.gitignore` entries from `$HOME/dotfiles`.
 
 ### Follow Any Instructions
 
@@ -137,7 +138,7 @@ These backups are stored in `$HOME/dotfiles-backup/before-uninstallation`
 
 Your dotfiles will be restored from the first backup after deletion. The script
 also removes the `$HOME/dotfiles` directory, but keeps it after an error, so you
-can try again.
+can try again. The folder `~/.versioning` stays.
 
 ### Verifying the Uninstallation
 
