@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.16.4] - 2026-12-26
+
 ### Changed
 
 - docs: sync script and compose pages [631d11c](https://github.com/homelab-alpha/docs/commit/631d11c0e5304b17f684006aff3342c8d335ebf3) by [@homelab-alpha](https://github.com/homelab-alpha)
