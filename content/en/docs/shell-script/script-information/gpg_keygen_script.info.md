@@ -5,7 +5,7 @@ description:
   "A shell script that generates a GPG key pair, with software checks, logging,
   verbose output, and a choice of GPG directory."
 url: "shell-script/script-info/gpg-keygen-script"
-lastmod: "2026-12-22T09:19:39+00:00"
+lastmod: "2026-12-26T11:00:00+00:00"
 aliases: ""
 icon: "code"
 
@@ -54,8 +54,8 @@ existing one.
 
 - **Filename**: `gpg_keygen_script.sh`
 - **Author**: GJS (homelab-alpha)
-- **Date**: December 4, 2026
-- **Version**: 1.0.2
+- **Date**: December 26, 2026
+- **Version**: 1.0.3
 - **Description**: This script generates a GPG key pair for secure
   communication. It checks for required software, generates the key pair, and
   logs the actions. The script also provides options for verbose output and
@@ -143,7 +143,7 @@ display_usage() {
   echo "Usage: $0 [-v] [-d /path/to/gpg_directory]"
   echo "Options:"
   echo "  -v, --verbose    Enable verbose mode"
-  echo "  -d, --directory  Specify the path to the GPG directory (default is \$HOME/.gnupg)"
+  echo "  -d, --directory  Specify the path to the GPG directory (default is \$GNUPGHOME or \$HOME/.gnupg)"
   exit 1
 }
 ```
@@ -210,9 +210,11 @@ parse_command_line_options() {
       shift
       ;;
     -d | --directory)
-      shift
-      gpg_dir="$1"
-      shift
+      if [ -z "${2:-}" ]; then
+        display_usage
+      fi
+      gpg_dir="$2"
+      shift 2
       ;;
     *)
       display_usage
@@ -234,52 +236,56 @@ trap trap_handler SIGINT SIGTERM
 
 ## Main Program Execution
 
-1. **Default Values**: Sets default values for the GPG directory and log file.
+1. **Default Values**: Sets the default GPG directory, which is `GNUPGHOME` or
+   `~/.gnupg`, and sets verbose mode to false.
 
 ```bash
-gpg_dir="$HOME/.gnupg"
-log_file="$gpg_dir/gpg_keygen_script.log"
-```
-
-2. **Start Logging**: Begins logging, marking the start of the log file with a
-   separator.
-
-```bash
-echo "" >>"$log_file" # An empty line between runs in the log
-log_message "=== beginning of the log ==="
-log_message "Script execution started"
-```
-
-3. **Check Required Software**: Ensures GPG is installed.
-
-```bash
-check_required_software
-```
-
-4. **Initialize Options**: Initializes options, setting verbose mode to false by
-   default.
-
-```bash
+gpg_dir="${GNUPGHOME:-$HOME/.gnupg}"
 verbose=false
 ```
 
-5. **Parse Command-Line Options**: Parses any provided command-line options.
+2. **Parse Command-Line Options**: Parses any provided command-line options.
 
 ```bash
 parse_command_line_options "$@"
 ```
 
-6. **Directory and Log File Check**: Checks if the GPG directory and log file
-   exist. Creates them if they don't.
+3. **Create the GPG Directory**: Creates the GPG directory when it does not
+   exist. Only the owner can open it, because it holds the private key.
 
 ```bash
 if [ ! -d "$gpg_dir" ]; then
-  mkdir -p "$gpg_dir" && log_message "Created directory: $gpg_dir"
+  if ! mkdir -p "$gpg_dir" || ! chmod 700 "$gpg_dir"; then
+    echo "Error: Unable to create the GPG directory: $gpg_dir" >&2
+    exit 1
+  fi
 fi
+```
 
-if [ ! -f "$log_file" ]; then
-  touch "$log_file" && log_message "Created log file: $log_file"
-fi
+4. **Set the Directory for GPG**: Exports `GNUPGHOME`, so GPG stores the key
+   pair in the chosen directory. Later, use `gpg --homedir <directory>` to work
+   with a key that is not in the default directory.
+
+```bash
+gpg_dir="$(cd "$gpg_dir" && pwd)" || exit 1
+export GNUPGHOME="$gpg_dir"
+```
+
+5. **Start Logging**: Begins logging in the GPG directory, marking the start of
+   the log file with a separator.
+
+```bash
+log_file="$gpg_dir/gpg_keygen_script.log"
+echo "" >>"$log_file" # An empty line between runs in the log
+log_message "=== beginning of the log ==="
+log_message "Script execution started"
+log_message "GPG directory: $gpg_dir"
+```
+
+6. **Check Required Software**: Ensures GPG is installed.
+
+```bash
+check_required_software
 ```
 
 7. **Check Key File Existence**: Ensures no existing GPG key pair is present to

@@ -7,7 +7,7 @@ description:
   "Een script dat een Docker Compose-bestand en de configuratiebestanden maakt
   uit een sjabloon, op basis van je antwoorden op een paar vragen."
 url: "shell-script/script-info/new-docker-compose-file"
-lastmod: "2026-12-04T07:20:20+00:00"
+lastmod: "2026-12-26T11:00:00+00:00"
 aliases: ""
 icon: "code"
 
@@ -61,8 +61,8 @@ productie en test gebruik je `new_docker_project.sh`.
 
 - **Bestandsnaam**: `new_docker_compose_file.sh`
 - **Auteur**: GJS (homelab-alpha)
-- **Datum**: 19 november 2026
-- **Versie**: 2.2.0
+- **Datum**: 26 december 2026
+- **Versie**: 2.2.1
 - **Beschrijving**: het script maakt automatisch Docker Compose- en
   configuratiebestanden en richt een Docker-container in met de opgegeven
   omgeving en de instellingen voor MariaDB.
@@ -316,8 +316,8 @@ services:
       ${container_name}_db:
         condition: service_healthy
         restart: true
-      ${container_name}_redis:
-        condition: service_healthy
+      # ${container_name}_redis:
+      #   condition: service_healthy
     volumes:
       # rw: Read and write access. ro: Read-only access. z: multiple containers. Z: private and unshared
       # - ${container_name}_app:/change_me
@@ -560,8 +560,8 @@ services:
       ${container_name}_testing_db:
         condition: service_healthy
         restart: true
-      ${container_name}_testing_redis:
-        condition: service_healthy
+      # ${container_name}_testing_redis:
+      #   condition: service_healthy
     volumes:
       # rw: Read and write access. ro: Read-only access. z: multiple containers. Z: private and unshared
       # - ${container_name}_testing_app:/change_me
