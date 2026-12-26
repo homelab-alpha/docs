@@ -5,7 +5,7 @@ description:
   "The shared functions of the OpenSSL scripts: messages, the base directory,
   input checks, passphrases, the lock, and the archive."
 url: "openssl/script-info/common"
-lastmod: "2026-12-02T15:38:42+00:00"
+lastmod: "2026-12-26T12:23:27+00:00"
 aliases: ""
 icon: "code"
 
@@ -52,8 +52,8 @@ of the certificate authority scripts.
 
 - **Filename**: `common.sh`
 - **Author**: GJS (homelab-alpha)
-- **Date**: November 13, 2026
-- **Version**: 1.0.0
+- **Date**: December 26, 2026
+- **Version**: 1.0.1
 - **Description**: Shared functions for the scripts in this repository.
 - **RAW Script**: [common.sh]
 
@@ -126,15 +126,17 @@ print_section_header() {
 
 Function to show the usage of the calling script. It prints the header lines
 from "# Usage:" up to the first line that matches the pattern in `$1` (the
-default is the first empty line). That last line is not printed.
+default is the first empty line). That last line is not printed, and neither is
+anything after it, also when a function has a `# Usage:` line of its own.
 
 ```bash
 # Function to show the usage of the calling script. It prints the header lines
 # from "# Usage:" up to the first line that matches the pattern in $1 (the
-# default is the first empty line). That last line is not printed.
+# default is the first empty line). That last line is not printed, and neither
+# is anything after it, also when a function has a "# Usage:" line of its own.
 show_usage() {
   local until="${1:-^\$}"
-  sed -n "/^# Usage:/,/${until}/p" "$0" | sed '$d' | sed 's/^# \{0,1\}//'
+  sed -n '/^# Usage:/,$p' "$0" | sed "/${until}/,\$d" | sed 's/^# \{0,1\}//'
 }
 ```
 

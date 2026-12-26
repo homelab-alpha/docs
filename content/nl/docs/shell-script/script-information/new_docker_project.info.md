@@ -6,7 +6,7 @@ description:
   "Een script dat de mapstructuur en configuratiebestanden voor een nieuwe
   Docker-container maakt, en de hulpmiddelen en rechten controleert."
 url: "shell-script/script-info/new-docker-project"
-lastmod: "2026-12-26T11:00:00+00:00"
+lastmod: "2026-12-26T12:23:27+00:00"
 aliases: ""
 icon: "code"
 
@@ -62,7 +62,7 @@ een andere basismap.
 - **Bestandsnaam**: `new_docker_project.sh`
 - **Auteur**: GJS (homelab-alpha)
 - **Datum**: 26 december 2026
-- **Versie**: 2.2.1
+- **Versie**: 2.2.2
 - **Beschrijving**: dit script maakt op basis van je invoer een nieuwe
   mapstructuur en configuratiebestanden voor een Docker-container.
 - **RAW-script**: [new_docker_project.sh]

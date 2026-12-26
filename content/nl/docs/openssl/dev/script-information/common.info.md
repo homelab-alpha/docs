@@ -5,7 +5,7 @@ description:
   "De gedeelde functies van de OpenSSL-scripts: meldingen, de basismap,
   controles van invoer, wachtwoordzinnen, de vergrendeling en het archief."
 url: "openssl/dev/script-info/common"
-lastmod: "2026-12-20T08:58:00+00:00"
+lastmod: "2026-12-26T12:23:27+00:00"
 aliases: ""
 icon: "code"
 
@@ -64,8 +64,8 @@ ML-DSA (FIPS 204); `require_openssl` controleert dit.
 
 - **Bestandsnaam**: `common.sh`
 - **Auteur**: GJS (homelab-alpha)
-- **Datum**: 19 december 2026
-- **Versie**: 2.0.0
+- **Datum**: 26 december 2026
+- **Versie**: 2.0.1
 - **Beschrijving**: gedeelde functies voor de scripts in deze repository.
 - **RAW-script**: [common.sh]
 
@@ -138,15 +138,17 @@ print_section_header() {
 
 Functie die het gebruik van het aanroepende script toont. Ze toont de kopregels
 vanaf "# Usage:" tot de eerste regel die past bij het patroon in `$1` (standaard
-de eerste lege regel). Die laatste regel wordt niet getoond.
+de eerste lege regel). Die laatste regel wordt niet getoond, en alles daarna ook
+niet, ook niet als een functie zelf een regel `# Usage:` heeft.
 
 ```bash
 # Function to show the usage of the calling script. It prints the header lines
 # from "# Usage:" up to the first line that matches the pattern in $1 (the
-# default is the first empty line). That last line is not printed.
+# default is the first empty line). That last line is not printed, and neither
+# is anything after it, also when a function has a "# Usage:" line of its own.
 show_usage() {
   local until="${1:-^\$}"
-  sed -n "/^# Usage:/,/${until}/p" "$0" | sed '$d' | sed 's/^# \{0,1\}//'
+  sed -n '/^# Usage:/,$p' "$0" | sed "/${until}/,\$d" | sed 's/^# \{0,1\}//'
 }
 ```
 

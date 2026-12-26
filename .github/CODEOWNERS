@@ -63,10 +63,6 @@
 /ROADMAP.md                           @homelab-alpha
 /SUPPORT.md                           @homelab-alpha
 
-# Core Logic, Data, and Automation
-# Ownership for the engine, storage schemas, and scripts
-/data/                                @homelab-alpha
-
 # Repository Content
 # Ownership for the main content of the repository
 /archetypes/                          @homelab-alpha

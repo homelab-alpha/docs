@@ -4,7 +4,7 @@ description:
   "Installeer de dotfiles van Homelab-Alpha: kloon de repository, voer
   dotfiles_installer.sh uit, controleer het resultaat en verwijder ze weer."
 url: "dotfiles/snelstart"
-lastmod: "2026-12-24T07:34:22+00:00"
+lastmod: "2026-12-26T12:23:27+00:00"
 aliases:
   - "/dotfiles/quickstart/"
 icon: "rocket_launch"
@@ -74,8 +74,9 @@ Voer in de map `dotfiles` het installatiescript uit met:
 ```
 
 Het script toont een menu. Kies `1` om de dotfiles te installeren of `2` om ze
-te verwijderen. Na de installatie verwijdert het script `.git`, `.github` en
-`.gitignore` uit `$HOME/dotfiles`.
+te verwijderen. De installatie kopieert ook de mappen `.bash-script` en `.nano`,
+en maakt de map `~/.versioning`. Daarna verwijdert het script `.git`, `.github`
+en `.gitignore` uit `$HOME/dotfiles`.
 
 ### Volg eventuele instructies {#follow-any-instructions}
 
@@ -139,7 +140,7 @@ Deze back-ups staan in `$HOME/dotfiles-backup/before-uninstallation`.
 
 Na het verwijderen worden je dotfiles uit de eerste back-up teruggezet. Het
 script verwijdert ook de map `$HOME/dotfiles`, maar laat die staan na een fout,
-zodat je het opnieuw kunt proberen.
+zodat je het opnieuw kunt proberen. De map `~/.versioning` blijft staan.
 
 ### Het verwijderen controleren {#verifying-the-uninstallation}
 
