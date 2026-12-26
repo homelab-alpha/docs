@@ -5,7 +5,7 @@ description:
   "Write pending data to disk and drop the Linux page cache, with logging. Runs
   as root."
 url: "shell-script/script-info/clearcache"
-lastmod: "2026-12-22T09:19:38+00:00"
+lastmod: "2026-12-26T10:55:00+00:00"
 aliases: ""
 icon: "code"
 
@@ -58,8 +58,8 @@ flush.
 
 - **Filename**: `clearcache.sh`
 - **Author**: GJS (homelab-alpha)
-- **Date**: December 4, 2026
-- **Version**: 1.0.1
+- **Date**: December 26, 2026
+- **Version**: 1.0.2
 - **Description**: This script writes the file system buffers to disk (sync) and
   then drops the clean page cache.
 - **RAW Script**: [clearcache.sh]
@@ -70,7 +70,7 @@ efficiently by freeing up unused memory.
 
 ## Logging Configuration
 
-- **Log Directory**: `$HOME/.bash_script`
+- **Log Directory**: `$HOME/.bash-script`
 - **Log File**: `$log_dir/clearcache_cron.log`
 
 ## Logging Function

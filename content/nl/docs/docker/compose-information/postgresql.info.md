@@ -5,7 +5,7 @@ description:
   "Dit bestand rolt een PostgreSQL-database uit met een eigen
   configuratiebestand, een blijvende gegevensmap en een health check."
 url: "docker/compose-info/postgresql"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-26T10:55:00+00:00"
 aliases: ""
 icon: "code"
 
@@ -59,7 +59,7 @@ Hier volgt een uitgebreide uitleg:
 - **Projectnaam**: `postgresql`, ingesteld met `name:` op het hoogste niveau van
   het bestand.
 - **Auteur**: GJS (homelab-alpha)
-- **Datum**: 19 november 2026
+- **Datum**: 26 december 2026
 - **Beschrijving**: stelt een Docker-netwerk en de service PostgreSQL in.
 - **RAW-compose-bestand**: [compose.yml]
 - **RAW-omgevingsbestand**: [stack.env]
@@ -147,7 +147,7 @@ services:
     pull_policy: if_not_present
     volumes:
       - /docker/postgresql/config/postgresql.conf:/etc/postgresql/postgresql.conf
-      - /docker/postgresql/18/production/db:/var/lib/postgresql
+      - /docker/postgresql/19/production/db:/var/lib/postgresql # The major version of the image. Read the README.md before you change it.
     env_file:
       # Compose loads each file that exists and skips a missing one:
       # '.env' for the Docker Compose CLI, 'stack.env' for Portainer.
@@ -200,10 +200,12 @@ services:
     lokaal aanwezig is.
   - **volumes**: koppelt mappen of bestanden van de host in de container.
     - **/docker/postgresql/config/postgresql.conf:/etc/postgresql/postgresql.conf**
-    - **/docker/postgresql/18/production/db:/var/lib/postgresql** images van
-      PostgreSQL 18 bewaren de gegevens in `/var/lib/postgresql/18/docker`, dus
+    - **/docker/postgresql/19/production/db:/var/lib/postgresql** images van
+      PostgreSQL 19 bewaren de gegevens in `/var/lib/postgresql/19/docker`, dus
       het koppelpunt is `/var/lib/postgresql` in plaats van
-      `/var/lib/postgresql/data`.
+      `/var/lib/postgresql/data`. Ook het pad op de host bevat de hoofdversie,
+      omdat PostgreSQL de gegevens van een andere hoofdversie niet kan lezen. De
+      [README] legt uit hoe je de databases overzet naar een nieuwe hoofdversie.
   - **env_file**: laadt `.env` (Docker Compose-CLI) en `stack.env` (Portainer).
     Beide staan erin met `required: false`, zodat Compose het bestand dat
     ontbreekt overslaat.
@@ -317,3 +319,5 @@ van de superuser staan in een omgevingsbestand en de health check gebruikt
   https://raw.githubusercontent.com/homelab-alpha/docker/main/compose-files/postgresql/stack.env
 [config/postgresql.conf]:
   https://raw.githubusercontent.com/homelab-alpha/docker/main/compose-files/postgresql/config/postgresql.conf
+[README]:
+  https://github.com/homelab-alpha/docker/blob/main/compose-files/postgresql/README.md
