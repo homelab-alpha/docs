@@ -5,7 +5,7 @@ description:
   "This file deploys a PostgreSQL database with a custom configuration file, a
   persistent data directory, and a health check."
 url: "docker/compose-info/postgresql"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-26T10:55:00+00:00"
 aliases: ""
 icon: "code"
 
@@ -56,7 +56,7 @@ Here's a detailed explanation:
 - **Filename**: `compose.yml`
 - **Project name**: `postgresql`, set with the top-level `name:` of the file.
 - **Author**: GJS (homelab-alpha)
-- **Date**: November 19, 2026
+- **Date**: December 26, 2026
 - **Description**: Configures a Docker network and the PostgreSQL service.
 - **RAW Compose File**: [compose.yml]
 - **RAW Environment File**: [stack.env]
@@ -141,7 +141,7 @@ services:
     pull_policy: if_not_present
     volumes:
       - /docker/postgresql/config/postgresql.conf:/etc/postgresql/postgresql.conf
-      - /docker/postgresql/18/production/db:/var/lib/postgresql
+      - /docker/postgresql/19/production/db:/var/lib/postgresql # The major version of the image. Read the README.md before you change it.
     env_file:
       # Compose loads each file that exists and skips a missing one:
       # '.env' for the Docker Compose CLI, 'stack.env' for Portainer.
@@ -194,9 +194,12 @@ services:
     locally.
   - **volumes**: Mounts host directories or files into the container.
     - **/docker/postgresql/config/postgresql.conf:/etc/postgresql/postgresql.conf**
-    - **/docker/postgresql/18/production/db:/var/lib/postgresql** PostgreSQL 18
-      images store the data in `/var/lib/postgresql/18/docker`, so the mount
-      point is `/var/lib/postgresql` instead of `/var/lib/postgresql/data`.
+    - **/docker/postgresql/19/production/db:/var/lib/postgresql** PostgreSQL 19
+      images store the data in `/var/lib/postgresql/19/docker`, so the mount
+      point is `/var/lib/postgresql` instead of `/var/lib/postgresql/data`. The
+      host path has the major version too, because PostgreSQL cannot read the
+      data of another major version. The [README] explains how to move the
+      databases to a new major version.
   - **env_file**: Loads `.env` (Docker Compose CLI) and `stack.env` (Portainer).
     Both are listed with `required: false`, so Compose skips the file that is
     missing.
@@ -307,3 +310,5 @@ are kept in an environment file, and the health check uses `pg_isready`.
   https://raw.githubusercontent.com/homelab-alpha/docker/main/compose-files/postgresql/stack.env
 [config/postgresql.conf]:
   https://raw.githubusercontent.com/homelab-alpha/docker/main/compose-files/postgresql/config/postgresql.conf
+[README]:
+  https://github.com/homelab-alpha/docker/blob/main/compose-files/postgresql/README.md
