@@ -5,7 +5,7 @@ description:
   "Rol de Portainer Edge Agent uit met Docker Compose om een externe Docker-host
   vanaf een centrale Portainer-server te beheren."
 url: "docker/compose-info/portainer-edge-agent"
-lastmod: "2026-12-24T06:34:13+00:00"
+lastmod: "2026-12-26T09:21:00+00:00"
 aliases: ""
 icon: "code"
 
@@ -55,7 +55,7 @@ host geen poort te openen.
 
 Gebruik dit `compose.yml` op elke host die je vanuit Portainer wilt beheren. Vul
 de ID en sleutel van de agent uit Portainer in. De agent krijgt de Docker-socket
-en een alleen-lezen weergave van het bestandssysteem van de host.
+en de Docker-volumes van de host.
 
 Hier volgt een uitgebreide uitleg:
 
@@ -65,7 +65,7 @@ Hier volgt een uitgebreide uitleg:
 - **Projectnaam**: `portainer-edge-agent`, ingesteld met `name:` op het hoogste
   niveau van het bestand.
 - **Auteur**: GJS (homelab-alpha)
-- **Datum**: 19 november 2026
+- **Datum**: 26 december 2026
 - **Beschrijving**: stelt een Docker-netwerk en de service Portainer Edge Agent
   in om stacks van Docker Compose te beheren.
 - **RAW-compose-bestand**: [compose.yml]
@@ -157,7 +157,6 @@ services:
       - /docker/portainer/edge-agent/production/app:/data
       - /var/run/docker.sock:/var/run/docker.sock
       - /var/lib/docker/volumes:/var/lib/docker/volumes
-      - /:/host:ro # Read-only view of the host file system for the host management features.
     env_file:
       # Compose loads each file that exists and skips a missing one:
       # '.env' for the Docker Compose CLI, 'stack.env' for Portainer.
@@ -205,8 +204,6 @@ services:
     - **/var/run/docker.sock:/var/run/docker.sock**: koppelt de Docker-socket.
     - **/var/lib/docker/volumes:/var/lib/docker/volumes**: koppelt de
       Docker-volumes.
-    - **/:/host:ro**: koppelt de rootmap van de host alleen-lezen in de
-      container.
   - **env_file**: laadt `.env` (Docker Compose-CLI) en `stack.env` (Portainer).
     Beide staan erin met `required: false`, zodat Compose het bestand dat
     ontbreekt overslaat.
@@ -289,6 +286,14 @@ Vereist Docker Compose 2.24.0 of nieuwer.
 
 De Edge Agent heeft geen webinterface. Hij maakt verbinding met je
 Portainer-server, waar de omgeving verschijnt zodra de agent draait.
+
+{{% alert context="info" %}}
+Het bestandssysteem van de host is niet gekoppeld in de agent, dus de functies
+van Portainer voor hostbeheer, zoals bladeren door de bestanden van de host,
+werken niet. Heb je ze nodig, voeg dan `/:/host:ro` toe aan `volumes` in
+`compose.yml`. De agent kan dan elk bestand op de host direct lezen, ook
+wachtwoorden en sleutels.
+{{% /alert %}}
 
 ## Standaard inloggegevens {#default-login-credentials}
 

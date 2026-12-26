@@ -5,7 +5,7 @@ description:
   "A script that creates and converts SSH key pairs (ed25519 or RSA) for Linux
   and PuTTY, with a choice of file name and directory and a log."
 url: "shell-script/script-info/ssh-keygen-script"
-lastmod: "2026-12-02T15:38:42+00:00"
+lastmod: "2026-12-26T09:21:00+00:00"
 aliases: ""
 icon: "code"
 
@@ -56,8 +56,8 @@ RSA.
 
 - **Filename**: `ssh_keygen_script.sh`
 - **Author**: GJS (homelab-alpha)
-- **Date**: December 1, 2026
-- **Version**: 1.0.2
+- **Date**: December 26, 2026
+- **Version**: 1.0.3
 - **Description**: This script automates the generation and conversion of SSH
   key pairs for secure communication. It supports both `ed25519` and `RSA` key
   types, allowing users to specify the desired key type, filename for the key
@@ -116,8 +116,9 @@ RSA.
    ```
 
 3. **Display Verbose Information**: The `display_verbose_info` function prints
-   the contents of the generated and converted public keys if verbose mode is
-   enabled.
+   the content of the public key and the path of the converted key if verbose
+   mode is enabled. The converted `.ppk` file holds the private key, so its
+   content is never shown.
 
    ```sh
    display_verbose_info() {
@@ -128,8 +129,8 @@ RSA.
      if [ "$verbose" == "true" ]; then
        print_cyan "${key_type} public key:"
        cat "${key_file}.pub"
-       print_cyan "Converted ${key_type} public key:"
-       cat "${key_file}.${extension}"
+       print_cyan "Converted ${key_type} key (holds the private key, keep it secret):"
+       echo "${key_file}.${extension}"
      fi
    }
    ```

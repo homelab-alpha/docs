@@ -3,7 +3,7 @@ title: "Shell Scripting Overview"
 description:
   "Discover the Fundamentals of Shell Scripting with This Comprehensive Overview"
 url: "shell-script/overview"
-lastmod: "2026-12-24T06:34:12+00:00"
+lastmod: "2026-12-26T09:21:00+00:00"
 aliases: ""
 icon: "overview"
 
@@ -138,40 +138,41 @@ directory.\
 ### install_latest_dart_sass.sh
 
 **Description:** This script fetches the latest version of Dart Sass from the
-official GitHub repository, downloads it, installs it to /usr/local/dart-sass,
-and cleans up the downloaded files.\
+official GitHub repository, downloads it, verifies its SHA-256 checksum,
+installs it to /usr/local/dart-sass, and cleans up the downloaded files.\
 **Detailed Explanation:** [install_latest_dart_sass.info]\
 **RAW Script:** [install_latest_dart_sass.sh]
 
 ### install_latest_go.sh
 
 **Description:** This script fetches the latest version of Go from the official
-Go download page, downloads it, installs it to /usr/local/go, and cleans up the
-downloaded files.\
+Go download page, downloads it, verifies its SHA-256 checksum, installs it to
+/usr/local/go, and cleans up the downloaded files.\
 **Detailed Explanation:** [install_latest_go.info]\
 **RAW Script:** [install_latest_go.sh]
 
 ### install_latest_hugo.sh
 
 **Description:** This script fetches the latest version of Hugo from the
-official GitHub repository, downloads it, installs it to
-/usr/local/hugo-extended, and cleans up the downloaded files.\
+official GitHub repository, downloads it, verifies its SHA-256 checksum,
+installs it to /usr/local/hugo-extended, and cleans up the downloaded files.\
 **Detailed Explanation:** [install_latest_hugo.info]\
 **RAW Script:** [install_latest_hugo.sh]
 
 ### install_latest_jetbrains_mono.sh
 
 **Description:** The script fetches the latest version of JetBrains Mono from
-the official GitHub repository, downloads it, installs it to the system-wide
-fonts directory, and cleans up the downloaded files.\
+the official GitHub repository, downloads it, verifies its SHA-256 checksum,
+installs it to the system-wide fonts directory, and cleans up the downloaded
+files.\
 **Detailed Explanation:** [install_latest_jetbrains_mono.info]\
 **RAW Script:** [install_latest_jetbrains_mono.sh]
 
 ### install_latest_protoc.sh
 
 **Description:** This script fetches the latest version of protoc (Protocol
-Buffers) from the official GitHub repository, downloads it, installs it to
-/usr/local/protoc, and cleans up the downloaded files.\
+Buffers) from the official GitHub repository, downloads it, verifies its SHA-256
+checksum, installs it to /usr/local/protoc, and cleans up the downloaded files.\
 **Detailed Explanation:** [install_latest_protoc.info]\
 **RAW Script:** [install_latest_protoc.sh]
 
@@ -308,7 +309,7 @@ compresses it using gzip.\
 ### tarzip.sh
 
 **Description:** This script creates an encrypted .zip archive of a directory,
-using tar and zip.\
+using tar and 7-Zip (AES-256).\
 **Detailed Explanation:** [tarzip.info]\
 **RAW Script:** [tarzip.sh]
 

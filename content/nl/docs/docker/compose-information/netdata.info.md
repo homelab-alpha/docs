@@ -5,7 +5,7 @@ description:
   "Rol Netdata uit om infrastructuur te bewaken en problemen op te lossen, met
   Docker Compose: een eigen Docker-netwerk en de service Netdata."
 url: "docker/compose-info/netdata"
-lastmod: "2026-12-02T12:09:58+00:00"
+lastmod: "2026-12-26T09:21:00+00:00"
 aliases: ""
 icon: "code"
 
@@ -376,6 +376,14 @@ http://your-ip-address:19999
 
 {{% alert context="warning" %}}
 **Het lokale dashboard heeft geen login. Stel het niet open buiten je netwerk.**
+{{% /alert %}}
+
+{{% alert context="info" %}}
+Het is verstandig om het dashboard achter een reverse proxy met een login te
+zetten, bijvoorbeeld [Nginx Proxy Manager](nginx-proxy-manager.info.md) met een
+toegangslijst. De gepubliceerde poort blijft bereikbaar zonder de proxy:
+blokkeer die in je firewall, of publiceer die alleen op een adres dat de proxy
+kan bereiken.
 {{% /alert %}}
 
 ## Conclusie {#conclusion}

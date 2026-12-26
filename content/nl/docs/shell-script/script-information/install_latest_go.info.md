@@ -5,7 +5,7 @@ description:
   "Automatiseer met dit shellscript het ophalen, downloaden, installeren en
   opruimen van de nieuwste versie van Go van de officiële downloadpagina van Go."
 url: "shell-script/script-info/install-latest-go"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-26T09:21:00+00:00"
 aliases: ""
 icon: "code"
 
@@ -43,8 +43,8 @@ Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
 De Go-versie in een distributie loopt meestal achter op de officiële releases.
-Dit script vraagt go.dev naar de nieuwste versie, downloadt die en installeert
-hem in `/usr/local/go`.
+Dit script vraagt go.dev naar de nieuwste versie, downloadt die, controleert de
+checksum en installeert hem in `/usr/local/go`.
 
 Gebruik het op een 64-bit x86-Linuxmachine om Go te installeren of bij te
 werken. Het verwijdert eerst de vorige installatie in die map en heeft `sudo`
@@ -54,11 +54,12 @@ nodig.
 
 - **Bestandsnaam**: `install_latest_go.sh`
 - **Auteur**: GJS (homelab-alpha)
-- **Datum**: 11 november 2025
-- **Versie**: 1.2.0
+- **Datum**: 26 december 2026
+- **Versie**: 1.3.0
 - **Beschrijving**: dit script haalt de nieuwste versie van Go op van de
-  officiële downloadpagina van Go, downloadt die, installeert die in
-  `/usr/local/go` en ruimt de gedownloade bestanden op.
+  officiële downloadpagina van Go, downloadt die, controleert de
+  SHA-256-checksum, installeert die in `/usr/local/go` en ruimt de gedownloade
+  bestanden op.
 - **RAW-script**: [install_latest_go.sh]
 
 ## Logging
@@ -154,6 +155,56 @@ if ! wget "$DOWNLOAD_URL" -O "$DOWNLOAD_DIR/go${LATEST_VERSION}.linux-amd64.tar.
 fi
 log "Successfully downloaded Go version ${LATEST_VERSION} to $DOWNLOAD_DIR."
 ```
+
+## De checksum controleren {#verifying-the-checksum}
+
+De downloadpagina van Go publiceert de SHA-256-checksum van elk bestand als
+JSON. Het script leest de checksum van het bestand dat het downloadt.
+
+```bash
+# The Go download page publishes the SHA-256 checksum of every file as JSON
+CHECKSUM=$(curl -fsSL "https://go.dev/dl/?mode=json" | awk -F'"' -v file="go${LATEST_VERSION}.linux-amd64.tar.gz" '
+  $2 == "filename" { name = $4 }
+  $2 == "sha256" && name == file && !found { print $4; found = 1 }
+')
+```
+
+De functie `verify_checksum` vergelijkt de checksum met de download. Ontbreekt
+de checksum of wijkt die af, dan verwijdert de functie de download.
+
+```bash
+verify_checksum() {
+  local FILE="$1"
+  local EXPECTED="$2"
+
+  if [[ ! "$EXPECTED" =~ ^[0-9a-f]{64}$ ]]; then
+    log_error "No SHA-256 checksum found for $(basename "$FILE")."
+    rm -f "$FILE"
+    return 1
+  fi
+
+  if ! echo "$EXPECTED  $FILE" | sha256sum --check --status; then
+    log_error "The SHA-256 checksum of $(basename "$FILE") does not match the published checksum."
+    rm -f "$FILE"
+    return 1
+  fi
+
+  log "SHA-256 checksum verified: $EXPECTED"
+}
+```
+
+Het script stopt dan voordat er iets wordt uitgepakt of geïnstalleerd.
+
+```bash
+if ! verify_checksum "$DOWNLOAD_DIR/go${LATEST_VERSION}.linux-amd64.tar.gz" "$CHECKSUM"; then
+  log_error "Go was not installed. Exiting."
+  exit 1
+fi
+```
+
+De checksum beschermt tegen een beschadigde of gewijzigde download. De checksum
+komt van dezelfde bron als de release en beschermt dus niet tegen een release
+die bij de bron is gewijzigd.
 
 ## Het gedownloade bestand uitpakken {#extracting-the-downloaded-file}
 

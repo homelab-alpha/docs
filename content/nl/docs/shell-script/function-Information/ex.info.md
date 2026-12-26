@@ -5,7 +5,7 @@ description:
   "De shellfunctie ex pakt elk gangbaar archiefformaat uit: ze herkent het
   bestandstype en kiest het juiste commando."
 url: "shell-script/functie-info/ex"
-lastmod: "2026-12-04T07:20:20+00:00"
+lastmod: "2026-12-26T09:21:00+00:00"
 aliases:
   - "/shell-script/function-info/ex/"
 icon: "code"
@@ -64,8 +64,8 @@ Wees voorzichtig met archieven uit onbekende bron.
 
 - **Bestandsnaam**: `ex.sh`
 - **Auteur**: GJS (homelab-alpha)
-- **Datum**: 26 mei 2024
-- **Versie**: 1.0
+- **Datum**: 26 december 2026
+- **Versie**: 1.1
 - **Beschrijving**: dit script biedt een handige manier om allerlei
   archiefformaten uit te pakken, zoals tar, zip, gzip, bzip2 en rar. Het herkent
   het formaat zelf en kiest de juiste manier van uitpakken.
@@ -94,7 +94,7 @@ argument `$1`) bestaat.
 
 ```bash
     # The first pattern that matches wins, so the double extensions (.tar.bz2,
-    # .tar.gz, .pax.Z) come before the single ones (.bz2, .gz, .Z).
+    # .tar.gz, .tar.zip, .pax.Z) come before the single ones (.bz2, .gz, .zip, .Z).
     case "$1" in
 ```
 
@@ -151,6 +151,13 @@ Elk geval in het `case`-statement behandelt één extensie:
 
   ```bash
     *.tgz) tar -zxvf "$1" ;;
+  ```
+
+- **`.tar.zip`**: uitpakken met 7-Zip (`7z`, `7zz` of `7za`), omdat `unzip` de
+  AES-versleuteling van `tarzip` niet kan openen
+
+  ```bash
+    *.tar.zip) "$(command -v 7z || command -v 7zz || command -v 7za || echo 7z)" x -- "$1" ;; # From tarzip: unzip does not support AES
   ```
 
 - **`.zip` of `.ZIP`**: uitpakken met `unzip`

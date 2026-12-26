@@ -5,7 +5,7 @@ description:
   "Automatiseer met dit shellscript het ophalen, downloaden, installeren en
   opruimen van de nieuwste versie van Hugo uit de officiële GitHub-repository."
 url: "shell-script/script-info/install-latest-hugo"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-26T09:21:00+00:00"
 aliases: ""
 icon: "code"
 
@@ -45,7 +45,8 @@ informatie hier en controleer die zo nodig. {{% /alert %}}
 
 Veel Hugo-thema's hebben een recente extended-release nodig, die pakketten in
 distributies vaak niet bieden. Dit script zoekt de nieuwste release op GitHub,
-downloadt de extended-editie en installeert die in `/usr/local/hugo-extended`.
+downloadt de extended-editie, controleert de checksum en installeert die in
+`/usr/local/hugo-extended`.
 
 Gebruik het op een 64-bit x86-Linuxmachine om Hugo te installeren of bij te
 werken. Het verwijdert de vorige installatie in die map en heeft `sudo` nodig.
@@ -55,11 +56,12 @@ Legt je site een Hugo-versie vast, installeer dan die versie.
 
 - **Bestandsnaam**: `install_latest_hugo.sh`
 - **Auteur**: GJS (homelab-alpha)
-- **Datum**: 28 oktober 2026
-- **Versie**: 1.1.3
+- **Datum**: 26 december 2026
+- **Versie**: 1.2.0
 - **Beschrijving**: dit script haalt de nieuwste versie van Hugo op uit de
-  officiële GitHub-repository, downloadt die, installeert die in
-  `/usr/local/hugo-extended` en ruimt de gedownloade bestanden op.
+  officiële GitHub-repository, downloadt die, controleert de SHA-256-checksum,
+  installeert die in `/usr/local/hugo-extended` en ruimt de gedownloade
+  bestanden op.
 - **RAW-script**: [install_latest_hugo.sh]
 
 ## Logging
@@ -159,6 +161,54 @@ if ! wget "$DOWNLOAD_URL" -O "$DOWNLOAD_DIR/hugo_extended_${LATEST_VERSION}_linu
   exit 1
 fi
 ```
+
+## De checksum controleren {#verifying-the-checksum}
+
+Elke Hugo-release heeft een bestand met de SHA-256-checksums van de downloads.
+Het script leest de checksum van het bestand dat het downloadt.
+
+```bash
+# Every Hugo release has a file with the SHA-256 checksums of its downloads
+CHECKSUM=$(curl -fsSL "https://github.com/gohugoio/hugo/releases/download/v${LATEST_VERSION}/hugo_${LATEST_VERSION}_checksums.txt" |
+  awk -v file="hugo_extended_${LATEST_VERSION}_linux-amd64.tar.gz" '$2 == file { print $1 }')
+```
+
+De functie `verify_checksum` vergelijkt de checksum met de download. Ontbreekt
+de checksum of wijkt die af, dan verwijdert de functie de download.
+
+```bash
+verify_checksum() {
+  local FILE="$1"
+  local EXPECTED="$2"
+
+  if [[ ! "$EXPECTED" =~ ^[0-9a-f]{64}$ ]]; then
+    log_error "No SHA-256 checksum found for $(basename "$FILE")."
+    rm -f "$FILE"
+    return 1
+  fi
+
+  if ! echo "$EXPECTED  $FILE" | sha256sum --check --status; then
+    log_error "The SHA-256 checksum of $(basename "$FILE") does not match the published checksum."
+    rm -f "$FILE"
+    return 1
+  fi
+
+  log "SHA-256 checksum verified: $EXPECTED"
+}
+```
+
+Het script stopt dan voordat er iets wordt uitgepakt of geïnstalleerd.
+
+```bash
+if ! verify_checksum "$DOWNLOAD_DIR/hugo_extended_${LATEST_VERSION}_linux-amd64.tar.gz" "$CHECKSUM"; then
+  log_error "Hugo was not installed. Exiting."
+  exit 1
+fi
+```
+
+De checksum beschermt tegen een beschadigde of gewijzigde download. De checksum
+komt van dezelfde bron als de release en beschermt dus niet tegen een release
+die bij de bron is gewijzigd.
 
 ## Het gedownloade bestand uitpakken {#extracting-the-downloaded-file}
 

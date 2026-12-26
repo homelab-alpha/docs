@@ -4,7 +4,7 @@ description:
   "De basis van shellscripts: wat ze zijn, waarvoor je ze gebruikt, en een
   overzicht van de shellscripts en functies van Homelab-Alpha."
 url: "shell-script/overzicht"
-lastmod: "2026-12-24T06:34:13+00:00"
+lastmod: "2026-12-26T09:21:00+00:00"
 aliases:
   - "/shell-script/overview/"
 icon: "overview"
@@ -141,40 +141,43 @@ GPG-map.\
 ### install_latest_dart_sass.sh
 
 **Beschrijving:** Dit script haalt de nieuwste versie van Dart Sass op uit de
-officiële GitHub-repository, downloadt die, installeert die in
-/usr/local/dart-sass en ruimt de gedownloade bestanden op.\
+officiële GitHub-repository, downloadt die, controleert de SHA-256-checksum,
+installeert die in /usr/local/dart-sass en ruimt de gedownloade bestanden op.\
 **Uitgebreide uitleg:** [install_latest_dart_sass.info]\
 **RAW-script:** [install_latest_dart_sass.sh]
 
 ### install_latest_go.sh
 
 **Beschrijving:** Dit script haalt de nieuwste versie van Go op van de officiële
-downloadpagina van Go, downloadt die, installeert die in /usr/local/go en ruimt
-de gedownloade bestanden op.\
+downloadpagina van Go, downloadt die, controleert de SHA-256-checksum,
+installeert die in /usr/local/go en ruimt de gedownloade bestanden op.\
 **Uitgebreide uitleg:** [install_latest_go.info]\
 **RAW-script:** [install_latest_go.sh]
 
 ### install_latest_hugo.sh
 
 **Beschrijving:** Dit script haalt de nieuwste versie van Hugo op uit de
-officiële GitHub-repository, downloadt die, installeert die in
-/usr/local/hugo-extended en ruimt de gedownloade bestanden op.\
+officiële GitHub-repository, downloadt die, controleert de SHA-256-checksum,
+installeert die in /usr/local/hugo-extended en ruimt de gedownloade bestanden
+op.\
 **Uitgebreide uitleg:** [install_latest_hugo.info]\
 **RAW-script:** [install_latest_hugo.sh]
 
 ### install_latest_jetbrains_mono.sh
 
 **Beschrijving:** Het script haalt de nieuwste versie van JetBrains Mono op uit
-de officiële GitHub-repository, downloadt die, installeert die in de
-systeembrede lettertypemap en ruimt de gedownloade bestanden op.\
+de officiële GitHub-repository, downloadt die, controleert de SHA-256-checksum,
+installeert die in de systeembrede lettertypemap en ruimt de gedownloade
+bestanden op.\
 **Uitgebreide uitleg:** [install_latest_jetbrains_mono.info]\
 **RAW-script:** [install_latest_jetbrains_mono.sh]
 
 ### install_latest_protoc.sh
 
 **Beschrijving:** Dit script haalt de nieuwste versie van protoc (Protocol
-Buffers) op uit de officiële GitHub-repository, downloadt die, installeert die
-in /usr/local/protoc en ruimt de gedownloade bestanden op.\
+Buffers) op uit de officiële GitHub-repository, downloadt die, controleert de
+SHA-256-checksum, installeert die in /usr/local/protoc en ruimt de gedownloade
+bestanden op.\
 **Uitgebreide uitleg:** [install_latest_protoc.info]\
 **RAW-script:** [install_latest_protoc.sh]
 
@@ -309,7 +312,7 @@ comprimeert het met gzip.\
 ### tarzip.sh
 
 **Beschrijving:** Dit script maakt een versleuteld .zip-archief van een map, met
-tar en zip.\
+tar en 7-Zip (AES-256).\
 **Uitgebreide uitleg:** [tarzip.info]\
 **RAW-script:** [tarzip.sh]
 

@@ -6,7 +6,7 @@ description:
   the latest version of Go from the official Go download page with this shell
   script."
 url: "shell-script/script-info/install-latest-go"
-lastmod: "2026-12-01T14:42:10+01:00"
+lastmod: "2026-12-26T09:21:00+00:00"
 aliases: ""
 icon: "code"
 
@@ -41,8 +41,8 @@ Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
 The Go version in a distribution usually lags behind the official releases. This
-script asks go.dev for the latest version, downloads it, and installs it in
-`/usr/local/go`.
+script asks go.dev for the latest version, downloads it, verifies its checksum,
+and installs it in `/usr/local/go`.
 
 Use it on a 64-bit x86 Linux machine to install or update Go. It removes the
 previous installation in that folder first and needs `sudo`.
@@ -51,11 +51,11 @@ previous installation in that folder first and needs `sudo`.
 
 - **Filename**: `install_latest_go.sh`
 - **Author**: GJS (homelab-alpha)
-- **Date**: November 11, 2025
-- **Version**: 1.2.0
+- **Date**: December 26, 2026
+- **Version**: 1.3.0
 - **Description**: This script fetches the latest version of Go from the
-  official Go download page, downloads it, installs it to `/usr/local/go`, and
-  cleans up the downloaded files.
+  official Go download page, downloads it, verifies its SHA-256 checksum,
+  installs it to `/usr/local/go`, and cleans up the downloaded files.
 - **RAW Script**: [install_latest_go.sh]
 
 ## Logging
@@ -151,6 +151,56 @@ if ! wget "$DOWNLOAD_URL" -O "$DOWNLOAD_DIR/go${LATEST_VERSION}.linux-amd64.tar.
 fi
 log "Successfully downloaded Go version ${LATEST_VERSION} to $DOWNLOAD_DIR."
 ```
+
+## Verifying the Checksum
+
+The Go download page publishes the SHA-256 checksum of every file as JSON. The
+script reads the checksum of the file that it downloads.
+
+```bash
+# The Go download page publishes the SHA-256 checksum of every file as JSON
+CHECKSUM=$(curl -fsSL "https://go.dev/dl/?mode=json" | awk -F'"' -v file="go${LATEST_VERSION}.linux-amd64.tar.gz" '
+  $2 == "filename" { name = $4 }
+  $2 == "sha256" && name == file && !found { print $4; found = 1 }
+')
+```
+
+The `verify_checksum` function compares the checksum with the download. When the
+checksum is missing or differs, it removes the download.
+
+```bash
+verify_checksum() {
+  local FILE="$1"
+  local EXPECTED="$2"
+
+  if [[ ! "$EXPECTED" =~ ^[0-9a-f]{64}$ ]]; then
+    log_error "No SHA-256 checksum found for $(basename "$FILE")."
+    rm -f "$FILE"
+    return 1
+  fi
+
+  if ! echo "$EXPECTED  $FILE" | sha256sum --check --status; then
+    log_error "The SHA-256 checksum of $(basename "$FILE") does not match the published checksum."
+    rm -f "$FILE"
+    return 1
+  fi
+
+  log "SHA-256 checksum verified: $EXPECTED"
+}
+```
+
+The script then stops before anything is extracted or installed.
+
+```bash
+if ! verify_checksum "$DOWNLOAD_DIR/go${LATEST_VERSION}.linux-amd64.tar.gz" "$CHECKSUM"; then
+  log_error "Go was not installed. Exiting."
+  exit 1
+fi
+```
+
+The checksum protects against a damaged or changed download. It comes from the
+same source as the release, so it does not protect against a release that was
+changed at the source.
 
 ## Extracting the Downloaded File
 

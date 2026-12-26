@@ -7,7 +7,7 @@ description:
   "Een script dat het nieuwste lettertype JetBrains Mono van GitHub voor het
   hele systeem installeert en opruimt, met foutafhandeling."
 url: "shell-script/script-info/install-latest-jetbrains-mono"
-lastmod: "2026-12-02T12:10:00+00:00"
+lastmod: "2026-12-26T09:21:00+00:00"
 aliases: ""
 icon: "code"
 
@@ -50,8 +50,9 @@ Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
 JetBrains Mono is een lettertype met vaste breedte, gemaakt om code te lezen.
-Dit script downloadt de nieuwste release van GitHub, installeert die voor alle
-gebruikers in `/usr/share/fonts/jetbrains-mono` en ververst de lettertypecache.
+Dit script downloadt de nieuwste release van GitHub, controleert de checksum,
+installeert die voor alle gebruikers in `/usr/share/fonts/jetbrains-mono` en
+ververst de lettertypecache.
 
 Gebruik het om het lettertype te installeren of bij te werken naar een nieuwere
 release. Het vervangt de inhoud van die map, heeft `sudo` nodig en vereist
@@ -61,11 +62,12 @@ release. Het vervangt de inhoud van die map, heeft `sudo` nodig en vereist
 
 - **Bestandsnaam**: `install_latest_jetbrains_mono.sh`
 - **Auteur**: GJS (homelab-alpha)
-- **Datum**: 28 oktober 2026
-- **Versie**: 1.1.3
+- **Datum**: 26 december 2026
+- **Versie**: 1.2.0
 - **Beschrijving**: het script haalt de nieuwste versie van JetBrains Mono op
-  uit de officiële GitHub-repository, downloadt die, installeert die in de
-  systeembrede lettertypemap en ruimt de gedownloade bestanden op.
+  uit de officiële GitHub-repository, downloadt die, controleert de
+  SHA-256-checksum, installeert die in de systeembrede lettertypemap en ruimt de
+  gedownloade bestanden op.
 - **Gebruik**: `sudo ./install_latest_jetbrains_mono.sh`
 - **RAW-script**: [install_latest_jetbrains_mono.sh]
 
@@ -102,7 +104,8 @@ release eruit. Die tagnaam, met het versienummer, wordt met `sed` opgeschoond
 zodat alleen het versienummer overblijft.
 
 ```bash
-LATEST_VERSION=$(curl -s https://api.github.com/repos/JetBrains/JetBrainsMono/releases/latest | grep '"tag_name":' | sed -E 's/.*"v([^"]+)".*/\1/')
+RELEASE_JSON=$(curl -fsSL https://api.github.com/repos/JetBrains/JetBrainsMono/releases/latest)
+LATEST_VERSION=$(grep '"tag_name":' <<<"$RELEASE_JSON" | sed -E 's/.*"v([^"]+)".*/\1/')
 ```
 
 ## Foutafhandeling bij het ophalen van de versie {#error-handling-for-version-fetching}
@@ -167,6 +170,64 @@ status 1.
 ```bash
 log "Successfully downloaded JetBrains Mono to $DOWNLOAD_DIR."
 ```
+
+## De checksum controleren {#verifying-the-checksum}
+
+GitHub publiceert de SHA-256-digest van elk releasebestand in het antwoord van
+de API. Het script leest de digest van het bestand dat het downloadt. Versie
+2.304 is ouder dan deze digests, dus de checksum van die versie staat vast in
+het script.
+
+```bash
+# GitHub publishes the SHA-256 digest of every release file in the same response
+CHECKSUM=$(awk -F'"' -v asset="JetBrainsMono-${LATEST_VERSION}.zip" '
+  $2 == "name" { name = $4 }
+  $2 == "digest" && name == asset { sub(/^sha256:/, "", $4); print $4; exit }
+' <<<"$RELEASE_JSON")
+
+# Version 2.304 is older than these digests (June 2025) and JetBrains publishes no
+# checksum for it, so the checksum of that version is fixed here.
+if [[ -z "$CHECKSUM" && "$LATEST_VERSION" == "2.304" ]]; then
+  CHECKSUM="6f6376c6ed2960ea8a963cd7387ec9d76e3f629125bc33d1fdcd7eb7012f7bbf"
+fi
+```
+
+De functie `verify_checksum` vergelijkt de checksum met de download. Ontbreekt
+de checksum of wijkt die af, dan verwijdert de functie de download.
+
+```bash
+verify_checksum() {
+  local FILE="$1"
+  local EXPECTED="$2"
+
+  if [[ ! "$EXPECTED" =~ ^[0-9a-f]{64}$ ]]; then
+    log_error "No SHA-256 checksum found for $(basename "$FILE")."
+    rm -f "$FILE"
+    return 1
+  fi
+
+  if ! echo "$EXPECTED  $FILE" | sha256sum --check --status; then
+    log_error "The SHA-256 checksum of $(basename "$FILE") does not match the published checksum."
+    rm -f "$FILE"
+    return 1
+  fi
+
+  log "SHA-256 checksum verified: $EXPECTED"
+}
+```
+
+Het script stopt dan voordat er iets wordt uitgepakt of geïnstalleerd.
+
+```bash
+if ! verify_checksum "$DOWNLOAD_DIR/JetBrainsMono-${LATEST_VERSION}.zip" "$CHECKSUM"; then
+  log_error "JetBrains Mono was not installed. Exiting."
+  exit 1
+fi
+```
+
+De checksum beschermt tegen een beschadigde of gewijzigde download. De checksum
+komt van dezelfde bron als de release en beschermt dus niet tegen een release
+die bij de bron is gewijzigd.
 
 ## Het gedownloade bestand uitpakken {#extracting-the-downloaded-file}
 
