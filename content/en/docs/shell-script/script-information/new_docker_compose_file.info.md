@@ -6,7 +6,7 @@ description:
   "A script that creates a Docker Compose file and its configuration files from
   a template, based on your answers to a few prompts."
 url: "shell-script/script-info/new-docker-compose-file"
-lastmod: "2026-12-04T07:20:20+00:00"
+lastmod: "2026-12-26T11:00:00+00:00"
 aliases: ""
 icon: "code"
 
@@ -57,8 +57,8 @@ testing folders, use `new_docker_project.sh`.
 
 - **Filename**: `new_docker_compose_file.sh`
 - **Author**: GJS (homelab-alpha)
-- **Date**: November 19, 2026
-- **Version**: 2.2.0
+- **Date**: December 26, 2026
+- **Version**: 2.2.1
 - **Description**: The script automates the creation of Docker Compose and
   configuration files, setting up a Docker container with the specified
   environment and MariaDB configurations.
@@ -315,8 +315,8 @@ services:
       ${container_name}_db:
         condition: service_healthy
         restart: true
-      ${container_name}_redis:
-        condition: service_healthy
+      # ${container_name}_redis:
+      #   condition: service_healthy
     volumes:
       # rw: Read and write access. ro: Read-only access. z: multiple containers. Z: private and unshared
       # - ${container_name}_app:/change_me
@@ -559,8 +559,8 @@ services:
       ${container_name}_testing_db:
         condition: service_healthy
         restart: true
-      ${container_name}_testing_redis:
-        condition: service_healthy
+      # ${container_name}_testing_redis:
+      #   condition: service_healthy
     volumes:
       # rw: Read and write access. ro: Read-only access. z: multiple containers. Z: private and unshared
       # - ${container_name}_testing_app:/change_me

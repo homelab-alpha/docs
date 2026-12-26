@@ -5,7 +5,7 @@ description:
   "Een shellscript dat een GPG-sleutelpaar maakt, met een controle van de
   software, logging, uitgebreide uitvoer en een eigen GPG-map."
 url: "shell-script/script-info/gpg-keygen-script"
-lastmod: "2026-12-22T09:19:41+00:00"
+lastmod: "2026-12-26T11:00:00+00:00"
 aliases: ""
 icon: "code"
 
@@ -57,8 +57,8 @@ bestaande komt.
 
 - **Bestandsnaam**: `gpg_keygen_script.sh`
 - **Auteur**: GJS (homelab-alpha)
-- **Datum**: 4 december 2026
-- **Versie**: 1.0.2
+- **Datum**: 26 december 2026
+- **Versie**: 1.0.3
 - **Beschrijving**: dit script maakt een GPG-sleutelpaar voor veilige
   communicatie. Het controleert de benodigde software, maakt het sleutelpaar en
   logt de acties. Het script heeft ook opties voor uitgebreide uitvoer en voor
@@ -147,7 +147,7 @@ display_usage() {
   echo "Usage: $0 [-v] [-d /path/to/gpg_directory]"
   echo "Options:"
   echo "  -v, --verbose    Enable verbose mode"
-  echo "  -d, --directory  Specify the path to the GPG directory (default is \$HOME/.gnupg)"
+  echo "  -d, --directory  Specify the path to the GPG directory (default is \$GNUPGHOME or \$HOME/.gnupg)"
   exit 1
 }
 ```
@@ -214,9 +214,11 @@ parse_command_line_options() {
       shift
       ;;
     -d | --directory)
-      shift
-      gpg_dir="$1"
-      shift
+      if [ -z "${2:-}" ]; then
+        display_usage
+      fi
+      gpg_dir="$2"
+      shift 2
       ;;
     *)
       display_usage
@@ -237,52 +239,56 @@ trap trap_handler SIGINT SIGTERM
 
 ## Uitvoering van het hoofdprogramma {#main-program-execution}
 
-1. **Standaardwaarden**: zet de standaardwaarden voor de GPG-map en het
-   logbestand.
+1. **Standaardwaarden**: zet de standaardmap voor GPG, dat is `GNUPGHOME` of
+   `~/.gnupg`, en zet de uitgebreide modus uit.
 
 ```bash
-gpg_dir="$HOME/.gnupg"
-log_file="$gpg_dir/gpg_keygen_script.log"
-```
-
-2. **Logging starten**: begint de log, met een scheidingslijn als begin.
-
-```bash
-echo "" >>"$log_file" # An empty line between runs in the log
-log_message "=== beginning of the log ==="
-log_message "Script execution started"
-```
-
-3. **Benodigde software controleren**: zorgt dat GPG is geïnstalleerd.
-
-```bash
-check_required_software
-```
-
-4. **Opties instellen**: stelt de opties in; de uitgebreide modus staat
-   standaard uit.
-
-```bash
+gpg_dir="${GNUPGHOME:-$HOME/.gnupg}"
 verbose=false
 ```
 
-5. **Opties op de opdrachtregel verwerken**: verwerkt de opgegeven opties.
+2. **Opties op de opdrachtregel verwerken**: verwerkt de opgegeven opties.
 
 ```bash
 parse_command_line_options "$@"
 ```
 
-6. **Map en logbestand controleren**: controleert of de GPG-map en het
-   logbestand bestaan en maakt ze als dat niet zo is.
+3. **De GPG-map maken**: maakt de GPG-map als die nog niet bestaat. Alleen de
+   eigenaar kan de map openen, want de privésleutel staat erin.
 
 ```bash
 if [ ! -d "$gpg_dir" ]; then
-  mkdir -p "$gpg_dir" && log_message "Created directory: $gpg_dir"
+  if ! mkdir -p "$gpg_dir" || ! chmod 700 "$gpg_dir"; then
+    echo "Error: Unable to create the GPG directory: $gpg_dir" >&2
+    exit 1
+  fi
 fi
+```
 
-if [ ! -f "$log_file" ]; then
-  touch "$log_file" && log_message "Created log file: $log_file"
-fi
+4. **De map aan GPG doorgeven**: exporteert `GNUPGHOME`, zodat GPG het
+   sleutelpaar in de gekozen map bewaart. Gebruik later `gpg --homedir <map>`
+   voor een sleutel die niet in de standaardmap staat.
+
+```bash
+gpg_dir="$(cd "$gpg_dir" && pwd)" || exit 1
+export GNUPGHOME="$gpg_dir"
+```
+
+5. **Logging starten**: begint de log in de GPG-map, met een scheidingslijn als
+   begin.
+
+```bash
+log_file="$gpg_dir/gpg_keygen_script.log"
+echo "" >>"$log_file" # An empty line between runs in the log
+log_message "=== beginning of the log ==="
+log_message "Script execution started"
+log_message "GPG directory: $gpg_dir"
+```
+
+6. **Benodigde software controleren**: zorgt dat GPG is geïnstalleerd.
+
+```bash
+check_required_software
 ```
 
 7. **Controleren of er al sleutels zijn**: zorgt dat er geen bestaand

@@ -5,7 +5,7 @@ description:
   "A script that creates the directory structure and configuration files for a
   new Docker container, and checks the tools and permissions."
 url: "shell-script/script-info/new-docker-project"
-lastmod: "2026-12-04T07:20:20+00:00"
+lastmod: "2026-12-26T11:00:00+00:00"
 aliases: ""
 icon: "code"
 
@@ -57,8 +57,8 @@ version. It needs `sudo`, and you can choose another base folder with the
 
 - **Filename**: `new_docker_project.sh`
 - **Author**: GJS (homelab-alpha)
-- **Date**: November 19, 2026
-- **Version**: 2.2.0
+- **Date**: December 26, 2026
+- **Version**: 2.2.1
 - **Description**: This script creates a new Docker container directory
   structure and configuration files based on user input.
 - **RAW Script**: [new_docker_project.sh]
@@ -340,8 +340,8 @@ services:
       ${container_name}_db:
         condition: service_healthy
         restart: true
-      ${container_name}_redis:
-        condition: service_healthy
+      # ${container_name}_redis:
+      #   condition: service_healthy
     volumes:
       # rw: Read and write access. ro: Read-only access. z: multiple containers. Z: private and unshared
       # - ${container_name}_app:/change_me
@@ -602,8 +602,8 @@ services:
       ${container_name}_testing_db:
         condition: service_healthy
         restart: true
-      ${container_name}_testing_redis:
-        condition: service_healthy
+      # ${container_name}_testing_redis:
+      #   condition: service_healthy
     volumes:
       # rw: Read and write access. ro: Read-only access. z: multiple containers. Z: private and unshared
       # - ${container_name}_testing_app:/change_me
