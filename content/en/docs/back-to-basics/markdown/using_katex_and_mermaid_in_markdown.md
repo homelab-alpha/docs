@@ -4,7 +4,7 @@ description:
   "Discover how to leverage KaTeX for LaTeX mathematical expressions and Mermaid
   for a variety of diagrams within Markdown documents."
 url: "back-to-basics/markdown/katex-plus-mermaid"
-lastmod: "2026-12-17T08:15:14+01:00"
+lastmod: "2026-12-26T12:27:40+00:00"
 aliases: ""
 icon: "function"
 
@@ -521,7 +521,7 @@ Rel(SystemAA, SystemC, "Sends e-mails", "SMTP")
 Rel(SystemC, customerA, "Sends e-mails to")
 ```
 
-[KaTeX]: https://khan.github.io/KaTeX
+[KaTeX]: https://katex.org
 [this detailed post]:
   http://meta.math.stackexchange.com/questions/5020/mathjax-basic-tutorial-and-quick-reference
-[Mermaid]: https://mermaidjs.github.io
+[Mermaid]: https://mermaid.js.org
