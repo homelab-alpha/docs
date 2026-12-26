@@ -7,10 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- docs: sync script and compose pages [631d11c](https://github.com/homelab-alpha/docs/commit/631d11c0e5304b17f684006aff3342c8d335ebf3) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs: update PostgreSQL and clearcache pages [54bb8c9](https://github.com/homelab-alpha/docs/commit/54bb8c9a3c2272e4ccc87685ddc1082b4be00a1e) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs: update the GPG and new Docker script pages [6967086](https://github.com/homelab-alpha/docs/commit/6967086fe27a83172735fe8d51ad43dff1186a6b) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs: correct outdated documentation [62f0137](https://github.com/homelab-alpha/docs/commit/62f0137dd09a94cf935c4d9ab80201fca175aa01) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs: correct the remaining references [5320b12](https://github.com/homelab-alpha/docs/commit/5320b129e8ad5b3ca959008adac07b11790af91d) by [@homelab-alpha](https://github.com/homelab-alpha)
+
 ### Fixed
 
 - fix(workflows): keep PRs open, check dev branches [3dce25f](https://github.com/homelab-alpha/docs/commit/3dce25f59558c53f29d7fd94cff81d02e4154dc5) by [@homelab-alpha](https://github.com/homelab-alpha)
 - fix(workflows): repair workflows and docs [25f65c7](https://github.com/homelab-alpha/docs/commit/25f65c72360a280b71485bfbe118bed6bcabf2ee) by [@homelab-alpha](https://github.com/homelab-alpha)
+- fix(workflows): support pull requests from forks [787e8ad](https://github.com/homelab-alpha/docs/commit/787e8ad4c754dd3b44b312944cb555b61e4acea2) by [@homelab-alpha](https://github.com/homelab-alpha)
 
 ## [1.16.3] - 2026-12-24
 
