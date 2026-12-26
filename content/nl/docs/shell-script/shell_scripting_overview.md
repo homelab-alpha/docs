@@ -4,7 +4,7 @@ description:
   "De basis van shellscripts: wat ze zijn, waarvoor je ze gebruikt, en een
   overzicht van de shellscripts en functies van Homelab-Alpha."
 url: "shell-script/overzicht"
-lastmod: "2026-12-26T09:21:00+00:00"
+lastmod: "2026-12-26T11:41:34+00:00"
 aliases:
   - "/shell-script/overview/"
 icon: "overview"
@@ -224,8 +224,8 @@ lokale Git-repository of een bepaalde map linten.\
 ### sync_containers.sh
 
 **Beschrijving:** Dit script synchroniseert Docker-containerimages uit een vaste
-lijst. Het controleert de vrije schijfruimte en het formaat van de labels van de
-containers, en logt alle acties en fouten in een logbestand.\
+lijst. Het controleert het formaat van de namen van de images, haalt de images
+op, en logt alle acties en fouten in een logbestand.\
 **Uitgebreide uitleg:** [sync_containers.info]\
 **RAW-script:** [sync_containers.sh]
 

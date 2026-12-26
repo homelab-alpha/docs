@@ -2,10 +2,10 @@
 title: "Update a List of Docker Images at Once (sync_containers.sh)"
 linkTitle: "sync_containers.info"
 description:
-  "A script that pulls the Docker images on a list at once: it validates names,
-  checks disk space, logs to a file, and has an interactive menu."
+  "A script that pulls the Docker images on a list at once: it validates the
+  names, logs to a file, and has an interactive menu."
 url: "shell-script/script-info/sync-containers"
-lastmod: "2026-12-04T07:20:20+00:00"
+lastmod: "2026-12-26T11:41:34+00:00"
 aliases: ""
 icon: "code"
 
@@ -29,7 +29,6 @@ keywords:
   - sync containers
   - automate docker pull
   - system information
-  - disk space check
 
 weight: 10219
 
@@ -52,17 +51,17 @@ containers.
 
 - **Filename**: `sync_containers.sh`
 - **Author**: GJS (homelab-alpha)
-- **Date**: December 2, 2026
-- **Version**: 1.0.1
+- **Date**: December 26, 2026
+- **Version**: 1.0.2
 - **Description**: Synchronizes Docker container images from a predefined list,
-  validates container formats, checks system disk space, and logs the actions.
+  validates the format of the image names, and logs the actions.
 - **RAW Script**: [sync_containers.sh]
 
 ## Script Header
 
 The script starts with a metadata section, including the author, version,
-description, and usage instructions. It also provides information about
-available options and necessary dependencies.
+description, and usage instructions, with the answers that you can give at the
+prompt.
 
 ## Requirements
 
@@ -70,66 +69,28 @@ Before running the script, ensure the following dependencies are available on
 your system:
 
 - **Docker**: Required for managing and pulling container images.
-- **Disk space validation**: Ensures sufficient space to download Docker
-  containers.
+- **Disk space**: Enough free space for the images. The script does not check
+  this; the system information in the menu shows the output of `df -h`.
 - **Log directory**: Automatically created if it does not already exist.
 
 ## Usage
 
 ### Command-Line Usage
 
-The script can be executed directly with the following command structure:
+Start the script without arguments; it has no command-line options:
 
 ```bash
-./sync_containers.sh [options]
+./sync_containers.sh
 ```
-
-#### Options
-
-- `--update`: Synchronize Docker containers.
-- `--info`: Display current system and Docker information.
-- `-h`, `--help`: Show the help menu.
-- `-q`, `--quit`: Exit the script.
-
-### Examples
-
-1. **Synchronize Docker containers**:
-
-   ```bash
-   ./sync_containers.sh --update
-   ```
-
-2. **Display system and Docker information**:
-
-   ```bash
-   ./sync_containers.sh --info
-   ```
-
-3. **Show help menu**:
-
-   ```bash
-   ./sync_containers.sh --help
-   ```
-
-4. **Exit the script**:
-
-   ```bash
-   ./sync_containers.sh --quit
-   ```
 
 ## Main Menu
 
-Upon execution, the script displays an interactive menu, offering the following
-options:
+The script shows an interactive menu. Type one of these answers at the prompt:
 
-1. **Synchronize Docker containers**.
-2. **Display Docker and system information**.
-3. **Exit the script**.
-
-Additionally, users can interact with the following shortcuts:
-
-- `-h` or `--help`: Show the help menu.
-- `-q` or `--quit`: Exit the script.
+- `1` or `--update`: Synchronize the Docker containers.
+- `2` or `--info`: Display the system and Docker information.
+- `h` or `--help`: Show the help message.
+- `q` or `--quit`: Exit the script.
 
 ## Container List and Logging
 
@@ -165,15 +126,13 @@ CONTAINERS=(
 
 The synchronization process consists of the following key steps:
 
-1. **Disk Space Check**: Verifies available disk space before attempting to pull
-   images.
-2. **Container Format Validation**: Checks each container image against a
+1. **Container Format Validation**: Checks each container image against a
    regular expression to ensure correct format.
-3. **Pull Docker Images**: Attempts to pull each Docker image from the list.
+2. **Pull Docker Images**: Attempts to pull each Docker image from the list.
    Success or failure is logged.
-4. **Logging**: All actions, successes, and failures are logged to a file
+3. **Logging**: All actions, successes, and failures are logged to a file
    (`sync_containers.log`).
-5. **Summary Report**: After synchronization, the script provides a summary of
+4. **Summary Report**: After synchronization, the script provides a summary of
    the success, failure, and invalid pulls.
 
 ### Example Output
@@ -220,27 +179,28 @@ display_help() {
   echo "================================================================================"
   echo
   echo "Usage:"
-  echo "  ./sync_containers.sh [options]"
+  echo "  ./sync_containers.sh"
   echo
-  echo "Options:"
-  echo "  1. --update   : Synchronize Docker containers"
-  echo "  2. --info     : Show current user's system and Docker information."
+  echo "Answers at the prompt:"
+  echo "  1, --update   : Synchronize Docker containers."
+  echo "  2, --info     : Show current user's system and Docker information."
   echo "  h, --help     : Display this help message."
   echo "  q, --quit     : Exit the script."
   echo
   echo "Description:"
   echo "  This script helps you synchronize Docker container images from a"
-  echo "  predefined list. It validates container labels, checks disk space,"
-  echo "  and ensures Docker and network connectivity before pulling the images."
+  echo "  predefined list. It validates the format of the image names, pulls"
+  echo "  the images, and writes the results to a log file."
   echo
   echo "================================================================================"
+  echo
 }
 ```
 
 ### Display System and Docker Information
 
-The `display_info()` function provides system details, Docker status, and
-available disk space.
+The `display_info()` function provides system details, Docker status, and the
+used and free disk space.
 
 ```bash
 display_info() {
@@ -280,7 +240,7 @@ display_info() {
 ### Synchronize Docker Containers
 
 The `sync_containers()` function handles the synchronization by validating
-formats, checking disk space, and pulling the images.
+formats and pulling the images.
 
 ```bash
 sync_containers() {
@@ -379,9 +339,9 @@ done
 ## Conclusion
 
 The `sync_containers.sh` script simplifies Docker container synchronization,
-ensuring proper disk space, format validation, and error logging. It is a
-helpful tool for automating Docker container management tasks, making it ideal
-for Docker administrators or anyone managing containerized applications.
+with format validation and error logging. It is a helpful tool for automating
+Docker container management tasks, making it ideal for Docker administrators or
+anyone managing containerized applications.
 
 [sync_containers.sh]:
   https://raw.githubusercontent.com/homelab-alpha/shell-script/main/scripts/sync_containers.sh

@@ -3,9 +3,9 @@ title: "Een lijst Docker-images in één keer bijwerken (sync_containers.sh)"
 linkTitle: "sync_containers.info"
 description:
   "Een script dat de Docker-images van een lijst in één keer bijwerkt: het
-  controleert namen en schijfruimte, logt naar een bestand en heeft een menu."
+  controleert de namen, logt naar een bestand en heeft een menu."
 url: "shell-script/script-info/sync-containers"
-lastmod: "2026-12-04T07:20:20+00:00"
+lastmod: "2026-12-26T11:41:34+00:00"
 aliases: ""
 icon: "code"
 
@@ -29,7 +29,6 @@ keywords:
   - containers synchroniseren
   - docker pull automatiseren
   - systeeminformatie
-  - schijfruimte controleren
 
 weight: 10219
 
@@ -55,83 +54,46 @@ containers.
 
 - **Bestandsnaam**: `sync_containers.sh`
 - **Auteur**: GJS (homelab-alpha)
-- **Datum**: 2 december 2026
-- **Versie**: 1.0.1
+- **Datum**: 26 december 2026
+- **Versie**: 1.0.2
 - **Beschrijving**: synchroniseert Docker-containerimages uit een vaste lijst,
-  controleert het formaat van de containers en de vrije schijfruimte, en logt de
-  acties.
+  controleert het formaat van de namen van de images, en logt de acties.
 - **RAW-script**: [sync_containers.sh]
 
 ## Header van het script {#script-header}
 
 Het script begint met een deel met gegevens: de auteur, de versie, een
-beschrijving en gebruiksinstructies. Het noemt ook de beschikbare opties en de
-benodigde software.
+beschrijving en gebruiksinstructies. Het noemt ook de antwoorden die je bij de
+prompt kunt geven.
 
 ## Vereisten {#requirements}
 
 Zorg voordat je het script uitvoert dat dit op je systeem beschikbaar is:
 
 - **Docker**: nodig om containerimages te beheren en op te halen.
-- **Controle van de schijfruimte**: zorgt dat er genoeg ruimte is om
-  Docker-containers te downloaden.
+- **Schijfruimte**: genoeg vrije ruimte voor de images. Het script controleert
+  dit niet; de systeeminformatie in het menu toont de uitvoer van `df -h`.
 - **Logmap**: wordt automatisch gemaakt als die nog niet bestaat.
 
 ## Gebruik {#usage}
 
 ### Gebruik op de opdrachtregel {#command-line-usage}
 
-Je kunt het script direct uitvoeren met deze opbouw:
+Start het script zonder argumenten; het heeft geen opties op de opdrachtregel:
 
 ```bash
-./sync_containers.sh [options]
+./sync_containers.sh
 ```
-
-#### Opties {#options}
-
-- `--update`: synchroniseert de Docker-containers.
-- `--info`: toont de huidige informatie over het systeem en Docker.
-- `-h`, `--help`: toont de hulp.
-- `-q`, `--quit`: sluit het script af.
-
-### Voorbeelden {#examples}
-
-1. **Docker-containers synchroniseren**:
-
-   ```bash
-   ./sync_containers.sh --update
-   ```
-
-2. **Informatie over het systeem en Docker tonen**:
-
-   ```bash
-   ./sync_containers.sh --info
-   ```
-
-3. **De hulp tonen**:
-
-   ```bash
-   ./sync_containers.sh --help
-   ```
-
-4. **Het script afsluiten**:
-
-   ```bash
-   ./sync_containers.sh --quit
-   ```
 
 ## Hoofdmenu {#main-menu}
 
-Na het starten toont het script een interactief menu met deze opties:
+Het script toont een interactief menu. Typ een van deze antwoorden bij de
+prompt:
 
-1. **Docker-containers synchroniseren**.
-2. **Informatie over Docker en het systeem tonen**.
-3. **Het script afsluiten**.
-
-Daarnaast kun je deze sneltoetsen gebruiken:
-
-- `-h` of `--help`: toont de hulp.
-- `-q` of `--quit`: sluit het script af.
+- `1` of `--update`: synchroniseert de Docker-containers.
+- `2` of `--info`: toont de informatie over het systeem en Docker.
+- `h` of `--help`: toont de hulp.
+- `q` of `--quit`: sluit het script af.
 
 ## Lijst met containers en logging {#container-list-and-logging}
 
@@ -167,15 +129,13 @@ CONTAINERS=(
 
 Het synchroniseren bestaat uit deze stappen:
 
-1. **Controle van de schijfruimte**: controleert de vrije schijfruimte voordat
-   het images ophaalt.
-2. **Controle van het formaat**: controleert elke containerimage met een
+1. **Controle van het formaat**: controleert elke containerimage met een
    reguliere expressie op het juiste formaat.
-3. **Docker-images ophalen**: probeert elke Docker-image uit de lijst op te
+2. **Docker-images ophalen**: probeert elke Docker-image uit de lijst op te
    halen. Succes of mislukking wordt gelogd.
-4. **Logging**: alle acties, successen en mislukkingen worden in een bestand
+3. **Logging**: alle acties, successen en mislukkingen worden in een bestand
    gelogd (`sync_containers.log`).
-5. **Samenvatting**: na het synchroniseren toont het script een samenvatting van
+4. **Samenvatting**: na het synchroniseren toont het script een samenvatting van
    de geslaagde, mislukte en ongeldige downloads.
 
 ### Voorbeeld van de uitvoer {#example-output}
@@ -222,27 +182,28 @@ display_help() {
   echo "================================================================================"
   echo
   echo "Usage:"
-  echo "  ./sync_containers.sh [options]"
+  echo "  ./sync_containers.sh"
   echo
-  echo "Options:"
-  echo "  1. --update   : Synchronize Docker containers"
-  echo "  2. --info     : Show current user's system and Docker information."
+  echo "Answers at the prompt:"
+  echo "  1, --update   : Synchronize Docker containers."
+  echo "  2, --info     : Show current user's system and Docker information."
   echo "  h, --help     : Display this help message."
   echo "  q, --quit     : Exit the script."
   echo
   echo "Description:"
   echo "  This script helps you synchronize Docker container images from a"
-  echo "  predefined list. It validates container labels, checks disk space,"
-  echo "  and ensures Docker and network connectivity before pulling the images."
+  echo "  predefined list. It validates the format of the image names, pulls"
+  echo "  the images, and writes the results to a log file."
   echo
   echo "================================================================================"
+  echo
 }
 ```
 
 ### Informatie over het systeem en Docker tonen {#display-system-and-docker-information}
 
 De functie `display_info()` toont gegevens over het systeem, de status van
-Docker en de vrije schijfruimte.
+Docker en de gebruikte en vrije schijfruimte.
 
 ```bash
 display_info() {
@@ -281,8 +242,8 @@ display_info() {
 
 ### Docker-containers synchroniseren {#synchronize-docker-containers}
 
-De functie `sync_containers()` synchroniseert: ze controleert de formaten en de
-schijfruimte en haalt de images op.
+De functie `sync_containers()` synchroniseert: ze controleert de formaten en
+haalt de images op.
 
 ```bash
 sync_containers() {
@@ -381,10 +342,9 @@ done
 ## Conclusie {#conclusion}
 
 Het script `sync_containers.sh` maakt het synchroniseren van Docker-containers
-eenvoudiger, met controles op schijfruimte en formaat en logging van fouten. Het
-is een handig hulpmiddel om het beheer van Docker-containers te automatiseren,
-ideaal voor Docker-beheerders en iedereen die toepassingen in containers
-beheert.
+eenvoudiger, met controle van het formaat en logging van fouten. Het is een
+handig hulpmiddel om het beheer van Docker-containers te automatiseren, ideaal
+voor Docker-beheerders en iedereen die toepassingen in containers beheert.
 
 [sync_containers.sh]:
   https://raw.githubusercontent.com/homelab-alpha/shell-script/main/scripts/sync_containers.sh

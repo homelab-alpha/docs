@@ -4,7 +4,7 @@ description:
   "Vergelijk de Docker-stuurprogramma's bridge, ipvlan en macvlan, kies er een
   en beslis tussen Compose en de CLI, met stappen bij problemen."
 url: "docker/netwerk-info/netwerkstuurprogramma-kiezen"
-lastmod: "2026-12-24T07:34:22+00:00"
+lastmod: "2026-12-26T11:41:34+00:00"
 aliases:
   - "/docker/network-info/choosing-a-network-driver/"
 icon: "code"
@@ -67,10 +67,11 @@ heeft een eigen gids met voorbeelden voor Compose en de CLI:
 
 ## Welke gebruik je {#which-one-to-use}
 
-- **Gebruik `bridge`** standaard. Elke stack in `compose-files/` gebruikt een
-  eigen bridge-netwerk, behalve `adguard-home`, dat het netwerk van de host
-  gebruikt. De containers zijn afgeschermd van andere stacks, en je bereikt ze
-  via de gepubliceerde poorten van de host.
+- **Gebruik `bridge`** standaard. Elke productiestack in `compose-files/` heeft
+  een eigen bridge-netwerk, behalve `adguard-home`, dat het netwerk van de host
+  gebruikt. Een bètastack doet mee in het netwerk van zijn productiestack. De
+  containers zijn afgeschermd van de stacks op andere netwerken, en je bereikt
+  ze via de gepubliceerde poorten van de host.
 - **Gebruik `ipvlan`** als een container een eigen IP-adres in je LAN nodig
   heeft, maar je switch, wifi-toegangspunt of virtualisatiehost het aantal
   MAC-adressen per poort beperkt. Alle containers delen het MAC-adres van de
@@ -94,10 +95,12 @@ stuurprogramma:
 
 - **In `compose.yml`**: het deel `networks:` van de stack definieert het
   netwerk. Docker Compose maakt het bij `docker compose up` en verwijdert het
-  bij `docker compose down`. De stacks in de docker-repository werken zo.
+  bij `docker compose down`. De productiestacks in de docker-repository werken
+  zo.
 - **Met `docker network create`**: je maakt het netwerk één keer, buiten een
-  stack. Een stack doet er dan met `external: true` in mee. Gebruik deze manier
-  als meerdere stacks één netwerk delen, of voor netwerken met `ipvlan` en
+  stack. Een stack doet er dan met `external: true` in mee. Een bètastack doet
+  dat ook met het netwerk van zijn productiestack. Gebruik deze manier als
+  meerdere stacks één netwerk delen, of voor netwerken met `ipvlan` en
   `macvlan`, zodat een `docker compose down` het netwerk van je LAN niet
   verwijdert.
 

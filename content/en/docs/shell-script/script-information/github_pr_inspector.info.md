@@ -5,7 +5,7 @@ description:
   "A script that makes .patch and .diff links for GitHub pull requests, to
   review their changes in the terminal, with an interactive menu."
 url: "shell-script/script-info/github-pr-inspector"
-lastmod: "2026-12-02T15:38:42+00:00"
+lastmod: "2026-12-26T11:41:34+00:00"
 aliases: ""
 icon: "code"
 
@@ -121,7 +121,7 @@ shell configuration file (e.g., `.bashrc` or `.bash_aliases`):
 ```bash
 alias github-pr-inspector="$HOME/github_pr_inspector.sh"
 # or
-alias github-pr-inspector="$HOME/.bash_aliases/github_pr_inspector.sh"
+alias github-pr-inspector="$HOME/.bash-script/github_pr_inspector.sh"
 ```
 
 ## Main Menu

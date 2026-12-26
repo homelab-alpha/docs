@@ -5,7 +5,7 @@ description:
   "This file deploys Mini QR, a customizable QR code generator, behind an Nginx
   reverse proxy."
 url: "docker/compose-info/mini-qr"
-lastmod: "2026-12-04T07:20:20+00:00"
+lastmod: "2026-12-26T11:41:34+00:00"
 aliases: ""
 icon: "code"
 
@@ -411,8 +411,7 @@ The file is divided into the following sections:
 Requires Docker Compose 2.24.0 or later.
 {{% /alert %}}
 
-1. Copy `nginx-proxy.conf` to `/docker/mini-qr/nginx-proxy.conf`. Docker creates
-   the other directories under `/docker/mini-qr/` on the first start.
+1. Copy `nginx-proxy.conf` to `/docker/mini-qr/nginx-proxy.conf`.
 
 2. Start the stack:
 
