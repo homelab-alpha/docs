@@ -5,7 +5,7 @@ description:
   "Een script dat .patch- en .diff-links maakt voor pull requests op GitHub, om
   de wijzigingen in de terminal te bekijken, met een interactief menu."
 url: "shell-script/script-info/github-pr-inspector"
-lastmod: "2026-12-02T15:38:42+00:00"
+lastmod: "2026-12-26T11:41:34+00:00"
 aliases: ""
 icon: "code"
 
@@ -123,7 +123,7 @@ Voeg deze regels toe aan het configuratiebestand van je shell (bijvoorbeeld
 ```bash
 alias github-pr-inspector="$HOME/github_pr_inspector.sh"
 # or
-alias github-pr-inspector="$HOME/.bash_aliases/github_pr_inspector.sh"
+alias github-pr-inspector="$HOME/.bash-script/github_pr_inspector.sh"
 ```
 
 ## Hoofdmenu {#main-menu}

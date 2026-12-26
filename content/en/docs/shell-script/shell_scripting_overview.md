@@ -3,7 +3,7 @@ title: "Shell Scripting Overview"
 description:
   "Discover the Fundamentals of Shell Scripting with This Comprehensive Overview"
 url: "shell-script/overview"
-lastmod: "2026-12-26T09:21:00+00:00"
+lastmod: "2026-12-26T11:41:34+00:00"
 aliases: ""
 icon: "overview"
 
@@ -221,8 +221,8 @@ folder.\
 ### sync_containers.sh
 
 **Description:** This script synchronizes Docker container images from a
-predefined list. It checks the available disk space, verifies the format of the
-Docker container labels, and logs all actions and errors to a log file.\
+predefined list. It verifies the format of the image names, pulls the images,
+and logs all actions and errors to a log file.\
 **Detailed Explanation:** [sync_containers.info]\
 **RAW Script:** [sync_containers.sh]
 

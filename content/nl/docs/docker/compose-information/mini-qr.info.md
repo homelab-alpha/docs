@@ -5,7 +5,7 @@ description:
   "Dit bestand rolt Mini QR uit, een aanpasbare QR-codegenerator, achter een
   reverse proxy met Nginx."
 url: "docker/compose-info/mini-qr"
-lastmod: "2026-12-04T07:20:20+00:00"
+lastmod: "2026-12-26T11:41:34+00:00"
 aliases: ""
 icon: "code"
 
@@ -422,8 +422,7 @@ Het bestand bestaat uit deze onderdelen:
 Vereist Docker Compose 2.24.0 of nieuwer.
 {{% /alert %}}
 
-1. Kopieer `nginx-proxy.conf` naar `/docker/mini-qr/nginx-proxy.conf`. Docker
-   maakt de andere mappen onder `/docker/mini-qr/` bij de eerste start.
+1. Kopieer `nginx-proxy.conf` naar `/docker/mini-qr/nginx-proxy.conf`.
 
 2. Start de stack:
 

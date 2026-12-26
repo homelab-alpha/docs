@@ -59,8 +59,8 @@ Source repository for the Homelab-Alpha documentation site.
 **docs** is the source of the
 [Homelab-Alpha documentation site](https://homelab-alpha.nl), built with
 [Hugo](https://gohugo.io). The documentation covers the Homelab-Alpha
-repositories (AdGuard Home, Docker, dotfiles, OpenSSL, and shell scripts), Linux
-basics, and how to contribute.
+repositories (AdGuard Home, Docker, dotfiles, Kairos, OpenSSL, and shell
+scripts), Linux basics, and how to contribute.
 
 ## Features
 

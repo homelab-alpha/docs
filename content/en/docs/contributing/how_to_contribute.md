@@ -4,7 +4,7 @@ description:
   "Learn how to contribute code, improve documentation, and support the
   Homelab-Alpha community."
 url: "contributing/contribute"
-lastmod: "2026-12-24T06:34:12+00:00"
+lastmod: "2026-12-26T11:41:34+00:00"
 aliases: ""
 icon: "volunteer_activism"
 
@@ -342,27 +342,31 @@ quality. The following linters are active:
 - **Git merge conflict markers** — conflict detection
 - **JSON** — JSON formatting (Prettier)
 - **Markdown** — Markdown formatting (Prettier)
-- **Natural Language** — terminology and grammar checking
+- **Natural Language** — terminology checking (textlint)
 - **Pre-commit** — pre-commit hook validation
 - **Renovate** — dependency configuration validation
 - **TypeScript** — TypeScript formatting (Prettier)
 - **YAML** — YAML formatting (Prettier)
 
 Run `npm ci` and `npm run lint` locally before submitting a pull request to
-catch issues early. Pull requests targeting `main` run `npm run lint` (Prettier,
-the TypeScript type check, textlint terminology, the lastmod of changed pages,
-and merge conflict markers) and the unit tests automatically. The full Super
-Linter runs on every push to `main`.
+catch issues early. Pull requests targeting `main` or a `dev/**` branch run
+`npm run lint` (Prettier, the TypeScript type check, textlint terminology, the
+lastmod of changed pages, and merge conflict markers) and the unit tests
+automatically. The full Super Linter runs on every push to `main`.
 
 ### Changelog
 
 The Update Changelog workflow adds an entry to `CHANGELOG.md` under the
-`[Unreleased]` section for every merged pull request. It runs every 8 hours, so
-the entry can appear a few hours after the merge. You do not edit the file for
-it. The entry is made from the title of the pull request:
+`[Unreleased]` section for every merged pull request of a person; pull requests
+of a bot get no entry. It runs every 8 hours, so the entry can appear a few
+hours after the merge. You do not edit the file for it. The entry is made from
+the title of the pull request:
 `- feat(app): add export command [1a2b3c4](commit link) by [@anna](profile link)`.
 The type of the title decides the category: `feat` is `Added`, `fix` is `Fixed`,
-`fix(security)` is `Security`, and every other type is `Changed`.
+`fix(security)` is `Security`, and every other type is `Changed`. Two cases go
+before the type: a breaking change (`!` or a `BREAKING CHANGE:` footer) is
+listed under `Breaking Changes`, and any other pull request from a `hotfix/`
+branch under `Hotfixes`.
 
 Write the title as a conventional commit, from the user's perspective in
 imperative mood: `feat(app): add export command`, not
@@ -400,10 +404,14 @@ for the full changelog conventions.
 2. Open a pull request against the `main` branch of the upstream repository.
 3. Fill in the
    [pull request template](https://github.com/homelab-alpha/docs/blob/main/.github/pull_request_template.md)
-   completely. Do not remove any sections.
+   completely. Remove a section only where the template allows it.
 4. Assign relevant labels if possible.
 5. Wait for a maintainer to acknowledge your pull request — we aim to respond
    within **5 business days**.
+
+On a pull request from a fork, the automation can only check the title. A
+maintainer sets the labels and the draft status by hand, and there is no
+automatic welcome message.
 
 {{% alert context="info" %}}
 Pull requests that do not follow the template or guidelines may be closed

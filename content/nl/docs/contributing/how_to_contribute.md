@@ -4,7 +4,7 @@ description:
   "Leer hoe je code bijdraagt, de documentatie verbetert en de community van
   Homelab-Alpha steunt."
 url: "bijdragen/hoe-je-bijdraagt"
-lastmod: "2026-12-24T06:34:12+00:00"
+lastmod: "2026-12-26T11:41:34+00:00"
 aliases:
   - "/contributing/contribute/"
 icon: "volunteer_activism"
@@ -354,28 +354,32 @@ de code te bewaken. Deze linters staan aan:
 - **Markeringen van Git-mergeconflicten**: opsporen van conflicten
 - **JSON**: opmaak van JSON (Prettier)
 - **Markdown**: opmaak van Markdown (Prettier)
-- **Natural Language**: controle van terminologie en grammatica
+- **Natural Language**: controle van terminologie (textlint)
 - **Pre-commit**: controle van pre-commit-hooks
 - **Renovate**: controle van de configuratie van afhankelijkheden
 - **TypeScript**: opmaak van TypeScript (Prettier)
 - **YAML**: opmaak van YAML (Prettier)
 
 Voer `npm ci` en `npm run lint` lokaal uit voordat je een pull request instuurt,
-zodat je problemen vroeg vindt. Pull requests naar `main` voeren automatisch
-`npm run lint` uit (Prettier, de typecontrole van TypeScript,
+zodat je problemen vroeg vindt. Pull requests naar `main` of een `dev/**`-branch
+voeren automatisch `npm run lint` uit (Prettier, de typecontrole van TypeScript,
 textlint-terminologie, de lastmod van gewijzigde pagina's en markeringen van
 mergeconflicten) en daarna de unittests. De volledige Super Linter draait bij
 elke push naar `main`.
 
 ### Changelog
 
-De workflow Update Changelog voegt voor elke gemergede pull request een regel
-toe aan `CHANGELOG.md`, onder de sectie `[Unreleased]`. Hij draait elke 8 uur,
-dus de regel kan een paar uur na de merge verschijnen. Je past het bestand
-daarvoor niet zelf aan. De regel wordt gemaakt van de titel van de pull request:
+De workflow Update Changelog voegt voor elke gemergede pull request van een
+persoon een regel toe aan `CHANGELOG.md`, onder de sectie `[Unreleased]`; pull
+requests van een bot krijgen geen regel. Hij draait elke 8 uur, dus de regel kan
+een paar uur na de merge verschijnen. Je past het bestand daarvoor niet zelf
+aan. De regel wordt gemaakt van de titel van de pull request:
 `- feat(app): add export command [1a2b3c4](commit link) by [@anna](profile link)`.
 Het type in de titel bepaalt de categorie: `feat` is `Added`, `fix` is `Fixed`,
-`fix(security)` is `Security`, en elk ander type is `Changed`.
+`fix(security)` is `Security`, en elk ander type is `Changed`. Twee gevallen
+gaan voor het type: een brekende wijziging (`!` of een footer
+`BREAKING CHANGE:`) komt onder `Breaking Changes`, en elke andere pull request
+uit een branch `hotfix/` onder `Hotfixes`.
 
 Schrijf de titel als een conventional commit, vanuit de gebruiker en in de
 gebiedende wijs: `feat(app): add export command`, niet
@@ -413,10 +417,14 @@ voor alle afspraken over de changelog.
 2. Open een pull request naar de branch `main` van de upstream-repository.
 3. Vul het
    [sjabloon voor pull requests](https://github.com/homelab-alpha/docs/blob/main/.github/pull_request_template.md)
-   volledig in. Haal geen secties weg.
+   volledig in. Haal een sectie alleen weg waar het sjabloon dat toestaat.
 4. Voeg zo mogelijk passende labels toe.
 5. Wacht tot een beheerder je pull request bevestigt; we proberen binnen **5
    werkdagen** te reageren.
+
+Bij een pull request vanuit een fork kan de automatisering alleen de titel
+controleren. Een beheerder zet de labels en de conceptstatus met de hand, en er
+is geen automatisch welkomstbericht.
 
 {{% alert context="info" %}}
 Pull requests die het sjabloon of de richtlijnen niet volgen, kunnen zonder

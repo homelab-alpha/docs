@@ -4,7 +4,7 @@ description:
   "Zet een Docker-bridgenetwerk op in Compose en met de CLI: de opties van het
   stuurprogramma, IPv6 en het IP-plan van de stacks van Homelab-Alpha."
 url: "docker/netwerk-info/bridge-netwerk-opzetten"
-lastmod: "2026-12-24T07:34:22+00:00"
+lastmod: "2026-12-26T11:41:34+00:00"
 aliases:
   - "/docker/network-info/bridge-network-setup/"
 icon: "code"
@@ -46,9 +46,10 @@ informatie hier en controleer die zo nodig. {{% /alert %}}
 Een `bridge`-netwerk is een privénetwerk op de Docker-host. Containers erop
 krijgen een adres uit het subnet, bereiken elkaar op naam en bereiken het
 internet via de host (IP-masquerading). Vanaf je LAN bereik je een container
-alleen via een poort die de stack publiceert. Elke stack in `compose-files/`
-gebruikt een eigen bridge-netwerk, behalve `adguard-home`, dat het netwerk van
-de host gebruikt.
+alleen via een poort die de stack publiceert. Elke productiestack in
+`compose-files/` heeft een eigen bridge-netwerk, behalve `adguard-home`, dat het
+netwerk van de host gebruikt. Een bètastack doet mee in het netwerk van zijn
+productiestack.
 
 Zie [Een netwerkstuurprogramma kiezen](choosing_a_network_driver.md) voor een
 vergelijking met `ipvlan` en `macvlan`.
@@ -237,12 +238,12 @@ en `docker network inspect` dat geen ander netwerk op de host het gebruikt.
 
 ## Problemen oplossen {#troubleshooting}
 
-| Probleem                                             | Controle                                                                                                  |
-| :--------------------------------------------------- | :-------------------------------------------------------------------------------------------------------- |
-| De service is niet bereikbaar vanaf het LAN          | Controleer `ports` in `compose.yml`, en of geen andere service de poort op de host gebruikt (`ss -tlnp`). |
-| De container heeft geen internettoegang              | Controleer `internal: false` en `enable_ip_masquerade: "true"`, en of de host internettoegang heeft.      |
-| Twee stacks kunnen elkaar niet bereiken              | Elke stack heeft een eigen netwerk. Koppel beide aan een gedeeld extern netwerk, of publiceer een poort.  |
-| `Pool overlaps with other one on this address space` | Kies een ander subnet uit het IP-plan.                                                                    |
+| Probleem                                             | Controle                                                                                                          |
+| :--------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------- |
+| De service is niet bereikbaar vanaf het LAN          | Controleer `ports` in `compose.yml`, en of geen andere service de poort op de host gebruikt (`ss -tlnp`).         |
+| De container heeft geen internettoegang              | Controleer `internal: false` en `enable_ip_masquerade: "true"`, en of de host internettoegang heeft.              |
+| Twee stacks kunnen elkaar niet bereiken              | Elke productiestack heeft een eigen netwerk. Koppel beide aan een gedeeld extern netwerk, of publiceer een poort. |
+| `Pool overlaps with other one on this address space` | Kies een ander subnet uit het IP-plan.                                                                            |
 
 Zie ook het
 [deel over problemen oplossen](choosing_a_network_driver.md#troubleshooting) van

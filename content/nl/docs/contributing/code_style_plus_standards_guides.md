@@ -4,7 +4,7 @@ description:
   "Lees de afspraken over codestijl en standaarden, voor consistente en
   duidelijke ontwikkeling van het project."
 url: "bijdragen/codestijl-en-standaarden"
-lastmod: "2026-12-24T06:34:12+00:00"
+lastmod: "2026-12-26T11:41:34+00:00"
 aliases:
   - "/contributing/code-style-plus-standards-guides/"
 icon: "handshake"
@@ -376,7 +376,7 @@ gelden dezelfde afspraken.
   `actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1`). Tags
   zoals `@v7` zijn niet toegestaan.
 - Elke workflow heeft een blok **concurrency**, zodat runs niet dubbel lopen.
-- Workflows hebben een stap met een **job summary** via `$GITHUB_STEP_SUMMARY`.
+- Elke job heeft een stap met een **job summary** via `$GITHUB_STEP_SUMMARY`.
 - Sla runs van bots niet over: workflows draaien voor bots op dezelfde manier
   als voor mensen.
 
@@ -417,7 +417,7 @@ Deze linters staan nu aan (ingesteld in `.github/super_linter.env`):
 | Git merge conflict markers | Opsporen van onopgeloste mergeconflicten          |
 | JSON (Prettier)            | Opmaak van JSON                                   |
 | Markdown (Prettier)        | Opmaak van Markdown                               |
-| Natural Language           | Controle van terminologie en grammatica           |
+| Natural Language           | Controle van terminologie (textlint)              |
 | Pre-commit                 | Controle van de configuratie van pre-commit-hooks |
 | Renovate                   | Controle van de configuratie van afhankelijkheden |
 | TypeScript (Prettier)      | Opmaak van TypeScript                             |
@@ -432,7 +432,7 @@ De configuratiebestanden van de linters staan in `.github/linters/`:
 | `.markdown-lint.yml` | Lintregels voor Markdown (pre-commit-hook)                            |
 | `.textlintrc`        | Terminologieregels voor tekst                                         |
 | `.yaml-lint.yml`     | Lintregels voor YAML (pre-commit-hook)                                |
-| `actionlint.yml`     | Genegeerde meldingen van shellcheck in workflowbestanden (actionlint) |
+| `actionlint.yml`     | Extra runnerlabel en genegeerde meldingen van shellcheck (actionlint) |
 | `zizmor.yml`         | Nagekeken uitzonderingen van zizmor in workflowbestanden              |
 
 {{% alert context="success" %}}
@@ -569,10 +569,11 @@ en voor pull requests van een bot. Alle regels van één run gaan in één commi
 
 **Releasenotes:** de workflow Release Manager schrijft de sectie van een release
 en de notes van de GitHub-release op basis van de tekst onder `[Unreleased]`.
-Staan daar geen regels, dan somt hij de pull requests op die sinds de laatste
-tag zijn gemerged, één regel per pull request. De titel van de pull request is
-de tekst, dus schrijf die als een conventional commit (`feat(app): add export`).
-Een regel heeft dezelfde vorm als in `CHANGELOG.md`:
+Staan daar geen regels, dan somt hij de gemergede pull requests op, één regel
+per pull request: voor een release sinds de laatste release, en voor een
+prerelease sinds de laatste tag. De titel van de pull request is de tekst, dus
+schrijf die als een conventional commit (`feat(app): add export`). Een regel
+heeft dezelfde vorm als in `CHANGELOG.md`:
 `- feat(app): add export [1a2b3c4](commit link) by [@anna](profile link)`. Het
 type bepaalt de categorie:
 
