@@ -5,7 +5,7 @@ description:
   "Deploy the Portainer Edge Agent with Docker Compose to manage a remote Docker
   host from a central Portainer server, including network and security settings."
 url: "docker/compose-info/portainer-edge-agent"
-lastmod: "2026-12-24T06:34:12+00:00"
+lastmod: "2026-12-26T09:21:00+00:00"
 aliases: ""
 icon: "code"
 
@@ -52,7 +52,7 @@ on the remote host.
 
 Use this `compose.yml` on every host that you want to manage from Portainer.
 Fill in the agent ID and key from Portainer. The agent gets the Docker socket
-and a read-only view of the host file system.
+and the Docker volumes of the host.
 
 Here's a detailed explanation:
 
@@ -62,7 +62,7 @@ Here's a detailed explanation:
 - **Project name**: `portainer-edge-agent`, set with the top-level `name:` of
   the file.
 - **Author**: GJS (homelab-alpha)
-- **Date**: November 19, 2026
+- **Date**: December 26, 2026
 - **Description**: Configures a Docker network and the Portainer Edge Agent
   service for managing Docker Compose stacks.
 - **RAW Compose File**: [compose.yml]
@@ -151,7 +151,6 @@ services:
       - /docker/portainer/edge-agent/production/app:/data
       - /var/run/docker.sock:/var/run/docker.sock
       - /var/lib/docker/volumes:/var/lib/docker/volumes
-      - /:/host:ro # Read-only view of the host file system for the host management features.
     env_file:
       # Compose loads each file that exists and skips a missing one:
       # '.env' for the Docker Compose CLI, 'stack.env' for Portainer.
@@ -196,8 +195,6 @@ services:
     - **/var/run/docker.sock:/var/run/docker.sock**: Mounts the Docker socket.
     - **/var/lib/docker/volumes:/var/lib/docker/volumes**: Mounts Docker
       volumes.
-    - **/:/host:ro**: Mounts the host's root directory read-only into the
-      container.
   - **env_file**: Loads `.env` (Docker Compose CLI) and `stack.env` (Portainer).
     Both are listed with `required: false`, so Compose skips the file that is
     missing.
@@ -280,6 +277,13 @@ Requires Docker Compose 2.24.0 or later.
 
 The Edge Agent has no web interface. It connects to your Portainer server, where
 the environment shows up once the agent is running.
+
+{{% alert context="info" %}}
+The file system of the host is not mounted in the agent, so the host management
+features of Portainer, such as browsing the host files, do not work. If you need
+them, add `/:/host:ro` to `volumes` in `compose.yml`. The agent can then read
+every file on the host directly, including passwords and keys.
+{{% /alert %}}
 
 ## Default Login Credentials
 

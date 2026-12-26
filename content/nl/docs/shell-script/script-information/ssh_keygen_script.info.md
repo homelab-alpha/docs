@@ -5,7 +5,7 @@ description:
   "Een script dat SSH-sleutelparen (ed25519 of RSA) maakt en omzet voor Linux en
   PuTTY, met een keuze van bestandsnaam en map, en een logboek."
 url: "shell-script/script-info/ssh-keygen-script"
-lastmod: "2026-12-02T15:38:42+00:00"
+lastmod: "2026-12-26T09:21:00+00:00"
 aliases: ""
 icon: "code"
 
@@ -59,8 +59,8 @@ tenzij de server alleen RSA ondersteunt.
 
 - **Bestandsnaam**: `ssh_keygen_script.sh`
 - **Auteur**: GJS (homelab-alpha)
-- **Datum**: 1 december 2026
-- **Versie**: 1.0.2
+- **Datum**: 26 december 2026
+- **Versie**: 1.0.3
 - **Beschrijving**: dit script automatiseert het maken en omzetten van
   SSH-sleutelparen voor veilige communicatie. Het ondersteunt `ed25519` en
   `RSA`; je kiest het soort sleutel, de bestandsnaam van het sleutelpaar en de
@@ -118,8 +118,9 @@ tenzij de server alleen RSA ondersteunt.
    ```
 
 3. **Uitgebreide informatie tonen**: de functie `display_verbose_info` toont de
-   inhoud van de gemaakte en omgezette publieke sleutels als de uitgebreide
-   modus aan staat.
+   inhoud van de publieke sleutel en het pad van de omgezette sleutel als de
+   uitgebreide modus aan staat. Het omgezette `.ppk`-bestand bevat de
+   privésleutel, dus de inhoud daarvan wordt nooit getoond.
 
    ```sh
    display_verbose_info() {
@@ -130,8 +131,8 @@ tenzij de server alleen RSA ondersteunt.
      if [ "$verbose" == "true" ]; then
        print_cyan "${key_type} public key:"
        cat "${key_file}.pub"
-       print_cyan "Converted ${key_type} public key:"
-       cat "${key_file}.${extension}"
+       print_cyan "Converted ${key_type} key (holds the private key, keep it secret):"
+       echo "${key_file}.${extension}"
      fi
    }
    ```

@@ -5,7 +5,7 @@ description:
   "The ex shell function extracts any common archive format: it detects the file
   type and runs the right extraction command."
 url: "shell-script/function-info/ex"
-lastmod: "2026-12-04T07:20:20+00:00"
+lastmod: "2026-12-26T09:21:00+00:00"
 aliases: ""
 icon: "code"
 
@@ -60,8 +60,8 @@ archives from unknown sources.
 
 - **Filename**: `ex.sh`
 - **Author**: GJS (homelab-alpha)
-- **Date**: May 26, 2024
-- **Version**: 1.0
+- **Date**: December 26, 2026
+- **Version**: 1.1
 - **Description**: This script provides a convenient way to extract various
   archive formats including tar, zip, gzip, bzip2, rar, etc. It simplifies the
   extraction process by automatically detecting the file format and applying the
@@ -91,7 +91,7 @@ The function starts by checking if the input file (passed as the first argument
 
 ```bash
     # The first pattern that matches wins, so the double extensions (.tar.bz2,
-    # .tar.gz, .pax.Z) come before the single ones (.bz2, .gz, .Z).
+    # .tar.gz, .tar.zip, .pax.Z) come before the single ones (.bz2, .gz, .zip, .Z).
     case "$1" in
 ```
 
@@ -148,6 +148,13 @@ Each case within the `case` statement handles a specific file extension:
 
   ```bash
     *.tgz) tar -zxvf "$1" ;;
+  ```
+
+- **`.tar.zip`**: Extracts using 7-Zip (`7z`, `7zz`, or `7za`), because `unzip`
+  cannot open the AES encryption of `tarzip`
+
+  ```bash
+    *.tar.zip) "$(command -v 7z || command -v 7zz || command -v 7za || echo 7z)" x -- "$1" ;; # From tarzip: unzip does not support AES
   ```
 
 - **`.zip` or `.ZIP`**: Extracts using `unzip`

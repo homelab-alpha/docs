@@ -6,7 +6,7 @@ description:
   "Een shellscript dat de nieuwste Protoc (Protocol Buffers) ophaalt uit de
   officiële GitHub-repository, installeert en opruimt."
 url: "shell-script/script-info/install-latest-protoc"
-lastmod: "2026-12-02T12:10:00+00:00"
+lastmod: "2026-12-26T09:21:00+00:00"
 aliases: ""
 icon: "code"
 
@@ -45,8 +45,8 @@ Claude heeft bijgedragen aan dit document. Wees daarom voorzichtig met de
 informatie hier en controleer die zo nodig. {{% /alert %}}
 
 Protoc vertaalt definities in Protocol Buffers naar code voor je
-programmeertaal. Dit script zoekt de nieuwste release op GitHub, downloadt die
-en installeert hem in `/usr/local/protoc`.
+programmeertaal. Dit script zoekt de nieuwste release op GitHub, downloadt die,
+controleert de checksum en installeert hem in `/usr/local/protoc`.
 
 Gebruik het op een 64-bit x86-Linuxmachine wanneer je project een nieuwere
 compiler nodig heeft dan je distributie biedt. Het verwijdert de vorige
@@ -56,11 +56,12 @@ installatie in die map en heeft `sudo` nodig.
 
 - **Bestandsnaam**: `install_latest_protoc.sh`
 - **Auteur**: GJS (homelab-alpha)
-- **Datum**: 9 mei 2025
-- **Versie**: 1.0.0
+- **Datum**: 26 december 2026
+- **Versie**: 1.1.0
 - **Beschrijving**: dit script haalt de nieuwste versie van Protoc (Protocol
-  Buffers) op uit de officiële GitHub-repository, downloadt die, installeert die
-  in `/usr/local/protoc` en ruimt de gedownloade bestanden op.
+  Buffers) op uit de officiële GitHub-repository, downloadt die, controleert de
+  SHA-256-checksum, installeert die in `/usr/local/protoc` en ruimt de
+  gedownloade bestanden op.
 - **RAW-script**: [install_latest_protoc.sh]
 
 ## Logging
@@ -96,7 +97,8 @@ het versienummer, wordt met `sed` opgeschoond zodat alleen het versienummer
 overblijft.
 
 ```bash
-LATEST_VERSION=$(curl -s https://api.github.com/repos/protocolbuffers/protobuf/releases/latest | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/')
+RELEASE_JSON=$(curl -fsSL https://api.github.com/repos/protocolbuffers/protobuf/releases/latest)
+LATEST_VERSION=$(grep '"tag_name":' <<<"$RELEASE_JSON" | sed -E 's/.*"([^"]+)".*/\1/')
 ```
 
 ## Foutafhandeling bij het ophalen van de versie {#error-handling-for-version-fetching}
@@ -143,6 +145,56 @@ fi
 echo
 log "Successfully downloaded Protoc version ${LATEST_VERSION} to $DOWNLOAD_DIR."
 ```
+
+## De checksum controleren {#verifying-the-checksum}
+
+GitHub publiceert de SHA-256-digest van elk releasebestand in het antwoord van
+de API. Het script leest de digest van het bestand dat het downloadt.
+
+```bash
+# GitHub publishes the SHA-256 digest of every release file in the same response
+CHECKSUM=$(awk -F'"' -v asset="protoc-${LATEST_VERSION#v}-linux-x86_64.zip" '
+  $2 == "name" { name = $4 }
+  $2 == "digest" && name == asset { sub(/^sha256:/, "", $4); print $4; exit }
+' <<<"$RELEASE_JSON")
+```
+
+De functie `verify_checksum` vergelijkt de checksum met de download. Ontbreekt
+de checksum of wijkt die af, dan verwijdert de functie de download.
+
+```bash
+verify_checksum() {
+  local FILE="$1"
+  local EXPECTED="$2"
+
+  if [[ ! "$EXPECTED" =~ ^[0-9a-f]{64}$ ]]; then
+    log_error "No SHA-256 checksum found for $(basename "$FILE")."
+    rm -f "$FILE"
+    return 1
+  fi
+
+  if ! echo "$EXPECTED  $FILE" | sha256sum --check --status; then
+    log_error "The SHA-256 checksum of $(basename "$FILE") does not match the published checksum."
+    rm -f "$FILE"
+    return 1
+  fi
+
+  log "SHA-256 checksum verified: $EXPECTED"
+}
+```
+
+Het script stopt dan voordat er iets wordt uitgepakt of geïnstalleerd.
+
+```bash
+if ! verify_checksum "$DOWNLOAD_DIR/protoc-${LATEST_VERSION}-linux-x86_64.zip" "$CHECKSUM"; then
+  log_error "Protoc was not installed. Exiting."
+  exit 1
+fi
+```
+
+De checksum beschermt tegen een beschadigde of gewijzigde download. De checksum
+komt van dezelfde bron als de release en beschermt dus niet tegen een release
+die bij de bron is gewijzigd.
 
 ## Het gedownloade bestand uitpakken {#extracting-the-downloaded-file}
 

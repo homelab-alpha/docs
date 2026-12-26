@@ -5,7 +5,7 @@ description:
   "Deploy netboot.xyz to boot operating systems and utility disks over the
   network, with Docker Compose: network, service settings, and security."
 url: "docker/compose-info/netboot"
-lastmod: "2026-12-02T12:09:56+00:00"
+lastmod: "2026-12-26T09:21:00+00:00"
 aliases: ""
 icon: "code"
 
@@ -264,6 +264,16 @@ http://your-ip-address:3011
 
 {{% alert context="warning" %}}
 **The web interface has no login. Do not expose it outside your network.**
+{{% /alert %}}
+
+{{% alert context="info" %}}
+It is wise to put the web interface behind a reverse proxy with a login, for
+example [Nginx Proxy Manager](nginx-proxy-manager.info.md) with an access list.
+The published port stays reachable without the proxy: block it in your firewall,
+or publish it only on an address that the proxy can reach.
+
+Only the web interface (port 3011/tcp) can go through the proxy. TFTP (port
+69/udp) must stay reachable for the computers that boot from the network.
 {{% /alert %}}
 
 ## Conclusion

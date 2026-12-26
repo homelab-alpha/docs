@@ -5,7 +5,7 @@ description:
   "A shell script that fetches, installs, and cleans up the latest Dart Sass
   release from its official GitHub repository."
 url: "shell-script/script-info/install-latest-dart-sass"
-lastmod: "2026-12-02T12:09:57+00:00"
+lastmod: "2026-12-26T09:21:00+00:00"
 aliases: ""
 icon: "code"
 
@@ -41,8 +41,8 @@ Claude has contributed to this document. Therefore, it's advisable to treat the
 information here with caution and verify it if necessary. {{% /alert %}}
 
 Distribution packages for Sass are often old or missing. This script looks up
-the latest Dart Sass release on GitHub, downloads it, and installs it in
-`/usr/local/dart-sass`.
+the latest Dart Sass release on GitHub, downloads it, verifies its checksum, and
+installs it in `/usr/local/dart-sass`.
 
 Use it on a 64-bit x86 Linux machine to install or update Sass, for example for
 a Hugo site. It removes the previous installation in that folder and needs
@@ -52,11 +52,11 @@ a Hugo site. It removes the previous installation in that folder and needs
 
 - **Filename**: `install_latest_dart_sass.sh`
 - **Author**: GJS (homelab-alpha)
-- **Date**: May 9, 2025
-- **Version**: 1.1.2
+- **Date**: December 26, 2026
+- **Version**: 1.2.0
 - **Description**: This script fetches the latest version of Dart Sass from the
-  official GitHub repository, downloads it, installs it to
-  `/usr/local/dart-sass`, and cleans up the downloaded files.
+  official GitHub repository, downloads it, verifies its SHA-256 checksum,
+  installs it to `/usr/local/dart-sass`, and cleans up the downloaded files.
 - **RAW Script**: [install_latest_dart_sass.sh]
 
 ## Logging
@@ -92,7 +92,8 @@ which includes the version number, is then cleaned up using `sed` to isolate
 just the version number.
 
 ```bash
-LATEST_VERSION=$(curl -s https://api.github.com/repos/sass/dart-sass/releases/latest | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/')
+RELEASE_JSON=$(curl -fsSL https://api.github.com/repos/sass/dart-sass/releases/latest)
+LATEST_VERSION=$(grep '"tag_name":' <<<"$RELEASE_JSON" | sed -E 's/.*"([^"]+)".*/\1/')
 ```
 
 ## Error Handling for Version Fetching
@@ -139,6 +140,56 @@ if ! wget "$DOWNLOAD_URL" -O "$DOWNLOAD_DIR/dart-sass-${LATEST_VERSION}-linux-x6
 fi
 log "Successfully downloaded Dart Sass version ${LATEST_VERSION} to $DOWNLOAD_DIR."
 ```
+
+## Verifying the Checksum
+
+GitHub publishes the SHA-256 digest of every release file in the response of the
+API. The script reads the digest of the file that it downloads.
+
+```bash
+# GitHub publishes the SHA-256 digest of every release file in the same response
+CHECKSUM=$(awk -F'"' -v asset="dart-sass-${LATEST_VERSION}-linux-x64.tar.gz" '
+  $2 == "name" { name = $4 }
+  $2 == "digest" && name == asset { sub(/^sha256:/, "", $4); print $4; exit }
+' <<<"$RELEASE_JSON")
+```
+
+The `verify_checksum` function compares the checksum with the download. When the
+checksum is missing or differs, it removes the download.
+
+```bash
+verify_checksum() {
+  local FILE="$1"
+  local EXPECTED="$2"
+
+  if [[ ! "$EXPECTED" =~ ^[0-9a-f]{64}$ ]]; then
+    log_error "No SHA-256 checksum found for $(basename "$FILE")."
+    rm -f "$FILE"
+    return 1
+  fi
+
+  if ! echo "$EXPECTED  $FILE" | sha256sum --check --status; then
+    log_error "The SHA-256 checksum of $(basename "$FILE") does not match the published checksum."
+    rm -f "$FILE"
+    return 1
+  fi
+
+  log "SHA-256 checksum verified: $EXPECTED"
+}
+```
+
+The script then stops before anything is extracted or installed.
+
+```bash
+if ! verify_checksum "$DOWNLOAD_DIR/dart-sass-${LATEST_VERSION}-linux-x64.tar.gz" "$CHECKSUM"; then
+  log_error "Dart Sass was not installed. Exiting."
+  exit 1
+fi
+```
+
+The checksum protects against a damaged or changed download. It comes from the
+same source as the release, so it does not protect against a release that was
+changed at the source.
 
 ## Extracting the Downloaded File
 

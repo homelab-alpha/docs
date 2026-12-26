@@ -5,7 +5,7 @@ description:
   "Rol netboot.xyz uit om besturingssystemen en hulpprogramma's via het netwerk
   op te starten, met Docker Compose: netwerk, configuratie en beveiliging."
 url: "docker/compose-info/netboot"
-lastmod: "2026-12-02T12:09:58+00:00"
+lastmod: "2026-12-26T09:21:00+00:00"
 aliases: ""
 icon: "code"
 
@@ -273,6 +273,17 @@ http://your-ip-address:3011
 
 {{% alert context="warning" %}}
 **De webinterface heeft geen login. Stel die niet open buiten je netwerk.**
+{{% /alert %}}
+
+{{% alert context="info" %}}
+Het is verstandig om de webinterface achter een reverse proxy met een login te
+zetten, bijvoorbeeld [Nginx Proxy Manager](nginx-proxy-manager.info.md) met een
+toegangslijst. De gepubliceerde poort blijft bereikbaar zonder de proxy:
+blokkeer die in je firewall, of publiceer die alleen op een adres dat de proxy
+kan bereiken.
+
+Alleen de webinterface (poort 3011/tcp) kan via de proxy lopen. TFTP (poort
+69/udp) moet bereikbaar blijven voor de computers die via het netwerk opstarten.
 {{% /alert %}}
 
 ## Conclusie {#conclusion}

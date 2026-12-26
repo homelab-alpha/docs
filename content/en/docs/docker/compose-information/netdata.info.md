@@ -5,7 +5,7 @@ description:
   "Deploy Netdata for infrastructure monitoring and troubleshooting, with Docker
   Compose: a custom Docker network and the Netdata service."
 url: "docker/compose-info/netdata"
-lastmod: "2026-12-02T12:09:56+00:00"
+lastmod: "2026-12-26T09:21:00+00:00"
 aliases: ""
 icon: "code"
 
@@ -363,6 +363,13 @@ http://your-ip-address:19999
 
 {{% alert context="warning" %}}
 **The local dashboard has no login. Do not expose it outside your network.**
+{{% /alert %}}
+
+{{% alert context="info" %}}
+It is wise to put the dashboard behind a reverse proxy with a login, for example
+[Nginx Proxy Manager](nginx-proxy-manager.info.md) with an access list. The
+published port stays reachable without the proxy: block it in your firewall, or
+publish it only on an address that the proxy can reach.
 {{% /alert %}}
 
 ## Conclusion
