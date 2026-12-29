@@ -11,11 +11,11 @@
       }
     },
     "katex": {
-      "version": "0.19.1",
+      "version": "0.19.2",
       "files": {
         "assets/docs/js/katex.js": {
           "from": "dist/katex.js",
-          "sha256": "ccdbfac8dd17fbeb5c82d39d9e383cd5ae1fe489e16479e2006dbfc1d6427eb6",
+          "sha256": "48331ceb956fa2da80f92abbcedb76a362f22a12a60405cdeac2c203fc7847d1",
           "patches": [
             {
               "why": "Replace every '*', not only the first (CodeQL js/incomplete-sanitization).",
