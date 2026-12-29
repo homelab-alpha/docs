@@ -131,19 +131,19 @@
           "from": "files/",
           "match": "^atkinson-hyperlegible-latin(-ext)?-(400|700)-(normal|italic)\\.woff2$",
           "sha256": {
-            "atkinson-hyperlegible-latin-400-italic.woff2": "bc8825fd435d4aa8e31449937826d583a7daaae15a83832c91b38375131ebf08",
-            "atkinson-hyperlegible-latin-400-normal.woff2": "d64ba838ef5472bba248620ec4fd8b5aa7cf0db2908e0bb230600caf279ba7bc",
-            "atkinson-hyperlegible-latin-700-italic.woff2": "73e0c9e1e284128dda599558f7c15bd5f3c056442c31dfae950528a16b3835cf",
-            "atkinson-hyperlegible-latin-700-normal.woff2": "140e2bd25a7315c8a062508391426b0d8c3297400c947b8d847be28f73a199f0",
-            "atkinson-hyperlegible-latin-ext-400-italic.woff2": "90d887d541fe6e912d15f826aae6ca1190efcf172b65401704472475ed771049",
-            "atkinson-hyperlegible-latin-ext-400-normal.woff2": "61eeb0eb8b881a84d069e67be1723f5b353b0b9b866ad8e7ad9dba66cdc4dabd",
-            "atkinson-hyperlegible-latin-ext-700-italic.woff2": "43471ea6265ba9619c8c12d3f9f53c9e1741fa3af69f6b658100a841b09398c8",
-            "atkinson-hyperlegible-latin-ext-700-normal.woff2": "840ced16f975d8abc2594b436d0206649e0c2a7327e36750ff849d3d37c3c02e"
+            "atkinson-hyperlegible-latin-400-italic.woff2": "000a643788b90c514bfd4d1b9b4d43849503632a987e6441c689e856d512e15e",
+            "atkinson-hyperlegible-latin-400-normal.woff2": "47874c3b91047e45116d78c7d66400a058c00911157a41c500534a190753f53e",
+            "atkinson-hyperlegible-latin-700-italic.woff2": "04c6aa63af7d2efb97591a0505b577291c6cccbfb62f5b95d695fc2ff5c1df4d",
+            "atkinson-hyperlegible-latin-700-normal.woff2": "beefa9e2827a001e5fb3d913e23a067c15b04d99dc088f1459bc376764c3cab4",
+            "atkinson-hyperlegible-latin-ext-400-italic.woff2": "0fe32cc9ced24ea34a0b38d366e9229608e4bb2aee70a1b75eecf167ed751d2a",
+            "atkinson-hyperlegible-latin-ext-400-normal.woff2": "f66cf4d90dba265eb42e0b4781334e96142cf2fe2bd4fa92ec83c239cbb58728",
+            "atkinson-hyperlegible-latin-ext-700-italic.woff2": "8c39d79886869bf997ad59803a8a27a1d93e7edcf94f35c8006254af609d5533",
+            "atkinson-hyperlegible-latin-ext-700-normal.woff2": "c7e65404ec454d0fed04c4401c4b95ac461f365a22864aaa3f7474d1b91d824e"
           }
         },
         "static/docs/fonts/atkinson-hyperlegible-license.txt": {
           "from": "LICENSE",
-          "sha256": "e137caeef2ff7c04fbf87078ad09cf3dcba8a3a58a4aa4e2f399d42c50bc4b18"
+          "sha256": "f32d22b3908fcad2c86a74000614ec22e6a7f66ea7e867e616026a27aebdc143"
         }
       }
     },
@@ -154,10 +154,10 @@
           "from": "files/",
           "match": "^opendyslexic-latin-(400|700)-(normal|italic)\\.woff2$",
           "sha256": {
-            "opendyslexic-latin-400-italic.woff2": "eb6a1bacf7e7c87a08116af4cd00a82064fbe61647b9a0d4d70a339890268f88",
-            "opendyslexic-latin-400-normal.woff2": "f007004af3cda5d8076e57c943f8cc8d00a0da25988b1ae1048683d60e7cac1a",
-            "opendyslexic-latin-700-italic.woff2": "a20d82c2a1a0a6ab74796529aca31bfbae93e3e58f5a7360cba854dd98a15214",
-            "opendyslexic-latin-700-normal.woff2": "dd9fa9c7991113b0dddefe9506a30ad26b48e302b7a8fb91719a4726e8fde85b"
+            "opendyslexic-latin-400-italic.woff2": "807fafe59d77689ef2a512a6642c8f86055ac93c396341f2f6d6fd273a6f3481",
+            "opendyslexic-latin-400-normal.woff2": "3f6632bae12677d944fb7f73477e3fa648d37067ebdf7868574a2bbf4eecc3a6",
+            "opendyslexic-latin-700-italic.woff2": "5ce00ac1698c49b369e8a00b1e5e5f263076bc25b930e2929133f1bd5a901889",
+            "opendyslexic-latin-700-normal.woff2": "2e0a43ea72e370ab13b61c716464c13023f7d714703581a2a3b541cc686d3422"
           }
         },
         "static/docs/fonts/opendyslexic-license.txt": {
