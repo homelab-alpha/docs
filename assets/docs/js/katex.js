@@ -1258,19 +1258,19 @@ class Img {
     const node = document.createElement("img");
     node.src = this.src;
     node.alt = this.alt;
-    node.className = "mord";
+    node.className = createClass(this.classes);
 
     // Apply inline styles
     Object.assign(node.style, this.style);
     return node;
   }
   toMarkup() {
-    let markup = "<img src=\"" + utils_escape(this.src) + "\"" + (" alt=\"" + utils_escape(this.alt) + "\"");
+    let markup = "<img src=\"" + utils_escape(this.src) + "\"" + (" alt=\"" + utils_escape(this.alt) + "\"") + (" class=\"" + utils_escape(createClass(this.classes)) + "\"");
     const styles = cssStyleToString(this.style);
     if (styles) {
       markup += " style=\"" + utils_escape(styles) + "\"";
     }
-    markup += "'/>";
+    markup += "/>";
     return markup;
   }
 }
@@ -6310,6 +6310,7 @@ class SpaceNode {
 
 
 
+
 const noVariantSymbols = new Set(["\\imath", "\\jmath"]);
 const rowLikeTypes = new Set(["mrow", "mtable"]);
 
@@ -6327,10 +6328,13 @@ const makeText = function (text, mode, options) {
 
 /**
  * Wrap the given array of nodes in an <mrow> node if needed, i.e.,
- * unless the array has length 1.  Always returns a single node.
+ * unless the array has length 1.  A lone DocumentFragment (e.g. from
+ * \sin or \operatorname) still gets an <mrow>, since it would otherwise
+ * be flattened into several children of its parent.
+ * Always returns a single node.
  */
 const makeRow = function (body) {
-  if (body.length === 1) {
+  if (body.length === 1 && !(body[0] instanceof DocumentFragment)) {
     return body[0];
   } else {
     return new MathNode("mrow", body);
@@ -17733,7 +17737,7 @@ const renderToHTMLTree = function (expression, options) {
     return renderError(error, expression, settings);
   }
 };
-const version = "0.19.2";
+const version = "0.19.4";
 const __domTree = {
   Span: Span,
   Anchor: Anchor,

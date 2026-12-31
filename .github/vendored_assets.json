@@ -15,7 +15,7 @@
       "files": {
         "assets/docs/js/katex.js": {
           "from": "dist/katex.js",
-          "sha256": "48331ceb956fa2da80f92abbcedb76a362f22a12a60405cdeac2c203fc7847d1",
+          "sha256": "07908bcd7a29a38fae8dbf658ec6314228d72f4a5f6c8067f04caddfef37a208",
           "patches": [
             {
               "why": "Replace every '*', not only the first (CodeQL js/incomplete-sanitization).",
