@@ -1319,8 +1319,7 @@ class SymbolNode {
     if (script) {
       this.classes.push(script + "_fallback");
     }
-    if (/[îïíì]/.test(this.text)) {
-      // add ī when we add Extended Latin
+    if (Object.prototype.hasOwnProperty.call(iCombinations, this.text)) {
       this.text = iCombinations[this.text];
     }
   }
@@ -17737,7 +17736,7 @@ const renderToHTMLTree = function (expression, options) {
     return renderError(error, expression, settings);
   }
 };
-const version = "0.19.4";
+const version = "0.19.6";
 const __domTree = {
   Span: Span,
   Anchor: Anchor,

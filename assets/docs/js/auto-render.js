@@ -200,6 +200,9 @@ const renderMathInText = function (text, optionsCopy) {
   return fragment;
 };
 const renderElem = function (elem, optionsCopy) {
+  if (optionsCopy.ignoreElement && optionsCopy.ignoreElement(elem)) {
+    return;
+  }
   for (let i = 0; i < elem.childNodes.length; i++) {
     const childNode = elem.childNodes[i];
     if (childNode.nodeType === 3) {
