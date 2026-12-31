@@ -483,7 +483,7 @@ on push, pull request, and scheduled triggers.
 | `hugo.yml`                           | Push to `main`, PR, Jan 1, manual      | Builds and deploys the site; reports changes to IndexNow                 |
 | `issues.yml`                         | Issue events, manual                   | Automates issue labeling and triage                                      |
 | `lighthouse.yml`                     | Manual                                 | Runs Lighthouse on the test pages and reports the scores                 |
-| `lint_pull_request.yml`              | PR, manual                             | Runs `npm run lint` on the changed files, then the unit tests            |
+| `lint_pull_request.yml`              | PR, weekly, manual                     | Runs `npm run lint` on the changed files, then the unit tests            |
 | `lint_repository.yml`                | Push to `main`, manual                 | Runs Super Linter across the codebase                                    |
 | `manage_workflows.yml`               | Manual                                 | Switches the other workflows on or off                                   |
 | `merge_conflicts.yml`                | Push, PR                               | Detects merge conflicts in open pull requests                            |
@@ -565,7 +565,8 @@ npm updates arrive in one pull request, as do all non-major Docker Compose image
 updates. Nothing is automerged; a maintainer reviews every update. Pull Request
 Automation does not put the pull requests of Renovate back to draft. Renovate
 keeps Node.js and `@types/node` on the current LTS major version (26). Renovate
-also keeps a dependency dashboard issue.
+also keeps a dependency dashboard issue. Every Monday morning, it refreshes the
+lockfile, which also updates the indirect dependencies.
 
 ## Policies and Standards
 

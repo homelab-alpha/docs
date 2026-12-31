@@ -6,12 +6,17 @@ name: 🧹 Lint Pull Request
 # as Super Linter, and the TypeScript type check of the whole project. Then it runs the unit tests
 # (npm run test:unit). First it installs the dev tooling with npm ci and checks it with npm audit
 # and npm audit signatures. The full Super Linter runs on main after the merge (lint_repository.yml).
+# Every Thursday it runs on all files of the default branch, so a new advisory for the dev tooling
+# shows up there and not first on an unrelated pull request.
 
 on:
   pull_request:
     branches:
       - main
       - "dev/**"
+
+  schedule:
+    - cron: "37 4 * * 4" # Every Thursday, 04:37 UTC
 
   workflow_dispatch:
 
