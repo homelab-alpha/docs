@@ -11,7 +11,7 @@
       }
     },
     "katex": {
-      "version": "0.19.4",
+      "version": "0.19.6",
       "files": {
         "assets/docs/js/katex.js": {
           "from": "dist/katex.js",
