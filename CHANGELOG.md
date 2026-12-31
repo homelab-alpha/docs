@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- fix(deps): update js-yaml and Renovate config [d4402ba](https://github.com/homelab-alpha/docs/commit/d4402ba98d660c419a32a7de44ff4cb8ec49f9a8) by [@homelab-alpha](https://github.com/homelab-alpha)
+
 ## [1.16.4] - 2026-12-26
 
 ### Changed
