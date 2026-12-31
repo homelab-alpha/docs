@@ -11,11 +11,11 @@
       }
     },
     "katex": {
-      "version": "0.19.4",
+      "version": "0.19.6",
       "files": {
         "assets/docs/js/katex.js": {
           "from": "dist/katex.js",
-          "sha256": "07908bcd7a29a38fae8dbf658ec6314228d72f4a5f6c8067f04caddfef37a208",
+          "sha256": "4cd7e923ae26b9b3bcbf964a3c43d435f8f6d043df127e59571de00f9d863aeb",
           "patches": [
             {
               "why": "Replace every '*', not only the first (CodeQL js/incomplete-sanitization).",
@@ -36,7 +36,7 @@
         },
         "assets/docs/js/auto-render.js": {
           "from": "dist/contrib/auto-render.js",
-          "sha256": "4cfb141d56e2c5644f5226e6b8709a3eadd39989fcec86a38c8150adb196d89b"
+          "sha256": "2700a1b0ff46ba5c86102b33bc1a109a031b5676604ab5c0fc341b0a87aa030f"
         },
         "static/docs/fonts/": {
           "from": "dist/fonts/",
