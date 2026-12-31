@@ -125,7 +125,7 @@
       }
     },
     "@fontsource/atkinson-hyperlegible": {
-      "version": "6.0.0",
+      "version": "6.0.1",
       "files": {
         "static/docs/fonts/": {
           "from": "files/",
@@ -135,10 +135,10 @@
             "atkinson-hyperlegible-latin-400-normal.woff2": "47874c3b91047e45116d78c7d66400a058c00911157a41c500534a190753f53e",
             "atkinson-hyperlegible-latin-700-italic.woff2": "04c6aa63af7d2efb97591a0505b577291c6cccbfb62f5b95d695fc2ff5c1df4d",
             "atkinson-hyperlegible-latin-700-normal.woff2": "beefa9e2827a001e5fb3d913e23a067c15b04d99dc088f1459bc376764c3cab4",
-            "atkinson-hyperlegible-latin-ext-400-italic.woff2": "0fe32cc9ced24ea34a0b38d366e9229608e4bb2aee70a1b75eecf167ed751d2a",
-            "atkinson-hyperlegible-latin-ext-400-normal.woff2": "f66cf4d90dba265eb42e0b4781334e96142cf2fe2bd4fa92ec83c239cbb58728",
-            "atkinson-hyperlegible-latin-ext-700-italic.woff2": "8c39d79886869bf997ad59803a8a27a1d93e7edcf94f35c8006254af609d5533",
-            "atkinson-hyperlegible-latin-ext-700-normal.woff2": "c7e65404ec454d0fed04c4401c4b95ac461f365a22864aaa3f7474d1b91d824e"
+            "atkinson-hyperlegible-latin-ext-400-italic.woff2": "5e9ecacfc1297e9de0033dfc01bb3451aeef5548d1c008ad85ae3fafba15e67f",
+            "atkinson-hyperlegible-latin-ext-400-normal.woff2": "7ac8733b1c8f9d4bdba34b6da17cdb4bf9c04c2cad483de8dbc6b5129bf9dcee",
+            "atkinson-hyperlegible-latin-ext-700-italic.woff2": "508d26eb037c30f7101a9631e678677e78ef01b4fc710b75a78a35af2ef8e52f",
+            "atkinson-hyperlegible-latin-ext-700-normal.woff2": "b72ee319ecaea96cf168224db1f837becc2cb8b3aa1dcb3f0a67d6032369cf21"
           }
         },
         "static/docs/fonts/atkinson-hyperlegible-license.txt": {
@@ -148,16 +148,16 @@
       }
     },
     "@fontsource/opendyslexic": {
-      "version": "6.0.0",
+      "version": "6.0.1",
       "files": {
         "static/docs/fonts/": {
           "from": "files/",
           "match": "^opendyslexic-latin-(400|700)-(normal|italic)\\.woff2$",
           "sha256": {
-            "opendyslexic-latin-400-italic.woff2": "807fafe59d77689ef2a512a6642c8f86055ac93c396341f2f6d6fd273a6f3481",
-            "opendyslexic-latin-400-normal.woff2": "3f6632bae12677d944fb7f73477e3fa648d37067ebdf7868574a2bbf4eecc3a6",
-            "opendyslexic-latin-700-italic.woff2": "5ce00ac1698c49b369e8a00b1e5e5f263076bc25b930e2929133f1bd5a901889",
-            "opendyslexic-latin-700-normal.woff2": "2e0a43ea72e370ab13b61c716464c13023f7d714703581a2a3b541cc686d3422"
+            "opendyslexic-latin-400-italic.woff2": "528bb20bab0fb178f4fda13be1040d8a020986222e52b2b1ecb786d9c53dc56d",
+            "opendyslexic-latin-400-normal.woff2": "d46c1d853a09c01e468d2139432606120d2cfdaa14375dde18618b57c41ae312",
+            "opendyslexic-latin-700-italic.woff2": "087dcb8af3c02349bf0fa1a6ec7a1fe07b599e15f9c5a9d678cf1e8115ba7b40",
+            "opendyslexic-latin-700-normal.woff2": "4dbf6975a1f6872c9634dc00a072d05153b4f0dd0cb0aae2236ea4559e682389"
           }
         },
         "static/docs/fonts/opendyslexic-license.txt": {
