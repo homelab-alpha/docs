@@ -226,6 +226,9 @@ Disallow: /
 User-agent: FirecrawlAgent
 Disallow: /
 
+User-agent: Grounder
+Disallow: /
+
 User-agent: HenkBot
 Disallow: /
 
@@ -377,6 +380,9 @@ Disallow: /
 User-agent: micro-crawl
 Disallow: /
 
+User-agent: MirendilBot
+Disallow: /
+
 User-agent: MistralAI-Training
 Disallow: /
 
@@ -468,6 +474,9 @@ Disallow: /
 User-agent: Cloudflare-AI-Search-External
 Disallow: /
 
+User-agent: ConareBot
+Disallow: /
+
 User-agent: Context7-Crawler
 Disallow: /
 
@@ -480,7 +489,16 @@ Disallow: /
 User-agent: Element451Bot
 Disallow: /
 
+User-agent: Epochal-Search
+Disallow: /
+
 User-agent: ExaSearchBot
+Disallow: /
+
+User-agent: FreeSerpAIBot
+Disallow: /
+
+User-agent: GeneralRetrievalBot
 Disallow: /
 
 User-agent: Google-CloudVertexBot
@@ -517,6 +535,9 @@ User-agent: PetalBot
 Disallow: /
 
 User-agent: ProRataInc
+Disallow: /
+
+User-agent: SledBot
 Disallow: /
 
 User-agent: TalarionSearchBot
@@ -825,6 +846,9 @@ Disallow: /
 User-agent: Grammarly
 Disallow: /
 
+User-agent: Grounder-OAuth
+Disallow: /
+
 User-agent: GuestpostsBot
 Disallow: /
 
@@ -975,6 +999,9 @@ Disallow: /
 User-agent: Protopage
 Disallow: /
 
+User-agent: PushlyCrawler
+Disallow: /
+
 User-agent: qcbot
 Disallow: /
 
@@ -1003,6 +1030,9 @@ User-agent: RSSAPI
 Disallow: /
 
 User-agent: RSSExtractor
+Disallow: /
+
+User-agent: rss-parser
 Disallow: /
 
 User-agent: RSS.Social
@@ -1074,6 +1104,9 @@ Disallow: /
 User-agent: TikTokSpider
 Disallow: /
 
+User-agent: UniversalFeedParser
+Disallow: /
+
 User-agent: upday
 Disallow: /
 
@@ -1102,6 +1135,9 @@ User-agent: YahooMailProxy
 Disallow: /
 
 User-agent: YelpBot
+Disallow: /
+
+User-agent: Zapier
 Disallow: /
 
 # Intelligence Gatherers
@@ -1163,6 +1199,9 @@ User-agent: AmazonProductDiscovery
 Disallow: /
 
 User-agent: AndersPinkBot
+Disallow: /
+
+User-agent: ArachnysSpider
 Disallow: /
 
 User-agent: ArchiveBot
@@ -1267,6 +1306,9 @@ Disallow: /
 User-agent: Dataprovider.com
 Disallow: /
 
+User-agent: diderot-bot
+Disallow: /
+
 User-agent: DomainDrift
 Disallow: /
 
@@ -1355,6 +1397,9 @@ User-agent: GroovinaAdsbot
 Disallow: /
 
 User-agent: GrowthXBot
+Disallow: /
+
+User-agent: HeyJaredBot
 Disallow: /
 
 User-agent: HubSpot
@@ -1630,6 +1675,9 @@ Disallow: /
 User-agent: SentiBot
 Disallow: /
 
+User-agent: Shadowbroker
+Disallow: /
+
 User-agent: SirdataBot
 Disallow: /
 
@@ -1694,6 +1742,9 @@ User-agent: trendictionbot
 Disallow: /
 
 User-agent: TrendsmapResolver
+Disallow: /
+
+User-agent: TrueRelevanceBot
 Disallow: /
 
 User-agent: TTD-Content
@@ -1806,6 +1857,9 @@ User-agent: HTTrack 3.0
 Disallow: /
 
 User-agent: IndeedJobBot
+Disallow: /
+
+User-agent: Jaunt
 Disallow: /
 
 User-agent: KrawlerBot
@@ -4449,4 +4503,4 @@ Disallow: /
 # Sitemaps
 Sitemap: https://homelab-alpha.nl/sitemap.xml
 
-# Last modified: 2026-12-02T15:51:02+01:00
+# Last modified: 2027-01-01T09:07:24+01:00
